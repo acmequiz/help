@@ -164,7 +164,14 @@ def build(rep: Report, src: Path, out: Path) -> bool:
 
 
 def check_site(rep: Report, kept: rules.KeptWords, site: Path, label: str = "site") -> int:
+    """Check every file of a built site. A missing or empty folder, or one
+    without a home page, fails: a check that saw nothing must not pass."""
     count = 0
+    if not site.is_dir():
+        rep.problems.append(f"{label}: no built site at {site}")
+        return 0
+    if not (site / "index.html").is_file():
+        rep.problems.append(f"{label}: no index.html at the site's root")
     for f in sorted(site.rglob("*")):
         rel = f.relative_to(site).as_posix()
         if not f.is_file() or SKIP_SITE.search(rel):
@@ -195,6 +202,8 @@ def check_site(rep: Report, kept: rules.KeptWords, site: Path, label: str = "sit
         else:
             for n, why in rules.page_problems(text, lang, section, kept):
                 rep.add(where, n, why)
+    if count == 0:
+        rep.problems.append(f"{label}: no files to check in {site}")
     return count
 
 

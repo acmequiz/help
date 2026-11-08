@@ -62,6 +62,8 @@ class Configs(unittest.TestCase):
         self.assertEqual(en["theme"]["variant"], "modern")
         self.assertEqual([a["link"] for a in es["extra"]["alternate"]], ["/", "/es/"])
         self.assertEqual(es["extra"]["sections"]["question-editor"]["es"], "Ayuda del Editor de Preguntas")
+        self.assertEqual(es["extra"]["sections_short"]["question-editor"]["es"], "Editor de Preguntas")
+        self.assertIn("assets/search-close.js", es["extra_javascript"])
         self.assertNotIn("hooks", en)
         self.assertEqual(en["plugins"], ["search"])
 
@@ -85,6 +87,43 @@ class Configs(unittest.TestCase):
                 os.environ["DOCS_SITE_URL"] = old
         self.assertEqual(cfgs["en"]["config"]["site_url"], "https://help.example.org/")
         self.assertEqual(cfgs["es"]["config"]["site_url"], "https://help.example.org/es/")
+
+
+class SiteCheckSawNothing(unittest.TestCase):
+    """--site on a folder with nothing to check must fail, not pass."""
+
+    def problems(self, site: Path) -> list[str]:
+        rep = check_public.Report()
+        check_public.check_site(rep, kept(), site)
+        return rep.problems
+
+    def test_missing_folder_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertTrue(any("no built site" in p for p in self.problems(Path(tmp) / "nope")))
+
+    def test_empty_folder_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertTrue(any("no files to check" in p for p in self.problems(Path(tmp))))
+
+    def test_only_skipped_files_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            js = Path(tmp) / "assets" / "javascripts"
+            js.mkdir(parents=True)
+            (js / "bundle.js").write_text("var a = 1;", encoding="utf-8")
+            self.assertTrue(any("no files to check" in p for p in self.problems(Path(tmp))))
+
+    def test_no_home_page_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "sitemap.xml").write_text("<urlset></urlset>", encoding="utf-8")
+            self.assertTrue(any("no index.html" in p for p in self.problems(Path(tmp))))
+
+    def test_command_line_exits_1(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as tmp:
+            r = subprocess.run([sys.executable, str(ROOT / "tools" / "check_public.py"), "--site", tmp],
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 1, r.stdout)
+            self.assertIn("FAIL", r.stdout)
 
 
 class LeakCheckOnTheBuild(unittest.TestCase):
