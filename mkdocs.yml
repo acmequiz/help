@@ -97,6 +97,7 @@ nav:
   - Question Editor:
     - question-editor/index.md
     - What's New: question-editor/whats-new.md
+    - question-editor/terms.md
     - Getting started:
       - question-editor/start/sign-in.md
       - question-editor/start/find-your-way.md

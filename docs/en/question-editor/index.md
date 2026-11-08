@@ -4,6 +4,8 @@ The Question Editor is one place where your organization writes its quiz questio
 
 It runs in a web browser, on a computer or a phone, with nothing to install, in English and Spanish.
 
+[Free for organizations](terms.md), in return for letting ACME use your open questions in its products.
+
 !!! screenshot "overview-editor"
     The editor on a chapter: the Scripture pane with its colored counts, the question list, and a question open in the form.
 

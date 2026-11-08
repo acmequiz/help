@@ -4,6 +4,8 @@ El Editor de Preguntas es un solo lugar donde su organización escribe sus pregu
 
 Funciona en el navegador, en una computadora o en un teléfono, sin nada que instalar, en inglés y en español.
 
+[Gratis para las organizaciones](terms.md), a cambio de permitir que ACME use sus preguntas abiertas en sus productos.
+
 !!! screenshot "overview-editor"
     El editor en un capítulo: el panel de las Escrituras con sus números de colores, la lista de preguntas y una pregunta abierta en el formulario.
 
