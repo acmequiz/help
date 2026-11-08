@@ -65,9 +65,16 @@ SECRETS = [
 ]
 SECRETS = [re.compile(s) for s in SECRETS]
 EMAIL = re.compile(r"\b[\w.+-]+@([\w-]+(?:\.[\w-]+)+)\b")
-# Allowed: examples, GitHub's no-reply addresses, and the theme's license
-# (overrides/LICENSE-mkdocs-material.txt).
-EMAIL_OK = re.compile(r"(?i)^(?:example\.(?:com|org|net)|users\.noreply\.github\.com|squidfunk\.com)$")
+# The only real addresses a public file may hold: ACME's public contact
+# (Kevin, 2026-11-08) and the author line of the Material theme's license
+# (overrides/LICENSE-mkdocs-material.txt, the fallback build). Addresses at the
+# reserved example domains are allowed too: they can't reach anyone.
+EMAIL_OK_ADDRESSES = {"support@acmequiz.com", "martin.donath@squidfunk.com"}
+EMAIL_OK_DOMAINS = re.compile(r"(?i)^example\.(?:com|org|net)$")
+
+
+def email_ok(address: str, domain: str) -> bool:
+    return address.lower() in EMAIL_OK_ADDRESSES or bool(EMAIL_OK_DOMAINS.match(domain))
 
 
 def norm_words(text: str) -> list[str]:
@@ -132,7 +139,7 @@ def leak_problems(text: str, kept: KeptWords, emails: bool = True) -> list[tuple
             if rx.search(line):
                 out.append((n, why))
         for m in EMAIL.finditer(line) if emails else ():
-            if not EMAIL_OK.match(m.group(1)):
+            if not email_ok(m.group(0), m.group(1)):
                 out.append((n, f"an email address ({m.group(0)})"))
     for h in kept.find(text, {"org", "inside"}):
         out.append((h.line, f'{WHY[h.category]} ("{h.text}")'))

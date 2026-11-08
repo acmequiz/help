@@ -112,7 +112,7 @@ More: [Sign in](start/sign-in.md) · [Send feedback](start/feedback.md)
 
 ACME sets up your organization and invites its first admin. From there, your admins create projects, keep the question style, and invite the project managers and editors who write the questions.
 
-To bring your organization to the editor, contact ACME.
+To bring your organization to the editor, [contact ACME](mailto:support@acmequiz.com).
 
 ## Start here
 

@@ -53,6 +53,14 @@ class LeakRules(unittest.TestCase):
         self.assertEqual(self.whys("name" + "@" + "example.org"), [])
         self.assertEqual(self.whys("someone" + "@" + "gmail.com", emails=False), [])
 
+    def test_only_the_public_contact_at_acmequiz(self):
+        self.assertEqual(self.whys("[contact ACME](mailto:support" + "@" + "acmequiz.com)"), [])
+        self.assertEqual(self.whys("SUPPORT" + "@" + "acmequiz.com"), [])
+        for other in ["kevin", "info", "xsupport", "support.team"]:
+            self.assertTrue(self.whys(other + "@" + "acmequiz.com"), other)
+        self.assertTrue(self.whys("support" + "@" + "acmequiz.com.example2.net"))
+        self.assertTrue(self.whys("support" + "@" + "users.noreply.github.com"))
+
     def test_kept_words_by_hash(self):
         k = kept_with(("org", "Zork Fellowship"), ("inside", "Frobtool"))
         self.assertTrue(self.whys("Ask the zork  fellowship.", k))

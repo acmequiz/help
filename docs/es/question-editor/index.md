@@ -112,7 +112,7 @@ Más: [Iniciar sesión](start/sign-in.md) · [Enviar comentarios](start/feedback
 
 ACME prepara su organización e invita a su primer administrador. A partir de ahí, sus administradores crean proyectos, mantienen el estilo de preguntas e invitan a los administradores del proyecto y a los editores que escriben las preguntas.
 
-Para traer su organización al editor, comuníquese con ACME.
+Para traer su organización al editor, [comuníquese con ACME](mailto:support@acmequiz.com).
 
 ## Empiece aquí
 
