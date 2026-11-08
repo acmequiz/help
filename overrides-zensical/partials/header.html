@@ -3,12 +3,16 @@
   overrides-zensical/LICENSE-zensical-ui.txt; Copyright (c) 2025-2026 Zensical
   and contributors), changed in one place: inside an app's section the header
   names that app (config.extra.sections, which tools/build.py fills from
-  tools/apps.json) instead of the site name. MiniJinja: split is a filter.
+  tools/apps.json) instead of the site name, with a shorter name on a phone
+  where apps.json gives one (config.extra.sections_short; the CSS that swaps
+  them is in docs/assets/extra.css). MiniJinja: split is a filter.
   Copy it again when zensical-ui in requirements.txt moves.
 -#}
 {% set _parts = (page.url if page and page.url else "") | split("/") | list %}
 {% set _sec = config.extra.sections[_parts[0]] if _parts | length > 1 and _parts[0] in config.extra.sections else none %}
 {% set header_name = (_sec[config.theme.language] if config.theme.language in _sec else _sec["en"]) if _sec else config.site_name %}
+{% set _short = config.extra.sections_short[_parts[0]] if _sec and config.extra.sections_short and _parts[0] in config.extra.sections_short else none %}
+{% set header_short = _short[config.theme.language] if _short and config.theme.language in _short else none %}
 {% set class = "md-header" %}
 {% if "navigation.tabs.sticky" in features %}
   {% set class = class ~ " md-header--shadow md-header--lifted" %}
@@ -29,7 +33,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            {{ header_name }}
+            {% if header_short %}<span class="acme-header-long">{{ header_name }}</span><span class="acme-header-short">{{ header_short }}</span>{% else %}{{ header_name }}{% endif %}
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">

@@ -1,7 +1,8 @@
 {
-  "_about": "One entry per app section (docs/<lang>/<section>/). header: the site header inside the section, per language. repo: the app's checkout, relative to this repo's folder; ref: the git ref its locale files are read at; locales: its locale files ({lang} is the language). repo null: the section has no labels to check yet.",
+  "_about": "One entry per app section (docs/<lang>/<section>/). header: the site header inside the section, per language; header_short: a shorter one for phones, for a language whose header doesn't fit at 390 px. repo: the app's checkout, relative to this repo's folder; ref: the git ref its locale files are read at; locales: its locale files ({lang} is the language). repo null: the section has no labels to check yet.",
   "question-editor": {
     "header": {"en": "Question Editor Help", "es": "Ayuda del Editor de Preguntas"},
+    "header_short": {"es": "Editor de Preguntas"},
     "repo": "../QuestionEditor",
     "ref": "origin/dev",
     "locales": ["app/src/locales/{lang}.json"],

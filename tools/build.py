@@ -66,6 +66,7 @@ def configs(src: Path) -> dict[str, dict]:
     base = yaml.load((src / "mkdocs.yml").read_text(encoding="utf-8"), Loader=Loader)
     apps = json.loads((src / "tools" / "apps.json").read_text(encoding="utf-8"))
     sections = {k: v["header"] for k, v in apps.items() if not k.startswith("_")}
+    sections_short = {k: v["header_short"] for k, v in apps.items() if not k.startswith("_") and v.get("header_short")}
     i18n = next(p["i18n"] for p in base["plugins"] if isinstance(p, dict) and "i18n" in p)
     site_url = (base.get("site_url") or "").rstrip("/")
     out: dict[str, dict] = {}
@@ -84,6 +85,8 @@ def configs(src: Path) -> dict[str, dict]:
         cfg["theme"] = theme
         extra = dict(base.get("extra") or {})
         extra["sections"] = sections
+        extra["sections_short"] = sections_short
+        cfg["extra_javascript"] = list(base.get("extra_javascript") or []) + ["assets/search-close.js"]
         extra["alternate"] = [
             {"name": LANG_NAMES.get(s["locale"], s.get("name", s["locale"])),
              "link": "/" if s.get("default") else f"/{s['locale']}/", "lang": s["locale"]}
