@@ -1,0 +1,269 @@
+"""Refuse anything that would publish ACME-only text from this public repo.
+
+This repo is public: every file in every commit can be read, and the site is
+built from it. ACME's own pages live only in the private repo
+acmequiz/help-acme. This check runs before every push (the pre-push hook in
+.githooks/) and again in CI (.github/workflows/check.yml).
+
+Run from the repo root:
+  .venv/Scripts/python tools/check_public.py              the working tree, then a strict build of it
+  .venv/Scripts/python tools/check_public.py --history    every commit on every ref, then a strict build
+                                                          of HEAD (CI runs this)
+  .venv/Scripts/python tools/check_public.py --pre-push   the commits a push would send (git passes the
+                                                          refs on stdin), then a strict build of each tip
+  .venv/Scripts/python tools/check_public.py --site DIR   an already built site
+  .venv/Scripts/python tools/check_public.py --hash-term "category|words"
+                                                          print a tools/kept-words.txt line
+
+What it checks (rules in tools/rules.py):
+1. Every file, in every commit checked, and each commit message: no ACME-only
+   folder in a path or in the text, no ACME-only heading, no path on ACME's
+   machines or the editor's test site, no secret-shaped string, no email
+   address outside example.com/.org/.net, and no word from
+   tools/kept-words.txt (organizations' names, internal tools).
+2. Every page (docs/<lang>/...): the writing rules too: no AI model's name,
+   American spelling in English, and the kept words of every category.
+3. The built site, in every language, sitemap.xml and the search index
+   included: the same as 1 and 2, so nothing reaches the site through the
+   theme, the nav or a plugin. The build is strict (broken links fail).
+Exits 1 when anything fails. In CI the matched words are not printed.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import rules  # noqa: E402
+
+ROOT = rules.ROOT
+ZERO = "0" * 40
+PAGE = re.compile(r"^docs/([a-z]{2})/(.+\.md)$")
+SKIP_SITE = ("assets/javascripts/", "assets/stylesheets/")
+TEXT_EXT = {".md", ".yml", ".yaml", ".txt", ".py", ".css", ".html", ".js", ".json", ".xml",
+            ".toml", ".cfg", ".ini", ".sh", ".svg", ".gitignore", ".gitattributes", ""}
+
+
+class Report:
+    def __init__(self) -> None:
+        self.problems: list[str] = []
+        self.quiet = bool(os.environ.get("CI"))
+
+    def add(self, where: str, line: int, why: str) -> None:
+        if self.quiet:
+            why = re.sub(r' \("[^"]*"\)', "", why)
+            why = re.sub(r" \([^)]*@[^)]*\)", "", why)
+        self.problems.append(f"{where}:{line}: {why}")
+
+
+def git(*args: str, input: bytes | None = None) -> bytes:
+    return subprocess.run(["git", "-C", str(ROOT), *args], input=input,
+                          capture_output=True, check=True).stdout
+
+
+def section_of(rel: str) -> tuple[str, str]:
+    """(language, section) of a path inside a language folder or the built site."""
+    parts = rel.split("/")
+    lang = "en"
+    if parts and parts[0] == "es":
+        lang, parts = "es", parts[1:]
+    return lang, (parts[0] if len(parts) > 1 else "")
+
+
+def check_file(rep: Report, kept: rules.KeptWords, path: str, data: bytes) -> None:
+    if any(seg.lower() == "acme" for seg in path.split("/")[:-1]):
+        rep.add(path, 0, "an ACME-only folder (the private pages)")
+    for n, why in rules.leak_problems(path, kept, emails=False):
+        rep.add(path, 0, f"file name: {why}")
+    if b"\0" in data[:8000] or Path(path).suffix.lower() not in TEXT_EXT:
+        return
+    text = data.decode("utf-8", errors="replace")
+    for n, why in rules.leak_problems(text, kept):
+        rep.add(path, n, why)
+    m = PAGE.match(path)
+    if m:
+        lang, rel = m.groups()
+        _, section = section_of(rel)
+        for n, why in rules.page_problems(text, lang, section, kept):
+            rep.add(path, n, why)
+
+
+def check_message(rep: Report, kept: rules.KeptWords, sha: str, msg: str) -> None:
+    for n, why in rules.leak_problems(msg, kept, emails=False):
+        rep.add(f"commit {sha[:9]} message", n, why)
+
+
+def read_blobs(shas: list[str]) -> dict[str, bytes]:
+    out: dict[str, bytes] = {}
+    if not shas:
+        return out
+    raw = git("cat-file", "--batch", input=("\n".join(shas) + "\n").encode())
+    i = 0
+    while i < len(raw):
+        nl = raw.index(b"\n", i)
+        sha, _type, size = raw[i:nl].decode().split()
+        start = nl + 1
+        out[sha] = raw[start:start + int(size)]
+        i = start + int(size) + 1
+    return out
+
+
+def tree_files(commit: str) -> list[tuple[str, str]]:
+    """(blob sha, path) of every file in a commit."""
+    files = []
+    for entry in git("ls-tree", "-r", "-z", "--full-tree", commit).split(b"\0"):
+        if not entry:
+            continue
+        meta, path = entry.split(b"\t", 1)
+        _mode, kind, sha = meta.decode().split()
+        if kind == "blob":
+            files.append((sha, path.decode("utf-8")))
+    return files
+
+
+def check_commits(rep: Report, kept: rules.KeptWords, commits: list[str]) -> None:
+    seen: set[tuple[str, str]] = set()
+    for c in commits:
+        files = [f for f in tree_files(c) if f not in seen]
+        blobs = read_blobs(sorted({sha for sha, _ in files}))
+        for sha, path in files:
+            seen.add((sha, path))
+            check_file(rep, kept, path, blobs[sha])
+        check_message(rep, kept, c, git("log", "-1", "--format=%B", c).decode("utf-8", errors="replace"))
+
+
+def export_tree(commit: str, dest: Path) -> None:
+    files = tree_files(commit)
+    blobs = read_blobs(sorted({sha for sha, _ in files}))
+    for sha, path in files:
+        p = dest / path
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(blobs[sha])
+
+
+def build(rep: Report, src: Path, out: Path) -> bool:
+    env = dict(os.environ, NO_MKDOCS_2_WARNING="1")
+    r = subprocess.run([sys.executable, "-m", "mkdocs", "build", "-q", "-f", str(src / "mkdocs.yml"),
+                        "-d", str(out)], capture_output=True, text=True, env=env, cwd=src)
+    if r.returncode != 0:
+        tail = "\n".join((r.stdout + r.stderr).strip().splitlines()[-15:])
+        rep.problems.append(f"the strict build failed:\n{tail}")
+        return False
+    return True
+
+
+def check_site(rep: Report, kept: rules.KeptWords, site: Path, label: str = "site") -> int:
+    count = 0
+    for f in sorted(site.rglob("*")):
+        rel = f.relative_to(site).as_posix()
+        if not f.is_file() or rel.startswith(SKIP_SITE):
+            continue
+        data = f.read_bytes()
+        if b"\0" in data[:8000] or f.suffix.lower() not in TEXT_EXT:
+            continue
+        count += 1
+        where = f"{label}/{rel}"
+        text = data.decode("utf-8", errors="replace")
+        for n, why in rules.leak_problems(text, kept):
+            rep.add(where, n, why)
+        lang, section = section_of(rel)
+        if f.suffix == ".html":
+            for n, why in rules.page_problems(rules.html_text(text), lang, section, kept):
+                rep.add(where, n, why)
+        elif f.name == "search_index.json":
+            for d in json.loads(text).get("docs", []):
+                dlang, dsec = section_of(d.get("location", ""))
+                body = rules.html_text(f"{d.get('title', '')}\n{d.get('text', '')}")
+                for n, why in rules.page_problems(body, dlang, dsec, kept):
+                    rep.add(f"{where} ({d.get('location', '')})", n, why)
+        else:
+            for n, why in rules.page_problems(text, lang, section, kept):
+                rep.add(where, n, why)
+    return count
+
+
+def build_and_check(rep: Report, kept: rules.KeptWords, src: Path, label: str) -> None:
+    with tempfile.TemporaryDirectory(prefix="help-site-") as tmp:
+        out = Path(tmp) / "site"
+        if build(rep, src, out):
+            n = check_site(rep, kept, out, label)
+            print(f"Built {label}: {n} files checked.")
+
+
+def pushed_commits(stdin: str) -> tuple[list[str], list[str]]:
+    commits: list[str] = []
+    tips: list[str] = []
+    for line in stdin.splitlines():
+        parts = line.split()
+        if len(parts) != 4:
+            continue
+        _lref, lsha, _rref, rsha = parts
+        if lsha == ZERO:
+            continue  # a branch deletion sends nothing
+        rng = [lsha, "--not", "--remotes"] if rsha == ZERO else [f"{rsha}..{lsha}"]
+        for c in git("rev-list", "--reverse", *rng).decode().split():
+            if c not in commits:
+                commits.append(c)
+        tips.append(lsha)
+    return commits, tips
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--history", action="store_true")
+    mode.add_argument("--pre-push", nargs="*", metavar="ARG")
+    mode.add_argument("--site")
+    mode.add_argument("--hash-term")
+    a = ap.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")
+
+    if a.hash_term:
+        cat, words = a.hash_term.split("|", 1)
+        print(f"{cat.strip()} {rules.term_hash(words)}")
+        return 0
+
+    kept = rules.KeptWords()
+    rep = Report()
+    if a.site:
+        n = check_site(rep, kept, Path(a.site))
+        print(f"Site: {n} files checked.")
+    elif a.pre_push is not None:
+        commits, tips = pushed_commits(sys.stdin.read())
+        check_commits(rep, kept, commits)
+        print(f"Pushed commits checked: {len(commits)}.")
+        for tip in dict.fromkeys(tips):
+            with tempfile.TemporaryDirectory(prefix="help-tree-") as tmp:
+                export_tree(tip, Path(tmp))
+                build_and_check(rep, kept, Path(tmp), f"site@{tip[:9]}")
+    elif a.history:
+        commits = git("rev-list", "--all").decode().split()
+        check_commits(rep, kept, commits)
+        print(f"Commits checked: {len(commits)} (every ref).")
+        with tempfile.TemporaryDirectory(prefix="help-tree-") as tmp:
+            export_tree("HEAD", Path(tmp))
+            build_and_check(rep, kept, Path(tmp), "site@HEAD")
+    else:
+        files = git("ls-files", "-co", "--exclude-standard", "-z").decode("utf-8").split("\0")
+        files = [f for f in files if f and (ROOT / f).is_file()]
+        for f in files:
+            check_file(rep, kept, f, (ROOT / f).read_bytes())
+        print(f"Working tree: {len(files)} files checked.")
+        build_and_check(rep, kept, ROOT, "site")
+
+    for p in rep.problems:
+        print(p)
+    print("FAIL" if rep.problems else "PASS", f"({len(rep.problems)} problems)")
+    if rep.problems and a.pre_push is not None:
+        print("Push refused: ACME-only text would be published. ACME's pages belong in acmequiz/help-acme.")
+    return 1 if rep.problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

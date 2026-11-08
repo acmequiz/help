@@ -1,0 +1,137 @@
+# ACME Help: written help for ACME's apps, in English and Spanish, one
+# section per app (docs/<lang>/<section>/). Public at help.acmequiz.com from
+# the go; until then nothing is published (no GitHub Pages, no DNS). ACME's
+# own pages are never here: they live in the private repo acmequiz/help-acme.
+# The build is plain static files with relative links, so it can be served
+# from any host. Section header names: tools/apps.json.
+site_name: ACME Help
+# Left empty on purpose: the site works under any address. A host that wants
+# canonical links sets DOCS_SITE_URL at build time.
+site_url: !ENV [DOCS_SITE_URL, ""]
+docs_dir: docs
+site_dir: site
+use_directory_urls: true
+strict: true
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+  nav:
+    omitted_files: warn
+    not_found: warn
+    absolute_links: warn
+
+theme:
+  name: material
+  custom_dir: overrides
+  # No Google Fonts: the site loads nothing from outside its own files.
+  font: false
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue grey
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue grey
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+
+extra_css:
+  - assets/extra.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.keys
+  - pymdownx.superfences
+
+hooks:
+  - tools/mkdocs_hooks.py
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: folder
+      fallback_to_default: false
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: es
+          name: Español
+          build: true
+          site_name: Ayuda de ACME
+          nav_translations:
+            Home: Inicio
+            Question Editor: Editor de Preguntas
+            What's New: Novedades
+            Getting started: Primeros pasos
+            For editors: Para editores
+            For project managers: Para administradores del proyecto
+            For organization admins: Para administradores de la organización
+            For tournament directors: Para directores de torneo
+
+nav:
+  - Home: index.md
+  - Question Editor:
+    - question-editor/index.md
+    - What's New: question-editor/whats-new.md
+    - Getting started:
+      - question-editor/start/sign-in.md
+      - question-editor/start/find-your-way.md
+      - question-editor/start/your-settings.md
+      - question-editor/start/feedback.md
+    - For editors:
+      - question-editor/editors/write-a-question.md
+      - question-editor/editors/keyboard.md
+      - question-editor/editors/scripture-pane.md
+      - question-editor/editors/find-questions.md
+      - question-editor/editors/review-and-sign-off.md
+      - question-editor/editors/comments-and-chat.md
+      - question-editor/editors/ai.md
+    - For project managers:
+      - question-editor/project-managers/create-a-project.md
+      - question-editor/project-managers/question-style.md
+      - question-editor/project-managers/team.md
+      - question-editor/project-managers/build-start.md
+      - question-editor/project-managers/import.md
+      - question-editor/project-managers/clean-up-and-fill.md
+      - question-editor/project-managers/change-many.md
+      - question-editor/project-managers/collections-and-targets.md
+      - question-editor/project-managers/progress.md
+      - question-editor/project-managers/quote-lists.md
+      - question-editor/project-managers/linked-projects.md
+      - question-editor/project-managers/releases.md
+      - question-editor/project-managers/export.md
+      - question-editor/project-managers/text-updates.md
+      - question-editor/project-managers/ai-keys-and-costs.md
+      - question-editor/project-managers/end-of-season.md
+    - For organization admins:
+      - question-editor/org-admins/organization-page.md
+      - question-editor/org-admins/style-review.md
+      - question-editor/org-admins/ai-and-security.md
+    - For tournament directors:
+      - question-editor/tournament-directors/tournament-sets.md
+  - Swordful:
+    - swordful/index.md

@@ -1,0 +1,12 @@
+#!/bin/sh
+# Refuse a push that would publish ACME-only text, a secret or a word the
+# writing rules keep inside ACME, or that breaks the strict build.
+# Turn it on once per clone: git config core.hooksPath .githooks
+# git passes the remote's name and address as $1 and $2, and the refs on stdin.
+py=.venv/Scripts/python.exe
+[ -x "$py" ] || py=.venv/bin/python
+if [ ! -x "$py" ]; then
+  echo "pre-push: no .venv here; set it up first (README.md, Build). Push refused." >&2
+  exit 1
+fi
+exec "$py" tools/check_public.py --pre-push "$1" "$2"

@@ -1,0 +1,32 @@
+# ACME Help: notes for agents
+
+This repo is **public from the go**: every file in every commit can be read by anyone, and the site help.acmequiz.com is built from it. MkDocs Material, English and Spanish (`mkdocs-static-i18n`, folder layout: `docs/en/...`, `docs/es/...`, same paths), one section per app (`question-editor/`, `swordful/`). Commit and push straight to `main` in small commits; stage by path, never `git add -A`. Until the go, never turn on GitHub Pages, add a CNAME or change the repo's visibility.
+
+## Never here: ACME's own pages
+
+ACME's own pages, and anything about ACME's internal tools, plans or people, go only in the private repo `acmequiz/help-acme`. Nothing in this repo links to it or describes what is in it. The pre-push hook refuses a push that would publish such text, and CI checks again.
+
+## Before you push
+
+1. After cloning: `git config core.hooksPath .githooks` (the hook runs `tools/check_public.py --pre-push`).
+2. `.venv/Scripts/python tools/check_labels.py` prints PASS (it reads each app's locale files from its checkout beside this one; see `tools/apps.json`).
+3. `.venv/Scripts/python tools/check_public.py` prints PASS (the leak check and the strict build).
+
+## How the pages are written
+
+- **Bold is a label from the screen, and only that.** Each bold span must be the exact text of a string in the app's locale file for that language (for the editor: `app/src/locales/<lang>.json` or a command's `strings.<lang>.json`, at the ref in `tools/apps.json`). A menu path is one bold span with ` › ` between steps (`**Settings › General**`), and each step must be a label. Never bold for emphasis or as a lead-in: use a heading instead. Keys use pymdownx.keys: `++ctrl+k++`, `++alt+arrow-down++`.
+- Copy labels from the locale file, not from memory; describe what the app does now (read its components when unsure).
+- Follow ACME's writing rules (the planning repo's `team/rules/writing.md`): American English; say AI, never a model's name; name no organization; name no command ids, tables or code. `tools/check_public.py` and `tools/check_labels.py` enforce what they can, with the words they look for kept as hashes in `tools/kept-words.txt`.
+- Spanish in the editor's section uses usted, like the editor's `es.json`, and the editor's own Spanish terms (Administrador del proyecto, Colecciones, Listas de citas...). Swordful's Spanish uses tú.
+- Short pages by task: what it is for, then numbered steps, then what to know. Second person, present tense.
+- Links are relative `.md` links.
+- Each app's section has a What's New page: by month, newest first, dated when a feature reaches the live app, in users' words, with fixes summed up in one line.
+- A new app's section: its folder in both languages, its nav entry in `mkdocs.yml` and its entry in `tools/apps.json` (header name per language, locale files).
+- Screenshot placeholders (filled by the screenshot script, 1280 and 390 px), only from fixture data, never real people or organizations:
+
+  ```
+  !!! screenshot "page-what"
+      One line: the screen and state the picture shows.
+  ```
+
+  Ids are lowercase with hyphens, unique in the language, and the same, in the same order, on the English and Spanish page.

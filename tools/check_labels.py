@@ -1,0 +1,257 @@
+"""Check the help pages against each app's own words and ACME's writing rules.
+
+Run from the repo root:  .venv/Scripts/python tools/check_labels.py
+Options:
+  --ref REF          the git ref to read every app's locale files at (default: each
+                     app's ref in tools/apps.json); the files are read with
+                     `git show`, so the app's checkout is never changed
+  --repo APP=PATH    an app's checkout (default: its repo in tools/apps.json,
+                     relative to this repo's folder); --qe PATH is the same for
+                     question-editor
+  --docs DIR         the pages folder (default docs/)
+  --inside FOLDER    a folder (under each language, e.g. "<app>/<folder>") whose
+                     pages may use the words the public pages keep out; used by a
+                     private full build, never by this repo
+  --files A B        check only these pages (paths under the pages folder); the
+                     en/es pairing check still covers the whole site
+  -v                 list every label checked
+
+The apps and their locale files are in tools/apps.json. What it checks, in
+every page of an app's section (docs/<lang>/<app>/):
+1. Labels. Bold text (**...**) is a label from the screen. Each one, split at
+   " › " into menu steps, must equal a string of that language's locale files
+   (an app with repo null has none yet: any bold there fails). {{placeholders}}
+   in a string match any text; <b>-style tags are ignored; curly and straight
+   quotes count as the same; a trailing "…", "..." or ":" on either side is
+   ignored. Keys go in ++ctrl+k++ or <kbd>, not bold. Exceptions:
+   tools/label-exceptions.txt ("lang|text|reason").
+2. Writing rules, on every page (tools/rules.py): say AI, never an AI model's
+   name; American spelling in English; no word from tools/kept-words.txt
+   outside the --inside folders; no link from another page into them.
+3. Pairs: every English page has its Spanish page and the reverse, with the
+   same screenshot placeholders (!!! screenshot "id").
+Exits 1 when anything fails.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import rules  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+LANGS = ("en", "es")
+SHOT = re.compile(r'^!!! screenshot "([a-z0-9-]+)"', re.M)
+
+
+def git_show(qe: Path, ref: str, path: str) -> str:
+    out = subprocess.run(["git", "-C", str(qe), "show", f"{ref}:{path}"],
+                         capture_output=True, check=True)
+    return out.stdout.decode("utf-8")
+
+
+def flatten(node, out: list[str]) -> None:
+    if isinstance(node, dict):
+        for v in node.values():
+            flatten(v, out)
+    elif isinstance(node, list):
+        for v in node:
+            flatten(v, out)
+    elif isinstance(node, str):
+        out.append(node)
+
+
+def norm(s: str) -> str:
+    s = re.sub(r"</?(\d+|b|i|u|strong|em)>", "", s)
+    s = s.replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"')
+    s = s.replace("\u00a0", " ").replace("\u202f", " ")
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
+def trim_end(s: str) -> str:
+    return re.sub(r"(\u2026|\.\.\.|:)$", "", s).strip()
+
+
+class Words:
+    def __init__(self, strings: list[str]):
+        self.exact: set[str] = set()
+        self.patterns: list[re.Pattern] = []
+        for raw in strings:
+            n = norm(raw)
+            if not n:
+                continue
+            if "{{" in n:
+                parts = re.split(r"\{\{[^}]*\}\}", n)
+                # A string that is little but placeholders ("{{name}}", "{{a}} · {{b}}")
+                # would match any label: it can't vouch for one.
+                if len(re.sub(r"[\W_]", "", "".join(parts))) < 3:
+                    continue
+                rx = ".+?".join(re.escape(trim_end(p) if i == len(parts) - 1 else p)
+                                for i, p in enumerate(parts))
+                self.patterns.append(re.compile("^" + rx + "$"))
+            else:
+                self.exact.add(n)
+                self.exact.add(trim_end(n))
+
+    def has(self, label: str) -> bool:
+        n = norm(label)
+        for cand in {n, trim_end(n)}:
+            if cand in self.exact:
+                return True
+            if any(p.match(cand) for p in self.patterns):
+                return True
+        return False
+
+
+def load_apps() -> dict[str, dict]:
+    apps = json.loads((ROOT / "tools" / "apps.json").read_text(encoding="utf-8"))
+    return {k: v for k, v in apps.items() if not k.startswith("_")}
+
+
+def load_words(app: dict, repo: Path, ref: str) -> tuple[dict[str, Words], str, int]:
+    commit = subprocess.run(["git", "-C", str(repo), "rev-parse", "--short", ref],
+                            capture_output=True, text=True, check=True).stdout.strip()
+    files = subprocess.run(["git", "-C", str(repo), "ls-tree", "-r", "--name-only", ref],
+                           capture_output=True, text=True, check=True).stdout.split()
+    words, total = {}, 0
+    for lang in LANGS:
+        paths = [p.format(lang=lang) for p in app.get("locales", [])]
+        if app.get("locale_pattern"):
+            rx = re.compile(app["locale_pattern"].replace("{lang}", re.escape(lang)))
+            paths += [f for f in files if rx.search(f)]
+        strings: list[str] = []
+        for p in paths:
+            flatten(json.loads(git_show(repo, ref, p)), strings)
+        total += len(strings)
+        words[lang] = Words(strings)
+    return words, commit, total
+
+
+def load_exceptions() -> set[tuple[str, str]]:
+    f = ROOT / "tools" / "label-exceptions.txt"
+    out = set()
+    if f.exists():
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if line.strip() and not line.startswith("#"):
+                lang, text, *_ = line.split("|")
+                out.add((lang.strip(), norm(text)))
+    return out
+
+
+def prose(md: str) -> str:
+    """The page without code, HTML comments and link targets, line numbers kept."""
+    md = re.sub(r"```.*?```", lambda m: "\n" * m.group(0).count("\n"), md, flags=re.S)
+    md = re.sub(r"<!--.*?-->", lambda m: "\n" * m.group(0).count("\n"), md, flags=re.S)
+    md = re.sub(r"`[^`\n]*`", "", md)
+    md = re.sub(r"\]\([^)]*\)", "]", md)
+    return md
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ref")
+    ap.add_argument("--repo", action="append", default=[], metavar="APP=PATH")
+    ap.add_argument("--qe")
+    ap.add_argument("--docs", default=str(ROOT / "docs"))
+    ap.add_argument("--inside", action="append", default=[])
+    ap.add_argument("--files", nargs="*")
+    ap.add_argument("-v", action="store_true")
+    a = ap.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")
+    docs = Path(a.docs).resolve()
+
+    apps = load_apps()
+    repos = {k: (ROOT / v["repo"]).resolve() for k, v in apps.items() if v.get("repo")}
+    if a.qe:
+        repos["question-editor"] = Path(a.qe)
+    for item in a.repo:
+        name, path = item.split("=", 1)
+        repos[name] = Path(path)
+    words: dict[str, dict[str, Words]] = {}
+    summary: list[str] = []
+    for name, repo in repos.items():
+        ref = a.ref or apps[name].get("ref", "origin/main")
+        words[name], commit, total = load_words(apps[name], repo, ref)
+        summary.append(f"{name} {total} strings at {ref} ({commit})")
+    kept = rules.KeptWords()
+    exceptions = load_exceptions()
+    inside = [f.strip("/") + "/" for f in a.inside]
+    errors: list[str] = []
+    labels = 0
+
+    pages = {lang: sorted(p.relative_to(docs / lang).as_posix()
+                          for p in (docs / lang).rglob("*.md")) for lang in LANGS}
+    for rel in sorted(set(pages["en"]) ^ set(pages["es"])):
+        have = "en" if rel in pages["en"] else "es"
+        errors.append(f"docs/{have}/{rel}: no {'es' if have == 'en' else 'en'} page with the same path")
+
+    selected = None
+    if a.files:
+        selected = {Path(f).as_posix().removeprefix("docs/") for f in a.files}
+
+    shots: dict[str, dict[str, list[str]]] = {lang: {} for lang in LANGS}
+    for lang in LANGS:
+        for rel in pages[lang]:
+            path = docs / lang / rel
+            md = path.read_text(encoding="utf-8")
+            shots[lang][rel] = SHOT.findall(md)
+            if selected is not None and f"{lang}/{rel}" not in selected:
+                continue
+            show = f"docs/{lang}/{rel}"
+            section = rel.split("/")[0] if "/" in rel else ""
+            is_inside = any(rel.startswith(f) for f in inside)
+            text = prose(md)
+            lines = text.split("\n")
+
+            def err(i: int, msg: str) -> None:
+                errors.append(f"{show}:{i + 1}: {msg}")
+
+            for n, why in rules.page_problems(text, lang, section, kept, inside=is_inside):
+                err(n - 1, why)
+            if section in apps:
+                for i, line in enumerate(lines):
+                    for m in re.finditer(r"\*\*(.+?)\*\*", line):
+                        for step in m.group(1).split(" › "):
+                            labels += 1
+                            have = section in words and words[section][lang].has(step)
+                            ok = have or (lang, norm(step)) in exceptions
+                            if a.v:
+                                print(f"{'ok ' if ok else 'BAD'} {show}:{i + 1}: {step}")
+                            if not ok:
+                                where = (f"the {section} {lang} locale" if section in words else
+                                         f"any locale ({section} has none in tools/apps.json)")
+                                err(i, f'label not in {where}: "{step}"')
+            if not is_inside and inside:
+                for i, line in enumerate(md.split("\n")):
+                    for m in re.finditer(r"\]\(([^)\s]+)", line):
+                        target = (path.parent / m.group(1).split("#")[0]).resolve()
+                        if any((docs / lang / f) in target.parents for f in inside):
+                            err(i, f"links into an --inside folder: {m.group(1)}")
+            seen = set()
+            for sid in shots[lang][rel]:
+                if sid in seen:
+                    errors.append(f"{show}: screenshot id used twice: {sid}")
+                seen.add(sid)
+
+    for rel in sorted(set(pages["en"]) & set(pages["es"])):
+        if shots["en"][rel] != shots["es"][rel]:
+            errors.append(f"docs/es/{rel}: screenshot placeholders differ from the English page "
+                          f"(en {shots['en'][rel]}, es {shots['es'][rel]})")
+
+    all_shots = sum(len(v) for v in shots["en"].values())
+    print(f"Locale strings: {'; '.join(summary)}. Pages: en {len(pages['en'])}, "
+          f"es {len(pages['es'])}. Labels checked: {labels}. Screenshot placeholders: {all_shots}.")
+    for e in errors:
+        print(e)
+    print("FAIL" if errors else "PASS", f"({len(errors)} problems)")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
