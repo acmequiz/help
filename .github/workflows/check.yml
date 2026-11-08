@@ -1,6 +1,7 @@
-# The leak check over every commit, then the strict build and the check of the
-# built site (tools/check_public.py --history). The pre-push hook runs the same
-# check before a push; this is the backstop. Nothing here deploys.
+# The checks' own tests, then the leak check over every commit, the strict
+# Zensical build of every language and the check of the built site
+# (tools/check_public.py --history). The pre-push hook runs the same check
+# before a push; this is the backstop. Nothing here deploys (see pages.yml).
 name: Check
 
 on:
@@ -24,7 +25,5 @@ jobs:
         with:
           python-version: "3.13"
       - run: python -m pip install -r requirements.txt
-      - run: python -m unittest tools/test_checks.py
+      - run: python -m unittest tools/test_checks.py tools/test_build.py
       - run: python tools/check_public.py --history
-        env:
-          NO_MKDOCS_2_WARNING: "1"

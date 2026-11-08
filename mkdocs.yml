@@ -4,6 +4,9 @@
 # own pages are never here: they live in the private repo acmequiz/help-acme.
 # The build is plain static files with relative links, so it can be served
 # from any host. Section header names: tools/apps.json.
+# tools/build.py builds it with Zensical, one config per language written from
+# this file (its i18n nav_translations give the Spanish nav). The plugins and
+# hooks below are for the MkDocs + Material fallback build only.
 site_name: ACME Help
 # Left empty on purpose: the site works under any address. A host that wants
 # canonical links sets DOCS_SITE_URL at build time.

@@ -19,13 +19,16 @@ What it checks (rules in tools/rules.py):
 1. Every file, in every commit checked, and each commit message: no ACME-only
    folder in a path or in the text, no ACME-only heading, no path on ACME's
    machines or the editor's test site, no secret-shaped string, no email
-   address outside example.com/.org/.net, and no word from
-   tools/kept-words.txt (organizations' names, internal tools).
+   address but ACME's public contact (and example.com/.org/.net), and no
+   word from tools/kept-words.txt (organizations' names, internal tools).
 2. Every page (docs/<lang>/...): the writing rules too: no AI model's name,
    American spelling in English, and the kept words of every category.
-3. The built site, in every language, sitemap.xml and the search index
-   included: the same as 1 and 2, so nothing reaches the site through the
-   theme, the nav or a plugin. The build is strict (broken links fail).
+3. The built site (tools/build.py: Zensical, one build per language, English
+   at the root and each other language in its folder), its sitemaps and
+   search indexes included: the same as 1 and 2, so nothing reaches the site
+   through the theme, the nav or the config. The build is strict: a broken
+   link or anchor, a page missing from the nav or a nav entry with no page
+   fails.
 Exits 1 when anything fails. In CI the matched words are not printed.
 """
 from __future__ import annotations
@@ -45,7 +48,9 @@ import rules  # noqa: E402
 ROOT = rules.ROOT
 ZERO = "0" * 40
 PAGE = re.compile(r"^docs/([a-z]{2})/(.+\.md)$")
-SKIP_SITE = ("assets/javascripts/", "assets/stylesheets/")
+# The theme's own scripts and styles, in each language's build. Files from
+# docs/ are still checked as repo files (1 above).
+SKIP_SITE = re.compile(r"^(?:[a-z]{2}/)?assets/(?:javascripts|stylesheets)/")
 TEXT_EXT = {".md", ".yml", ".yaml", ".txt", ".py", ".css", ".html", ".js", ".json", ".xml",
             ".toml", ".cfg", ".ini", ".sh", ".svg", ".gitignore", ".gitattributes", ""}
 
@@ -148,9 +153,9 @@ def export_tree(commit: str, dest: Path) -> None:
 
 
 def build(rep: Report, src: Path, out: Path) -> bool:
-    env = dict(os.environ, NO_MKDOCS_2_WARNING="1")
-    r = subprocess.run([sys.executable, "-m", "mkdocs", "build", "-q", "-f", str(src / "mkdocs.yml"),
-                        "-d", str(out)], capture_output=True, text=True, env=env, cwd=src)
+    """The tree's own tools/build.py: Zensical, strict, every language."""
+    r = subprocess.run([sys.executable, str(src / "tools" / "build.py"), "--src", str(src), "--out", str(out)],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=src)
     if r.returncode != 0:
         tail = "\n".join((r.stdout + r.stderr).strip().splitlines()[-15:])
         rep.problems.append(f"the strict build failed:\n{tail}")
@@ -162,7 +167,7 @@ def check_site(rep: Report, kept: rules.KeptWords, site: Path, label: str = "sit
     count = 0
     for f in sorted(site.rglob("*")):
         rel = f.relative_to(site).as_posix()
-        if not f.is_file() or rel.startswith(SKIP_SITE):
+        if not f.is_file() or SKIP_SITE.search(rel):
             continue
         data = f.read_bytes()
         if b"\0" in data[:8000] or f.suffix.lower() not in TEXT_EXT:
@@ -176,9 +181,14 @@ def check_site(rep: Report, kept: rules.KeptWords, site: Path, label: str = "sit
         if f.suffix == ".html":
             for n, why in rules.page_problems(rules.html_text(text), lang, section, kept):
                 rep.add(where, n, why)
-        elif f.name == "search_index.json":
-            for d in json.loads(text).get("docs", []):
+        elif f.name in ("search.json", "search_index.json"):
+            # Zensical: {"items": [...]}, locations relative to that language's
+            # build; Material: {"docs": [...]}, locations from the site root.
+            index = json.loads(text)
+            for d in index.get("items", index.get("docs", [])):
                 dlang, dsec = section_of(d.get("location", ""))
+                if "items" in index:
+                    dlang = lang
                 body = rules.html_text(f"{d.get('title', '')}\n{d.get('text', '')}")
                 for n, why in rules.page_problems(body, dlang, dsec, kept):
                     rep.add(f"{where} ({d.get('location', '')})", n, why)

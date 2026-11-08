@@ -1,6 +1,6 @@
 # ACME Help: notes for agents
 
-This repo is **public from the go**: every file in every commit can be read by anyone, and the site help.acmequiz.com is built from it. MkDocs Material, English and Spanish (`mkdocs-static-i18n`, folder layout: `docs/en/...`, `docs/es/...`, same paths), one section per app (`question-editor/`, `swordful/`). Commit and push straight to `main` in small commits; stage by path, never `git add -A`. Until the go, never turn on GitHub Pages, add a CNAME or change the repo's visibility.
+This repo is **public from the go**: every file in every commit can be read by anyone, and the site help.acmequiz.com is built from it. Built with Zensical (modern look) by `tools/build.py`, once per language from the one `mkdocs.yml` (English at the root, Spanish under `/es/`; folder layout `docs/en/...`, `docs/es/...`, same paths; Spanish nav labels in its `nav_translations`; every page must be in the nav), one section per app (`question-editor/`, `swordful/`). Commit and push straight to `main` in small commits; stage by path, never `git add -A`. Until the go, never turn on GitHub Pages, add a CNAME or change the repo's visibility.
 
 ## Never here: ACME's own pages
 
@@ -10,7 +10,7 @@ ACME's own pages, and anything about ACME's internal tools, plans or people, go 
 
 1. After cloning: `git config core.hooksPath .githooks` (the hook runs `tools/check_public.py --pre-push`).
 2. `.venv/Scripts/python tools/check_labels.py` prints PASS (it reads each app's locale files from its checkout beside this one; see `tools/apps.json`).
-3. `.venv/Scripts/python tools/check_public.py` prints PASS (the leak check and the strict build).
+3. `.venv/Scripts/python tools/check_public.py` prints PASS (the leak check and the strict build of every language). The only real email address a page may hold is ACME's public contact, support@acmequiz.com.
 
 ## How the pages are written
 
