@@ -20,7 +20,6 @@ docs/assets/ folder is copied into each language's build. Every build is strict.
 from __future__ import annotations
 
 import argparse
-import json
 import os
 import shutil
 import subprocess
@@ -29,25 +28,10 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parent.parent
-LANG_NAMES = {"en": "English", "es": "Español"}
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import siteshape  # noqa: E402  (the languages and apps live there)
 
-
-class Loader(yaml.SafeLoader):
-    pass
-
-
-def _env(loader: Loader, node: yaml.Node):
-    """MkDocs' !ENV [NAME, default]: the variable's value, else the default."""
-    items = loader.construct_sequence(node) if isinstance(node, yaml.SequenceNode) else [loader.construct_scalar(node)]
-    *names, default = items if len(items) > 1 else (items + [None])
-    for n in names:
-        if os.environ.get(n):
-            return os.environ[n]
-    return default
-
-
-Loader.add_constructor("!ENV", _env)
+ROOT = siteshape.ROOT
 
 
 def translate_nav(nav, names: dict[str, str]):
@@ -63,19 +47,19 @@ def translate_nav(nav, names: dict[str, str]):
 
 
 def configs(src: Path) -> dict[str, dict]:
-    base = yaml.load((src / "mkdocs.yml").read_text(encoding="utf-8"), Loader=Loader)
-    apps = json.loads((src / "tools" / "apps.json").read_text(encoding="utf-8"))
-    sections = {k: v["header"] for k, v in apps.items() if not k.startswith("_")}
-    sections_short = {k: v["header_short"] for k, v in apps.items() if not k.startswith("_") and v.get("header_short")}
-    i18n = next(p["i18n"] for p in base["plugins"] if isinstance(p, dict) and "i18n" in p)
+    base = siteshape.load_mkdocs(src)
+    apps = siteshape.apps(src)
+    langs = siteshape.languages(src, base)
+    sections = {k: v["header"] for k, v in apps.items()}
+    sections_short = {k: v["header_short"] for k, v in apps.items() if v.get("header_short")}
     site_url = (base.get("site_url") or "").rstrip("/")
     out: dict[str, dict] = {}
-    for spec in i18n["languages"]:
-        lang = spec["locale"]
+    for spec in langs:
+        lang = spec.code
         cfg = {k: v for k, v in base.items() if k not in ("plugins", "hooks", "nav", "docs_dir", "site_dir")}
-        cfg["site_name"] = spec.get("site_name", base["site_name"])
+        cfg["site_name"] = spec.site_name or base["site_name"]
         if site_url:
-            cfg["site_url"] = f"{site_url}/" if spec.get("default") else f"{site_url}/{lang}/"
+            cfg["site_url"] = f"{site_url}/" if spec.default else f"{site_url}/{lang}/"
         cfg["docs_dir"] = f"docs/{lang}"  # paths relative to the config, at the root of src
         theme = dict(base["theme"])
         theme.pop("name", None)
@@ -88,13 +72,12 @@ def configs(src: Path) -> dict[str, dict]:
         extra["sections_short"] = sections_short
         cfg["extra_javascript"] = list(base.get("extra_javascript") or []) + ["assets/search-close.js"]
         extra["alternate"] = [
-            {"name": LANG_NAMES.get(s["locale"], s.get("name", s["locale"])),
-             "link": "/" if s.get("default") else f"/{s['locale']}/", "lang": s["locale"]}
-            for s in i18n["languages"]]
+            {"name": s.name, "link": "/" if s.default else f"/{s.code}/", "lang": s.code}
+            for s in langs]
         cfg["extra"] = extra
         cfg["plugins"] = ["search"]
-        cfg["nav"] = translate_nav(base["nav"], spec.get("nav_translations", {}))
-        out[lang] = {"config": cfg, "default": bool(spec.get("default"))}
+        cfg["nav"] = translate_nav(base["nav"], spec.nav_translations)
+        out[lang] = {"config": cfg, "default": spec.default}
     return out
 
 

@@ -39,7 +39,7 @@ git config core.hooksPath .githooks          # the leak check runs before every 
 - `docs/<lang>/swordful/`: Swordful's section, coming soon.
 - `docs/assets/`: shared files, copied into each language's build.
 - `overrides-zensical/partials/header.html`: inside a section, the header names its app (names in `tools/apps.json`).
-- `tools/`: the build, the checks and their rules.
+- `tools/`: the build, the checks and their rules. `tools/siteshape.py` holds the site's shape (the languages from `mkdocs.yml`, the apps from `tools/apps.json`, which section a path is in); every tool reads it there.
 - Screenshots come later: each place for one is a `!!! screenshot "id"` placeholder.
 
 ## Licenses

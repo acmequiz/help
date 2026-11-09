@@ -43,9 +43,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rules  # noqa: E402
+import siteshape  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent.parent
-LANGS = ("en", "es")
+ROOT = siteshape.ROOT
 SHOT = re.compile(r'^!!! screenshot "([a-z0-9-]+)"', re.M)
 
 
@@ -109,18 +109,13 @@ class Words:
         return False
 
 
-def load_apps() -> dict[str, dict]:
-    apps = json.loads((ROOT / "tools" / "apps.json").read_text(encoding="utf-8"))
-    return {k: v for k, v in apps.items() if not k.startswith("_")}
-
-
-def load_words(app: dict, repo: Path, ref: str) -> tuple[dict[str, Words], str, int]:
+def load_words(app: dict, repo: Path, ref: str, langs: list[str]) -> tuple[dict[str, Words], str, int]:
     commit = subprocess.run(["git", "-C", str(repo), "rev-parse", "--short", ref],
                             capture_output=True, text=True, check=True).stdout.strip()
     files = subprocess.run(["git", "-C", str(repo), "ls-tree", "-r", "--name-only", ref],
                            capture_output=True, text=True, check=True).stdout.split()
     words, total = {}, 0
-    for lang in LANGS:
+    for lang in langs:
         paths = [p.format(lang=lang) for p in app.get("locales", [])]
         if app.get("locale_pattern"):
             rx = re.compile(app["locale_pattern"].replace("{lang}", re.escape(lang)))
@@ -153,6 +148,29 @@ def prose(md: str) -> str:
     return md
 
 
+def missing_pages(pages: dict[str, list[str]]) -> list[str]:
+    """A page in one language with no page at the same path in another."""
+    out = []
+    for rel in sorted({r for rels in pages.values() for r in rels}):
+        have = next(lang for lang, rels in pages.items() if rel in rels)
+        out += [f"docs/{have}/{rel}: no {lang} page with the same path"
+                for lang, rels in pages.items() if rel not in rels]
+    return out
+
+
+def shot_differences(shots: dict[str, dict[str, list[str]]], default: str, default_name: str) -> list[str]:
+    """Screenshot placeholders that differ from the default language's page."""
+    out = []
+    for lang, by_page in shots.items():
+        if lang == default:
+            continue
+        for rel in sorted(set(shots[default]) & set(by_page)):
+            if shots[default][rel] != by_page[rel]:
+                out.append(f"docs/{lang}/{rel}: screenshot placeholders differ from the {default_name} page "
+                           f"({default} {shots[default][rel]}, {lang} {by_page[rel]})")
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ref")
@@ -166,7 +184,10 @@ def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     docs = Path(a.docs).resolve()
 
-    apps = load_apps()
+    site_langs = siteshape.languages(ROOT)
+    langs = siteshape.codes(site_langs)
+    default = siteshape.default_language(site_langs)
+    apps = siteshape.apps(ROOT)
     repos = {k: (ROOT / v["repo"]).resolve() for k, v in apps.items() if v.get("repo")}
     if a.qe:
         repos["question-editor"] = Path(a.qe)
@@ -177,7 +198,7 @@ def main() -> int:
     summary: list[str] = []
     for name, repo in repos.items():
         ref = a.ref or apps[name].get("ref", "origin/main")
-        words[name], commit, total = load_words(apps[name], repo, ref)
+        words[name], commit, total = load_words(apps[name], repo, ref, langs)
         summary.append(f"{name} {total} strings at {ref} ({commit})")
     kept = rules.KeptWords()
     exceptions = load_exceptions()
@@ -186,17 +207,15 @@ def main() -> int:
     labels = 0
 
     pages = {lang: sorted(p.relative_to(docs / lang).as_posix()
-                          for p in (docs / lang).rglob("*.md")) for lang in LANGS}
-    for rel in sorted(set(pages["en"]) ^ set(pages["es"])):
-        have = "en" if rel in pages["en"] else "es"
-        errors.append(f"docs/{have}/{rel}: no {'es' if have == 'en' else 'en'} page with the same path")
+                          for p in (docs / lang).rglob("*.md")) for lang in langs}
+    errors += missing_pages(pages)
 
     selected = None
     if a.files:
         selected = {Path(f).as_posix().removeprefix("docs/") for f in a.files}
 
-    shots: dict[str, dict[str, list[str]]] = {lang: {} for lang in LANGS}
-    for lang in LANGS:
+    shots: dict[str, dict[str, list[str]]] = {lang: {} for lang in langs}
+    for lang in langs:
         for rel in pages[lang]:
             path = docs / lang / rel
             md = path.read_text(encoding="utf-8")
@@ -204,7 +223,7 @@ def main() -> int:
             if selected is not None and f"{lang}/{rel}" not in selected:
                 continue
             show = f"docs/{lang}/{rel}"
-            section = rel.split("/")[0] if "/" in rel else ""
+            section = siteshape.page_section(rel)
             is_inside = any(rel.startswith(f) for f in inside)
             text = prose(md)
             lines = text.split("\n")
@@ -239,14 +258,12 @@ def main() -> int:
                     errors.append(f"{show}: screenshot id used twice: {sid}")
                 seen.add(sid)
 
-    for rel in sorted(set(pages["en"]) & set(pages["es"])):
-        if shots["en"][rel] != shots["es"][rel]:
-            errors.append(f"docs/es/{rel}: screenshot placeholders differ from the English page "
-                          f"(en {shots['en'][rel]}, es {shots['es'][rel]})")
+    errors += shot_differences(shots, default.code, default.name)
 
-    all_shots = sum(len(v) for v in shots["en"].values())
-    print(f"Locale strings: {'; '.join(summary)}. Pages: en {len(pages['en'])}, "
-          f"es {len(pages['es'])}. Labels checked: {labels}. Screenshot placeholders: {all_shots}.")
+    all_shots = sum(len(v) for v in shots[default.code].values())
+    counts = ", ".join(f"{lang} {len(pages[lang])}" for lang in langs)
+    print(f"Locale strings: {'; '.join(summary)}. Pages: {counts}. "
+          f"Labels checked: {labels}. Screenshot placeholders: {all_shots}.")
     for e in errors:
         print(e)
     print("FAIL" if errors else "PASS", f"({len(errors)} problems)")

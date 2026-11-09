@@ -21,7 +21,7 @@ ACME's own pages, and anything about ACME's internal tools, plans or people, go 
 - Short pages by task: what it is for, then numbered steps, then what to know. Second person, present tense.
 - Links are relative `.md` links.
 - Each app's section has a What's New page: by month, newest first, dated when a feature reaches the live app, in users' words, with fixes summed up in one line.
-- A new app's section: its folder in both languages, its nav entry in `mkdocs.yml` and its entry in `tools/apps.json` (header name per language, locale files).
+- A new app's section: its folder in both languages, its nav entry in `mkdocs.yml` and its entry in `tools/apps.json` (header name per language, locale files). A new language: its block in `mkdocs.yml` (under the i18n `languages`) and `docs/<lang>/`; the build and both checks read it through `tools/siteshape.py` (not `site.py`: Python has its own `site` module).
 - Screenshot placeholders (filled by the screenshot script, 1280 and 390 px), only from fixture data, never real people or organizations:
 
   ```

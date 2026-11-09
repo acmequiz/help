@@ -41,6 +41,7 @@ reason or in a path: a path that holds one is replaced by a short hash.
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 import os
@@ -52,6 +53,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rules  # noqa: E402
+import siteshape  # noqa: E402
 
 ROOT = rules.ROOT
 ZERO = "0" * 40
@@ -109,13 +111,15 @@ def git(*args: str, input: bytes | None = None, repo: Path = ROOT) -> bytes:
                           capture_output=True, check=True).stdout
 
 
+@functools.lru_cache(maxsize=None)
+def site_languages(root: Path) -> list[siteshape.Language]:
+    return siteshape.languages(root)
+
+
 def section_of(rel: str) -> tuple[str, str]:
-    """(language, section) of a path inside a language folder or the built site."""
-    parts = rel.split("/")
-    lang = "en"
-    if parts and parts[0] == "es":
-        lang, parts = "es", parts[1:]
-    return lang, (parts[0] if len(parts) > 1 else "")
+    """(language, section) of a path in the built site; the languages are
+    those of mkdocs.yml (tools/siteshape.py)."""
+    return siteshape.section_of(rel, site_languages(ROOT))
 
 
 def read_text(rep: Report, kept: rules.KeptWords, where: str, path: str, data: bytes) -> str | None:
@@ -137,7 +141,7 @@ def check_file(rep: Report, kept: rules.KeptWords, path: str, data: bytes) -> No
     m = PAGE.match(path)
     if m:
         lang, rel = m.groups()
-        problems = rules.all_problems(text, lang, section_of(rel)[1], kept)
+        problems = rules.all_problems(text, lang, siteshape.page_section(rel), kept)
     else:
         problems = rules.leak_problems(text, kept)
     for n, why in problems:

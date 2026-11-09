@@ -1,12 +1,14 @@
 """MkDocs hooks: give the theme each section's header name from tools/apps.json,
-so the names live in one place (the label check reads the same file)."""
-import json
+and the folders of the non-default languages (the header drops that folder to
+find the section), so both live in one place (tools/siteshape.py)."""
+import sys
 from pathlib import Path
 
-APPS = Path(__file__).resolve().parent / "apps.json"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import siteshape  # noqa: E402
 
 
 def on_config(config, **kwargs):
-    apps = json.loads(APPS.read_text(encoding="utf-8"))
-    config.extra["sections"] = {k: v["header"] for k, v in apps.items() if not k.startswith("_")}
+    config.extra.sections = {k: v["header"] for k, v in siteshape.apps().items()}
+    config.extra.language_folders = [lang.code for lang in siteshape.languages() if not lang.default]
     return config

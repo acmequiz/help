@@ -5,7 +5,7 @@
   of the site name. Copy it again when mkdocs-material in requirements.txt moves.
 -#}
 {% set _parts = (page.url if page and page.url else "").split("/") %}
-{% if _parts[0] == "es" %}{% set _parts = _parts[1:] %}{% endif %}
+{% if _parts[0] in config.extra.language_folders %}{% set _parts = _parts[1:] %}{% endif %}
 {% set _sec = config.extra.sections[_parts[0]] if _parts | length > 1 and _parts[0] in config.extra.sections else none %}
 {% set header_name = (_sec[config.theme.language] if config.theme.language in _sec else _sec["en"]) if _sec else config.site_name %}
 {% set class = "md-header" %}
