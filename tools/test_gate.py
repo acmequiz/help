@@ -1,0 +1,400 @@
+"""Tests for the git path of check_public.py: what a push or the history check reads.
+
+Run from the repo root:  .venv/Scripts/python -m unittest tools/test_gate.py
+Each test makes its own temporary git repo. The samples that should fail are
+put together at run time, so this file itself passes the leak check. Reports
+set quiet themselves: CI turns it on by default.
+"""
+from __future__ import annotations
+
+import contextlib
+import inspect
+import io
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check_public  # noqa: E402
+import rules  # noqa: E402
+
+ZERO = check_public.ZERO
+ORG = "Zork " + "Fellowship"
+TOOL = "Frob" + "tool"
+PRIVATE = "acme"
+GMAIL = "someone" + "@" + "gmail.com"
+BAD_PAGE = f"Ask the {ORG} first.\n"
+CLEAN_PAGE = "Choose Save.\n"
+BINARY = b"\x89PNG\r\n\x1a\n\0\n" + BAD_PAGE.encode() + b"\n\0tail\n"
+
+
+def kept_words() -> rules.KeptWords:
+    k = rules.KeptWords(Path("no-such-file"))
+    k.by_hash[rules.term_hash(ORG)] = "org"
+    k.by_hash[rules.term_hash(TOOL)] = "inside"
+    return k
+
+
+class GateCase(unittest.TestCase):
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory(prefix="help-gate-")
+        self.addCleanup(tmp.cleanup)
+        self.repo = Path(tmp.name)
+        self.sh("init", "-q", "-b", "main")
+        for key, value in [("user.name", "Help Test"), ("user.email", "help-test" + "@" + "example.com"),
+                           ("commit.gpgsign", "false"), ("core.autocrlf", "false"), ("core.hooksPath", "no-hooks")]:
+            self.sh("config", key, value)
+        self.n = 0
+
+    def sh(self, *args: str) -> str:
+        return subprocess.run(["git", "-C", str(self.repo), *args], capture_output=True, text=True,
+                              encoding="utf-8", check=True).stdout.strip()
+
+    def commit(self, files: dict[str, bytes | str | None] | None = None, message: str = "") -> str:
+        """Commit these files (None removes one) and return the commit's sha."""
+        self.n += 1
+        for path, data in (files or {}).items():
+            p = self.repo / path
+            if data is None:
+                p.unlink()
+                continue
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(data.encode() if isinstance(data, str) else data)
+        self.sh("add", "-A")
+        self.sh("commit", "-q", "--allow-empty", "-m", message or f"Change {self.n}")
+        return self.sh("rev-parse", "HEAD")
+
+    def on_remote(self, sha: str, name: str = "origin/main") -> None:
+        self.sh("update-ref", f"refs/remotes/{name}", sha)
+
+    def report(self, quiet: bool = False) -> check_public.Report:
+        rep = check_public.Report()
+        rep.quiet = quiet
+        return rep
+
+    def push(self, *lines: str, quiet: bool = False) -> list[str]:
+        """The problems check_push finds for these ref lines, without the build."""
+        rep = self.report(quiet)
+        with contextlib.redirect_stdout(io.StringIO()):
+            check_public.check_push(self.repo, "".join(f"{x}\n" for x in lines), kept_words(), rep, build=False)
+        return rep.problems
+
+    def history(self) -> list[str]:
+        rep = self.report()
+        with contextlib.redirect_stdout(io.StringIO()):
+            check_public.check_history(self.repo, kept_words(), rep, build=False)
+        return rep.problems
+
+    def pushed(self, *lines: str) -> tuple[list[str], list[str]]:
+        return check_public.pushed_commits("".join(f"{x}\n" for x in lines), self.repo)
+
+
+def new_branch(sha: str, name: str = "main") -> str:
+    return f"refs/heads/{name} {sha} refs/heads/{name} {ZERO}"
+
+
+def update(old: str, new: str, name: str = "main") -> str:
+    return f"refs/heads/{name} {new} refs/heads/{name} {old}"
+
+
+class WhatIsRead(GateCase):
+    def test_clean_commits_pass(self):
+        tip = self.commit({"docs/en/a.md": CLEAN_PAGE})
+        self.assertEqual(self.push(new_branch(tip)), [])
+        self.assertEqual(self.history(), [])
+
+    def test_a_file_planted_in_a_middle_commit_and_removed_later_fails(self):
+        self.commit({"docs/en/a.md": CLEAN_PAGE})
+        self.commit({"notes.txt": BAD_PAGE})
+        tip = self.commit({"notes.txt": None})
+        self.assertNotIn("notes.txt", self.sh("ls-tree", "-r", "--name-only", tip))
+        self.assertEqual(self.push(new_branch(tip)), [f'notes.txt:1: names an organization ("{ORG.lower()}")'])
+        self.assertEqual(self.history(), [f'notes.txt:1: names an organization ("{ORG.lower()}")'])
+
+    def test_a_bad_commit_message_fails(self):
+        tip = self.commit({"docs/en/a.md": CLEAN_PAGE}, message=f"Change\n\nFrom the {TOOL} run.")
+        self.assertEqual(self.push(new_branch(tip)),
+                         [f'commit {tip[:9]} message:3: uses a word kept inside ACME ("{TOOL.lower()}")'])
+        self.assertEqual(len(self.history()), 1)
+
+    def test_a_bad_commit_message_in_a_middle_commit_fails(self):
+        self.commit({"a.md": CLEAN_PAGE})
+        middle = self.commit({"b.md": CLEAN_PAGE}, message=f"See {PRIVATE}" + "/console")
+        tip = self.commit({"c.md": CLEAN_PAGE})
+        self.assertEqual([p.split(":")[0] for p in self.push(new_branch(tip))], [f"commit {middle[:9]} message"])
+
+    def test_a_bad_file_name_fails(self):
+        tip = self.commit({f"docs/en/{TOOL}.md": CLEAN_PAGE})
+        self.assertEqual(self.push(new_branch(tip)),
+                         [f'docs/en/{TOOL}.md:0: file name: uses a word kept inside ACME ("{TOOL.lower()}")'])
+
+    def test_a_private_folder_in_a_path_fails(self):
+        why = "an ACME-only folder (the private pages)"
+        for top, folder in (("one", PRIVATE), ("two", PRIVATE.upper())):
+            with self.subTest(folder):
+                path = f"{top}/{folder}/a.md"
+                tip = self.commit({path: CLEAN_PAGE})
+                self.assertIn(f"{path}:0: {why}", self.push(new_branch(tip)))
+
+    def test_a_folder_that_only_starts_with_the_word_passes(self):
+        tip = self.commit({f"docs/en/{PRIVATE}-guide/a.md": CLEAN_PAGE})
+        self.assertEqual(self.push(new_branch(tip)), [])
+
+    def test_a_binary_file_is_skipped(self):
+        for name in ("docs/en/picture.png", "docs/en/page.md"):
+            with self.subTest(name):
+                tip = self.commit({name: BINARY})
+                self.assertEqual(self.push(new_branch(tip)), [])
+                self.commit({name: None})
+
+    def test_a_binary_file_with_a_bad_name_still_fails(self):
+        path = f"docs/en/{TOOL}.png"
+        tip = self.commit({path: BINARY})
+        self.assertEqual([p.split(":")[0] for p in self.push(new_branch(tip))], [path])
+
+    def test_a_page_gets_the_writing_rules_and_another_file_does_not(self):
+        model = "Clau" + "de"
+        tip = self.commit({"docs/en/a.md": f"Ask {model}.\n", "tools/note.txt": f"Ask {model}.\n"})
+        problems = self.push(new_branch(tip))
+        self.assertEqual(len(problems), 1, problems)
+        self.assertTrue(problems[0].startswith("docs/en/a.md:1: names an AI model"), problems)
+
+    def test_the_history_check_reads_every_ref(self):
+        first = self.commit({"a.md": CLEAN_PAGE})
+        self.sh("switch", "-q", "-c", "side")
+        self.commit({"side.txt": BAD_PAGE})
+        self.sh("switch", "-q", "main")
+        self.assertEqual(self.sh("rev-parse", "HEAD"), first)
+        self.assertEqual([p.split(":")[0] for p in self.history()], ["side.txt"])
+
+
+class WhichCommits(GateCase):
+    def three_after_a_planted_one(self) -> tuple[str, str, str, str]:
+        """a holds a planted file and b removes it; c and d are clean."""
+        a = self.commit({"notes.txt": BAD_PAGE})
+        b = self.commit({"notes.txt": None, "docs/en/a.md": CLEAN_PAGE})
+        c = self.commit({"docs/en/b.md": CLEAN_PAGE})
+        d = self.commit({"docs/en/c.md": CLEAN_PAGE})
+        return a, b, c, d
+
+    def test_a_new_branch_checks_only_commits_not_on_a_remote(self):
+        _a, b, c, d = self.three_after_a_planted_one()
+        self.on_remote(b)
+        self.assertEqual(self.pushed(new_branch(d, "topic")), ([c, d], [d]))
+        self.assertEqual(self.push(new_branch(d, "topic")), [])
+
+    def test_a_new_branch_with_nothing_on_a_remote_checks_every_commit(self):
+        a, b, c, d = self.three_after_a_planted_one()
+        self.assertEqual(self.pushed(new_branch(d)), ([a, b, c, d], [d]))
+        self.assertEqual(len(self.push(new_branch(d))), 1)
+
+    def test_a_new_branch_of_a_commit_already_on_a_remote_checks_nothing(self):
+        _a, _b, _c, d = self.three_after_a_planted_one()
+        self.on_remote(d)
+        self.assertEqual(self.pushed(new_branch(d, "topic")), ([], [d]))
+
+    def test_an_update_checks_only_old_to_new(self):
+        _a, b, c, d = self.three_after_a_planted_one()
+        self.assertEqual(self.pushed(update(b, d)), ([c, d], [d]))
+        self.assertEqual(self.push(update(b, d)), [])
+
+    def test_an_update_ignores_what_a_remote_already_has(self):
+        _a, b, c, d = self.three_after_a_planted_one()
+        self.on_remote(d)
+        self.assertEqual(self.pushed(update(b, d)), ([c, d], [d]))
+
+    def test_an_update_that_adds_a_planted_file_fails(self):
+        old = self.commit({"a.md": CLEAN_PAGE})
+        self.commit({"notes.txt": BAD_PAGE})
+        tip = self.commit({"notes.txt": None})
+        self.assertEqual([p.split(":")[0] for p in self.push(update(old, tip))], ["notes.txt"])
+
+    def test_a_branch_deletion_checks_nothing(self):
+        a = self.commit({"notes.txt": BAD_PAGE})
+        line = f"(delete) {ZERO} refs/heads/old {a}"
+        self.assertEqual(self.pushed(line), ([], []))
+        self.assertEqual(self.push(line), [])
+
+    def test_several_refs_are_each_checked_and_a_shared_commit_once(self):
+        a = self.commit({"a.md": CLEAN_PAGE})
+        b = self.commit({"b.md": CLEAN_PAGE})
+        self.sh("switch", "-q", "-c", "side", a)
+        c = self.commit({"notes.txt": BAD_PAGE})
+        lines = [new_branch(b), new_branch(c, "side"), new_branch(b, "copy")]
+        commits, tips = self.pushed(*lines)
+        self.assertEqual(commits, [a, b, c])
+        self.assertEqual(tips, [b, c, b])
+        self.assertEqual([p.split(":")[0] for p in self.push(*lines)], ["notes.txt"])
+
+    def test_a_line_that_is_not_a_ref_is_ignored(self):
+        a = self.commit({"a.md": CLEAN_PAGE})
+        self.assertEqual(self.pushed("", "not a ref", new_branch(a)), ([a], [a]))
+
+    def test_an_unchanged_file_is_read_once_but_the_same_text_under_a_new_name_is_read(self):
+        a = self.commit({"one.txt": BAD_PAGE})
+        b = self.commit({"docs/en/a.md": CLEAN_PAGE})
+        c = self.commit({"two.txt": BAD_PAGE})
+        self.assertEqual([p.split(":")[0] for p in self.push(new_branch(c))], ["one.txt", "two.txt"])
+        self.assertEqual(self.pushed(new_branch(c)), ([a, b, c], [c]))
+
+
+class BlobsAndTrees(GateCase):
+    def test_every_blob_comes_back_whole(self):
+        tip = self.commit({"b.png": BINARY, "c.md": CLEAN_PAGE, "e.txt": b"", "folder/d ee.md": "Second\nfile\n"})
+        files = dict((path, sha) for sha, path in check_public.tree_files(tip, self.repo))
+        self.assertEqual(sorted(files), ["b.png", "c.md", "e.txt", "folder/d ee.md"])
+        blobs = check_public.read_blobs(sorted(set(files.values())), self.repo)
+        self.assertEqual(blobs[files["b.png"]], BINARY)
+        self.assertEqual(blobs[files["c.md"]], CLEAN_PAGE.encode())
+        self.assertEqual(blobs[files["e.txt"]], b"")
+        self.assertEqual(blobs[files["folder/d ee.md"]], b"Second\nfile\n")
+
+    def test_no_shas_reads_nothing(self):
+        self.assertEqual(check_public.read_blobs([], self.repo), {})
+
+    def test_export_writes_the_commit_not_the_working_tree(self):
+        tip = self.commit({"a.md": CLEAN_PAGE, "docs/b.png": BINARY})
+        (self.repo / "a.md").write_text("Changed after the commit.\n", encoding="utf-8")
+        with tempfile.TemporaryDirectory(prefix="help-gate-out-") as out:
+            check_public.export_tree(tip, Path(out), self.repo)
+            self.assertEqual((Path(out) / "a.md").read_bytes(), CLEAN_PAGE.encode())
+            self.assertEqual((Path(out) / "docs/b.png").read_bytes(), BINARY)
+
+    def test_the_repo_parameter_defaults_to_this_repo(self):
+        for fn in (check_public.git, check_public.tree_files, check_public.read_blobs, check_public.export_tree,
+                   check_public.check_commits, check_public.pushed_commits):
+            with self.subTest(fn.__name__):
+                self.assertEqual(inspect.signature(fn).parameters["repo"].default, check_public.ROOT)
+
+
+class TheBuildStep(GateCase):
+    def exports(self, run) -> list[tuple[str, list[str]]]:
+        """(label, files of the tree it was given) for each build, leaving out the build itself."""
+        calls = []
+
+        def fake(rep, kept, src, label):
+            calls.append((label, sorted(p.relative_to(src).as_posix() for p in src.rglob("*") if p.is_file())))
+        with mock.patch.object(check_public, "build_and_check", fake), contextlib.redirect_stdout(io.StringIO()):
+            run(self.report())
+        return calls
+
+    def test_each_distinct_tip_is_built_once_from_its_own_files(self):
+        a = self.commit({"a.md": CLEAN_PAGE})
+        self.sh("switch", "-q", "-c", "side")
+        b = self.commit({"b.md": CLEAN_PAGE})
+        ref_lines = "".join(f"{x}\n" for x in [new_branch(a), new_branch(b, "side"), new_branch(a, "copy")])
+        calls = self.exports(lambda rep: check_public.check_push(self.repo, ref_lines, kept_words(), rep))
+        self.assertEqual(calls, [(f"site@{a[:9]}", ["a.md"]), (f"site@{b[:9]}", ["a.md", "b.md"])])
+
+    def test_a_branch_deletion_builds_nothing(self):
+        a = self.commit({"a.md": CLEAN_PAGE})
+        ref_lines = f"(delete) {ZERO} refs/heads/old {a}\n"
+        self.assertEqual(self.exports(lambda rep: check_public.check_push(self.repo, ref_lines, kept_words(), rep)), [])
+
+    def test_the_history_check_builds_head(self):
+        self.commit({"a.md": CLEAN_PAGE})
+        calls = self.exports(lambda rep: check_public.check_history(self.repo, kept_words(), rep))
+        self.assertEqual(calls, [("site@HEAD", ["a.md"])])
+
+    def test_build_false_builds_nothing(self):
+        a = self.commit({"a.md": CLEAN_PAGE})
+        ref_lines = new_branch(a) + "\n"
+        calls = self.exports(lambda rep: (check_public.check_push(self.repo, ref_lines, kept_words(), rep, build=False),
+                                          check_public.check_history(self.repo, kept_words(), rep, build=False),
+                                          check_public.check_working_tree(self.repo, kept_words(), rep, build=False)))
+        self.assertEqual(calls, [])
+
+
+class WorkingTree(GateCase):
+    def test_new_files_are_read_and_ignored_files_are_not(self):
+        self.commit({".gitignore": "/ignored.txt\n", "a.md": CLEAN_PAGE})
+        (self.repo / "new.txt").write_text(BAD_PAGE, encoding="utf-8")
+        (self.repo / "ignored.txt").write_text(BAD_PAGE, encoding="utf-8")
+        rep = self.report()
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            check_public.check_working_tree(self.repo, kept_words(), rep, build=False)
+        self.assertEqual([p.split(":")[0] for p in rep.problems], ["new.txt"])
+        self.assertIn("Working tree: 3 files checked.", out.getvalue())
+
+
+class QuietMode(GateCase):
+    def planted(self) -> str:
+        return self.commit({
+            "notes.txt": BAD_PAGE + f"write to {GMAIL}\n",
+            f"docs/en/{TOOL}.md": f"Ask {ORG.upper()}.\n",
+        }, message=f"From the {TOOL} run")
+
+    def test_quiet_mode_prints_no_matched_word(self):
+        tip = self.planted()
+        problems = self.push(new_branch(tip), quiet=True)
+        self.assertGreaterEqual(len(problems), 4, problems)
+        # A bad file name is still printed as the file's own path; only its reason is quiet.
+        reasons = "\n".join(problems).replace(f"docs/en/{TOOL}.md:", "docs/en/PATH.md:")
+        for word in (ORG.lower(), TOOL.lower(), GMAIL):
+            self.assertNotIn(word, reasons.lower())
+
+    def test_without_quiet_the_matched_words_are_shown(self):
+        problems = "\n".join(self.push(new_branch(self.planted()))).lower()
+        for word in (ORG.lower(), TOOL.lower(), GMAIL):
+            self.assertIn(word, problems)
+
+    def test_ci_turns_quiet_on(self):
+        with mock.patch.dict(os.environ, {"CI": "true"}):
+            self.assertTrue(check_public.Report().quiet)
+        env = {k: v for k, v in os.environ.items() if k != "CI"}
+        with mock.patch.dict(os.environ, env, clear=True):
+            self.assertFalse(check_public.Report().quiet)
+
+
+class Dispatch(unittest.TestCase):
+    def run_main(self, args: list[str], stdin: str = "", add_problem: bool = False) -> tuple[int, str, dict[str, mock.Mock]]:
+        def fill(*a, **k):
+            if add_problem:
+                next(x for x in a if isinstance(x, check_public.Report)).problems.append("x:1: a problem")
+        names = ["check_push", "check_history", "check_working_tree"]
+        patches = {n: mock.patch.object(check_public, n, side_effect=fill) for n in names}
+        raw = io.BytesIO()
+        out = io.TextIOWrapper(raw, encoding="utf-8")
+        mocks = {n: p.start() for n, p in patches.items()}
+        for p in patches.values():
+            self.addCleanup(p.stop)
+        with mock.patch.object(sys, "argv", ["check_public.py", *args]), mock.patch.object(sys, "stdin", io.StringIO(stdin)), \
+                mock.patch.object(sys, "stdout", out):
+            code = check_public.main()
+            out.flush()
+        return code, raw.getvalue().decode("utf-8"), mocks
+
+    def test_pre_push_passes_the_refs_and_this_repo(self):
+        code, text, mocks = self.run_main(["--pre-push", "origin", "url"], stdin="the refs\n")
+        self.assertEqual(code, 0)
+        self.assertIn("PASS (0 problems)", text)
+        self.assertEqual(mocks["check_push"].call_args.args[:2], (check_public.ROOT, "the refs\n"))
+        mocks["check_history"].assert_not_called()
+
+    def test_a_problem_on_pre_push_refuses_the_push(self):
+        code, text, _ = self.run_main(["--pre-push"], add_problem=True)
+        self.assertEqual(code, 1)
+        self.assertIn("x:1: a problem", text)
+        self.assertIn("FAIL (1 problems)", text)
+        self.assertIn("Push refused", text)
+
+    def test_history_runs_only_the_history_check(self):
+        code, _, mocks = self.run_main(["--history"], add_problem=True)
+        self.assertEqual(code, 1)
+        self.assertEqual(mocks["check_history"].call_args.args[0], check_public.ROOT)
+        mocks["check_push"].assert_not_called()
+        mocks["check_working_tree"].assert_not_called()
+
+    def test_no_mode_runs_the_working_tree_check(self):
+        code, text, mocks = self.run_main([])
+        self.assertEqual(code, 0)
+        self.assertEqual(mocks["check_working_tree"].call_args.args[0], check_public.ROOT)
+        self.assertNotIn("Push refused", text)
+
+
+if __name__ == "__main__":
+    unittest.main()

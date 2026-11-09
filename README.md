@@ -23,7 +23,7 @@ git config core.hooksPath .githooks          # the leak check runs before every 
 ```
 .venv/Scripts/python tools/check_public.py     # nothing ACME-only, no secrets; strict build of every language
 .venv/Scripts/python tools/check_labels.py     # every bold label is the app's own words
-.venv/Scripts/python -m unittest tools/test_checks.py tools/test_build.py
+.venv/Scripts/python -m unittest tools/test_checks.py tools/test_build.py tools/test_gate.py
 ```
 
 `check_public.py` runs before every push (`.githooks/pre-push`) and in CI (`.github/workflows/check.yml`, over every commit). `check_labels.py` reads each app's locale files from the app's checkout beside this one (`tools/apps.json`) with `git show`, so the checkout is never changed; it runs locally. See each script's header.

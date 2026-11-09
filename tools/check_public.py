@@ -67,8 +67,8 @@ class Report:
         self.problems.append(f"{where}:{line}: {why}")
 
 
-def git(*args: str, input: bytes | None = None) -> bytes:
-    return subprocess.run(["git", "-C", str(ROOT), *args], input=input,
+def git(*args: str, input: bytes | None = None, repo: Path = ROOT) -> bytes:
+    return subprocess.run(["git", "-C", str(repo), *args], input=input,
                           capture_output=True, check=True).stdout
 
 
@@ -104,11 +104,11 @@ def check_message(rep: Report, kept: rules.KeptWords, sha: str, msg: str) -> Non
         rep.add(f"commit {sha[:9]} message", n, why)
 
 
-def read_blobs(shas: list[str]) -> dict[str, bytes]:
+def read_blobs(shas: list[str], repo: Path = ROOT) -> dict[str, bytes]:
     out: dict[str, bytes] = {}
     if not shas:
         return out
-    raw = git("cat-file", "--batch", input=("\n".join(shas) + "\n").encode())
+    raw = git("cat-file", "--batch", input=("\n".join(shas) + "\n").encode(), repo=repo)
     i = 0
     while i < len(raw):
         nl = raw.index(b"\n", i)
@@ -119,10 +119,10 @@ def read_blobs(shas: list[str]) -> dict[str, bytes]:
     return out
 
 
-def tree_files(commit: str) -> list[tuple[str, str]]:
+def tree_files(commit: str, repo: Path = ROOT) -> list[tuple[str, str]]:
     """(blob sha, path) of every file in a commit."""
     files = []
-    for entry in git("ls-tree", "-r", "-z", "--full-tree", commit).split(b"\0"):
+    for entry in git("ls-tree", "-r", "-z", "--full-tree", commit, repo=repo).split(b"\0"):
         if not entry:
             continue
         meta, path = entry.split(b"\t", 1)
@@ -132,20 +132,20 @@ def tree_files(commit: str) -> list[tuple[str, str]]:
     return files
 
 
-def check_commits(rep: Report, kept: rules.KeptWords, commits: list[str]) -> None:
+def check_commits(rep: Report, kept: rules.KeptWords, commits: list[str], repo: Path = ROOT) -> None:
     seen: set[tuple[str, str]] = set()
     for c in commits:
-        files = [f for f in tree_files(c) if f not in seen]
-        blobs = read_blobs(sorted({sha for sha, _ in files}))
+        files = [f for f in tree_files(c, repo) if f not in seen]
+        blobs = read_blobs(sorted({sha for sha, _ in files}), repo)
         for sha, path in files:
             seen.add((sha, path))
             check_file(rep, kept, path, blobs[sha])
-        check_message(rep, kept, c, git("log", "-1", "--format=%B", c).decode("utf-8", errors="replace"))
+        check_message(rep, kept, c, git("log", "-1", "--format=%B", c, repo=repo).decode("utf-8", errors="replace"))
 
 
-def export_tree(commit: str, dest: Path) -> None:
-    files = tree_files(commit)
-    blobs = read_blobs(sorted({sha for sha, _ in files}))
+def export_tree(commit: str, dest: Path, repo: Path = ROOT) -> None:
+    files = tree_files(commit, repo)
+    blobs = read_blobs(sorted({sha for sha, _ in files}), repo)
     for sha, path in files:
         p = dest / path
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -215,7 +215,7 @@ def build_and_check(rep: Report, kept: rules.KeptWords, src: Path, label: str) -
             print(f"Built {label}: {n} files checked.")
 
 
-def pushed_commits(stdin: str) -> tuple[list[str], list[str]]:
+def pushed_commits(stdin: str, repo: Path = ROOT) -> tuple[list[str], list[str]]:
     commits: list[str] = []
     tips: list[str] = []
     for line in stdin.splitlines():
@@ -226,11 +226,48 @@ def pushed_commits(stdin: str) -> tuple[list[str], list[str]]:
         if lsha == ZERO:
             continue  # a branch deletion sends nothing
         rng = [lsha, "--not", "--remotes"] if rsha == ZERO else [f"{rsha}..{lsha}"]
-        for c in git("rev-list", "--reverse", *rng).decode().split():
+        for c in git("rev-list", "--reverse", *rng, repo=repo).decode().split():
             if c not in commits:
                 commits.append(c)
         tips.append(lsha)
     return commits, tips
+
+
+def check_push(repo: Path, ref_lines: str, kept: rules.KeptWords, rep: Report, build: bool = True) -> None:
+    """What a push would send (ref_lines: the refs git passes the hook on
+    stdin). build=False leaves out the strict build of each tip."""
+    commits, tips = pushed_commits(ref_lines, repo)
+    check_commits(rep, kept, commits, repo)
+    print(f"Pushed commits checked: {len(commits)}.")
+    if not build:
+        return
+    for tip in dict.fromkeys(tips):
+        with tempfile.TemporaryDirectory(prefix="help-tree-") as tmp:
+            export_tree(tip, Path(tmp), repo)
+            build_and_check(rep, kept, Path(tmp), f"site@{tip[:9]}")
+
+
+def check_history(repo: Path, kept: rules.KeptWords, rep: Report, build: bool = True) -> None:
+    """Every commit on every ref, then (build=True) a strict build of HEAD."""
+    commits = git("rev-list", "--all", repo=repo).decode().split()
+    check_commits(rep, kept, commits, repo)
+    print(f"Commits checked: {len(commits)} (every ref).")
+    if not build:
+        return
+    with tempfile.TemporaryDirectory(prefix="help-tree-") as tmp:
+        export_tree("HEAD", Path(tmp), repo)
+        build_and_check(rep, kept, Path(tmp), "site@HEAD")
+
+
+def check_working_tree(repo: Path, kept: rules.KeptWords, rep: Report, build: bool = True) -> None:
+    """The working tree's tracked and new files, then (build=True) a strict build of it."""
+    files = git("ls-files", "-co", "--exclude-standard", "-z", repo=repo).decode("utf-8").split("\0")
+    files = [f for f in files if f and (repo / f).is_file()]
+    for f in files:
+        check_file(rep, kept, f, (repo / f).read_bytes())
+    print(f"Working tree: {len(files)} files checked.")
+    if build:
+        build_and_check(rep, kept, repo, "site")
 
 
 def main() -> int:
@@ -254,27 +291,11 @@ def main() -> int:
         n = check_site(rep, kept, Path(a.site))
         print(f"Site: {n} files checked.")
     elif a.pre_push is not None:
-        commits, tips = pushed_commits(sys.stdin.read())
-        check_commits(rep, kept, commits)
-        print(f"Pushed commits checked: {len(commits)}.")
-        for tip in dict.fromkeys(tips):
-            with tempfile.TemporaryDirectory(prefix="help-tree-") as tmp:
-                export_tree(tip, Path(tmp))
-                build_and_check(rep, kept, Path(tmp), f"site@{tip[:9]}")
+        check_push(ROOT, sys.stdin.read(), kept, rep)
     elif a.history:
-        commits = git("rev-list", "--all").decode().split()
-        check_commits(rep, kept, commits)
-        print(f"Commits checked: {len(commits)} (every ref).")
-        with tempfile.TemporaryDirectory(prefix="help-tree-") as tmp:
-            export_tree("HEAD", Path(tmp))
-            build_and_check(rep, kept, Path(tmp), "site@HEAD")
+        check_history(ROOT, kept, rep)
     else:
-        files = git("ls-files", "-co", "--exclude-standard", "-z").decode("utf-8").split("\0")
-        files = [f for f in files if f and (ROOT / f).is_file()]
-        for f in files:
-            check_file(rep, kept, f, (ROOT / f).read_bytes())
-        print(f"Working tree: {len(files)} files checked.")
-        build_and_check(rep, kept, ROOT, "site")
+        check_working_tree(ROOT, kept, rep)
 
     for p in rep.problems:
         print(p)
