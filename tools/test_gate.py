@@ -28,6 +28,9 @@ ORG = "Zork " + "Fellowship"
 TOOL = "Frob" + "tool"
 PRIVATE = "acme"
 GMAIL = "someone" + "@" + "gmail.com"
+NOREPLY_DOMAIN = "users.noreply." + "github.com"
+NOREPLY = "12345+help-test" + "@" + NOREPLY_DOMAIN
+WEB_FLOW = "noreply" + "@" + "github.com"
 BAD_PAGE = f"Ask the {ORG} first.\n"
 CLEAN_PAGE = "Choose Save.\n"
 BINARY = b"\x89PNG\r\n\x1a\n\0\n" + BAD_PAGE.encode() + b"\n\0tail\n"
@@ -46,18 +49,25 @@ class GateCase(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.repo = Path(tmp.name)
         self.sh("init", "-q", "-b", "main")
-        for key, value in [("user.name", "Help Test"), ("user.email", "help-test" + "@" + "example.com"),
+        for key, value in [("user.name", "Help Test"), ("user.email", NOREPLY),
                            ("commit.gpgsign", "false"), ("core.autocrlf", "false"), ("core.hooksPath", "no-hooks")]:
             self.sh("config", key, value)
         self.n = 0
 
-    def sh(self, *args: str) -> str:
+    def sh(self, *args: str, env: dict[str, str] | None = None) -> str:
         return subprocess.run(["git", "-C", str(self.repo), *args], capture_output=True, text=True,
-                              encoding="utf-8", check=True).stdout.strip()
+                              encoding="utf-8", check=True, env={**os.environ, **(env or {})}).stdout.strip()
 
-    def commit(self, files: dict[str, bytes | str | None] | None = None, message: str = "") -> str:
-        """Commit these files (None removes one) and return the commit's sha."""
+    def commit(self, files: dict[str, bytes | str | None] | None = None, message: str = "",
+               author: str | None = None, committer: str | None = None) -> str:
+        """Commit these files (None removes one) and return the commit's sha.
+        author and committer replace that address on this commit only."""
         self.n += 1
+        env = {}
+        if author is not None:
+            env["GIT_AUTHOR_EMAIL"] = author
+        if committer is not None:
+            env["GIT_COMMITTER_EMAIL"] = committer
         for path, data in (files or {}).items():
             p = self.repo / path
             if data is None:
@@ -66,7 +76,7 @@ class GateCase(unittest.TestCase):
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_bytes(data.encode() if isinstance(data, str) else data)
         self.sh("add", "-A")
-        self.sh("commit", "-q", "--allow-empty", "-m", message or f"Change {self.n}")
+        self.sh("commit", "-q", "--allow-empty", "-m", message or f"Change {self.n}", env=env)
         return self.sh("rev-parse", "HEAD")
 
     def on_remote(self, sha: str, name: str = "origin/main") -> None:
@@ -308,6 +318,64 @@ class BlobsAndTrees(GateCase):
                    check_public.check_commits, check_public.pushed_commits):
             with self.subTest(fn.__name__):
                 self.assertEqual(inspect.signature(fn).parameters["repo"].default, check_public.ROOT)
+
+
+class CommitAddresses(GateCase):
+    def test_a_commit_with_another_author_address_fails(self):
+        tip = self.commit({"a.md": CLEAN_PAGE}, author=GMAIL)
+        expected = [f"commit {tip[:9]} author:0: not GitHub's no-reply address ({GMAIL})"]
+        self.assertEqual(self.push(new_branch(tip)), expected)
+        self.assertEqual(self.history(), expected)
+
+    def test_a_commit_with_another_committer_address_fails(self):
+        tip = self.commit({"a.md": CLEAN_PAGE}, committer=GMAIL)
+        expected = [f"commit {tip[:9]} committer:0: not GitHub's no-reply address ({GMAIL})"]
+        self.assertEqual(self.push(new_branch(tip)), expected)
+        self.assertEqual(self.history(), expected)
+
+    def test_both_addresses_are_read(self):
+        tip = self.commit({"a.md": CLEAN_PAGE}, author=GMAIL, committer=GMAIL)
+        self.assertEqual([p.split(":")[0] for p in self.push(new_branch(tip))],
+                         [f"commit {tip[:9]} author", f"commit {tip[:9]} committer"])
+
+    def test_a_bad_address_in_a_middle_commit_fails(self):
+        self.commit({"a.md": CLEAN_PAGE})
+        middle = self.commit({"b.md": CLEAN_PAGE}, author=GMAIL)
+        tip = self.commit({"c.md": CLEAN_PAGE})
+        self.assertEqual([p.split(":")[0] for p in self.push(new_branch(tip))], [f"commit {middle[:9]} author"])
+
+    def test_the_history_check_reads_addresses_on_every_ref(self):
+        tip = self.commit({"a.md": CLEAN_PAGE})
+        self.sh("checkout", "-q", "-b", "other")
+        side = self.commit({"b.md": CLEAN_PAGE}, committer=GMAIL)
+        self.sh("checkout", "-q", "main")
+        self.assertNotEqual(tip, side)
+        self.assertEqual([p.split(":")[0] for p in self.history()], [f"commit {side[:9]} committer"])
+
+    def test_github_commits_made_on_the_site_pass(self):
+        tip = self.commit({"a.md": CLEAN_PAGE}, committer=WEB_FLOW)
+        self.assertEqual(self.push(new_branch(tip)), [])
+
+    def test_ci_does_not_print_the_address(self):
+        tip = self.commit({"a.md": CLEAN_PAGE}, author=GMAIL)
+        self.assertEqual(self.push(new_branch(tip), quiet=True),
+                         [f"commit {tip[:9]} author:0: not GitHub's no-reply address"])
+
+
+class NoReplyAddress(unittest.TestCase):
+    def test_github_no_reply_addresses(self):
+        for address in (NOREPLY, "help-test" + "@" + NOREPLY_DOMAIN, WEB_FLOW,
+                        "41898282+github-actions[bot]" + "@" + NOREPLY_DOMAIN):
+            with self.subTest(address):
+                self.assertTrue(check_public.is_noreply(address))
+
+    def test_anything_else_is_not(self):
+        at = "@"
+        for address in ("", GMAIL, "help-test" + at + "example.com", NOREPLY + ".example.com", at + NOREPLY_DOMAIN,
+                        "someone" + at + "noreply.github.com", "someone" + at + "github.com", WEB_FLOW + ".example.com",
+                        "a b" + at + NOREPLY_DOMAIN, GMAIL + "\n" + NOREPLY, "x" + WEB_FLOW):
+            with self.subTest(address):
+                self.assertFalse(check_public.is_noreply(address))
 
 
 class FileKind(unittest.TestCase):

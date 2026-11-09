@@ -8,7 +8,7 @@ Written help for ACME's apps, in English (`docs/en`) and Spanish (`docs/es`): a 
 
 ```
 python -m venv .venv
-.venv/Scripts/python -m pip install -r requirements.txt
+.venv/Scripts/python -m pip install --require-hashes -r requirements.txt
 git config core.hooksPath .githooks          # the leak check runs before every push
 .venv/Scripts/python tools/build.py          # site/: strict; a broken link or a page missing from the nav fails
 .venv/Scripts/python tools/build.py --serve es   # preview one language at http://127.0.0.1:8000
@@ -23,14 +23,14 @@ git config core.hooksPath .githooks          # the leak check runs before every 
 ```
 .venv/Scripts/python tools/check_public.py     # nothing ACME-only, no secrets; strict build of every language
 .venv/Scripts/python tools/check_labels.py     # every bold label is the app's own words
-.venv/Scripts/python -m unittest tools/test_checks.py tools/test_build.py tools/test_gate.py
+.venv/Scripts/python -m unittest discover -s tools -p "test_*.py"
 ```
 
 `check_public.py` runs before every push (`.githooks/pre-push`) and in CI (`.github/workflows/check.yml`, over every commit). `check_labels.py` reads each app's locale files from the app's checkout beside this one (`tools/apps.json`) with `git show`, so the checkout is never changed; it runs locally. See each script's header.
 
 ## Publish
 
-`.github/workflows/pages.yml` builds on every push to `main`, checks the exact files, and uploads them for GitHub Pages. Its deploy job runs only when the repo variable `HELP_PAGES` is `on`, set at the go.
+`.github/workflows/pages.yml` builds on every push to `main`, checks the exact files, and uploads them for GitHub Pages. It waits for `check.yml` first. Its deploy job runs only from `main` and only when the repo variable `HELP_PAGES` is `on`, set at the go.
 
 ## Layout
 

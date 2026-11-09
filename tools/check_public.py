@@ -23,7 +23,9 @@ What it checks (rules in tools/rules.py):
    word from tools/kept-words.txt (organizations' names, internal tools).
 2. Every page (docs/<lang>/...): the writing rules too: no AI model's name,
    American spelling in English, and the kept words of every category.
-3. The built site (tools/build.py: Zensical, one build per language, English
+3. Every commit checked: its author and committer addresses are GitHub's
+   no-reply ones, so no one's own address is published with the history.
+4. The built site (tools/build.py: Zensical, one build per language, English
    at the root and each other language in its folder), its sitemaps and
    search indexes included: the same as 1 and 2, so nothing reaches the site
    through the theme, the nav or the config. The build is strict: a broken
@@ -61,6 +63,9 @@ TEXT_EXT = {".md", ".yml", ".yaml", ".txt", ".py", ".css", ".html", ".js", ".jso
             ".toml", ".cfg", ".ini", ".sh", ".svg", ""}
 BINARY_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".woff", ".woff2"}
 REFUSED = "a file this check cannot read (an unknown file type, or not UTF-8 text)"
+# GitHub's no-reply addresses: a person's or a bot's, and the one GitHub signs
+# the commits it makes itself with (a merge, an edit on the site).
+NOREPLY = re.compile(r"[^@\s]+@users\.noreply\.github\.com|noreply@github\.com")
 
 
 def is_utf8_text(data: bytes) -> bool:
@@ -144,6 +149,16 @@ def check_message(rep: Report, kept: rules.KeptWords, sha: str, msg: str) -> Non
         rep.add(kept, f"commit {sha[:9]} message", n, why)
 
 
+def is_noreply(address: str) -> bool:
+    return bool(NOREPLY.fullmatch(address))
+
+
+def check_addresses(rep: Report, kept: rules.KeptWords, sha: str, author: str, committer: str) -> None:
+    for who, address in (("author", author), ("committer", committer)):
+        if not is_noreply(address):
+            rep.add(kept, f"commit {sha[:9]} {who}", 0, f"not GitHub's no-reply address ({address})")
+
+
 def read_blobs(shas: list[str], repo: Path = ROOT) -> dict[str, bytes]:
     out: dict[str, bytes] = {}
     if not shas:
@@ -180,7 +195,10 @@ def check_commits(rep: Report, kept: rules.KeptWords, commits: list[str], repo: 
         for sha, path in files:
             seen.add((sha, path))
             check_file(rep, kept, path, blobs[sha])
-        check_message(rep, kept, c, git("log", "-1", "--format=%B", c, repo=repo).decode("utf-8", errors="replace"))
+        fields = git("log", "-1", "--format=%ae%x00%ce%x00%B", c, repo=repo).decode("utf-8", errors="replace")
+        author, committer, message = fields.split("\0", 2)
+        check_addresses(rep, kept, c, author, committer)
+        check_message(rep, kept, c, message)
 
 
 def export_tree(commit: str, dest: Path, repo: Path = ROOT) -> None:
