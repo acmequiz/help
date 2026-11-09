@@ -4,7 +4,8 @@ root and Spanish under es/, with a language menu to the other language's home.
 Run from the repo root:
   .venv/Scripts/python tools/build.py                  build every language into site/
   .venv/Scripts/python tools/build.py --out DIR        build into DIR instead
-  .venv/Scripts/python tools/build.py --serve es       preview one language (http://127.0.0.1:8000)
+  .venv/Scripts/python tools/build.py --serve es       preview one language (http://127.0.0.1:8000),
+                                                       with the shared assets; site/ is left alone
   .venv/Scripts/python tools/build.py --src DIR        build another copy of this repo (the leak
                                                        check builds the tree a push would send)
 
@@ -16,6 +17,13 @@ hooks, so this script writes one Zensical config per language,
 theme.language, the section header names from tools/apps.json, the language
 menu, and overrides-zensical as the theme's custom_dir. The shared
 docs/assets/ folder is copied into each language's build. Every build is strict.
+
+A build happens in <src>/.build-site/ and is then copied to --out (site/ when
+--out is not given), so --out DIR never touches a local site/. Zensical wants
+the docs and site folders inside the config's folder, and its serve empties the
+site folder at start, so a preview works in <src>/.serve/<lang>/: docs/ there
+is docs/<lang> plus the shared assets (kept in step with the pages while the
+preview runs) and site/ is the preview's own output.
 """
 from __future__ import annotations
 
@@ -24,6 +32,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import yaml
@@ -32,6 +41,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import siteshape  # noqa: E402  (the languages and apps live there)
 
 ROOT = siteshape.ROOT
+BUILD_DIR = ".build-site"  # where a build happens, inside the source folder (not committed)
+SERVE_DIR = ".serve"  # one folder per language for the preview (not committed)
 
 
 def translate_nav(nav, names: dict[str, str]):
@@ -103,8 +114,10 @@ def nav_problems(src: Path, lang: str, nav) -> list[str]:
     return out
 
 
-def write_config(src: Path, lang: str, cfg: dict, site_dir: Path) -> Path:
+def write_config(src: Path, lang: str, cfg: dict, site_dir: Path, docs_dir: Path | None = None) -> Path:
     cfg = dict(cfg, site_dir=site_dir.relative_to(src).as_posix())
+    if docs_dir is not None:
+        cfg["docs_dir"] = docs_dir.relative_to(src).as_posix()
     # Zensical wants docs_dir and site_dir inside the config file's folder.
     path = src / f".zensical-{lang}.yml"
     path.write_text("# Written by tools/build.py from mkdocs.yml: do not edit.\n"
@@ -120,7 +133,7 @@ def zensical(*args: str, cwd: Path) -> int:
 
 def build(src: Path, out: Path) -> int:
     langs = configs(src)
-    final, out = out, src / "site"
+    final, out = out, src / BUILD_DIR
     if out.exists():
         shutil.rmtree(out)
     # The default language first: its site is the root the others sit under.
@@ -139,11 +152,65 @@ def build(src: Path, out: Path) -> int:
         assets = src / "docs" / "assets"
         if assets.is_dir():
             shutil.copytree(assets, site / "assets", dirs_exist_ok=True)
-    if final != out:
-        if final.exists():
-            shutil.rmtree(final)
-        shutil.copytree(out, final)
+    if final.exists():
+        shutil.rmtree(final)
+    shutil.copytree(out, final)
     return 0
+
+
+def sync_dir(source: Path, dest: Path) -> None:
+    """Make dest hold the same files as source: copy what is new or changed
+    (size or modified time), remove what is gone."""
+    dest.mkdir(parents=True, exist_ok=True)
+    wanted = {p.relative_to(source) for p in source.rglob("*") if p.is_file()}
+    for rel in wanted:
+        a, b = source / rel, dest / rel
+        if not b.is_file() or (a.stat().st_size, a.stat().st_mtime_ns) != (b.stat().st_size, b.stat().st_mtime_ns):
+            b.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(a, b)
+    for p in sorted(dest.rglob("*"), reverse=True):
+        rel = p.relative_to(dest)
+        if p.is_file() and rel not in wanted:
+            p.unlink()
+        elif p.is_dir() and not any(p.iterdir()):
+            p.rmdir()
+
+
+def serve_docs_dir(src: Path, lang: str) -> Path:
+    """The preview's docs folder: docs/<lang> and the shared docs/assets/, as
+    in the built site. Called again, it brings the folder up to date."""
+    docs = src / SERVE_DIR / lang / "docs"
+    stage = src / SERVE_DIR / lang / "stage"
+    if stage.exists():
+        shutil.rmtree(stage)
+    shutil.copytree(src / "docs" / lang, stage, copy_function=shutil.copy2)
+    assets = src / "docs" / "assets"
+    if assets.is_dir():
+        shutil.copytree(assets, stage / "assets", dirs_exist_ok=True, copy_function=shutil.copy2)
+    sync_dir(stage, docs)
+    shutil.rmtree(stage)
+    return docs
+
+
+def serve_config(src: Path, lang: str) -> Path:
+    """Write the preview's config for one language and return its path."""
+    spec = configs(src)[lang]
+    docs = serve_docs_dir(src, lang)
+    return write_config(src, lang, spec["config"], src / SERVE_DIR / lang / "site", docs)
+
+
+def serve(src: Path, lang: str) -> int:
+    cfg = serve_config(src, lang)
+    exe = Path(sys.executable).with_name("zensical.exe" if os.name == "nt" else "zensical")
+    cmd = [str(exe)] if exe.exists() else [sys.executable, "-m", "zensical"]
+    proc = subprocess.Popen(cmd + ["serve", "-f", str(cfg)], cwd=src)
+    try:
+        while proc.poll() is None:
+            time.sleep(1)
+            serve_docs_dir(src, lang)  # an edited page reaches the preview
+    except KeyboardInterrupt:
+        proc.terminate()
+    return proc.wait()
 
 
 def main() -> int:
@@ -154,9 +221,7 @@ def main() -> int:
     a = ap.parse_args()
     src = Path(a.src).resolve()
     if a.serve:
-        spec = configs(src)[a.serve]
-        cfg = write_config(src, a.serve, spec["config"], src / "site")
-        return zensical("serve", "-f", str(cfg), cwd=src)
+        return serve(src, a.serve)
     return build(src, Path(a.out).resolve() if a.out else src / "site")
 
 

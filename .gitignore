@@ -2,3 +2,5 @@
 /site/
 __pycache__/
 /.zensical-*.yml
+/.build-site/
+/.serve/

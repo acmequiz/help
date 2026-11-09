@@ -11,7 +11,7 @@ python -m venv .venv
 .venv/Scripts/python -m pip install --require-hashes -r requirements.txt
 git config core.hooksPath .githooks          # the leak check runs before every push
 .venv/Scripts/python tools/build.py          # site/: strict; a broken link or a page missing from the nav fails
-.venv/Scripts/python tools/build.py --serve es   # preview one language at http://127.0.0.1:8000
+.venv/Scripts/python tools/build.py --serve es   # preview one language at http://127.0.0.1:8000 (own folder .serve/, so site/ stays)
 ```
 
 `mkdocs.yml` is the one source: the nav, the theme settings and the Spanish nav labels (under the i18n plugin's `nav_translations`). `tools/build.py` writes one Zensical config per language from it (`.zensical-<lang>.yml`, not committed) and builds each. Set `DOCS_SITE_URL` only when a host wants canonical links (the Pages workflow sets https://help.acmequiz.com/).

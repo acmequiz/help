@@ -12,6 +12,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import yaml
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build  # noqa: E402
 import check_public  # noqa: E402
@@ -87,6 +89,57 @@ class Configs(unittest.TestCase):
                 os.environ["DOCS_SITE_URL"] = old
         self.assertEqual(cfgs["en"]["config"]["site_url"], "https://help.example.org/")
         self.assertEqual(cfgs["es"]["config"]["site_url"], "https://help.example.org/es/")
+
+
+class OutAndServe(unittest.TestCase):
+    """--out must not touch a local site/, and a preview must carry the shared assets."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix="help-test-src-")
+        self.src = copy_repo(Path(self.tmp.name))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_out_leaves_a_local_site_alone(self):
+        site = self.src / "site"
+        site.mkdir()
+        (site / "mine.txt").write_text("a developer's own build", encoding="utf-8")
+        out = Path(self.tmp.name) / "elsewhere"
+        self.assertEqual(build.build(self.src, out), 0)
+        self.assertTrue((site / "mine.txt").is_file(), "--out wiped the local site/")
+        self.assertEqual((site / "mine.txt").read_text(encoding="utf-8"), "a developer's own build")
+        self.assertEqual([p.name for p in site.iterdir()], ["mine.txt"])
+        self.assertTrue((out / "index.html").is_file())
+        self.assertTrue((out / "es" / "index.html").is_file())
+        self.assertTrue((out / "assets" / "extra.css").is_file())
+
+    def test_the_default_build_still_fills_site(self):
+        self.assertEqual(build.build(self.src, self.src / "site"), 0)
+        self.assertTrue((self.src / "site" / "index.html").is_file())
+
+    def test_the_preview_docs_hold_the_pages_and_the_shared_assets(self):
+        docs = build.serve_docs_dir(self.src, "es")
+        self.assertTrue((docs / "index.md").is_file())
+        self.assertTrue((docs / "assets" / "extra.css").is_file())
+        self.assertTrue((docs / "assets" / "search-close.js").is_file())
+
+    def test_the_preview_follows_edits_and_removals(self):
+        docs = build.serve_docs_dir(self.src, "es")
+        page = self.src / "docs" / "es" / "index.md"
+        page.write_text(page.read_text(encoding="utf-8") + "\nNueva linea.\n", encoding="utf-8")
+        (self.src / "docs" / "assets" / "extra.css").unlink()
+        (self.src / "docs" / "assets" / "new.js").write_text("var a = 1;", encoding="utf-8")
+        build.serve_docs_dir(self.src, "es")
+        self.assertIn("Nueva linea.", (docs / "index.md").read_text(encoding="utf-8"))
+        self.assertFalse((docs / "assets" / "extra.css").exists())
+        self.assertTrue((docs / "assets" / "new.js").is_file())
+
+    def test_the_preview_config_keeps_to_its_own_folders(self):
+        cfg = yaml.safe_load(build.serve_config(self.src, "es").read_text(encoding="utf-8"))
+        self.assertEqual(cfg["docs_dir"], ".serve/es/docs")
+        self.assertEqual(cfg["site_dir"], ".serve/es/site")
+        self.assertEqual(cfg["theme"]["language"], "es")
 
 
 class SiteCheckSawNothing(unittest.TestCase):
