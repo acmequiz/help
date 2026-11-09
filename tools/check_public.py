@@ -29,11 +29,17 @@ What it checks (rules in tools/rules.py):
    through the theme, the nav or the config. The build is strict: a broken
    link or anchor, a page missing from the nav or a nav entry with no page
    fails.
-Exits 1 when anything fails. In CI the matched words are not printed.
+A file is read only if file_kind() says it is text. A known binary type (a
+picture or a font) is left out; anything else is refused, because a check that
+did not read a file must not pass it. A new text type joins TEXT_EXT only if
+it belongs in this public repo.
+Exits 1 when anything fails. In CI the matched words are not printed, in a
+reason or in a path: a path that holds one is replaced by a short hash.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -52,7 +58,31 @@ PAGE = re.compile(r"^docs/([a-z]{2})/(.+\.md)$")
 # docs/ are still checked as repo files (1 above).
 SKIP_SITE = re.compile(r"^(?:[a-z]{2}/)?assets/(?:javascripts|stylesheets)/")
 TEXT_EXT = {".md", ".yml", ".yaml", ".txt", ".py", ".css", ".html", ".js", ".json", ".xml",
-            ".toml", ".cfg", ".ini", ".sh", ".svg", ".gitignore", ".gitattributes", ""}
+            ".toml", ".cfg", ".ini", ".sh", ".svg", ""}
+BINARY_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".woff", ".woff2"}
+REFUSED = "a file this check cannot read (an unknown file type, or not UTF-8 text)"
+
+
+def is_utf8_text(data: bytes) -> bool:
+    if b"\0" in data:
+        return False
+    try:
+        data.decode("utf-8")
+    except UnicodeDecodeError:
+        return False
+    return True
+
+
+def file_kind(path: str, data: bytes) -> str:
+    """How the check treats a file: "text" (read it), "binary" (a picture or
+    font: leave it out) or "refused" (a problem). The one place that decides;
+    it fails closed. A file under a binary type that is really text is read."""
+    suffix = Path(path).suffix.lower()
+    if suffix not in TEXT_EXT and suffix not in BINARY_EXT:
+        return "refused"
+    if is_utf8_text(data):
+        return "text"
+    return "binary" if suffix in BINARY_EXT else "refused"
 
 
 class Report:
@@ -60,10 +90,12 @@ class Report:
         self.problems: list[str] = []
         self.quiet = bool(os.environ.get("CI"))
 
-    def add(self, where: str, line: int, why: str) -> None:
+    def add(self, kept: rules.KeptWords, where: str, line: int, why: str) -> None:
         if self.quiet:
             why = re.sub(r' \("[^"]*"\)', "", why)
             why = re.sub(r" \([^)]*@[^)]*\)", "", why)
+            if rules.leak_problems(where, kept):
+                where = "hidden-path-" + hashlib.sha256(where.encode("utf-8")).hexdigest()[:12]
         self.problems.append(f"{where}:{line}: {why}")
 
 
@@ -81,27 +113,35 @@ def section_of(rel: str) -> tuple[str, str]:
     return lang, (parts[0] if len(parts) > 1 else "")
 
 
+def read_text(rep: Report, kept: rules.KeptWords, where: str, path: str, data: bytes) -> str | None:
+    """The file's text, or None when there is none to check (a refused file is a problem)."""
+    kind = file_kind(path, data)
+    if kind == "refused":
+        rep.add(kept, where, 0, REFUSED)
+    return data.decode("utf-8") if kind == "text" else None
+
+
 def check_file(rep: Report, kept: rules.KeptWords, path: str, data: bytes) -> None:
     if any(seg.lower() == "acme" for seg in path.split("/")[:-1]):
-        rep.add(path, 0, "an ACME-only folder (the private pages)")
+        rep.add(kept, path, 0, "an ACME-only folder (the private pages)")
     for n, why in rules.leak_problems(path, kept, emails=False):
-        rep.add(path, 0, f"file name: {why}")
-    if b"\0" in data[:8000] or Path(path).suffix.lower() not in TEXT_EXT:
+        rep.add(kept, path, 0, f"file name: {why}")
+    text = read_text(rep, kept, path, path, data)
+    if text is None:
         return
-    text = data.decode("utf-8", errors="replace")
-    for n, why in rules.leak_problems(text, kept):
-        rep.add(path, n, why)
     m = PAGE.match(path)
     if m:
         lang, rel = m.groups()
-        _, section = section_of(rel)
-        for n, why in rules.page_problems(text, lang, section, kept):
-            rep.add(path, n, why)
+        problems = rules.all_problems(text, lang, section_of(rel)[1], kept)
+    else:
+        problems = rules.leak_problems(text, kept)
+    for n, why in problems:
+        rep.add(kept, path, n, why)
 
 
 def check_message(rep: Report, kept: rules.KeptWords, sha: str, msg: str) -> None:
     for n, why in rules.leak_problems(msg, kept, emails=False):
-        rep.add(f"commit {sha[:9]} message", n, why)
+        rep.add(kept, f"commit {sha[:9]} message", n, why)
 
 
 def read_blobs(shas: list[str], repo: Path = ROOT) -> dict[str, bytes]:
@@ -152,12 +192,15 @@ def export_tree(commit: str, dest: Path, repo: Path = ROOT) -> None:
         p.write_bytes(blobs[sha])
 
 
-def build(rep: Report, src: Path, out: Path) -> bool:
+def build(rep: Report, kept: rules.KeptWords, src: Path, out: Path) -> bool:
     """The tree's own tools/build.py: Zensical, strict, every language."""
     r = subprocess.run([sys.executable, str(src / "tools" / "build.py"), "--src", str(src), "--out", str(out)],
                        capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=src)
     if r.returncode != 0:
-        tail = "\n".join((r.stdout + r.stderr).strip().splitlines()[-15:])
+        lines = (r.stdout + r.stderr).strip().splitlines()[-15:]
+        if rep.quiet:  # a build error can name the page or quote the word
+            lines = ["(a line hidden in quiet mode)" if rules.leak_problems(x, kept) else x for x in lines]
+        tail = "\n".join(lines)
         rep.problems.append(f"the strict build failed:\n{tail}")
         return False
     return True
@@ -176,19 +219,18 @@ def check_site(rep: Report, kept: rules.KeptWords, site: Path, label: str = "sit
         rel = f.relative_to(site).as_posix()
         if not f.is_file() or SKIP_SITE.search(rel):
             continue
-        data = f.read_bytes()
-        if b"\0" in data[:8000] or f.suffix.lower() not in TEXT_EXT:
+        where = f"{label}/{rel}"
+        text = read_text(rep, kept, where, rel, f.read_bytes())
+        if text is None:
             continue
         count += 1
-        where = f"{label}/{rel}"
-        text = data.decode("utf-8", errors="replace")
-        for n, why in rules.leak_problems(text, kept):
-            rep.add(where, n, why)
         lang, section = section_of(rel)
         if f.suffix == ".html":
-            for n, why in rules.page_problems(rules.html_text(text), lang, section, kept):
-                rep.add(where, n, why)
+            for n, why in rules.all_problems(text, lang, section, kept, visible=rules.html_text(text)):
+                rep.add(kept, where, n, why)
         elif f.name in ("search.json", "search_index.json"):
+            for n, why in rules.leak_problems(text, kept):
+                rep.add(kept, where, n, why)
             # Zensical: {"items": [...]}, locations relative to that language's
             # build; Material: {"docs": [...]}, locations from the site root.
             index = json.loads(text)
@@ -198,10 +240,10 @@ def check_site(rep: Report, kept: rules.KeptWords, site: Path, label: str = "sit
                     dlang = lang
                 body = rules.html_text(f"{d.get('title', '')}\n{d.get('text', '')}")
                 for n, why in rules.page_problems(body, dlang, dsec, kept):
-                    rep.add(f"{where} ({d.get('location', '')})", n, why)
+                    rep.add(kept, f"{where} ({d.get('location', '')})", n, why)
         else:
-            for n, why in rules.page_problems(text, lang, section, kept):
-                rep.add(where, n, why)
+            for n, why in rules.all_problems(text, lang, section, kept):
+                rep.add(kept, where, n, why)
     if count == 0:
         rep.problems.append(f"{label}: no files to check in {site}")
     return count
@@ -210,7 +252,7 @@ def check_site(rep: Report, kept: rules.KeptWords, site: Path, label: str = "sit
 def build_and_check(rep: Report, kept: rules.KeptWords, src: Path, label: str) -> None:
     with tempfile.TemporaryDirectory(prefix="help-site-") as tmp:
         out = Path(tmp) / "site"
-        if build(rep, src, out):
+        if build(rep, kept, src, out):
             n = check_site(rep, kept, out, label)
             print(f"Built {label}: {n} files checked.")
 

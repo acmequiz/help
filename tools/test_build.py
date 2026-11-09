@@ -41,7 +41,7 @@ def run_check(src: Path) -> list[str]:
     rep = check_public.Report()
     rep.quiet = False
     with tempfile.TemporaryDirectory(prefix="help-test-site-") as tmp:
-        if check_public.build(rep, src, Path(tmp) / "site"):
+        if check_public.build(rep, kept(), src, Path(tmp) / "site"):
             check_public.check_site(rep, kept(), Path(tmp) / "site")
     return rep.problems
 

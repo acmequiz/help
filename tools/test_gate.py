@@ -10,6 +10,7 @@ from __future__ import annotations
 import contextlib
 import inspect
 import io
+import json
 import os
 import subprocess
 import sys
@@ -144,12 +145,50 @@ class WhatIsRead(GateCase):
         tip = self.commit({f"docs/en/{PRIVATE}-guide/a.md": CLEAN_PAGE})
         self.assertEqual(self.push(new_branch(tip)), [])
 
-    def test_a_binary_file_is_skipped(self):
-        for name in ("docs/en/picture.png", "docs/en/page.md"):
+    def test_a_known_binary_type_is_skipped(self):
+        for name in ("docs/en/picture.png", "docs/en/photo.JPG", "docs/assets/icon.ico", "docs/assets/font.woff2"):
             with self.subTest(name):
                 tip = self.commit({name: BINARY})
                 self.assertEqual(self.push(new_branch(tip)), [])
                 self.commit({name: None})
+
+    def test_a_file_of_an_unknown_type_with_a_kept_word_fails(self):
+        for name in ("roster.csv", "extra.tsv", "notes.log", "ROSTER.CSV"):
+            with self.subTest(name):
+                path = f"docs/assets/{name}"
+                tip = self.commit({path: BAD_PAGE})
+                self.assertEqual(self.push(new_branch(tip)), [f"{path}:0: {check_public.REFUSED}"])
+                self.assertIn(f"{path}:0: {check_public.REFUSED}", self.history())
+                self.on_remote(self.commit({path: None}))
+
+    def test_a_file_of_an_unknown_type_fails_even_with_no_kept_word(self):
+        path = "docs/assets/names.csv"
+        tip = self.commit({path: "Ann,12\nBen,13\n"})
+        self.assertEqual(self.push(new_branch(tip)), [f"{path}:0: {check_public.REFUSED}"])
+
+    def test_a_document_or_archive_fails(self):
+        for name in ("form.pdf", "list.docx", "export.zip", "data.xlsx"):
+            with self.subTest(name):
+                path = f"docs/assets/{name}"
+                tip = self.commit({path: BINARY})
+                self.assertEqual(self.push(new_branch(tip)), [f"{path}:0: {check_public.REFUSED}"])
+                self.on_remote(self.commit({path: None}))
+
+    def test_a_text_file_that_cannot_be_read_as_utf8_fails(self):
+        for label, data in (("utf-16", BAD_PAGE.encode("utf-16")), ("latin-1", "Se\u00f1or\n".encode("latin-1")),
+                            ("binary", BINARY)):
+            with self.subTest(label):
+                tip = self.commit({"docs/en/page.md": data})
+                self.assertEqual(self.push(new_branch(tip)), [f"docs/en/page.md:0: {check_public.REFUSED}"])
+                self.on_remote(self.commit({"docs/en/page.md": None}))
+
+    def test_text_under_a_binary_type_is_read(self):
+        tip = self.commit({"docs/assets/photo.png": BAD_PAGE})
+        self.assertEqual(self.push(new_branch(tip)), [f'docs/assets/photo.png:1: names an organization ("{ORG.lower()}")'])
+
+    def test_a_kept_word_on_a_page_is_one_problem(self):
+        tip = self.commit({"docs/en/a.md": BAD_PAGE})
+        self.assertEqual(self.push(new_branch(tip)), [f'docs/en/a.md:1: names an organization ("{ORG.lower()}")'])
 
     def test_a_binary_file_with_a_bad_name_still_fails(self):
         path = f"docs/en/{TOOL}.png"
@@ -271,6 +310,81 @@ class BlobsAndTrees(GateCase):
                 self.assertEqual(inspect.signature(fn).parameters["repo"].default, check_public.ROOT)
 
 
+class FileKind(unittest.TestCase):
+    def test_each_kind(self):
+        utf8 = "Se\u00f1or\n".encode()
+        cases = [
+            ("docs/en/a.md", utf8, "text"), ("docs/en/a.MD", b"x", "text"), ("site/sitemap.xml", b"<a/>", "text"),
+            ("tools/kept-words.txt", b"", "text"), (".gitignore", b"/site\n", "text"), (".githooks/pre-push", b"#!/bin/sh\n", "text"),
+            ("a.png", BINARY, "binary"), ("a.jpeg", BINARY, "binary"), ("a.gif", b"GIF89a\xff\xfe", "binary"),
+            ("a.webp", BINARY, "binary"), ("a.woff", BINARY, "binary"),
+            ("a.png", b"plain text\n", "text"),
+            ("a.md", BINARY, "refused"), ("a.txt", "x".encode("utf-16"), "refused"), ("a.txt", b"caf\xe9\n", "refused"),
+            ("a.csv", b"x\n", "refused"), ("a.tsv", b"x\n", "refused"), ("a.log", b"x\n", "refused"),
+            ("a.pdf", BINARY, "refused"), ("a.csv.png.bak", b"x\n", "refused"), (".env.local", b"x\n", "refused"),
+        ]
+        for path, data, kind in cases:
+            with self.subTest(path, data=data[:8]):
+                self.assertEqual(check_public.file_kind(path, data), kind)
+
+    def test_the_dead_entries_are_gone(self):
+        self.assertFalse({".gitignore", ".gitattributes"} & check_public.TEXT_EXT)
+        self.assertFalse(check_public.TEXT_EXT & check_public.BINARY_EXT)
+
+    def test_both_callers_ask_file_kind(self):
+        with tempfile.TemporaryDirectory(prefix="help-gate-site-") as tmp, \
+                mock.patch.object(check_public, "file_kind", return_value="refused") as asked:
+            (Path(tmp) / "index.html").write_text("<p>Hello</p>", encoding="utf-8")
+            rep = check_public.Report()
+            rep.quiet = False
+            check_public.check_file(rep, kept_words(), "docs/en/a.md", CLEAN_PAGE.encode())
+            check_public.check_site(rep, kept_words(), Path(tmp))
+        self.assertEqual([c.args[0] for c in asked.call_args_list], ["docs/en/a.md", "index.html"])
+        self.assertEqual(rep.problems[:2], [f"docs/en/a.md:0: {check_public.REFUSED}", f"site/index.html:0: {check_public.REFUSED}"])
+
+
+class BuiltSite(unittest.TestCase):
+    def check(self, files: dict[str, bytes | str], quiet: bool = False) -> list[str]:
+        with tempfile.TemporaryDirectory(prefix="help-gate-site-") as tmp:
+            site = Path(tmp)
+            for rel, data in {"index.html": "<p>Hello</p>", **files}.items():
+                p = site / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_bytes(data.encode() if isinstance(data, str) else data)
+            rep = check_public.Report()
+            rep.quiet = quiet
+            check_public.check_site(rep, kept_words(), site)
+            return rep.problems
+
+    def test_a_planted_file_of_an_unknown_type_fails(self):
+        for rel in ("assets/roster.csv", "assets/extra.tsv", "es/assets/notes.log"):
+            with self.subTest(rel):
+                self.assertEqual(self.check({rel: BAD_PAGE}), [f"site/{rel}:0: {check_public.REFUSED}"])
+
+    def test_a_picture_is_skipped(self):
+        self.assertEqual(self.check({"assets/images/favicon.png": BINARY}), [])
+
+    def test_the_theme_files_are_still_left_out(self):
+        self.assertEqual(self.check({"assets/javascripts/bundle.js.map": BAD_PAGE}), [])
+
+    def test_a_kept_word_on_a_built_page_is_one_problem(self):
+        problems = self.check({"a/index.html": f"<html>\n<p>{BAD_PAGE}</p>\n</html>\n"})
+        self.assertEqual(problems, [f'site/a/index.html:2: names an organization ("{ORG.lower()}")'])
+
+    def test_a_kept_word_in_another_text_file_is_one_problem(self):
+        problems = self.check({"sitemap.xml": f"<loc>\n{BAD_PAGE}</loc>\n"})
+        self.assertEqual(problems, [f'site/sitemap.xml:2: names an organization ("{ORG.lower()}")'])
+
+    def test_a_word_only_in_the_markup_is_still_found(self):
+        problems = self.check({"a/index.html": f'<a href="/{TOOL}">Open</a>\n'})
+        self.assertEqual(problems, [f'site/a/index.html:1: uses a word kept inside ACME ("{TOOL.lower()}")'])
+
+    def test_a_word_split_by_tags_is_still_found(self):
+        first, second = ORG.split()
+        problems = self.check({"a/index.html": f"<p><b>{first}</b> <i>{second}</i></p>\n"})
+        self.assertEqual(problems, [f'site/a/index.html:1: names an organization ("{ORG.lower()}")'])
+
+
 class TheBuildStep(GateCase):
     def exports(self, run) -> list[tuple[str, list[str]]]:
         """(label, files of the tree it was given) for each build, leaving out the build itself."""
@@ -332,10 +446,54 @@ class QuietMode(GateCase):
         tip = self.planted()
         problems = self.push(new_branch(tip), quiet=True)
         self.assertGreaterEqual(len(problems), 4, problems)
-        # A bad file name is still printed as the file's own path; only its reason is quiet.
-        reasons = "\n".join(problems).replace(f"docs/en/{TOOL}.md:", "docs/en/PATH.md:")
         for word in (ORG.lower(), TOOL.lower(), GMAIL):
-            self.assertNotIn(word, reasons.lower())
+            self.assertNotIn(word, "\n".join(problems).lower())
+
+    def test_quiet_mode_keeps_a_clean_path(self):
+        tip = self.commit({"notes.txt": BAD_PAGE})
+        self.assertEqual(self.push(new_branch(tip), quiet=True), ["notes.txt:1: names an organization"])
+
+    def test_quiet_mode_hides_a_bad_path_the_same_way_each_time(self):
+        path = f"docs/en/{TOOL}.md"
+        tip = self.commit({path: f"Ask {ORG}.\n"})
+        problems = self.push(new_branch(tip), quiet=True)
+        self.assertEqual(len(problems), 2, problems)
+        where = {p.split(":")[0] for p in problems}
+        self.assertEqual(len(where), 1, problems)
+        self.assertNotIn(TOOL.lower(), where.pop().lower())
+
+    def test_quiet_mode_hides_a_folder_or_a_two_folder_word(self):
+        first, second = ORG.split()
+        for path in (f"{PRIVATE}/a.md", f"{first}/{second}/a.md"):
+            with self.subTest(path):
+                tip = self.commit({path: BAD_PAGE})
+                text = "\n".join(self.push(new_branch(tip), quiet=True)).lower()
+                self.assertNotIn(path.lower(), text)
+                self.commit({path: None})
+
+    def test_quiet_mode_hides_a_built_page_and_its_search_entry(self):
+        with tempfile.TemporaryDirectory(prefix="help-gate-site-") as tmp:
+            site = Path(tmp)
+            (site / "index.html").write_text("<p>Hello</p>", encoding="utf-8")
+            page = site / TOOL / "index.html"
+            page.parent.mkdir()
+            page.write_text(BAD_PAGE, encoding="utf-8")
+            entry = {"location": f"{TOOL}/", "title": "T", "text": BAD_PAGE}
+            (site / "search.json").write_text(json.dumps({"items": [entry]}), encoding="utf-8")
+            rep = self.report(quiet=True)
+            check_public.check_site(rep, kept_words(), site)
+        self.assertGreaterEqual(len(rep.problems), 3, rep.problems)
+        self.assertNotIn(TOOL.lower(), "\n".join(rep.problems).lower())
+
+    def test_quiet_mode_hides_a_failed_builds_lines_that_hold_a_word(self):
+        output = f"ERROR docs/en/{TOOL}.md is not in the nav\nBuild stopped\n"
+        failed = subprocess.CompletedProcess([], 1, stdout=output, stderr="")
+        for quiet, shown in ((True, False), (False, True)):
+            with self.subTest(quiet=quiet), mock.patch.object(check_public.subprocess, "run", return_value=failed):
+                rep = self.report(quiet=quiet)
+                self.assertFalse(check_public.build(rep, kept_words(), self.repo, self.repo / "site"))
+                self.assertIn("Build stopped", rep.problems[0])
+                self.assertEqual(TOOL in rep.problems[0], shown)
 
     def test_without_quiet_the_matched_words_are_shown(self):
         problems = "\n".join(self.push(new_branch(self.planted()))).lower()

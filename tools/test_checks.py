@@ -93,6 +93,51 @@ class PageRules(unittest.TestCase):
         self.assertTrue(self.whys("el Ejército Zeta", lang="es", kept=k))
 
 
+class AllProblems(unittest.TestCase):
+    KEPT = kept_with(("org", "zorkfellowship"), ("tier", "zlevel"))
+
+    def whys(self, text: str, lang: str = "en", section: str = "question-editor", visible: str | None = None) -> list[str]:
+        return [w for _, w in rules.all_problems(text, lang, section, self.KEPT, visible)]
+
+    def test_a_kept_word_is_one_problem(self):
+        self.assertEqual(rules.all_problems("x\nAsk zorkfellowship.", "en", "s", self.KEPT),
+                         [(2, 'names an organization ("zorkfellowship")')])
+
+    def test_the_same_word_on_two_lines_is_two_problems(self):
+        self.assertEqual([n for n, _ in rules.all_problems("zorkfellowship\nzorkfellowship", "en", "s", self.KEPT)], [1, 2])
+
+    def test_both_rule_sets_run(self):
+        whys = self.whys("AK" + "IA" + "A" * 16 + "\nthe " + "colour\nUses " + "Clau" + "de\nPick zlevel 2.")
+        self.assertEqual(len(whys), 4, whys)
+        self.assertTrue(any("secret" in w for w in whys))
+        self.assertTrue(any("British" in w for w in whys))
+        self.assertTrue(any("AI model" in w for w in whys))
+        self.assertTrue(any("zlevel" in w for w in whys))
+
+    def test_the_tier_exception_holds(self):
+        self.assertEqual(self.whys("Pick zlevel 2.", section="swordful"), [])
+        self.assertTrue(self.whys("Pick zlevel 4.", section="swordful"))
+
+    def test_spanish_skips_the_spelling_rule_only(self):
+        self.assertEqual(self.whys("el " + "colour", lang="es"), [])
+
+    def test_a_word_in_both_the_file_and_its_visible_text_is_one_problem(self):
+        raw, visible = "<b>\nAsk zorkfellowship</b>", "\nAsk zorkfellowship\n"
+        self.assertEqual(rules.all_problems(raw, "en", "s", self.KEPT, visible),
+                         [(2, 'names an organization ("zorkfellowship")')])
+
+    def test_a_word_only_in_the_markup_or_only_in_the_text_is_found(self):
+        self.assertTrue(self.whys('<a href="/zorkfellowship">', visible="Open"))
+        self.assertTrue(self.whys("<b>x</b>", visible="zorkfellowship"))
+
+    def test_a_tier_word_is_read_from_the_visible_text_only(self):
+        self.assertEqual(self.whys('<a href="/zlevel-2">', visible="Open"), [])
+        self.assertTrue(self.whys("<b>x</b>", visible="Pick zlevel 2."))
+
+    def test_writing_rules_read_the_visible_text(self):
+        self.assertEqual(self.whys('<a class="' + 'colour">', visible="Open"), [])
+
+
 class SiteText(unittest.TestCase):
     def test_html_text_drops_scripts_keeps_titles(self):
         t = rules.html_text('<script>var colour=1</script><a title="Zz">Hi &amp; bye</a>')

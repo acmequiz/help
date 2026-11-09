@@ -126,9 +126,12 @@ WHY = {"org": "names an organization", "inside": "uses a word kept inside ACME",
        "tier": "uses a word kept inside ACME (writing rules)"}
 
 
-def leak_problems(text: str, kept: KeptWords, emails: bool = True) -> list[tuple[int, str]]:
-    """Rules for every file in the public repo, and (emails=False: the
-    Co-Authored-By lines) its commit messages."""
+def kept_problems(hits: list[Hit]) -> list[tuple[int, str]]:
+    return [(h.line, f'{WHY[h.category]} ("{h.text}")') for h in hits]
+
+
+def mark_problems(text: str, emails: bool = True) -> list[tuple[int, str]]:
+    """The secrets, ACME marks and email addresses in a text."""
     out: list[tuple[int, str]] = []
     lines = text.split("\n")
     for n, line in enumerate(lines, 1):
@@ -141,13 +144,17 @@ def leak_problems(text: str, kept: KeptWords, emails: bool = True) -> list[tuple
         for m in EMAIL.finditer(line) if emails else ():
             if not email_ok(m.group(0), m.group(1)):
                 out.append((n, f"an email address ({m.group(0)})"))
-    for h in kept.find(text, {"org", "inside"}):
-        out.append((h.line, f'{WHY[h.category]} ("{h.text}")'))
     return out
 
 
-def page_problems(text: str, lang: str, section: str, kept: KeptWords, inside: bool = False) -> list[tuple[int, str]]:
-    """Writing rules for a page's text (a help page, or a built page's text)."""
+def leak_problems(text: str, kept: KeptWords, emails: bool = True) -> list[tuple[int, str]]:
+    """Rules for every file in the public repo, and (emails=False: the
+    Co-Authored-By lines) its commit messages."""
+    return mark_problems(text, emails) + kept_problems(kept.find(text, {"org", "inside"}))
+
+
+def writing_problems(text: str, lang: str) -> list[tuple[int, str]]:
+    """The AI-model and spelling rules for a page's text."""
     out: list[tuple[int, str]] = []
     for n, line in enumerate(text.split("\n"), 1):
         m = MODEL_NAMES.search(line)
@@ -157,10 +164,34 @@ def page_problems(text: str, lang: str, section: str, kept: KeptWords, inside: b
             for rx in BRITISH:
                 if re.search(rx, line, re.I):
                     out.append((n, f"British spelling ({rx})"))
-    if not inside:
-        for h in kept.find(text, {"org", "inside", "tier"}, tier_numbers_ok=section in TIER_NUMBERS_OK):
-            out.append((h.line, f'{WHY[h.category]} ("{h.text}")'))
     return out
+
+
+def page_problems(text: str, lang: str, section: str, kept: KeptWords, inside: bool = False) -> list[tuple[int, str]]:
+    """Writing rules for a page's text (a help page, or a built page's text)."""
+    out = writing_problems(text, lang)
+    if not inside:
+        out += kept_problems(kept.find(text, {"org", "inside", "tier"}, tier_numbers_ok=section in TIER_NUMBERS_OK))
+    return out
+
+
+def all_problems(text: str, lang: str, section: str, kept: KeptWords, visible: str | None = None) -> list[tuple[int, str]]:
+    """Both rule sets for a page, each once, so a kept word is one problem.
+
+    visible: a built page's text (html_text), for when the file itself is
+    markup. The writing rules read it; the kept words are looked for in both,
+    since a word can show only in the markup (a link's address) or only in the
+    text (split by tags), and each word is reported from the file when it is
+    there, whose line numbers are exact.
+    """
+    tier_ok = section in TIER_NUMBERS_OK
+    everything = {"org", "inside", "tier"}
+    if visible is None:
+        return mark_problems(text) + writing_problems(text, lang) + kept_problems(kept.find(text, everything, tier_ok))
+    in_file = kept.find(text, {"org", "inside"})
+    words = {h.text for h in in_file}
+    in_text = [h for h in kept.find(visible, everything, tier_ok) if h.text not in words]
+    return mark_problems(text) + writing_problems(visible, lang) + kept_problems(in_file + in_text)
 
 
 def html_text(raw: str) -> str:
