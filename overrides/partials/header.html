@@ -2,7 +2,7 @@
   Material for MkDocs 9.8.1's partials/header.html (MIT License, see overrides/LICENSE-mkdocs-material.txt; Copyright (c)
   2016-2025 Martin Donath), changed in one place: inside an app's section the
   header names that app (config.extra.sections, from tools/apps.json) instead
-  of the site name. Copy it again when mkdocs-material in requirements.txt moves.
+  of the site name. Copy it again when mkdocs-material in requirements-material.txt moves.
 -#}
 {% set _parts = (page.url if page and page.url else "").split("/") %}
 {% if _parts[0] in config.extra.language_folders %}{% set _parts = _parts[1:] %}{% endif %}

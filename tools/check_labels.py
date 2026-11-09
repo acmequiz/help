@@ -6,8 +6,7 @@ Options:
                      app's ref in tools/apps.json); the files are read with
                      `git show`, so the app's checkout is never changed
   --repo APP=PATH    an app's checkout (default: its repo in tools/apps.json,
-                     relative to this repo's folder); --qe PATH is the same for
-                     question-editor
+                     relative to this repo's folder)
   --docs DIR         the pages folder (default docs/)
   --inside FOLDER    a folder (under each language, e.g. "<app>/<folder>") whose
                      pages may use the words the public pages keep out; used by a
@@ -49,8 +48,8 @@ ROOT = siteshape.ROOT
 SHOT = re.compile(r'^!!! screenshot "([a-z0-9-]+)"', re.M)
 
 
-def git_show(qe: Path, ref: str, path: str) -> str:
-    out = subprocess.run(["git", "-C", str(qe), "show", f"{ref}:{path}"],
+def git_show(repo: Path, ref: str, path: str) -> str:
+    out = subprocess.run(["git", "-C", str(repo), "show", f"{ref}:{path}"],
                          capture_output=True, check=True)
     return out.stdout.decode("utf-8")
 
@@ -175,7 +174,6 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ref")
     ap.add_argument("--repo", action="append", default=[], metavar="APP=PATH")
-    ap.add_argument("--qe")
     ap.add_argument("--docs", default=str(ROOT / "docs"))
     ap.add_argument("--inside", action="append", default=[])
     ap.add_argument("--files", nargs="*")
@@ -189,8 +187,6 @@ def main() -> int:
     default = siteshape.default_language(site_langs)
     apps = siteshape.apps(ROOT)
     repos = {k: (ROOT / v["repo"]).resolve() for k, v in apps.items() if v.get("repo")}
-    if a.qe:
-        repos["question-editor"] = Path(a.qe)
     for item in a.repo:
         name, path = item.split("=", 1)
         repos[name] = Path(path)
