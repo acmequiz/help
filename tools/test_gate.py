@@ -22,6 +22,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_public  # noqa: E402
 import rules  # noqa: E402
+from test_checks import kept_with  # noqa: E402
 
 ZERO = check_public.ZERO
 ORG = "Zork " + "Fellowship"
@@ -31,16 +32,16 @@ GMAIL = "someone" + "@" + "gmail.com"
 NOREPLY_DOMAIN = "users.noreply." + "github.com"
 NOREPLY = "12345+help-test" + "@" + NOREPLY_DOMAIN
 WEB_FLOW = "noreply" + "@" + "github.com"
+AI_ADDRESS = "noreply" + "@" + "anthropic.com"
+AI_LINE = f"Co-Authored-By: Claude Opus 5.5 <{AI_ADDRESS}>"
+PUBLIC_CONTACT = "support" + "@" + "acmequiz.com"
 BAD_PAGE = f"Ask the {ORG} first.\n"
 CLEAN_PAGE = "Choose Save.\n"
 BINARY = b"\x89PNG\r\n\x1a\n\0\n" + BAD_PAGE.encode() + b"\n\0tail\n"
 
 
 def kept_words() -> rules.KeptWords:
-    k = rules.KeptWords(Path("no-such-file"))
-    k.by_hash[rules.term_hash(ORG)] = "org"
-    k.by_hash[rules.term_hash(TOOL)] = "inside"
-    return k
+    return kept_with(("org", ORG), ("inside", TOOL))
 
 
 class GateCase(unittest.TestCase):
@@ -360,6 +361,260 @@ class CommitAddresses(GateCase):
         tip = self.commit({"a.md": CLEAN_PAGE}, author=GMAIL)
         self.assertEqual(self.push(new_branch(tip), quiet=True),
                          [f"commit {tip[:9]} author:0: not GitHub's no-reply address"])
+
+
+class MessageAddresses(GateCase):
+    def problems(self, message: str) -> tuple[str, list[str], list[str]]:
+        """The commit, then what the push and the history checks find in a commit with this message."""
+        tip = self.commit({"a.md": CLEAN_PAGE}, message=message)
+        return tip, self.push(new_branch(tip)), self.history()
+
+    def assert_refused(self, message: str, line: int, address: str = GMAIL):
+        tip, push, history = self.problems(message)
+        expected = [f"commit {tip[:9]} message:{line}: an email address ({address})"]
+        self.assertEqual(push, expected)
+        self.assertEqual(history, expected)
+
+    def assert_passes(self, message: str):
+        _, push, history = self.problems(message)
+        self.assertEqual(push, [])
+        self.assertEqual(history, [])
+
+    def test_a_personal_address_in_the_subject_fails(self):
+        self.assert_refused(f"Ask {GMAIL} first", 1)
+
+    def test_a_personal_address_in_the_body_fails(self):
+        self.assert_refused(f"Change\n\nAsk {GMAIL} first.", 3)
+
+    def test_a_co_author_line_with_a_personal_address_fails(self):
+        self.assert_refused(f"Change\n\nCo-authored-by: Someone <{GMAIL}>", 3)
+
+    def test_a_sign_off_with_a_personal_address_fails(self):
+        self.assert_refused(f"Change\n\nSigned-off-by: Someone <{GMAIL}>", 3)
+
+    def assert_unreadable_co_author(self, line: str):
+        tip, push, history = self.problems(f"Change\n\n{line}")
+        expected = [f"commit {tip[:9]} message:3: a co-author line with no address that can be read"]
+        self.assertEqual(push, expected)
+        self.assertEqual(history, expected)
+
+    def test_a_co_author_line_with_a_dotless_address_fails(self):
+        self.assert_unreadable_co_author("Co-authored-by: Someone <someone" + "@" + "home>")
+
+    def test_a_co_author_line_with_no_address_fails(self):
+        self.assert_unreadable_co_author("Co-authored-by: Someone")
+
+    def test_the_no_reply_forms_pass(self):
+        for address in (NOREPLY, WEB_FLOW):
+            with self.subTest(address):
+                self.assert_passes(f"Change, thanks to {address}\n\nCo-authored-by: Someone <{address}>")
+
+    def test_the_ai_co_author_line_passes(self):
+        for line in (AI_LINE, AI_LINE.lower(), f"Co-Authored-By: Claude Sonnet 5.5 <{AI_ADDRESS}>\r", f"  {AI_LINE}  "):
+            with self.subTest(line):
+                self.assert_passes(f"Change\n\n{line}")
+
+    def test_the_public_contact_passes(self):
+        self.assert_passes(f"Pages may name {PUBLIC_CONTACT}")
+
+    def test_the_ai_address_outside_the_co_author_line_fails(self):
+        self.assert_refused(f"Change\n\nSee {AI_ADDRESS}.", 3, AI_ADDRESS)
+
+    def test_a_person_under_the_ai_address_fails(self):
+        self.assert_refused(f"Change\n\nCo-authored-by: Someone <{AI_ADDRESS}>", 3, AI_ADDRESS)
+
+    def test_the_ai_line_with_a_second_address_fails(self):
+        tip, push, _ = self.problems(f"Change\n\n{AI_LINE} {GMAIL}")
+        self.assertEqual(push, [f"commit {tip[:9]} message:3: an email address ({AI_ADDRESS})",
+                                f"commit {tip[:9]} message:3: an email address ({GMAIL})"])
+
+    def test_an_example_domain_a_page_may_hold_fails_in_a_message(self):
+        address = "help-test" + "@" + "example.com"
+        self.assert_refused(f"Change for {address}", 1, address)
+
+    def test_the_license_address_a_file_may_hold_fails_in_a_message(self):
+        address = "martin.donath" + "@" + "squidfunk.com"
+        self.assert_refused(f"Change for {address}", 1, address)
+
+    def test_a_bad_address_in_a_middle_commit_fails(self):
+        self.commit({"a.md": CLEAN_PAGE})
+        middle = self.commit({"b.md": CLEAN_PAGE}, message=f"Ask {GMAIL}")
+        tip = self.commit({"c.md": CLEAN_PAGE})
+        self.assertEqual(self.push(new_branch(tip)), [f"commit {middle[:9]} message:1: an email address ({GMAIL})"])
+
+    def test_ci_does_not_print_the_address(self):
+        tip = self.commit({"a.md": CLEAN_PAGE}, message=f"Ask {GMAIL}")
+        self.assertEqual(self.push(new_branch(tip), quiet=True), [f"commit {tip[:9]} message:1: an email address"])
+
+
+class RefsThatAreNotCommits(GateCase):
+    def annotated(self, name: str = "v1", message: str = "Release", tagger: str = NOREPLY) -> str:
+        self.sh("tag", "-a", name, "-m", message, "HEAD", env={"GIT_COMMITTER_EMAIL": tagger})
+        return self.sh("rev-parse", f"refs/tags/{name}")
+
+    def tag_line(self, sha: str, name: str = "v1") -> str:
+        return f"refs/tags/{name} {sha} refs/tags/{name} {ZERO}"
+
+    def assert_refused(self, name: str, sha: str, kind: str):
+        expected = [f"refs/tags/{name}:0: {check_public.not_a_commit(kind)}"]
+        self.assertEqual(self.history(), expected)
+        self.assertEqual(self.push(self.tag_line(sha, name)), expected)
+
+    def test_an_annotated_tag_with_a_personal_address_in_its_message_fails(self):
+        self.commit({"a.md": CLEAN_PAGE})
+        self.assert_refused("v1", self.annotated(message=f"Release by {GMAIL}"), "tag")
+
+    def test_an_annotated_tag_with_a_personal_tagger_fails(self):
+        self.commit({"a.md": CLEAN_PAGE})
+        sha = self.annotated(tagger=GMAIL)
+        self.assertIn(GMAIL, self.sh("cat-file", "-p", sha))
+        self.assert_refused("v1", sha, "tag")
+
+    def test_a_clean_annotated_tag_is_refused_too(self):
+        self.commit({"a.md": CLEAN_PAGE})
+        self.assert_refused("v1", self.annotated(), "tag")
+
+    def test_a_tag_of_a_tag_is_refused(self):
+        self.commit({"a.md": CLEAN_PAGE})
+        inner = self.annotated("inner")
+        self.sh("tag", "-a", "outer", "-m", "Again", inner)
+        self.assertEqual(self.push(self.tag_line(self.sh("rev-parse", "refs/tags/outer"), "outer")),
+                         [f"refs/tags/outer:0: {check_public.not_a_commit('tag')}"])
+
+    def test_a_tag_pushed_beside_a_clean_branch_refuses_the_push(self):
+        tip = self.commit({"a.md": CLEAN_PAGE})
+        problems = self.push(new_branch(tip), self.tag_line(self.annotated()))
+        self.assertEqual(problems, [f"refs/tags/v1:0: {check_public.not_a_commit('tag')}"])
+
+    def test_a_lightweight_tag_on_a_commit_passes_and_its_commit_is_read(self):
+        tip = self.commit({"a.md": CLEAN_PAGE})
+        self.sh("tag", "v1", tip)
+        self.assertEqual(self.history(), [])
+        self.assertEqual(self.push(self.tag_line(tip)), [])
+        bad = self.commit({"a.md": CLEAN_PAGE}, message=f"Ask {GMAIL}", author=NOREPLY)
+        self.sh("tag", "v2", bad)
+        self.sh("reset", "-q", "--hard", tip)
+        self.assertEqual(self.history(), [f"commit {bad[:9]} message:1: an email address ({GMAIL})"])
+
+    def test_a_ref_on_a_tree_or_a_blob_is_refused(self):
+        tip = self.commit({"a.md": CLEAN_PAGE})
+        for kind, sha in (("tree", self.sh("rev-parse", f"{tip}^{{tree}}")), ("blob", self.sh("rev-parse", f"{tip}:a.md"))):
+            with self.subTest(kind):
+                self.sh("tag", "-f", "raw", sha)
+                self.assert_refused("raw", sha, kind)
+
+    def test_a_deleted_tag_passes(self):
+        tip = self.commit({"a.md": CLEAN_PAGE})
+        self.assertEqual(self.push(f"(delete) {ZERO} refs/tags/v1 {tip}"), [])
+
+    def test_ci_hides_a_tag_name_that_holds_a_kept_word(self):
+        self.commit({"a.md": CLEAN_PAGE})
+        sha = self.annotated(name=TOOL)
+        problems = self.push(self.tag_line(sha, TOOL), quiet=True)
+        self.assertEqual(len(problems), 1, problems)
+        self.assertNotIn(TOOL.lower(), problems[0].lower())
+
+
+class KeptWordsFile(unittest.TestCase):
+    HASH = rules.term_hash("some words")
+
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory(prefix="help-kept-")
+        self.addCleanup(tmp.cleanup)
+        self.dir = Path(tmp.name)
+
+    def write(self, text: str, to: Path | None = None) -> Path:
+        path = to or self.dir / "kept-words.txt"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        return path
+
+    def test_a_good_file_loads(self):
+        kept = rules.KeptWords(self.write(f"# head\n\norg {self.HASH}\n"))
+        self.assertEqual(kept.by_hash, {self.HASH: "org"})
+
+    def test_each_category_is_accepted(self):
+        for cat in ("org", "inside", "tier"):
+            with self.subTest(cat):
+                self.assertEqual(rules.KeptWords(self.write(f"{cat} {self.HASH}\n")).by_hash, {self.HASH: cat})
+
+    def test_the_repos_own_file_loads_and_holds_words(self):
+        self.assertGreater(len(rules.KeptWords().by_hash), 0)
+
+    def test_a_missing_file_fails(self):
+        with self.assertRaisesRegex(rules.KeptWordsError, "cannot be read"):
+            rules.KeptWords(self.dir / "kept-words.txt")
+
+    def test_a_folder_or_a_file_that_is_not_utf8_fails(self):
+        path = self.dir / "kept-words.txt"
+        path.mkdir()
+        with self.assertRaisesRegex(rules.KeptWordsError, "cannot be read"):
+            rules.KeptWords(path)
+        other = self.dir / "other.txt"
+        other.write_bytes(b"org \xff\xfe\n")
+        with self.assertRaisesRegex(rules.KeptWordsError, "cannot be read"):
+            rules.KeptWords(other)
+
+    def test_a_file_with_no_entries_fails(self):
+        for text in ("", "\n\n", "# only a comment\n\n# and another\n"):
+            with self.subTest(text):
+                with self.assertRaisesRegex(rules.KeptWordsError, "no entries"):
+                    rules.KeptWords(self.write(text))
+
+    def test_a_category_outside_the_three_fails(self):
+        for cat in ("orgs", "ORG", "person"):
+            with self.subTest(cat):
+                with self.assertRaisesRegex(rules.KeptWordsError, "line 2: the category"):
+                    rules.KeptWords(self.write(f"org {self.HASH}\n{cat} {self.HASH}\n"))
+
+    def test_a_line_that_could_never_match_fails(self):
+        for line in ("org", f"org {self.HASH} extra", "org not-a-hash", f"org {self.HASH[:-1]}"):
+            with self.subTest(line):
+                with self.assertRaisesRegex(rules.KeptWordsError, 'line 1: not "category hash"'):
+                    rules.KeptWords(self.write(f"{line}\n"))
+
+    def test_the_error_quotes_nothing_from_the_file(self):
+        with self.assertRaises(rules.KeptWordsError) as caught:
+            rules.KeptWords(self.write(f"Plumquat {self.HASH}\n"))
+        self.assertNotIn("Plumquat", str(caught.exception))
+        self.assertNotIn(self.HASH, str(caught.exception))
+
+    def scratch(self, kept_text: str | None) -> Path:
+        """A copy of the tools, as a scratch clone is, with this kept-words file (None: no file)."""
+        root = self.dir / "clone"
+        for name in ("rules.py", "check_public.py", "check_labels.py", "siteshape.py"):
+            self.write((check_public.ROOT / "tools" / name).read_text(encoding="utf-8"), root / "tools" / name)
+        self.write((check_public.ROOT / "mkdocs.yml").read_text(encoding="utf-8"), root / "mkdocs.yml")
+        self.write("<p>Choose Save.</p>\n", root / "built" / "index.html")
+        if kept_text is not None:
+            self.write(kept_text, root / "tools" / "kept-words.txt")
+        return root
+
+    def run_tool(self, root: Path, *args: str) -> tuple[int, str]:
+        env = {k: v for k, v in os.environ.items() if k != "CI"}
+        r = subprocess.run([sys.executable, *args], cwd=root, capture_output=True, text=True, encoding="utf-8", env=env)
+        return r.returncode, r.stdout + r.stderr
+
+    def test_the_leak_check_passes_with_a_good_file(self):
+        code, text = self.run_tool(self.scratch(f"org {self.HASH}\n"), "tools/check_public.py", "--site", "built")
+        self.assertEqual(code, 0, text)
+        self.assertIn("PASS", text)
+
+    def test_the_leak_check_fails_on_a_bad_file_with_no_traceback(self):
+        for label, content, why in (("missing", None, "cannot be read"), ("empty", "# head\n", "no entries"),
+                                    ("category", f"person {self.HASH}\n", "line 1: the category")):
+            with self.subTest(label):
+                code, text = self.run_tool(self.scratch(content), "tools/check_public.py", "--site", "built")
+                self.assertEqual(code, 1, text)
+                self.assertIn(why, text)
+                self.assertIn("FAIL", text)
+                self.assertNotIn("Traceback", text)
+
+    def test_the_label_check_fails_on_a_missing_file_before_it_reads_anything_else(self):
+        code, text = self.run_tool(self.scratch(None), "tools/check_labels.py")
+        self.assertEqual(code, 1, text)
+        self.assertIn("cannot be read", text)
+        self.assertNotIn("Traceback", text)
 
 
 class NoReplyAddress(unittest.TestCase):

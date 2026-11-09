@@ -180,6 +180,12 @@ def main() -> int:
     ap.add_argument("-v", action="store_true")
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
+    try:
+        kept = rules.KeptWords()
+    except rules.KeptWordsError as e:
+        print(e)
+        print("FAIL (the list of kept words is not usable, so nothing was checked)")
+        return 1
     docs = Path(a.docs).resolve()
 
     site_langs = siteshape.languages(ROOT)
@@ -196,7 +202,6 @@ def main() -> int:
         ref = a.ref or apps[name].get("ref", "origin/main")
         words[name], commit, total = load_words(apps[name], repo, ref, langs)
         summary.append(f"{name} {total} strings at {ref} ({commit})")
-    kept = rules.KeptWords()
     exceptions = load_exceptions()
     inside = [f.strip("/") + "/" for f in a.inside]
     errors: list[str] = []

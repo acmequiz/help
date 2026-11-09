@@ -22,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SALT = "acme-help-kept-words:"
 MAX_WORDS = 5
+HASH_LINE = re.compile(r"[0-9a-f]{20}")
 # Sections whose app shows quizzers and coaches the tier names with a number
 # ("... 1" to "... 3"), so those exact names are allowed there.
 TIER_NUMBERS_OK = {"swordful"}
@@ -71,7 +72,8 @@ EMAIL = re.compile(r"\b[\w.+-]+@([\w-]+(?:\.[\w-]+)+)\b")
 # (Kevin, 2026-11-08) and the author line of the Material theme's license
 # (overrides/LICENSE-mkdocs-material.txt, the fallback build). Addresses at the
 # reserved example domains are allowed too: they can't reach anyone.
-EMAIL_OK_ADDRESSES = {"support@acmequiz.com", "martin.donath@squidfunk.com"}
+PUBLIC_CONTACT = "support@acmequiz.com"
+EMAIL_OK_ADDRESSES = {PUBLIC_CONTACT, "martin.donath@squidfunk.com"}
 EMAIL_OK_DOMAINS = re.compile(r"(?i)^example\.(?:com|org|net)$")
 
 
@@ -96,15 +98,33 @@ class Hit:
     line: int
 
 
+class KeptWordsError(Exception):
+    """The kept-words file can't protect anything as it stands. The message
+    gives line numbers only: it reaches CI's log, so it never quotes a line."""
+
+
 class KeptWords:
     def __init__(self, path: Path = ROOT / "tools" / "kept-words.txt"):
+        """Load the list. A check that has no words to look for finds nothing
+        and would pass, so a file that is missing or unreadable, holds no
+        entries, or has a line the check could never match raises."""
         self.by_hash: dict[str, str] = {}
-        if path.exists():
-            for line in path.read_text(encoding="utf-8").splitlines():
-                line = line.strip()
-                if line and not line.startswith("#"):
-                    cat, h = line.split()
-                    self.by_hash[h] = cat
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError) as e:
+            raise KeptWordsError(f"{path.name} cannot be read ({type(e).__name__}).") from None
+        for n, line in enumerate(text.splitlines(), 1):
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            parts = line.split()
+            if len(parts) != 2 or not HASH_LINE.fullmatch(parts[1]):
+                raise KeptWordsError(f'{path.name} line {n}: not "category hash".')
+            if parts[0] not in WHY:
+                raise KeptWordsError(f"{path.name} line {n}: the category is not one of {', '.join(WHY)}.")
+            self.by_hash[parts[1]] = parts[0]
+        if not self.by_hash:
+            raise KeptWordsError(f"{path.name} holds no entries.")
 
     def find(self, text: str, categories: set[str], tier_numbers_ok: bool = False) -> list[Hit]:
         hits: list[Hit] = []
@@ -150,8 +170,9 @@ def mark_problems(text: str, emails: bool = True) -> list[tuple[int, str]]:
 
 
 def leak_problems(text: str, kept: KeptWords, emails: bool = True) -> list[tuple[int, str]]:
-    """Rules for every file in the public repo, and (emails=False: the
-    Co-Authored-By lines) its commit messages."""
+    """Rules for every file in the public repo and its commit messages.
+    emails=False leaves out the address rule: a file name holds none, and a
+    commit message has its own (check_public.message_address_problems)."""
     return mark_problems(text, emails) + kept_problems(kept.find(text, {"org", "inside"}))
 
 

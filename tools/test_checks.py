@@ -7,6 +7,7 @@ itself passes the leak check.
 from __future__ import annotations
 
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -15,10 +16,13 @@ import rules  # noqa: E402
 
 
 def kept_with(*pairs: tuple[str, str]) -> rules.KeptWords:
-    k = rules.KeptWords(Path("no-such-file"))
-    for cat, words in pairs:
-        k.by_hash[rules.term_hash(words)] = cat
-    return k
+    """A list holding these words, read from a file as the real one is. An
+    empty list is refused, so one word no sample uses is always in it."""
+    lines = [f"{cat} {rules.term_hash(words)}\n" for cat, words in (*pairs, ("inside", "unused placeholder word"))]
+    with tempfile.TemporaryDirectory(prefix="help-kept-") as tmp:
+        path = Path(tmp) / "kept-words.txt"
+        path.write_text("".join(lines), encoding="utf-8")
+        return rules.KeptWords(path)
 
 
 class LeakRules(unittest.TestCase):

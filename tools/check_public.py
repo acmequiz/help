@@ -25,13 +25,20 @@ What it checks (rules in tools/rules.py):
 2. Every page (docs/<lang>/...): the writing rules too: no AI model's name,
    American spelling in English, and the kept words of every category.
 3. Every commit checked: its author and committer addresses are GitHub's
-   no-reply ones, so no one's own address is published with the history.
+   no-reply ones, so no one's own address is published with the history. Its
+   message may name only those, ACME's public contact and the AI co-author
+   line. Every other address fails, and so does a co-author line with no
+   address that can be read.
 4. The built site (tools/build.py: Zensical, one build per language, English
    at the root and each other language in its folder), its sitemaps and
    search indexes included: the same as 1 and 2, so nothing reaches the site
    through the theme, the nav or the config. The build is strict: a broken
    link or anchor, a page missing from the nav or a nav entry with no page
    fails.
+5. Every ref the history holds or a push sends points at a commit. An annotated
+   tag (its message and tagger are not in any commit) and a ref on a tree or a
+   blob are refused, because this check does not read them. A lightweight tag
+   on a commit is fine: the commit is read.
 A file is read only if file_kind() says it is text. A known binary type (a
 picture or a font) is left out; anything else is refused, because a check that
 did not read a file must not pass it. A new text type joins TEXT_EXT only if
@@ -69,6 +76,9 @@ REFUSED = "a file this check cannot read (an unknown file type, or not UTF-8 tex
 # GitHub's no-reply addresses: a person's or a bot's, and the one GitHub signs
 # the commits it makes itself with (a merge, an edit on the site).
 NOREPLY = re.compile(r"[^@\s]+@users\.noreply\.github\.com|noreply@github\.com")
+# The only line that may name the AI's address, and only as the whole line.
+AI_COAUTHOR = re.compile(r"\s*co-authored-by:\s*claude\b[^<>@]*<noreply@anthropic\.com>\s*", re.I)
+COAUTHOR = re.compile(r"\s*co-authored-by:", re.I)
 
 
 def is_utf8_text(data: bytes) -> bool:
@@ -149,13 +159,30 @@ def check_file(rep: Report, kept: rules.KeptWords, path: str, data: bytes) -> No
         rep.add(kept, path, n, why)
 
 
-def check_message(rep: Report, kept: rules.KeptWords, sha: str, msg: str) -> None:
-    for n, why in rules.leak_problems(msg, kept, emails=False):
-        rep.add(kept, f"commit {sha[:9]} message", n, why)
-
-
 def is_noreply(address: str) -> bool:
     return bool(NOREPLY.fullmatch(address))
+
+
+def message_address_problems(msg: str) -> list[tuple[int, str]]:
+    """The addresses a commit message may not name. A message goes out with
+    the history, so it is held to the no-reply forms, ACME's public contact
+    and the AI co-author line; not to the wider list a file may use."""
+    out: list[tuple[int, str]] = []
+    for n, line in enumerate(msg.split("\n"), 1):
+        if AI_COAUTHOR.fullmatch(line):
+            continue
+        found = [m.group(0) for m in rules.EMAIL.finditer(line)]
+        if COAUTHOR.match(line) and not found:
+            out.append((n, "a co-author line with no address that can be read"))
+        for address in found:
+            if not is_noreply(address) and address.lower() != rules.PUBLIC_CONTACT:
+                out.append((n, f"an email address ({address})"))
+    return out
+
+
+def check_message(rep: Report, kept: rules.KeptWords, sha: str, msg: str) -> None:
+    for n, why in rules.leak_problems(msg, kept, emails=False) + message_address_problems(msg):
+        rep.add(kept, f"commit {sha[:9]} message", n, why)
 
 
 def check_addresses(rep: Report, kept: rules.KeptWords, sha: str, author: str, committer: str) -> None:
@@ -280,6 +307,30 @@ def build_and_check(rep: Report, kept: rules.KeptWords, src: Path, label: str) -
             print(f"Built {label}: {n} files checked.")
 
 
+def not_a_commit(kind: str) -> str:
+    return (f"this ref points at a {kind}, not a commit: annotated tags and refs on a tree or a blob "
+            "are refused, because this check does not read them")
+
+
+def refused_refs(rep: Report, kept: rules.KeptWords, repo: Path = ROOT) -> None:
+    """Every ref in the repo must point at a commit."""
+    for line in git("for-each-ref", "--format=%(objecttype) %(refname)", repo=repo).decode().splitlines():
+        kind, ref = line.split(" ", 1)
+        if kind != "commit":
+            rep.add(kept, ref, 0, not_a_commit(kind))
+
+
+def refused_pushed_refs(rep: Report, kept: rules.KeptWords, stdin: str, repo: Path = ROOT) -> None:
+    """Every ref a push would send must point at a commit."""
+    for line in stdin.splitlines():
+        parts = line.split()
+        if len(parts) != 4 or parts[1] == ZERO:
+            continue
+        kind = git("cat-file", "-t", parts[1], repo=repo).decode().strip()
+        if kind != "commit":
+            rep.add(kept, parts[0], 0, not_a_commit(kind))
+
+
 def pushed_commits(stdin: str, repo: Path = ROOT) -> tuple[list[str], list[str]]:
     commits: list[str] = []
     tips: list[str] = []
@@ -300,7 +351,11 @@ def pushed_commits(stdin: str, repo: Path = ROOT) -> tuple[list[str], list[str]]
 
 def check_push(repo: Path, ref_lines: str, kept: rules.KeptWords, rep: Report, build: bool = True) -> None:
     """What a push would send (ref_lines: the refs git passes the hook on
-    stdin). build=False leaves out the strict build of each tip."""
+    stdin). build=False leaves out the strict build of each tip. A ref that
+    is not a commit stops here: the push is refused and its tree can't be built."""
+    refused_pushed_refs(rep, kept, ref_lines, repo)
+    if rep.problems:
+        return
     commits, tips = pushed_commits(ref_lines, repo)
     check_commits(rep, kept, commits, repo)
     print(f"Pushed commits checked: {len(commits)}.")
@@ -314,6 +369,7 @@ def check_push(repo: Path, ref_lines: str, kept: rules.KeptWords, rep: Report, b
 
 def check_history(repo: Path, kept: rules.KeptWords, rep: Report, build: bool = True) -> None:
     """Every commit on every ref, then (build=True) a strict build of HEAD."""
+    refused_refs(rep, kept, repo)
     commits = git("rev-list", "--all", repo=repo).decode().split()
     check_commits(rep, kept, commits, repo)
     print(f"Commits checked: {len(commits)} (every ref).")
@@ -350,7 +406,12 @@ def main() -> int:
         print(f"{cat.strip()} {rules.term_hash(words)}")
         return 0
 
-    kept = rules.KeptWords()
+    try:
+        kept = rules.KeptWords()
+    except rules.KeptWordsError as e:
+        print(e)
+        print("FAIL (the list of kept words is not usable, so nothing was checked)")
+        return 1
     rep = Report()
     if a.site:
         n = check_site(rep, kept, Path(a.site))
