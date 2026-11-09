@@ -2,7 +2,9 @@
 
 Words kept inside ACME (internal tools, organization names and the like) are
 listed only as salted hashes in tools/kept-words.txt, so this public repo
-never spells them out. Each line is "category hash"; add one with
+never spells them out. Each line is "category hash". That file is written
+from ACME's private list, so a new term is added there and synced: a line
+added here by hand is lost at the next sync. To print one term's line:
     .venv/Scripts/python tools/check_public.py --hash-term "category|the words"
 Categories: "org" (an organization's name), "inside" (an internal tool or
 term), "tier" (a word every app but one keeps inside ACME: allowed in the

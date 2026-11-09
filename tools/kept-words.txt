@@ -1,5 +1,5 @@
 # Salted hashes of the words the public pages must never contain (tools/rules.py).
-# Kept by ACME's private help repo; add one with check_public.py --hash-term.
+# Written from ACME's private list: a new word is added there, since a line added here is lost.
 inside a982430b5f6b14c483ce
 inside bdf9a98c31ff66914d12
 org 00c9900eca2ecd53b5c2

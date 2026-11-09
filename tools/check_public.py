@@ -13,7 +13,8 @@ Run from the repo root:
                                                           refs on stdin), then a strict build of each tip
   .venv/Scripts/python tools/check_public.py --site DIR   an already built site
   .venv/Scripts/python tools/check_public.py --hash-term "category|words"
-                                                          print a tools/kept-words.txt line
+                                                          print the line a term has in tools/kept-words.txt
+                                                          (to add a term, use ACME's private list: see rules.py)
 
 What it checks (rules in tools/rules.py):
 1. Every file, in every commit checked, and each commit message: no ACME-only
