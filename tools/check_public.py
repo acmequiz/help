@@ -333,7 +333,7 @@ def refused_pushed_refs(rep: Report, kept: rules.KeptWords, stdin: str, repo: Pa
         parts = line.split()
         if len(parts) != 4 or parts[1] == ZERO:
             continue
-        ref_name_problems(rep, kept, parts[0])
+        ref_name_problems(rep, kept, parts[2])  # the name that reaches GitHub, not the local one
         kind = git("cat-file", "-t", parts[1], repo=repo).decode().strip()
         if kind != "commit":
             rep.add(kept, parts[0], 0, not_a_commit(kind))

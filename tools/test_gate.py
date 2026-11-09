@@ -530,6 +530,13 @@ class RefsThatAreNotCommits(GateCase):
         self.assertEqual(self.history(), expected)
         self.assertEqual(self.push(f"refs/heads/{name} {tip} refs/heads/{name} {ZERO}"), expected)
 
+    def test_a_clean_local_branch_pushed_to_a_bad_remote_name_fails(self):
+        tip = self.commit({"a.md": CLEAN_PAGE})
+        name = "fix-" + GMAIL
+        expected = [f"refs/heads/{name}:0: ref name: an email address ({name})"]
+        self.assertEqual(self.push(f"refs/heads/main {tip} refs/heads/{name} {ZERO}"), expected)
+        self.assertEqual(self.push(f"refs/heads/main {tip} refs/heads/main {ZERO}"), [])
+
 
 class KeptWordsFile(unittest.TestCase):
     HASH = rules.term_hash("some words")
