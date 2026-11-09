@@ -6,6 +6,7 @@ are put together at run time, so this file itself passes the leak check.
 """
 from __future__ import annotations
 
+import re
 import shutil
 import sys
 import tempfile
@@ -20,10 +21,11 @@ import check_public  # noqa: E402
 import rules  # noqa: E402
 
 ROOT = build.ROOT
-COPY = ["mkdocs.yml", "docs", "overrides-zensical", "tools"]
+COPY = ["mkdocs.yml", "requirements.txt", "docs", "overrides-zensical", "tools"]
 
 
 def copy_repo(dest: Path) -> Path:
+    dest.mkdir(parents=True, exist_ok=True)
     for name in COPY:
         src = ROOT / name
         if src.is_dir():
@@ -213,6 +215,152 @@ class LeakCheckOnTheBuild(unittest.TestCase):
         (self.src / "docs" / "es" / "stray.md").write_text("# Suelta\n", encoding="utf-8")
         problems = run_check(self.src)
         self.assertTrue(any("not in the nav" in p for p in problems), problems)
+
+
+# The two contracts with the 0.x theme (zensical, zensical-ui), each as a function
+# that returns problems, so a test can run it on the real build and on a broken copy.
+
+def close_label(src: Path) -> str:
+    """The aria-label that docs/assets/search-close.js selects its button by."""
+    js = (src / "docs" / "assets" / "search-close.js").read_text(encoding="utf-8")
+    found = set(re.findall(r"button\[aria-label='([^']+)'\]", js))
+    return found.pop() if len(found) == 1 else ""
+
+
+def bundle_problems(src: Path, site: Path) -> list[str]:
+    """Contract 1: the theme's own script, in each language's site, still names the
+    search dialog's close button by the label search-close.js selects it by.
+    Zensical 0.x does not translate that label (the Spanish bundle holds the English
+    one). When a release does, this fails: switch search-close.js to the new label."""
+    label = close_label(src)
+    if not label:
+        return ["docs/assets/search-close.js: no single button[aria-label='...'] selector found"]
+    problems = []
+    for where in (site, site / "es"):
+        bundles = sorted((where / "assets" / "javascripts").glob("bundle.*.min.js"))
+        if not bundles:
+            problems.append(f"{where.name}: no theme bundle (assets/javascripts/bundle.*.min.js)")
+        for bundle in bundles:
+            if f'"aria-label":"{label}"' not in bundle.read_text(encoding="utf-8"):
+                problems.append(f"{where.name}: {bundle.name} no longer labels a button \"{label}\" "
+                                f"(search-close.js would match nothing)")
+    return problems
+
+
+def topic_html(page: Path) -> str:
+    """The inner HTML of the header's first topic (the name shown in the header)."""
+    html = page.read_text(encoding="utf-8")
+    m = re.search(r'<div class="md-header__topic">\s*<span class="md-ellipsis">(.*?)</span>\s*</div>', html, re.S)
+    return re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
+
+
+def header_problems(src: Path, site: Path) -> list[str]:
+    """Contract 2: the header names the site on the home page and the app on its
+    section pages, per language, with the phone's shorter name beside it."""
+    problems = []
+    for lang, spec in build.configs(src).items():
+        cfg = spec["config"]
+        root = site if spec["default"] else site / lang
+        home = topic_html(root / "index.html")
+        if home != cfg["site_name"]:
+            problems.append(f"{lang}/index.html: header says {home!r}, expected the site name {cfg['site_name']!r}")
+        for section, names in cfg["extra"]["sections"].items():
+            name = names.get(lang, names["en"])
+            short = cfg["extra"]["sections_short"].get(section, {}).get(lang)
+            expected = (f'<span class="acme-header-long">{name}</span>'
+                        f'<span class="acme-header-short">{short}</span>') if short else name
+            pages = [root / section / "index.html"] + sorted((root / section).glob("*/*/index.html"))[:1]
+            for page in pages:
+                got = topic_html(page)
+                if got != expected:
+                    problems.append(f"{lang}/{page.relative_to(root).as_posix()}: header says {got!r}, expected {expected!r}")
+    return problems
+
+
+def pin_problems(src: Path) -> list[str]:
+    """Contract 2, the vendored partial: the version its comment names must be the
+    zensical-ui pin, so a bump fails until the partial is copied again."""
+    partial = (src / "overrides-zensical" / "partials" / "header.html").read_text(encoding="utf-8")
+    named = re.search(r"Zensical UI (\d+(?:\.\d+)*)'s partials/header\.html", partial)
+    pinned = re.search(r"^zensical-ui==([0-9][^\s\\]*)", (src / "requirements.txt").read_text(encoding="utf-8"), re.M)
+    if not named:
+        return ["overrides-zensical/partials/header.html: its comment no longer names \"Zensical UI <version>'s partials/header.html\""]
+    if not pinned:
+        return ["requirements.txt: no zensical-ui== pin"]
+    if named.group(1) != pinned.group(1):
+        return [f"zensical-ui is pinned at {pinned.group(1)} but overrides-zensical/partials/header.html "
+                f"is a copy of {named.group(1)}: copy the new header.html in again (keeping the section-name change)"]
+    return []
+
+
+class ThemeContracts(unittest.TestCase):
+    """What the pages rely on from the 0.x theme. Built once; the 'broken' tests
+    change a scratch copy of the build or of the repo, never the real files."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory(prefix="help-test-theme-")
+        cls.src = copy_repo(Path(cls.tmp.name) / "src")
+        cls.site = Path(cls.tmp.name) / "site"
+        if build.build(cls.src, cls.site) != 0:
+            raise RuntimeError("the build failed")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_the_bundle_labels_the_close_button_in_both_languages(self):
+        self.assertEqual(bundle_problems(self.src, self.site), [])
+
+    def test_a_bundle_without_the_label_fails(self):
+        site = Path(self.tmp.name) / "no-label"
+        shutil.copytree(self.site, site)
+        for bundle in (site / "es" / "assets" / "javascripts").glob("bundle.*.min.js"):
+            text = bundle.read_text(encoding="utf-8")
+            self.assertIn('"aria-label":"Close search"', text)
+            bundle.write_text(text.replace('"aria-label":"Close search"', '"aria-label":"Cerrar busqueda"'), encoding="utf-8")
+        problems = bundle_problems(self.src, site)
+        self.assertEqual(len(problems), 1, problems)
+        self.assertTrue(problems[0].startswith("es:"), problems)
+
+    def test_a_selector_the_bundle_does_not_have_fails(self):
+        with tempfile.TemporaryDirectory(prefix="help-test-selector-") as tmp:
+            src = copy_repo(Path(tmp) / "src")
+            js = src / "docs" / "assets" / "search-close.js"
+            js.write_text(js.read_text(encoding="utf-8").replace("Close search", "Close the search"), encoding="utf-8")
+            self.assertEqual(len(bundle_problems(src, self.site)), 2)
+
+    def test_the_header_names_the_site_and_the_app_in_both_languages(self):
+        self.assertEqual(header_problems(self.src, self.site), [])
+
+    def test_a_header_that_lost_the_section_name_fails(self):
+        with tempfile.TemporaryDirectory(prefix="help-test-header-") as tmp:
+            src = copy_repo(Path(tmp) / "src")
+            partial = src / "overrides-zensical" / "partials" / "header.html"
+            text = partial.read_text(encoding="utf-8")
+            # What a re-copy of the stock partial does: the site name everywhere.
+            broken = re.sub(r"\{% set header_name = .*? %\}", "{% set header_name = config.site_name %}", text, count=1)
+            self.assertNotEqual(broken, text)
+            partial.write_text(broken, encoding="utf-8")
+            self.assertEqual(build.build(src, Path(tmp) / "site"), 0)
+            problems = header_problems(src, Path(tmp) / "site")
+        self.assertTrue(any(p.startswith("en/question-editor/") for p in problems), problems)
+        self.assertTrue(any(p.startswith("es/swordful/") for p in problems), problems)
+
+    def test_the_partial_is_a_copy_of_the_pinned_version(self):
+        self.assertEqual(pin_problems(self.src), [])
+
+    def test_a_bumped_pin_fails_until_the_partial_is_copied_again(self):
+        with tempfile.TemporaryDirectory(prefix="help-test-pin-") as tmp:
+            src = copy_repo(Path(tmp) / "src")
+            req = src / "requirements.txt"
+            text = req.read_text(encoding="utf-8")
+            bumped = re.sub(r"^zensical-ui==\S+", "zensical-ui==0.0.99", text, flags=re.M)
+            self.assertNotEqual(bumped, text)
+            req.write_text(bumped, encoding="utf-8")
+            problems = pin_problems(src)
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn("0.0.99", problems[0])
 
 
 if __name__ == "__main__":
