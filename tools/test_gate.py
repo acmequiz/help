@@ -511,8 +511,24 @@ class RefsThatAreNotCommits(GateCase):
         self.commit({"a.md": CLEAN_PAGE})
         sha = self.annotated(name=TOOL)
         problems = self.push(self.tag_line(sha, TOOL), quiet=True)
-        self.assertEqual(len(problems), 1, problems)
-        self.assertNotIn(TOOL.lower(), problems[0].lower())
+        self.assertEqual(len(problems), 2, problems)
+        for p in problems:
+            self.assertNotIn(TOOL.lower(), p.lower())
+
+    def test_a_ref_name_with_a_kept_word_fails_in_both_checks(self):
+        tip = self.commit({"a.md": CLEAN_PAGE})
+        self.sh("tag", TOOL, tip)
+        expected = [f'refs/tags/{TOOL}:0: ref name: uses a word kept inside ACME ("{TOOL.lower()}")']
+        self.assertEqual(self.history(), expected)
+        self.assertEqual(self.push(self.tag_line(tip, TOOL)), expected)
+
+    def test_a_branch_name_with_an_email_address_fails_in_both_checks(self):
+        tip = self.commit({"a.md": CLEAN_PAGE})
+        name = "fix-" + GMAIL
+        self.sh("branch", name, tip)
+        expected = [f"refs/heads/{name}:0: ref name: an email address ({name})"]
+        self.assertEqual(self.history(), expected)
+        self.assertEqual(self.push(f"refs/heads/{name} {tip} refs/heads/{name} {ZERO}"), expected)
 
 
 class KeptWordsFile(unittest.TestCase):

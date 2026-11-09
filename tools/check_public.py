@@ -312,10 +312,17 @@ def not_a_commit(kind: str) -> str:
             "are refused, because this check does not read them")
 
 
+def ref_name_problems(rep: Report, kept: rules.KeptWords, ref: str) -> None:
+    """A branch or tag name is public too: it gets the leak rules, like a path."""
+    for _n, why in rules.leak_problems(ref, kept):
+        rep.add(kept, ref, 0, f"ref name: {why}")
+
+
 def refused_refs(rep: Report, kept: rules.KeptWords, repo: Path = ROOT) -> None:
     """Every ref in the repo must point at a commit."""
     for line in git("for-each-ref", "--format=%(objecttype) %(refname)", repo=repo).decode().splitlines():
         kind, ref = line.split(" ", 1)
+        ref_name_problems(rep, kept, ref)
         if kind != "commit":
             rep.add(kept, ref, 0, not_a_commit(kind))
 
@@ -326,6 +333,7 @@ def refused_pushed_refs(rep: Report, kept: rules.KeptWords, stdin: str, repo: Pa
         parts = line.split()
         if len(parts) != 4 or parts[1] == ZERO:
             continue
+        ref_name_problems(rep, kept, parts[0])
         kind = git("cat-file", "-t", parts[1], repo=repo).decode().strip()
         if kind != "commit":
             rep.add(kept, parts[0], 0, not_a_commit(kind))
