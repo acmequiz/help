@@ -53,6 +53,13 @@ class Deploy(unittest.TestCase):
     def test_the_check_workflow_can_be_called(self):
         self.assertIn("workflow_call", triggers(workflow("check.yml")))
 
+    def test_a_push_to_main_runs_the_check_once(self):
+        # pages.yml calls check.yml on every push to main, so check.yml's own
+        # push trigger skips main; other branches and pull requests still run it.
+        self.assertEqual(triggers(workflow("pages.yml"))["push"]["branches"], ["main"])
+        self.assertEqual(triggers(workflow("check.yml"))["push"]["branches-ignore"], ["main"])
+        self.assertIn("pull_request", triggers(workflow("check.yml")))
+
     def test_the_built_files_are_still_checked_before_the_upload(self):
         steps = self.jobs["build"]["steps"]
         names = [s.get("run") or s.get("uses", "") for s in steps]
