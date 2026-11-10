@@ -6,6 +6,7 @@ name: Check
 
 on:
   push:
+    branches-ignore: [main]  # on main, pages.yml runs this check once
   pull_request:
   workflow_dispatch:
   workflow_call:  # pages.yml runs this before it builds
