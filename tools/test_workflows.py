@@ -58,6 +58,7 @@ class Deploy(unittest.TestCase):
         # push trigger skips main; other branches and pull requests still run it.
         self.assertEqual(triggers(workflow("pages.yml"))["push"]["branches"], ["main"])
         self.assertEqual(triggers(workflow("check.yml"))["push"]["branches-ignore"], ["main"])
+        self.assertEqual(triggers(workflow("check.yml"))["push"]["tags"], ["**"])
         self.assertIn("pull_request", triggers(workflow("check.yml")))
 
     def test_the_built_files_are_still_checked_before_the_upload(self):
