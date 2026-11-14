@@ -2,11 +2,15 @@
    the dialog fills the screen) nothing reads as "close". Zensical draws the
    dialog in a shadow root, which page CSS can't reach: this adds a style there
    that shows the word Close (Cerrar in Spanish) at the right of the search
-   box instead. Loaded by tools/build.py's extra_javascript. */
+   box instead. It also darkens the small path line under each result (Question
+   Editor / For editors / ...), whose own 45% is under 4.5:1 on both looks.
+   Loaded by tools/build.py's extra_javascript. */
 (function () {
   var es = (document.documentElement.lang || "").indexOf("es") === 0;
   var word = es ? "Cerrar" : "Close";
   var css =
+    // The path under a result (the theme gives it 45% of the text color).
+    "menu[id$='-path']{color:rgb(var(--color-foreground)/.7)}" +
     "@media screen and (max-width: 59.984375em) {" +
     "button[aria-label='Close search']{order:9;width:auto;min-width:0;padding:0 .75rem;" +
     "font-size:15px;font-weight:600;color:rgb(var(--color-foreground))}" +

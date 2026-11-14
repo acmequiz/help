@@ -82,6 +82,17 @@ class Configs(unittest.TestCase):
         self.assertEqual(build.nav_files(es_nav), [f for f in build.nav_files(build.configs(ROOT)["en"]["config"]["nav"])
                                                    if f not in left_out])
 
+    def test_navy_is_the_default_look_and_the_switch_names_follow_the_language(self):
+        cfgs = build.configs(ROOT)
+        for lang in ("en", "es"):
+            palette = cfgs[lang]["config"]["theme"]["palette"]
+            self.assertEqual([o["scheme"] for o in palette], ["slate", "default"])  # Navy first, then Light
+            self.assertTrue(all("media" not in o for o in palette))  # the visitor's system setting does not pick the look
+        self.assertEqual([o["toggle"]["name"] for o in cfgs["en"]["config"]["theme"]["palette"]],
+                         ["Switch to Light", "Switch to Navy"])
+        self.assertEqual([o["toggle"]["name"] for o in cfgs["es"]["config"]["theme"]["palette"]],
+                         ["Cambiar a claro", "Cambiar a azul marino"])
+
     def test_site_url_per_language(self):
         import os
         old = os.environ.get("DOCS_SITE_URL")
@@ -95,6 +106,50 @@ class Configs(unittest.TestCase):
                 os.environ["DOCS_SITE_URL"] = old
         self.assertEqual(cfgs["en"]["config"]["site_url"], "https://help.example.org/")
         self.assertEqual(cfgs["es"]["config"]["site_url"], "https://help.example.org/es/")
+
+
+def _luminance(hex_color: str) -> float:
+    r, g, b = (int(hex_color[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    f = lambda v: v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+
+
+def contrast(a: str, b: str) -> float:
+    hi, lo = sorted((_luminance(a), _luminance(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+class LookColors(unittest.TestCase):
+    """docs/assets/extra.css holds the NextGEN colors, Navy and Light, as --acme-* values;
+    every text pair on the site comes from them and must be readable (4.5:1, 3:1 for the
+    thin edge around a screenshot) in both looks."""
+
+    css = (ROOT / "docs" / "assets" / "extra.css").read_text(encoding="utf-8")
+
+    def tokens(self, scheme: str) -> dict[str, str]:
+        block = re.search(r'body\[data-md-color-scheme="%s"\]\s*\{(.*?)\n\}' % scheme, self.css, re.S)
+        self.assertIsNotNone(block, f"no {scheme} block in extra.css")
+        return dict(re.findall(r"(--acme-[a-z-]+):\s*(#[0-9a-fA-F]{6})\s*;", block.group(1)))
+
+    def test_both_looks_define_the_same_values(self):
+        navy, light = self.tokens("slate"), self.tokens("default")
+        self.assertEqual(set(navy), set(light))
+        self.assertTrue({"--acme-bg", "--acme-panel", "--acme-fg", "--acme-muted", "--acme-accent",
+                         "--acme-accent-bg", "--acme-edge"} <= set(navy))
+
+    def test_text_pairs_are_readable_in_both_looks(self):
+        for scheme in ("slate", "default"):
+            t = self.tokens(scheme)
+            for fg, bg in [("fg", "bg"), ("fg", "panel"), ("muted", "bg"), ("muted", "chip"), ("accent", "bg"),
+                           ("accent", "panel"), ("accent", "accent-bg"), ("fg", "accent-bg"), ("fg", "chip"),
+                           ("bad", "panel"), ("ok", "panel")]:
+                ratio = contrast(t["--acme-" + fg], t["--acme-" + bg])
+                if (fg, bg) in (("bad", "panel"), ("ok", "panel")):
+                    self.assertGreaterEqual(ratio, 3, f"{scheme}: {fg} on {bg} is {ratio:.2f}")  # icons, not text
+                else:
+                    self.assertGreaterEqual(ratio, 4.5, f"{scheme}: {fg} on {bg} is {ratio:.2f}")
+            edge = contrast(t["--acme-edge"], t["--acme-bg"])
+            self.assertGreaterEqual(edge, 3, f"{scheme}: the screenshot edge on the page is {edge:.2f}")
 
 
 class OutAndServe(unittest.TestCase):

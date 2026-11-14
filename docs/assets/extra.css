@@ -1,3 +1,140 @@
+/* The NextGEN colors: Navy (the default) and Light, the two looks of the
+   NextGEN and Director apps. The values are copied from the app's theme tokens
+   (MatchMaker packages/theme/tokens.css), not imported. The theme's "slate"
+   scheme is Navy and its "default" scheme is Light (mkdocs.yml, palette); the
+   header's switch moves between them. Every color on the site comes from the
+   few --acme-* values below. */
+body[data-md-color-scheme="slate"] {
+  --acme-bg: #0d1220;
+  --acme-panel: #151c2e;
+  --acme-fg: #e7eaf3;
+  --acme-muted: #9ba4bd;
+  --acme-line: #2a3452;
+  --acme-chip: #222b44;
+  --acme-accent: #e6bc45;      /* links, the current page */
+  --acme-accent-fg: #141b2e;   /* text on an accent fill */
+  --acme-accent-bg: #2c2a1e;   /* the current page's fill */
+  --acme-ok: #62d394;
+  --acme-bad: #ff9a8f;
+  --acme-edge: #5c6890;        /* the thin edge around a screenshot */
+  /* the search window reads these as space-separated r g b */
+  --color-foreground: 231 234 243;
+  --color-background: 21 28 46;
+  --color-background-subtle: 34 43 68;
+  --color-backdrop: 13 18 32;
+}
+body[data-md-color-scheme="default"] {
+  --acme-bg: #eceff5;
+  --acme-panel: #ffffff;
+  --acme-fg: #151b2b;
+  --acme-muted: #566079;
+  --acme-line: #d3d8e4;
+  --acme-chip: #e2e6f0;
+  --acme-accent: #7a570d;
+  --acme-accent-fg: #ffffff;
+  --acme-accent-bg: #f6ebc8;
+  --acme-ok: #1d8a50;
+  --acme-bad: #b8352f;
+  --acme-edge: #7d87a0;
+  --color-foreground: 0 0 0;   /* the search window's quiet lines are this at 54%: only black reaches 4.5 on white */
+  --color-background: 255 255 255;
+  --color-background-subtle: 226 230 240;
+  --color-backdrop: 236 239 245;
+  --alpha-lighter: 0.72;       /* the search window's quieter text; the theme's .54 is under 4.5 here */
+}
+body[data-md-color-scheme] {
+  --md-hue: 225deg;
+  --md-default-bg-color: var(--acme-bg);
+  --md-default-bg-color--light: color-mix(in srgb, var(--acme-bg) 70%, transparent);
+  --md-default-bg-color--lighter: color-mix(in srgb, var(--acme-bg) 35%, transparent);
+  --md-default-bg-color--lightest: color-mix(in srgb, var(--acme-bg) 12%, transparent);
+  --md-default-fg-color: var(--acme-fg);
+  --md-default-fg-color--light: var(--acme-muted);
+  --md-default-fg-color--lighter: var(--acme-line);
+  --md-default-fg-color--lightest: var(--acme-chip);
+  --md-primary-fg-color: var(--acme-accent);
+  --md-primary-fg-color--light: var(--acme-accent);
+  --md-primary-fg-color--dark: var(--acme-accent);
+  --md-primary-bg-color: var(--acme-accent-fg);
+  --md-primary-bg-color--light: var(--acme-accent-fg);
+  --md-accent-fg-color: var(--acme-accent);
+  --md-accent-fg-color--transparent: var(--acme-accent-bg);
+  --md-accent-bg-color: var(--acme-accent-fg);
+  --md-accent-bg-color--light: var(--acme-accent-fg);
+  --md-typeset-color: var(--acme-fg);
+  --md-typeset-a-color: var(--acme-accent);
+  --md-code-fg-color: var(--acme-fg);
+  --md-code-bg-color: var(--acme-panel);
+  --md-code-bg-color--light: var(--acme-panel);
+  --md-code-bg-color--lighter: var(--acme-panel);
+  --md-typeset-table-color: var(--acme-line);
+  --md-typeset-table-color--light: color-mix(in srgb, var(--acme-chip) 45%, transparent);
+  --md-typeset-kbd-color: var(--acme-chip);
+  --md-typeset-kbd-accent-color: var(--acme-chip);
+  --md-typeset-kbd-border-color: var(--acme-line);
+  --md-typeset-mark-color: var(--acme-accent-bg);
+  --md-admonition-fg-color: var(--acme-fg);
+  --md-admonition-bg-color: var(--acme-panel);
+  --md-footer-bg-color: var(--acme-panel);
+  --md-footer-bg-color--dark: var(--acme-panel);
+  --md-footer-fg-color: var(--acme-fg);
+  --md-footer-fg-color--light: var(--acme-muted);
+  --md-footer-fg-color--lighter: var(--acme-muted);
+}
+body[data-md-color-scheme] .md-header__title,
+body[data-md-color-scheme] h1,
+body[data-md-color-scheme] h2,
+body[data-md-color-scheme] h3,
+body[data-md-color-scheme] h4,
+body[data-md-color-scheme] h5,
+body[data-md-color-scheme] h6 {
+  color: var(--acme-fg);
+}
+
+/* The theme gives each color name its own link color; the NextGEN accent wins. */
+body[data-md-color-scheme][data-md-color-primary] {
+  --md-typeset-a-color: var(--acme-accent);
+}
+.md-typeset a:hover {
+  color: var(--acme-fg);
+}
+.md-header {
+  background-color: var(--acme-panel);
+  border-bottom: 1px solid var(--acme-line);
+}
+
+/* Boxes: a panel with a thin line and a muted icon; a warning is gold, a
+   failure red, a success green (the app's own state colors). */
+.md-typeset .admonition[class][class],
+.md-typeset details[class][class] {
+  --acme-adm: var(--acme-muted);
+  --acme-adm-bg: var(--acme-panel);
+  background-color: var(--acme-adm-bg);
+  border: 1px solid var(--acme-line);
+}
+.md-typeset .admonition.warning[class], .md-typeset details.warning[class] {
+  --acme-adm: var(--acme-accent);
+  --acme-adm-bg: var(--acme-accent-bg);
+}
+.md-typeset .admonition.failure[class], .md-typeset details.failure[class],
+.md-typeset .admonition.danger[class], .md-typeset details.danger[class],
+.md-typeset .admonition.bug[class], .md-typeset details.bug[class] {
+  --acme-adm: var(--acme-bad);
+  --acme-adm-bg: color-mix(in srgb, var(--acme-bad) 12%, var(--acme-panel));
+}
+.md-typeset .admonition.success[class], .md-typeset details.success[class] {
+  --acme-adm: var(--acme-ok);
+  --acme-adm-bg: color-mix(in srgb, var(--acme-ok) 12%, var(--acme-panel));
+}
+.md-typeset .admonition[class]>.admonition-title:before,
+.md-typeset details[class][class]>summary:before {
+  background-color: var(--acme-adm);
+}
+.md-typeset .admonition[class]>.admonition-title:after,
+.md-typeset details[class][class]>summary:after {
+  color: var(--acme-adm);
+}
+
 /* Screenshot placeholders (!!! screenshot "id"): the screenshot script's
    picture replaces each one; an unfilled one is left out of the built site
    (extra.hide_empty_screenshots in mkdocs.yml). */
@@ -37,7 +174,7 @@
 /* Screenshots in the pages: a thin edge so a white screen stands off the page,
    and never wider than the text column. */
 .md-typeset p > img {
-  border: 1px solid rgba(138, 143, 152, 0.45);
+  border: 1px solid var(--acme-edge);
   border-radius: 6px;
   max-width: 100%;
   height: auto;
