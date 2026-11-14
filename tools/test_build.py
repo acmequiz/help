@@ -166,8 +166,17 @@ class LookColors(unittest.TestCase):
             self.assertGreaterEqual(contrast(n["bg"], t["--acme-bg"]), 1.3, f"{scheme}: the panel is too close to the page")
             self.assertNotEqual(n["bg"].lower(), t["--acme-panel"].lower())
 
-    def test_light_is_on_the_cream(self):
-        self.assertEqual(self.tokens("default")["--acme-bg"].lower(), "#f3ecd9")  # NextGEN's cream (DL-213)
+    def test_light_is_on_the_evidence_page_gray(self):
+        t = self.tokens("default")
+        self.assertEqual(t["--acme-bg"].lower(), "#f6f6f6")  # the gray of ACME's evidence pages
+        self.assertEqual(t["--acme-fg"].lower(), "#161616")
+        self.assertEqual(t["--acme-panel"].lower(), "#ffffff")
+        self.assertEqual(t["--acme-line"].lower(), "#dcdcdc")
+
+    def test_no_cream_is_left_in_light(self):
+        block = re.search(r'body\[data-md-color-scheme="default"\]\s*\{(.*?)\n\}', self.css, re.S).group(1)
+        for cream in ("f3ecd9", "fbf8ee", "d8ceb0", "e8dfc4", "efe1b0", "8a6510", "251 248 238", "232 223 196", "243 236 217"):
+            self.assertNotIn(cream, block.lower(), f"cream value {cream} is still in the Light look")
 
 
 class OutAndServe(unittest.TestCase):

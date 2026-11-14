@@ -3,7 +3,8 @@
    (MatchMaker packages/theme/tokens.css), not imported. The theme's "slate"
    scheme is Navy and its "default" scheme is Light (mkdocs.yml, palette); the
    header's switch moves between them. Every color on the site comes from the
-   few --acme-* values below. Light is on NextGEN's cream; in both looks the
+   few --acme-* values below. Light is on the neutral gray of ACME's evidence
+   pages (page #f6f6f6, white boxes, #dcdcdc lines); in both looks the
    left navigation panel is a navy panel of its own (--acme-nav-*), set off
    from the reading area. */
 body[data-md-color-scheme="slate"] {
@@ -33,29 +34,29 @@ body[data-md-color-scheme="slate"] {
   --color-backdrop: 13 18 32;
 }
 body[data-md-color-scheme="default"] {
-  --acme-bg: #f3ecd9;          /* NextGEN's cream */
-  --acme-panel: #fbf8ee;       /* header, boxes, code: a lighter cream */
-  --acme-fg: #141b2e;
-  --acme-muted: #4d5873;
-  --acme-line: #d8ceb0;
-  --acme-chip: #e8dfc4;
+  --acme-bg: #f6f6f6;          /* the neutral gray of ACME's evidence pages */
+  --acme-panel: #ffffff;       /* header, boxes, code: white */
+  --acme-fg: #161616;
+  --acme-muted: #5a5a5a;
+  --acme-line: #dcdcdc;
+  --acme-chip: #e8e8e8;
   --acme-accent: #7a570d;
   --acme-accent-fg: #ffffff;
-  --acme-accent-bg: #efe1b0;
+  --acme-accent-bg: #f8efc6;   /* a warning box and a marked word: pale gold, since gold means "take care" */
   --acme-ok: #1d8a50;
   --acme-bad: #b8352f;
-  --acme-edge: #6f7a96;
-  --acme-nav-bg: #1d2743;      /* the left panel: navy on the cream page */
-  --acme-nav-fg: #f3ecd9;
-  --acme-nav-muted: #b9b7ae;
-  --acme-nav-line: #8a6510;
+  --acme-edge: #767676;
+  --acme-nav-bg: #1d2743;      /* the left panel: navy on the gray page */
+  --acme-nav-fg: #f6f6f6;
+  --acme-nav-muted: #b4bcd2;
+  --acme-nav-line: #5c6890;
   --acme-nav-hover: #2b3658;
   --acme-nav-current: #e6bc45;
   --acme-nav-current-bg: #3a4878;
   --color-foreground: 0 0 0;   /* the search window's quiet lines are this at 54%: only black reaches 4.5 on white */
-  --color-background: 251 248 238;
-  --color-background-subtle: 232 223 196;
-  --color-backdrop: 243 236 217;
+  --color-background: 255 255 255;
+  --color-background-subtle: 232 232 232;
+  --color-backdrop: 246 246 246;
   --alpha-lighter: 0.72;       /* the search window's quieter text; the theme's .54 is under 4.5 here */
 }
 body[data-md-color-scheme] {
