@@ -22,7 +22,7 @@ Below, every project is one row: its name (which opens the project), its status,
 
 ## Question style
 
-Your organization's template: question types, quote generation recipes, categories, verse ranges, match rules and the style guide. New projects copy it. When projects' style changes wait for your review, the tab shows how many, and the review comes first on the tab. See [Style review](style-review.md).
+Your organization's template: question types (each with its rule and **What counts as a complete answer**), quote generation recipes, categories, verse ranges, match rules and the style guide. New projects copy it. When projects' style changes wait for your review, the tab shows how many, and the review comes first on the tab. See [Style review](style-review.md).
 
 ## Admins
 

@@ -6,7 +6,7 @@ Your organization's question style is the template every new project copies. Pro
 
 You see that changes are waiting in three places: **Needs you** on the **Projects** tab, the count on the **Question style** tab, and the count on your Home page. **Review changes** on a project's own **Question style** tab brings you here too.
 
-Open **Organization › Question style**. **Style changes from projects** comes first, one card per change: a new type, a changed one, a removed one, the style guide, verse ranges, match rules or a quote form. Each card names the project it comes from and who saved it last.
+Open **Organization › Question style**. **Style changes from projects** comes first, one card per change: a new type, a changed one (its rule or what counts as a complete answer, for example), a removed one, the style guide, verse ranges, match rules or a quote form. Each card names the project it comes from and who saved it last.
 
 ## Review a change
 
@@ -14,7 +14,7 @@ Each card has three parts:
 
 - **What changes**: each setting, with **Organization now** beside **After accepting**. What goes is struck through, what comes is highlighted. For a changed type, **Show the whole type** shows its other settings too, and **Only what changes** hides them again. When an option changes, **What it means:** explains it.
 - **Who gets it**: each of your active projects, its setting now and when it would change: **Uses it now**, **At its next refresh**, **Has its own; a refresh replaces it**, **Only with Sync all** or **Doesn't use it**. The last row is **New projects**, which start with it unless they are started from another project.
-- **Questions already written**: what the change means for them. Accepting changes no question.
+- **Questions already written**: what the change means for them. Accepting changes no question. For a changed **What counts as a complete answer**, it says that after a refresh the apps judge answers to that type's questions with the new rule.
 
 !!! screenshot "style-review-card"
     One style change waiting for review: What changes, Who gets it, and the two buttons.

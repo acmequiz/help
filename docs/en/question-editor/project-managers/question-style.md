@@ -1,6 +1,6 @@
 # Question style
 
-A project's question style says what kinds of questions it writes and how: its question types, its style guide, how verse ranges are written, its match rules and, with a quote list, its quote generation recipes.
+A project's question style says what kinds of questions it writes and how: its question types (each with its rule and what counts as a complete answer), its style guide, how verse ranges are written, its match rules and, with a quote list, its quote generation recipes.
 
 Your organization keeps a template of all this. Each new project gets its own copy of the template, which you can adjust for the project or refresh from the organization later.
 
@@ -29,6 +29,7 @@ To make a new type, choose **Add a type**. To take one out of the project, choos
 - **Words in its questions**: **Any words**, or only the verse's words, with questions that use other words belonging to another type you choose. The editor then offers to change such a question to that type.
 - **Fixed wording**: the words every question of the type starts with, in the project's language. Write `[reference]` where the reference goes, or build it from `[book]`, `[chapter]` and `[verses]`. For example, "According to [reference]," gives "According to John 3:16,".
 - **Rule**: how to write this type. Editors see it, and AI follows it.
+- **What counts as a complete answer**: how an answer to a question of this type is judged, written in plain language. Each type has its own, so different types can be judged differently. A project with more than one language has one box for each language, marked EN or ES. It holds up to 2,000 characters; leave it empty to set none for the type. A change goes through review like the rest of the type, and questions already written stay as they are.
 - **Examples**: two or three well-written questions of the type, with their answers. Choose **Add an example** for each. Editors can follow them, and AI drafting uses them.
 
 Each type's share of the questions is set on [Collections & targets](collections-and-targets.md).
@@ -44,7 +45,7 @@ Each type checks that its questions are unique. **Unique within this many words*
 ## Verse ranges and match rules
 
 - **Verse ranges**: how `[verses]` writes two or more verses in the fixed wording and quote recipes, for example "16-17, 16-18" or "16 through 17, 16 through 18". A reference such as John 3:16-17 keeps its hyphen.
-- **Match rules**: how the apps time, judge and score answers to the project's questions in practice and in matches: answer time, the points for a correct and a wrong answer, and what counts as a complete answer. Leave a box empty to use the apps' own.
+- **Match rules**: how the apps time, judge and score answers to the project's questions in practice and in matches: answer time, and the points for a correct and a wrong answer. Leave a box empty to use the apps' own. What counts as a complete answer is no longer here: each question type has its own (see above).
 
 ## Your changes and the organization
 

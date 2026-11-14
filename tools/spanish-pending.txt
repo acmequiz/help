@@ -13,3 +13,5 @@ question-editor/start/your-settings.md
 question-editor/org-admins/ai-and-security.md
 question-editor/editors/ai.md
 question-editor/org-admins/organization-page.md
+question-editor/project-managers/question-style.md
+question-editor/org-admins/style-review.md
