@@ -3,18 +3,22 @@
   pages (the theme's own footer strip, drawn as part of the reading column). Not
   a copy of a zensical-ui partial. Styled by .acme-pn in docs/assets/extra.css.
 -#}
-{% if page.previous_page or page.next_page %}
+{#- Only inside the current product: a neighbor in another product (or the home page) is left off. -#}
+{% set _sec = (page.url | split("/") | list)[0] if page.url else "" %}
+{% set _prev = page.previous_page if _sec and page.previous_page and (page.previous_page.url | split("/") | list)[0] == _sec else none %}
+{% set _next = page.next_page if _sec and page.next_page and (page.next_page.url | split("/") | list)[0] == _sec else none %}
+{% if _prev or _next %}
   <nav class="acme-pn" aria-label="{{ lang.t('footer') }}">
-    {% if page.previous_page %}
-      <a href="{{ page.previous_page.url | url }}" class="acme-pn__link acme-pn__link--prev" rel="prev">
+    {% if _prev %}
+      <a href="{{ _prev.url | url }}" class="acme-pn__link acme-pn__link--prev" rel="prev">
         <small>{{ lang.t("footer.previous") }}</small>
-        <span>{{ page.previous_page.title }}</span>
+        <span>{{ _prev.title }}</span>
       </a>
     {% endif %}
-    {% if page.next_page %}
-      <a href="{{ page.next_page.url | url }}" class="acme-pn__link acme-pn__link--next" rel="next">
+    {% if _next %}
+      <a href="{{ _next.url | url }}" class="acme-pn__link acme-pn__link--next" rel="next">
         <small>{{ lang.t("footer.next") }}</small>
-        <span>{{ page.next_page.title }}</span>
+        <span>{{ _next.title }}</span>
       </a>
     {% endif %}
   </nav>

@@ -803,9 +803,27 @@ class ReadTheDocsLayout(unittest.TestCase):
             for word in words:
                 self.assertIn(f"<small>{word}</small>", pn)
             self.assertLess(html.index("md-content__inner"), html.index('class="acme-pn"'))  # inside the reading column
-        first = self.page("en", "index.html")
-        self.assertIn('rel="next"', first)
-        self.assertNotIn('rel="prev"', first)  # the first page has no Previous
+
+    def test_previous_and_next_stay_inside_the_product(self):
+        for lang in ("en", "es"):
+            root = self.site / "es" if lang == "es" else self.site
+            self.assertNotIn('class="acme-pn"', self.page(lang, "index.html"), lang)  # the home page has neither
+            for sec in ("question-editor", "swordful"):
+                for p in sorted((root / sec).rglob("*.html")):
+                    html = p.read_text(encoding="utf-8")
+                    for rel in re.findall(r'<a href="([^"]+)" class="acme-pn__link', html):
+                        target = resolve(p.relative_to(root).as_posix(), rel)
+                        self.assertTrue(target == sec or target.startswith(sec + "/"), (lang, p.name, rel))
+                pn = lambda h: (re.search(r'<nav class="acme-pn".*?</nav>', h, re.S) or [""])[0]
+                first = pn(self.page(lang, f"{sec}/index.html"))
+                self.assertNotIn('rel="prev"', first, (lang, sec))  # a product's first page: no Previous
+                self.assertIn('rel="next"', first, (lang, sec))
+                pages = [pn(p.read_text(encoding="utf-8")) for p in (root / sec).rglob("*.html")]
+                self.assertEqual(sum('rel="next"' not in h for h in pages), 1, (lang, sec))  # one last page
+                self.assertEqual(sum('rel="prev"' not in h for h in pages), 1, (lang, sec))
+        last = re.search(r'<nav class="acme-pn".*?</nav>', self.page("en", "swordful/read/index.html"), re.S).group(0)
+        self.assertNotIn('rel="next"', last)  # a product's last page: no Next
+        self.assertIn('rel="prev"', last)
 
     def test_the_picture_enlarge_files_are_still_loaded(self):
         for lang in ("en", "es"):
