@@ -28,6 +28,21 @@ NEW = "question-editor/start/english-only.md"  # a page written in English only
 NOTE = "# English-only list for the tests\n"
 
 
+def neutralize_real_pending(dest: Path) -> None:
+    """The repo's own list names pages that are English-first right now, so their Spanish pages differ (or are
+    missing). These tests start from a pair that agrees: each such English page is made the same as its Spanish page
+    in the copy, and one with no Spanish page leaves the copy (and its nav line)."""
+    for page in sorted(siteshape.pending(ROOT)):
+        en, es = dest / "docs" / "en" / page, dest / "docs" / "es" / page
+        if es.exists():
+            shutil.copyfile(es, en)
+        elif en.exists():
+            en.unlink()
+            text = (dest / "mkdocs.yml").read_text(encoding="utf-8")
+            keep = [ln for ln in text.splitlines() if not ln.strip().endswith(page)]
+            (dest / "mkdocs.yml").write_text("\n".join(keep) + "\n", encoding="utf-8")
+
+
 def copy_repo(dest: Path, pending: list[str]) -> Path:
     """A copy of this repo with a new English-only page in the nav, and these
     pending entries (the repo's own list is replaced)."""
@@ -38,6 +53,7 @@ def copy_repo(dest: Path, pending: list[str]) -> Path:
             shutil.copytree(src, dest / name, ignore=shutil.ignore_patterns("__pycache__"))
         else:
             shutil.copy2(src, dest / name)
+    neutralize_real_pending(dest)
     (dest / "docs" / "en" / NEW).write_text("# English only\n\nA page with no Spanish page yet.\n", encoding="utf-8")
     text = (dest / "mkdocs.yml").read_text(encoding="utf-8")
     anchor = next(ln for ln in text.splitlines() if ln.strip().endswith("question-editor/start/feedback.md"))
