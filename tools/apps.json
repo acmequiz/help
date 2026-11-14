@@ -10,6 +10,9 @@
   },
   "swordful": {
     "header": {"en": "Swordful Help", "es": "Ayuda de Swordful"},
-    "repo": null
+    "repo": "../SwordSwallower",
+    "ref": "origin/main",
+    "locales": ["app/src/locales/{lang}.json"],
+    "locale_pattern": "app/src/commands/.+/strings\\.{lang}\\.json$"
   }
 }
