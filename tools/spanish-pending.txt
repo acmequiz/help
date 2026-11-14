@@ -8,3 +8,8 @@
 # Spanish nav. Lines starting with # are notes.
 # Empty this list when the Spanish pass is done: with it empty, every check is
 # as strict as it ever was.
+question-editor/project-managers/ai-keys-and-costs.md
+question-editor/start/your-settings.md
+question-editor/org-admins/ai-and-security.md
+question-editor/editors/ai.md
+question-editor/org-admins/organization-page.md

@@ -44,4 +44,4 @@ An organization always keeps at least one admin: the last one's **Remove** is of
 
 ## AI
 
-The organization's AI keys and settings. See [AI and security](ai-and-security.md).
+The organization's AI keys, a key for each AI job (**Each job's key**, with two or more keys saved) and what the organization spends this month. See [AI and security](ai-and-security.md).

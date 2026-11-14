@@ -2,7 +2,7 @@
 
 AI helps as you write: it checks what you save, drafts questions for you, and answers questions about the project in a chat. Nothing it suggests changes a question until you, or the team, accept it.
 
-The AI's work is paid for by an AI key: your own if you have one, else your organization's, else ACME's within a monthly allowance. See [AI keys and costs](../project-managers/ai-keys-and-costs.md).
+The AI's work is paid for by an AI key: your own if you have one, else your organization's, else ACME's within a monthly allowance. A key can also be given to one job, such as the checks, in **Each job's key** under your key. See [AI keys and costs](../project-managers/ai-keys-and-costs.md).
 
 ## The AI Agent tab
 
@@ -23,7 +23,7 @@ To turn your checks off, open **Settings** and, under **AI**, uncheck **Check qu
 ## Draft with AI
 
 1. Click a verse in the Scripture text.
-2. Choose **Draft with AI** above the questions.
+2. Choose **Draft with AI**, in the row above the questions, beside **Add question**.
 3. Set **From verse** and **To verse**, or choose **Whole chapter**.
 4. Choose **Choose types** and set how many of each type you want, then choose **Draft 6**.
 

@@ -14,7 +14,7 @@ Open it with **Settings** at the foot of the sidebar (on a phone, in the ☰ men
 
 ## Language
 
-Under **Language**, choose English or Español. The whole editor switches at once, the menus and breadcrumbs too, and stays in that language each time you sign in.
+Under **Language**, choose English or Español. Each language is named in its own language, so you can find yours whichever one the editor is in. The whole editor switches at once, the menus and breadcrumbs too, and stays in that language each time you sign in.
 
 ## Light or dark, and your color
 
@@ -38,6 +38,11 @@ The first four are also in the form's own gear, **Form settings**, in the editor
 On the **AI** card, **Check questions as I write** turns AI's look at each question you save on or off, for you alone. What it notes shows in the editor's AI tab: see [AI in the editor](../editors/ai.md).
 
 **My AI keys**, below it, is for people who pay for AI with a key of their own: see [AI keys and costs](../project-managers/ai-keys-and-costs.md).
+
+With two or more keys saved, the card also shows **Each job's key**: a row for each of the five AI jobs (**Checks as you write**, **Drafting**, **Chat**, **Batch review** and **Imports**). Each reads **The key in use** until you choose one of your keys for it; the choice names the key, its provider and the model it uses for that job. Every job you leave on **The key in use** uses the key whose **Questions** switch is on. Under the rows, a dimmed line names each job you have given to another key, for example "Checks as you write: Cheap checks (OpenRouter)".
+
+!!! screenshot "your-settings-job-keys"
+    The AI card: My AI keys with two keys saved, then Each job's key with one job given to the second key.
 
 ## Your email digest
 
