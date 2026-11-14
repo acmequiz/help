@@ -1,5 +1,7 @@
 # Find your way
 
+New to the editor? Start with [Your first project](your-first-project.md). For the words used here, see [Words the editor uses](words.md); for what each role sees and may do, see [Who can do what](who-can-do-what.md).
+
 Every page of the editor has the same frame: a slim sidebar on the left, the project header across the top, a notice line under it when there is something to know, and breadcrumbs above the page. When you sign in, the editor opens the project you last worked on, at its home page.
 
 !!! screenshot "find-your-way-shell"

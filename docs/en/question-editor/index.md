@@ -4,6 +4,8 @@ The Question Editor is one place where your organization writes its quiz questio
 
 It runs in a web browser, on a computer or a phone, with nothing to install, in English and Spanish.
 
+New to the editor? Start with [Your first project](start/your-first-project.md): the path from an invitation to a published release, step by step.
+
 [Free for organizations](terms.md), in return for letting ACME use your open questions in its products.
 
 !!! screenshot "overview-editor"
@@ -116,8 +118,12 @@ To bring your organization to the editor, [contact ACME](mailto:support@acmequiz
 
 ## Start here
 
+- [Your first project](start/your-first-project.md): the path in order, from the invitation to the first release, with a page to read at each step.
+- [Where to find the editor](start/where-to-find-the-editor.md): its address, and how an invitation arrives.
 - [Sign in](start/sign-in.md) with the email address your invitation was sent to.
 - [Find your way around](start/find-your-way.md): Home, your projects, the project stages and the Search box.
+- [Who can do what](start/who-can-do-what.md): what each role may and may not do.
+- [Words the editor uses](start/words.md): stage, type, collection, milestone and the other words, one line each.
 - [Your settings](start/your-settings.md): your name, language, light or dark mode and email digest.
 
 ## Help by role

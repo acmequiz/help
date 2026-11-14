@@ -15,3 +15,9 @@ question-editor/editors/ai.md
 question-editor/org-admins/organization-page.md
 question-editor/project-managers/question-style.md
 question-editor/org-admins/style-review.md
+question-editor/start/your-first-project.md
+question-editor/start/where-to-find-the-editor.md
+question-editor/start/who-can-do-what.md
+question-editor/start/words.md
+question-editor/index.md
+question-editor/start/find-your-way.md
