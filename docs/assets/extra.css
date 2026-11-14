@@ -232,9 +232,153 @@ body[data-md-color-scheme="slate"] .md-sidebar--primary .md-nav--primary .md-nav
 
 /* Screenshots in the pages: a thin edge so a white screen stands off the page,
    and never wider than the text column. */
-.md-typeset p > img {
+.md-typeset p > img,
+.md-typeset .acme-zoom > img {
   border: 1px solid var(--acme-edge);
   border-radius: 6px;
   max-width: 100%;
   height: auto;
+}
+
+/* Click a screenshot to enlarge it (docs/assets/zoom.js): the picture sits in
+   a button with a short hint under it, and opens at full size in a dialog over
+   the page. Phones and touch screens say "Tap", the rest say "Click". */
+.md-typeset .acme-zoom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--acme-muted);
+  font: inherit;
+  cursor: zoom-in;
+  text-align: right;
+}
+.md-typeset .acme-zoom > img {
+  display: block;
+  align-self: stretch;
+}
+.md-typeset .acme-zoom:hover > img {
+  border-color: var(--acme-accent);
+}
+.md-typeset .acme-zoom:focus-visible {
+  outline: 2px solid var(--acme-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.acme-zoom-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding-top: 0.25em;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--acme-muted);
+}
+.acme-zoom-hint::before {
+  content: "";
+  width: 1.1em;
+  height: 1.1em;
+  background-color: currentColor;
+  -webkit-mask: var(--acme-zoom-icon) center / contain no-repeat;
+  mask: var(--acme-zoom-icon) center / contain no-repeat;
+}
+.acme-zoom-tap {
+  display: none;
+}
+@media (hover: none) {
+  .acme-zoom-click {
+    display: none;
+  }
+  .acme-zoom-tap {
+    display: inline;
+  }
+}
+:root {
+  --acme-zoom-icon: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 1 0 14 15.5l.27.28v.79l5 4.99L20.49 19zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9m2.5-4h-2v2H9v-2H7V9h2V7h1v2h2z"/></svg>');
+}
+
+/* The enlarged view: the whole window, the picture at its full size, scrolling
+   when it is bigger (and pinch-zoom on a phone). */
+html.acme-zoom-open {
+  overflow: hidden;
+}
+dialog.acme-zoom-dialog {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: color-mix(in srgb, var(--acme-bg) 94%, transparent);
+  color: var(--acme-fg);
+}
+dialog.acme-zoom-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog.acme-zoom-dialog::backdrop {
+  background: transparent;
+}
+.acme-zoom-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: none;
+  padding: 0.5rem 0.75rem;
+  background: var(--acme-panel);
+  border-bottom: 1px solid var(--acme-line);
+}
+.acme-zoom-caption {
+  flex: 1;
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--acme-fg);
+}
+.acme-zoom-close {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--acme-edge);
+  border-radius: 6px;
+  background: var(--acme-panel);
+  color: var(--acme-fg);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.acme-zoom-close:hover {
+  border-color: var(--acme-accent);
+}
+.acme-zoom-close:focus-visible {
+  outline: 2px solid var(--acme-accent);
+  outline-offset: 2px;
+}
+.acme-zoom-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0.75rem;
+  overscroll-behavior: contain;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+dialog.acme-zoom-dialog img.acme-zoom-img {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid var(--acme-edge);
+  border-radius: 6px;
+  background: var(--acme-panel);
 }

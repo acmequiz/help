@@ -121,7 +121,7 @@ def configs(src: Path) -> dict[str, dict]:
         extra = dict(base.get("extra") or {})
         extra["sections"] = sections
         extra["sections_short"] = sections_short
-        cfg["extra_javascript"] = list(base.get("extra_javascript") or []) + ["assets/search-close.js"]
+        cfg["extra_javascript"] = list(base.get("extra_javascript") or []) + ["assets/search-close.js", "assets/zoom.js"]
         extra["alternate"] = [
             {"name": s.name, "link": "/" if s.default else f"/{s.code}/", "lang": s.code}
             for s in langs]

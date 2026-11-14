@@ -571,5 +571,53 @@ class SpanishNotice(unittest.TestCase):
             self.assertTrue((Path(tmp) / "question-editor" / "index.html").is_file())
 
 
+class EnlargedPictures(unittest.TestCase):
+    """A click on a screenshot opens it enlarged (docs/assets/zoom.js, the .acme-zoom
+    rules in extra.css). The script finds the pictures by `.md-content img`, so the
+    build must load it on every page, in both languages, and put the pictures there."""
+
+    js = (ROOT / "docs" / "assets" / "zoom.js").read_text(encoding="utf-8")
+    css = (ROOT / "docs" / "assets" / "extra.css").read_text(encoding="utf-8")
+
+    def test_every_language_loads_the_script(self):
+        for lang, spec in build.configs(ROOT).items():
+            self.assertIn("assets/zoom.js", spec["config"]["extra_javascript"], lang)
+
+    def test_the_built_pages_load_it_and_hold_their_pictures_in_the_content(self):
+        with tempfile.TemporaryDirectory(prefix="help-test-zoom-") as tmp:
+            self.assertEqual(build.build(ROOT, Path(tmp)), 0)
+            for rel, root in (("index.html", "./"), ("es/index.html", "./")):
+                html = (Path(tmp) / rel).read_text(encoding="utf-8")
+                self.assertIn(f'src="{root}assets/zoom.js"', html, rel)
+            self.assertTrue((Path(tmp) / "assets" / "zoom.js").is_file())
+            self.assertTrue((Path(tmp) / "es" / "assets" / "zoom.js").is_file())
+            pages = [p for p in (Path(tmp) / "question-editor").rglob("index.html") if "<img" in p.read_text(encoding="utf-8")]
+            self.assertTrue(pages, "no English page has a picture")
+            for page in pages:
+                html = page.read_text(encoding="utf-8")
+                content = html.split('class="md-content"', 1)[1]  # the script's own selector
+                before = html.split('class="md-content"', 1)[0]
+                self.assertIn("<img", content, page)
+                self.assertNotRegex(before, r'<img[^>]+assets/en/', page)  # none outside the content
+
+    def test_the_script_covers_the_ways_to_open_and_close_in_both_languages(self):
+        for need in ("showModal", "aria-label", "Click to enlarge", "Tap to enlarge", "Close",
+                     "Haga clic para ampliar", "Toque para ampliar", "Cerrar"):
+            self.assertIn(need, self.js)
+        self.assertIn('type = "button"', self.js)  # a button, so Enter and Space open it
+
+    def test_the_enlarged_view_scrolls_and_pinch_zooms(self):
+        self.assertRegex(self.css, r"\.acme-zoom-scroll\s*\{[^}]*overflow:\s*auto")
+        self.assertRegex(self.css, r"\.acme-zoom-scroll\s*\{[^}]*touch-action:\s*pan-x pan-y pinch-zoom")
+        self.assertRegex(self.css, r"img\.acme-zoom-img\s*\{[^}]*max-width:\s*none")  # full size, not fitted
+
+    def test_the_new_rules_use_only_the_look_colors(self):
+        rules_css = self.css.split("/* Click a screenshot to enlarge it", 1)[1]
+        rules_css = re.sub(r"url\('data:[^']*'\)", "", rules_css)  # the icon's drawing
+        self.assertNotRegex(rules_css, r"#[0-9a-fA-F]{3,8}")
+        self.assertNotRegex(rules_css, r"rgba?\(")
+        self.assertIn("var(--acme-muted)", rules_css)
+
+
 if __name__ == "__main__":
     unittest.main()
