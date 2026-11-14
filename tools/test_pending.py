@@ -191,7 +191,7 @@ class LabelCheckOverACopy(unittest.TestCase):
 
     def test_a_listed_spanish_page_keeps_its_old_labels_and_an_unlisted_one_does_not(self):
         # An app with no locale strings: any bold on a page of its section is a bad label.
-        apps = {"question-editor": {"header": {"en": "x"}, "repo": None}}
+        apps = {"question-editor": {"name": {"en": "x"}, "repo": None}}
         page = "question-editor/start/feedback.md"
         for pending, code in (([page], 0), ([], 1)):
             with self.subTest(listed=bool(pending)):
@@ -209,7 +209,7 @@ class LabelCheckOverACopy(unittest.TestCase):
                         self.assertIn(f"docs/es/{page}", text)
 
     def test_the_english_page_of_a_listed_page_is_still_checked(self):
-        apps = {"question-editor": {"header": {"en": "x"}, "repo": None}}
+        apps = {"question-editor": {"name": {"en": "x"}, "repo": None}}
         page = "question-editor/start/feedback.md"
         root = self.copy([page, NEW])
         for lang in ("en", "es"):
@@ -250,8 +250,9 @@ class BuildOverACopy(unittest.TestCase):
         en = (out / "question-editor" / "start" / "english-only" / "index.html")
         self.assertTrue(en.is_file())
         self.assertFalse((out / "es" / "question-editor" / "start" / "english-only").exists())
-        self.assertNotIn("english-only", (out / "es" / "index.html").read_text(encoding="utf-8"))
-        self.assertIn("english-only", (out / "index.html").read_text(encoding="utf-8"))
+        # the product's tree is on its own pages (the home page lists none)
+        self.assertNotIn("english-only", (out / "es" / "question-editor" / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("english-only", (out / "question-editor" / "index.html").read_text(encoding="utf-8"))
 
     def test_the_same_page_not_listed_fails_the_nav_check(self):
         code, text, _ = self.build([])

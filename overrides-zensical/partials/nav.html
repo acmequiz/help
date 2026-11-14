@@ -2,18 +2,21 @@
   Zensical UI 0.0.41's partials/nav.html (MIT License, see
   overrides-zensical/LICENSE-zensical-ui.txt; Copyright (c) 2025-2026 Zensical
   and contributors), changed in one place: the stock title (logo and site name)
-  is replaced by the left column's band: the help's name (the app's, inside an
-  app's section, as in partials/header.html) with a home mark, the pill that
-  opens the search window (the theme's own partials/search.html, moved here from
-  the header), and the English | Español switch (config.extra.alternate, which
-  the header's language menu used to list). On a phone the column is the drawer,
-  and the band has a Close button. Copy it again when zensical-ui in
+  is replaced by the left column's band: the product chooser (a native select, first
+  in the band: config.extra.products, which tools/build.py fills from
+  tools/apps.json; it shows the product of the page you are on, and
+  assets/product-chooser.js opens the one you pick), the pill that opens the
+  search window (the theme's own partials/search.html, moved here from the
+  header), and the English | Español switch (config.extra.alternate, which the
+  header's language menu used to list). The tree below lists only the current
+  product's pages: the home page lists none. On a phone the column is the
+  drawer, and the band has a Close button. Copy it again when zensical-ui in
   requirements.txt moves.
 -#}
 {% import "partials/nav-item.html" as item with context %}
 {% set _parts = (page.url if page and page.url else "") | split("/") | list %}
 {% set _sec = config.extra.sections[_parts[0]] if _parts | length > 1 and _parts[0] in config.extra.sections else none %}
-{% set band_name = (_sec[config.theme.language] if config.theme.language in _sec else _sec["en"]) if _sec else config.site_name %}
+{% set _es = config.theme.language == "es" %}
 {% set class = "md-nav md-nav--primary" %}
 {% if "navigation.tabs" in features %}
   {% set class = class ~ " md-nav--lifted" %}
@@ -23,10 +26,17 @@
 {% endif %}
 <nav class="{{ class }}" aria-label="{{ lang.t('nav') }}" data-md-level="0">
   <div class="acme-band">
-    <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" class="acme-band__title">
-      {% include ".icons/material/home.svg" %}
-      <span>{{ band_name }}</span>
-    </a>
+    {% if config.extra.products %}
+      <div class="acme-chooser">
+        <label class="md-visually-hidden" for="acme-product">{{ "Producto" if _es else "Product" }}</label>
+        <select id="acme-product" class="acme-chooser__select" data-acme-chooser>
+          {% if not _sec %}<option value="" selected disabled>{{ "Elija un producto" if _es else "Choose a product" }}</option>{% endif %}
+          {% for p in config.extra.products %}
+            <option value="{{ (p.section ~ '/') | url }}"{% if p.section == _parts[0] %} selected{% endif %}>{{ p.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    {% endif %}
     <label class="acme-band__close" for="__drawer">
       {% include ".icons/material/close.svg" %}
       <span class="md-visually-hidden">{{ "Cerrar" if config.theme.language == "es" else "Close" }}</span>
@@ -40,15 +50,18 @@
     {% if config.extra.alternate %}
       <div class="acme-band__langs" role="group" aria-label="{{ lang.t('select.language') }}">
         {% for alt in config.extra.alternate %}
-          <a href="{{ alt.link | url }}" hreflang="{{ alt.lang }}" class="acme-band__lang"{% if alt.lang == config.theme.language %} aria-current="true"{% endif %}>{{ alt.name }}</a>
+          <a href="{{ (alt.link ~ _parts[0] ~ '/' if _sec else alt.link) | url }}" hreflang="{{ alt.lang }}" class="acme-band__lang"{% if alt.lang == config.theme.language %} aria-current="true"{% endif %}>{{ alt.name }}</a>
         {% endfor %}
       </div>
     {% endif %}
   </div>
   <ul class="md-nav__list" data-md-scrollfix>
+    {# acme: only the current product's pages (an app's section is a nav item with children); the home page lists none #}
     {% for nav_item in nav.items %}
-      {% set path = "__nav_" ~ loop.index %}
-      {{ item.render(nav_item, path, 1) }}
+      {% if nav_item.children and nav_item.active %}
+        {% set path = "__nav_" ~ loop.index %}
+        {{ item.render(nav_item, path, 1) }}
+      {% endif %}
     {% endfor %}
   </ul>
 </nav>

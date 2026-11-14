@@ -265,8 +265,8 @@ body[dir] .md-top[hidden] {
   transform: translateY(0.2rem);
 }
 
-/* The bar on a phone: the left column's navy, 50px, a Menu button, the help's
-   name and a Search button. From 960px up there is no bar (above). The theme's
+/* The bar on a phone: the left column's navy, 50px, a Menu button, the
+   current product's name and a Search button. From 960px up there is no bar (above). The theme's
    script still needs the header in the page, so it is hidden, not removed. */
 .md-header {
   background-color: var(--acme-nav-bg);
@@ -342,23 +342,45 @@ body[dir] .md-top[hidden] {
   background-color: var(--acme-nav-band);
   border-bottom: 1px solid var(--acme-nav-line);
 }
-.acme-band__title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+/* The product chooser: a native select first in the band, so a keyboard and a
+   screen reader get a real control (its "Product" label is hidden). The
+   chevron is drawn from the text color; the select shows the product of the
+   page you are on. */
+.acme-chooser {
+  position: relative;
   margin-bottom: 11px;
-  padding: 2px 4px;
-  color: var(--acme-nav-fg);
-  font-size: 17px;
+}
+.acme-chooser__select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 38px;
+  margin: 0;
+  padding: 0 38px 0 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--acme-nav-search-bg);
+  color: var(--acme-nav-search-fg);
+  border: 1px solid var(--acme-nav-line);
+  border-radius: 7px;
+  font: inherit;
+  font-size: 16px;
   font-weight: 700;
   line-height: 22px;
-  text-decoration: none;
+  text-overflow: ellipsis;
+  cursor: pointer;
 }
-.acme-band__title svg {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  fill: currentColor;
+.acme-chooser::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 38px;
+  height: 38px;
+  background-color: var(--acme-nav-search-fg);
+  -webkit-mask: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z%22/%3E%3C/svg%3E') center / 22px no-repeat;
+  mask: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z%22/%3E%3C/svg%3E') center / 22px no-repeat;
+  pointer-events: none;
 }
 .acme-band__close {
   display: none;
@@ -418,7 +440,7 @@ body[dir] .md-top[hidden] {
 }
 .md-sidebar--primary .md-search__button:focus-visible,
 .acme-band__lang:focus-visible,
-.acme-band__title:focus-visible,
+.acme-chooser__select:focus-visible,
 .acme-band__close:focus-visible {
   outline: 2px solid var(--acme-nav-current);
   outline-offset: 2px;
@@ -646,20 +668,6 @@ body[dir] .md-top[hidden] {
   background-color: #8a8f98;
   -webkit-mask-image: var(--md-admonition-icon--screenshot);
   mask-image: var(--md-admonition-icon--screenshot);
-}
-
-/* The section's header name: a shorter one on a phone where tools/apps.json
-   gives one (header_short), so it isn't cut off. */
-.acme-header-short {
-  display: none;
-}
-@media screen and (max-width: 29.984375em) {
-  .acme-header-long {
-    display: none;
-  }
-  .acme-header-short {
-    display: inline;
-  }
 }
 
 /* Screenshots in the pages: a thin edge so a white screen stands off the page,

@@ -27,7 +27,7 @@ nav labels (the i18n plugin's nav_translations), so the Material build of
 mkdocs.yml keeps working as the fallback. Zensical runs neither that plugin nor
 hooks, so this script writes one Zensical config per language,
 <src>/.zensical-<lang>.yml (not committed), with docs_dir docs/<lang>, the nav with that language's labels,
-theme.language, the section header names from tools/apps.json, the language
+theme.language, the product chooser's list and the section names from tools/apps.json, the language
 menu, and overrides-zensical as the theme's custom_dir. The shared
 docs/assets/ folder is copied into each language's build. Every build is strict.
 
@@ -90,13 +90,21 @@ def prune_nav(nav, drop: set[str]):
     return out
 
 
+def products(src: Path, lang: str, apps: dict[str, dict]) -> list[dict]:
+    """The product chooser's list for a language, in tools/apps.json's order: each
+    app whose section holds a first page (docs/<lang>/<section>/index.md) in that
+    language, with its name there (English where it has none). Adding a product
+    is its apps.json entry and its folder."""
+    return [{"section": section, "name": spec["name"].get(lang) or spec["name"]["en"]}
+            for section, spec in apps.items()
+            if (src / "docs" / lang / section / "index.md").is_file()]
+
+
 def configs(src: Path) -> dict[str, dict]:
     base = siteshape.load_mkdocs(src)
     apps = siteshape.apps(src)
     langs = siteshape.languages(src, base)
     pending = siteshape.pending(src)
-    sections = {k: v["header"] for k, v in apps.items()}
-    sections_short = {k: v["header_short"] for k, v in apps.items() if v.get("header_short")}
     site_url = (base.get("site_url") or "").rstrip("/")
     out: dict[str, dict] = {}
     for spec in langs:
@@ -113,9 +121,10 @@ def configs(src: Path) -> dict[str, dict]:
         theme["custom_dir"] = "overrides-zensical"
         cfg["theme"] = theme
         extra = dict(base.get("extra") or {})
-        extra["sections"] = sections
-        extra["sections_short"] = sections_short
-        cfg["extra_javascript"] = list(base.get("extra_javascript") or []) + ["assets/search-close.js", "assets/zoom.js"]
+        extra["products"] = products(src, lang, apps)
+        extra["sections"] = {p["section"]: p["name"] for p in extra["products"]}
+        cfg["extra_javascript"] = list(base.get("extra_javascript") or []) + [
+            "assets/search-close.js", "assets/zoom.js", "assets/product-chooser.js"]
         extra["alternate"] = [
             {"name": s.name, "link": "/" if s.default else f"/{s.code}/", "lang": s.code}
             for s in langs]

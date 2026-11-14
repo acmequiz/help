@@ -6,6 +6,8 @@ are put together at run time, so this file itself passes the leak check.
 """
 from __future__ import annotations
 
+import json
+import posixpath
 import re
 import shutil
 import sys
@@ -66,9 +68,11 @@ class Configs(unittest.TestCase):
         self.assertEqual((en["theme"]["language"], es["theme"]["language"]), ("en", "es"))
         self.assertEqual(en["theme"]["variant"], "modern")
         self.assertEqual([a["link"] for a in es["extra"]["alternate"]], ["/", "/es/"])
-        self.assertEqual(es["extra"]["sections"]["question-editor"]["es"], "Ayuda del Editor de Preguntas")
-        self.assertEqual(es["extra"]["sections_short"]["question-editor"]["es"], "Editor de Preguntas")
+        self.assertEqual(es["extra"]["sections"]["question-editor"], "Editor de Preguntas")
+        self.assertEqual(en["extra"]["sections"]["question-editor"], "Question Editor")
+        self.assertNotIn("sections_short", es["extra"])
         self.assertIn("assets/search-close.js", es["extra_javascript"])
+        self.assertIn("assets/product-chooser.js", es["extra_javascript"])
         self.assertNotIn("hooks", en)
         self.assertEqual(en["plugins"], ["search"])
 
@@ -353,8 +357,8 @@ def topic_html(page: Path) -> str:
 
 
 def header_problems(src: Path, site: Path) -> list[str]:
-    """Contract 2: the header names the site on the home page and the app on its
-    section pages, per language, with the phone's shorter name beside it."""
+    """Contract 2: the header (the phone's bar) names the site on the home page and the
+    product on its section pages, per language."""
     problems = []
     for lang, spec in build.configs(src).items():
         cfg = spec["config"]
@@ -362,11 +366,7 @@ def header_problems(src: Path, site: Path) -> list[str]:
         home = topic_html(root / "index.html")
         if home != cfg["site_name"]:
             problems.append(f"{lang}/index.html: header says {home!r}, expected the site name {cfg['site_name']!r}")
-        for section, names in cfg["extra"]["sections"].items():
-            name = names.get(lang, names["en"])
-            short = cfg["extra"]["sections_short"].get(section, {}).get(lang)
-            expected = (f'<span class="acme-header-long">{name}</span>'
-                        f'<span class="acme-header-short">{short}</span>') if short else name
+        for section, expected in cfg["extra"]["sections"].items():  # section -> its name in this language
             pages = [root / section / "index.html"] + sorted((root / section).glob("*/*/index.html"))[:1]
             for page in pages:
                 got = topic_html(page)
@@ -755,13 +755,15 @@ class ReadTheDocsLayout(unittest.TestCase):
                 self.assertNotIn("data-md-color-scheme=\"slate\"", html, where)
                 self.assertIn('data-md-color-scheme="default"', html, where)
 
-    def test_the_left_column_holds_the_band_the_search_and_the_language_switch(self):
-        for lang, hello in (("en", "Question Editor Help"), ("es", "Ayuda del Editor de Preguntas")):
+    def test_the_left_column_holds_the_chooser_the_search_and_the_language_switch(self):
+        for lang, hello in (("en", "Question Editor"), ("es", "Editor de Preguntas")):
             html = self.page(lang)
             side = html.split('md-sidebar--primary', 1)[1].split("</nav>", 1)[0]
             band = side.split("acme-band__langs", 1)[0]
-            self.assertIn("acme-band__title", band)
+            self.assertIn("acme-chooser", band)
             self.assertIn(hello, band)
+            self.assertNotIn("acme-band__title", band)  # no help name with a home mark any more
+            self.assertLess(band.index("acme-chooser"), band.index('class="md-search"'))  # the chooser above the search
             self.assertIn('class="md-search"', band)  # the pill, the theme's own search element
             self.assertIn('class="md-search__button"', band)
             switch = side.split("acme-band__langs", 1)[1].split("</div>", 1)[0]
@@ -813,6 +815,176 @@ class ReadTheDocsLayout(unittest.TestCase):
     def test_the_stylesheet_has_no_second_look(self):
         self.assertNotRegex(self.css, r"\bslate\b")
         self.assertNotRegex(self.css, r"prefers-color-scheme")
+
+
+
+def page_links(html: str) -> list[str]:
+    """The hrefs of the tree (the left column's list), not the band above it."""
+    side = html.split("md-sidebar--primary", 1)[1].split('class="md-content', 1)[0]
+    side = side.split('class="md-nav__list" data-md-scrollfix', 1)
+    return re.findall(r'<a href="([^"]+)"', side[1]) if len(side) > 1 else []
+
+
+def resolve(page_rel: str, href: str) -> str:
+    """The built path (from the language's site root, no #fragment, no trailing slash) a
+    relative href on a page points at; "" is the site root."""
+    here = posixpath.dirname(page_rel)  # the page is <dir>/index.html
+    path = posixpath.normpath(posixpath.join(here, href.split("#", 1)[0]))
+    return "" if path == "." else path
+
+
+class ProductChooser(unittest.TestCase):
+    """The product chooser at the top of the left column (Kevin, 11-14): a native select
+    listing the products that have help, in tools/apps.json's order, showing the page's own
+    product; the tree below lists only that product's pages. The look is judged by Test in a
+    browser; these tests hold the list, the markup, the tree and the stylesheet."""
+
+    css = (ROOT / "docs" / "assets" / "extra.css").read_text(encoding="utf-8")
+    NAMES = {"en": {"question-editor": "Question Editor", "swordful": "Swordful"},
+             "es": {"question-editor": "Editor de Preguntas", "swordful": "Swordful"}}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory(prefix="help-test-chooser-")
+        cls.site = Path(cls.tmp.name) / "site"
+        if build.build(ROOT, cls.site) != 0:
+            raise RuntimeError("the build failed")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    @staticmethod
+    def options(html: str) -> list[tuple[str, str, bool, bool]]:
+        """(value, text, selected, disabled) of the chooser's options."""
+        select = re.search(r'<select id="acme-product"[^>]*data-acme-chooser>(.*?)</select>', html, re.S).group(1)
+        return [(m.group(1), m.group(3).strip(), " selected" in m.group(2), " disabled" in m.group(2))
+                for m in re.finditer(r'<option value="([^"]*)"([^>]*)>(.*?)</option>', select, re.S)]
+
+    def pages(self, lang: str, root: Path | None = None) -> list[tuple[str, str]]:
+        """(path from the language's root, html) of every page of a language, but the 404."""
+        base = (root or self.site) / ("es" if lang == "es" else "")
+        out = []
+        for p in sorted(base.rglob("index.html")):
+            rel = p.relative_to(base).as_posix()
+            if rel.startswith(("assets/", "es/")):
+                continue
+            out.append((rel, p.read_text(encoding="utf-8")))
+        return out
+
+    def test_the_list_is_the_apps_with_a_first_page_in_apps_json_order(self):
+        cfgs = build.configs(ROOT)
+        self.assertEqual([p["name"] for p in cfgs["en"]["config"]["extra"]["products"]], ["Question Editor", "Swordful"])
+        self.assertEqual([p["name"] for p in cfgs["es"]["config"]["extra"]["products"]], ["Editor de Preguntas", "Swordful"])
+        self.assertEqual([p["section"] for p in cfgs["en"]["config"]["extra"]["products"]], list(siteshape.apps(ROOT)))
+
+    def test_a_product_with_no_first_page_is_not_listed_and_a_new_one_is_one_entry_and_a_folder(self):
+        with tempfile.TemporaryDirectory(prefix="help-test-newproduct-") as tmp:
+            src = copy_repo(Path(tmp) / "src")
+            apps_file = src / "tools" / "apps.json"
+            data = json.loads(apps_file.read_text(encoding="utf-8"))
+            data["nextgen"] = {"name": {"en": "NextGEN", "es": "NextGEN"}, "repo": None}
+            apps_file.write_text(json.dumps(data, indent=2), encoding="utf-8")
+            for lang in ("en", "es"):  # not listed while its folder is empty
+                names = [p["name"] for p in build.configs(src)[lang]["config"]["extra"]["products"]]
+                self.assertNotIn("NextGEN", names)
+            for lang in ("en", "es"):
+                (src / "docs" / lang / "nextgen").mkdir()
+                (src / "docs" / lang / "nextgen" / "index.md").write_text("# NextGEN\n\nHelp for NextGEN.\n", encoding="utf-8")
+            mk = src / "mkdocs.yml"
+            text = mk.read_text(encoding="utf-8")
+            self.assertIn("  - Swordful:\n", text)
+            mk.write_text(text + "  - NextGEN:\n    - nextgen/index.md\n", encoding="utf-8")  # the nav ends with the last product
+            self.assertEqual(build.build(src, Path(tmp) / "site"), 0)
+            for lang, first in (("en", "Question Editor"), ("es", "Editor de Preguntas")):
+                root = Path(tmp) / "site" / ("es" if lang == "es" else "")
+                got = self.options((root / "nextgen" / "index.html").read_text(encoding="utf-8"))
+                self.assertEqual([o[1] for o in got if not o[3]], [first, "Swordful", "NextGEN"], lang)  # apps.json order
+                self.assertEqual([o[1] for o in got if o[2]], ["NextGEN"], lang)
+                other = (root / "swordful" / "index.html").read_text(encoding="utf-8")
+                self.assertNotIn("nextgen", " ".join(page_links(other)), lang)  # its pages are only in its own tree
+                links = [resolve("nextgen/index.html", h) for h in page_links((root / "nextgen" / "index.html").read_text(encoding="utf-8"))]
+                self.assertEqual(links, ["nextgen"], lang)
+
+    def test_every_page_has_the_chooser_above_the_search_showing_its_own_product(self):
+        for lang, names in self.NAMES.items():
+            for rel, html in self.pages(lang):
+                where = f"{lang}/{rel}"
+                side = html.split("md-sidebar--primary", 1)[1]
+                self.assertLess(side.index("acme-chooser"), side.index('class="md-search"'), where)  # above the search
+                self.assertLess(side.index('class="md-search"'), side.index("acme-band__langs"), where)
+                self.assertNotIn("acme-band__title", html, where)  # the help's name with the home mark is gone
+                label = "Producto" if lang == "es" else "Product"
+                self.assertIn(f'<label class="md-visually-hidden" for="acme-product">{label}</label>', html, where)
+                opts = self.options(html)
+                real = [o for o in opts if not o[3]]
+                self.assertEqual([o[1] for o in real], list(names.values()), where)
+                for value, text, _, _ in real:  # each choice opens its product's first page
+                    section = next(k for k, v in names.items() if v == text)
+                    self.assertEqual(resolve(rel, value), section, f"{where}: {text}")
+                section = rel.split("/")[0] if "/" in rel else ""
+                if section in names:
+                    self.assertEqual([o[1] for o in opts if o[2]], [names[section]], where)
+                    self.assertFalse([o for o in opts if o[3]], where)
+                else:  # the home page: the placeholder is the chosen option
+                    placeholder = [o for o in opts if o[3]]
+                    self.assertEqual(len(placeholder), 1, where)
+                    self.assertEqual([o for o in opts if o[2]], placeholder, where)
+
+    def test_the_tree_lists_only_the_current_products_pages(self):
+        for lang in ("en", "es"):
+            for rel, html in self.pages(lang):
+                where = f"{lang}/{rel}"
+                links = [resolve(rel, h) for h in page_links(html)]
+                section = rel.split("/")[0] if "/" in rel else ""
+                if not section:
+                    self.assertEqual(links, [], where)  # the home page is a chooser page: no tree
+                    continue
+                self.assertIn(section, links, where)  # the product's first page is in it
+                self.assertTrue(all(l == section or l.startswith(section + "/") for l in links), (where, links))
+
+    def test_the_question_editor_tree_keeps_its_groups_and_swordful_has_no_editor_pages(self):
+        html = (self.site / "question-editor" / "start" / "feedback" / "index.html").read_text(encoding="utf-8")
+        for group in ("Getting started", "For editors", "For project managers"):
+            self.assertIn(group, html)
+        self.assertNotIn("swordful", " ".join(page_links(html)))
+        self.assertEqual(html.count("acme-current"), 1)  # the one fill, as before
+        sw = (self.site / "swordful" / "read" / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("question-editor", " ".join(page_links(sw)))
+        self.assertNotIn("For editors", sw)
+
+    def test_the_language_switch_stays_in_the_product(self):
+        for base, rel, other, want in ((self.site, "question-editor/start/feedback/index.html", "es", "/es/question-editor/"),
+                                       (self.site, "swordful/index.html", "es", "/es/swordful/"),
+                                       (self.site, "index.html", "es", "/es/"),
+                                       (self.site / "es", "swordful/index.html", "en", "/swordful/"),
+                                       (self.site / "es", "index.html", "en", "/")):
+            html = (base / rel).read_text(encoding="utf-8")
+            href = re.search(r'<a href="([^"]+)" hreflang="%s" class="acme-band__lang"' % other, html).group(1)
+            self.assertEqual(href, want, f"{base.name}/{rel}")
+
+    def test_the_script_opens_the_chosen_product_and_is_loaded_in_both_languages(self):
+        js = (ROOT / "docs" / "assets" / "product-chooser.js").read_text(encoding="utf-8")
+        self.assertIn("data-acme-chooser", js)
+        self.assertIn('"change"', js)
+        self.assertIn("window.location.assign(select.value)", js)
+        self.assertIn("pageshow", js)  # a page restored from history shows its own product
+        for base in (self.site, self.site / "es"):
+            self.assertIn("assets/product-chooser.js", (base / "question-editor" / "index.html").read_text(encoding="utf-8"))
+            self.assertTrue((base / "assets" / "product-chooser.js").is_file())
+
+    def test_the_chooser_uses_tokens_only_and_shows_keyboard_focus(self):
+        select = rule_body(self.css, ".acme-chooser__select")
+        self.assertRegex(select, r"background:\s*var\(--acme-nav-search-bg\)")
+        self.assertRegex(select, r"color:\s*var\(--acme-nav-search-fg\)")  # 4.5:1 is held by the search pill's pair
+        self.assertRegex(select, r"border:\s*1px solid var\(--acme-nav-line\)")
+        self.assertRegex(select, r"width:\s*100%")
+        self.assertRegex(select, r"height:\s*38px")
+        for rule in (select, rule_body(self.css, ".acme-chooser::after")):
+            self.assertNotRegex(re.sub(r"url\(.*?\)", "", rule), r"#[0-9a-fA-F]{3,6}\b|rgb\(")  # no fixed colors
+        self.assertIn(".acme-chooser__select:focus-visible", self.css)
+        self.assertNotIn("acme-band__title", self.css)
+        self.assertNotIn("acme-header-short", self.css)  # the phone bar shows the product's name as it is
 
 
 if __name__ == "__main__":
