@@ -151,6 +151,24 @@ class LookColors(unittest.TestCase):
             edge = contrast(t["--acme-edge"], t["--acme-bg"])
             self.assertGreaterEqual(edge, 3, f"{scheme}: the screenshot edge on the page is {edge:.2f}")
 
+    def test_the_left_panel_is_readable_and_stands_apart_in_both_looks(self):
+        for scheme in ("slate", "default"):
+            t = self.tokens(scheme)
+            n = {k: t["--acme-nav-" + k] for k in ("bg", "fg", "muted", "line", "hover", "current", "current-bg")}
+            for fg, bg in [("fg", "bg"), ("muted", "bg"), ("fg", "hover"), ("muted", "hover"),
+                           ("current", "current-bg"), ("fg", "current-bg")]:
+                ratio = contrast(n[fg], n[bg])
+                self.assertGreaterEqual(ratio, 4.5, f"{scheme}: nav {fg} on nav {bg} is {ratio:.2f}")
+            # the non-text marks: the panel's edge on the page, the current page's bar on the panel
+            self.assertGreaterEqual(contrast(n["line"], t["--acme-bg"]), 3, f"{scheme}: the panel's edge on the page")
+            self.assertGreaterEqual(contrast(n["current"], n["bg"]), 3, f"{scheme}: the current-page bar on the panel")
+            # and the panel is a different color from the reading area
+            self.assertGreaterEqual(contrast(n["bg"], t["--acme-bg"]), 1.3, f"{scheme}: the panel is too close to the page")
+            self.assertNotEqual(n["bg"].lower(), t["--acme-panel"].lower())
+
+    def test_light_is_on_the_cream(self):
+        self.assertEqual(self.tokens("default")["--acme-bg"].lower(), "#f3ecd9")  # NextGEN's cream (DL-213)
+
 
 class OutAndServe(unittest.TestCase):
     """--out must not touch a local site/, and a preview must carry the shared assets."""

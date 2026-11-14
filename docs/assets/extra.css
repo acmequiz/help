@@ -3,7 +3,9 @@
    (MatchMaker packages/theme/tokens.css), not imported. The theme's "slate"
    scheme is Navy and its "default" scheme is Light (mkdocs.yml, palette); the
    header's switch moves between them. Every color on the site comes from the
-   few --acme-* values below. */
+   few --acme-* values below. Light is on NextGEN's cream; in both looks the
+   left navigation panel is a navy panel of its own (--acme-nav-*), set off
+   from the reading area. */
 body[data-md-color-scheme="slate"] {
   --acme-bg: #0d1220;
   --acme-panel: #151c2e;
@@ -17,6 +19,13 @@ body[data-md-color-scheme="slate"] {
   --acme-ok: #62d394;
   --acme-bad: #ff9a8f;
   --acme-edge: #5c6890;        /* the thin edge around a screenshot */
+  --acme-nav-bg: #243050;      /* the left panel: a lighter navy than the page */
+  --acme-nav-fg: #e7eaf3;
+  --acme-nav-muted: #b4bcd2;   /* pages already passed, the chevrons */
+  --acme-nav-line: #5c6890;    /* the panel's edge */
+  --acme-nav-hover: #2f3c66;
+  --acme-nav-current: #e6bc45; /* the current page: text and the bar at its left */
+  --acme-nav-current-bg: #3a4878;
   /* the search window reads these as space-separated r g b */
   --color-foreground: 231 234 243;
   --color-background: 21 28 46;
@@ -24,22 +33,29 @@ body[data-md-color-scheme="slate"] {
   --color-backdrop: 13 18 32;
 }
 body[data-md-color-scheme="default"] {
-  --acme-bg: #eceff5;
-  --acme-panel: #ffffff;
-  --acme-fg: #151b2b;
-  --acme-muted: #566079;
-  --acme-line: #d3d8e4;
-  --acme-chip: #e2e6f0;
+  --acme-bg: #f3ecd9;          /* NextGEN's cream */
+  --acme-panel: #fbf8ee;       /* header, boxes, code: a lighter cream */
+  --acme-fg: #141b2e;
+  --acme-muted: #4d5873;
+  --acme-line: #d8ceb0;
+  --acme-chip: #e8dfc4;
   --acme-accent: #7a570d;
   --acme-accent-fg: #ffffff;
-  --acme-accent-bg: #f6ebc8;
+  --acme-accent-bg: #efe1b0;
   --acme-ok: #1d8a50;
   --acme-bad: #b8352f;
-  --acme-edge: #7d87a0;
+  --acme-edge: #6f7a96;
+  --acme-nav-bg: #1d2743;      /* the left panel: navy on the cream page */
+  --acme-nav-fg: #f3ecd9;
+  --acme-nav-muted: #b9b7ae;
+  --acme-nav-line: #8a6510;
+  --acme-nav-hover: #2b3658;
+  --acme-nav-current: #e6bc45;
+  --acme-nav-current-bg: #3a4878;
   --color-foreground: 0 0 0;   /* the search window's quiet lines are this at 54%: only black reaches 4.5 on white */
-  --color-background: 255 255 255;
-  --color-background-subtle: 226 230 240;
-  --color-backdrop: 236 239 245;
+  --color-background: 251 248 238;
+  --color-background-subtle: 232 223 196;
+  --color-backdrop: 243 236 217;
   --alpha-lighter: 0.72;       /* the search window's quieter text; the theme's .54 is under 4.5 here */
 }
 body[data-md-color-scheme] {
@@ -101,6 +117,45 @@ body[data-md-color-scheme][data-md-color-primary] {
 .md-header {
   background-color: var(--acme-panel);
   border-bottom: 1px solid var(--acme-line);
+}
+
+/* The left panel: its own navy in both looks, with an edge, and the current
+   page marked by a gold bar and fill. Its colors are set on the panel, so the
+   theme's own nav rules pick them up. On a phone the panel is the drawer, and
+   is opaque. */
+.md-sidebar--primary {
+  --md-default-fg-color: var(--acme-nav-fg);
+  --md-default-fg-color--light: var(--acme-nav-muted);
+  --md-default-fg-color--lightest: var(--acme-nav-hover);
+  --md-accent-fg-color: var(--acme-nav-current);
+  --md-accent-fg-color--transparent: var(--acme-nav-current-bg);
+  --md-typeset-a-color: var(--acme-nav-current);
+}
+.md-sidebar--primary .md-sidebar__scrollwrap {
+  background-color: var(--acme-nav-bg);
+  border: 1px solid var(--acme-nav-line);
+  border-radius: 0.6rem;
+  color: var(--acme-nav-fg);
+}
+.md-sidebar--primary .md-nav--primary {
+  padding-top: 0.2rem;
+}
+.md-sidebar--primary {
+  background-color: var(--acme-nav-bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary {
+    background-color: transparent;
+  }
+}
+.md-sidebar--primary .md-nav--primary .md-nav__item .md-nav__link--active {
+  box-shadow: inset 0.15rem 0 0 var(--acme-nav-current);
+  border-radius: 0 0.4rem 0.4rem 0;
+}
+.md-sidebar--primary .md-nav .md-nav__title[for=__drawer] {
+  border-bottom-color: var(--acme-nav-line);
 }
 
 /* Boxes: a panel with a thin line and a muted icon; a warning is gold, a
