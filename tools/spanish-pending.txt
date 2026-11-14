@@ -22,3 +22,6 @@ question-editor/start/words.md
 question-editor/index.md
 question-editor/start/find-your-way.md
 question-editor/editors/write-a-question.md
+question-editor/project-managers/progress.md
+question-editor/project-managers/linked-projects.md
+question-editor/editors/review-and-sign-off.md

@@ -72,12 +72,12 @@ More: [Collections and targets](project-managers/collections-and-targets.md) · 
 
 Invite people by email, give each editor chapters or question types with a due date, and share out the chapters no one has yet. Someone you invite from outside your organization sees only the project they joined.
 
-Each person's Overview opens on **Needs you**: the edits waiting for their sign-off, the questions waiting to be accepted, and their own edits that were sent back, each one button away. An email digest brings the same news to people who are away from the editor.
+Each person's Overview opens on a strip, under **Your chapters** and **Waiting for you**, with the edits waiting for their sign-off, the questions waiting to be accepted, and their own edits that were sent back, each one button away. An email digest brings the same news to people who are away from the editor.
 
 More: [Team](project-managers/team.md) · [Progress](project-managers/progress.md) · [Your settings](start/your-settings.md)
 
 !!! screenshot "overview-needs-you"
-    Write and review › Overview: Needs you with Your chapters, Sign off 4 and Accept 3 questions, and the project tiles below.
+    Write and review › Overview: the strip at the top with Your chapters, Sign off 4 and Accept 3 questions, and the project tiles below.
 
 ### Release on your dates
 

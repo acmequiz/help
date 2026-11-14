@@ -1,10 +1,10 @@
 # Progress
 
-**Write and review › Overview** is where you see what needs you and how the project is doing. Everyone on the project has one; as a project manager you see the whole project.
+**Write and review › Overview** is where you see what is waiting for you and how the project is doing. Everyone on the project has one; as a project manager you see the whole project.
 
-## What needs you
+## What is waiting for you
 
-The **Needs you** strip at the top has one button for each set of work waiting for you, such as **Sign off 4**, **Accept 3 questions** or **Review 1 outside suggestion**, with how old the oldest one is. Each opens the editor showing only those questions. If you write chapters yourself, **Your chapters** is at its left, with a button to write the next one. See [Review and sign off](../editors/review-and-sign-off.md).
+The strip at the top has, under **Waiting for you**, one button for each set of work waiting for you, such as **Sign off 4**, **Accept 3 questions** or **Review 1 outside suggestion**, with how old the oldest one is. Each opens the editor showing only those questions. If you write chapters yourself, **Your chapters** is at its left, with a button to write the next one. When nothing is waiting, the strip says that nothing is waiting for you and has an **Open the editor** button. See [Review and sign off](../editors/review-and-sign-off.md).
 
 ## The tiles
 
@@ -18,7 +18,7 @@ Below the strip, the **Project** tiles are information only: click a tile, or it
 - **Possible duplicates** and **Quote List gaps**, when there are any, and **Mentions** of you.
 
 !!! screenshot "progress-overview"
-    A project manager's Overview: the Needs you strip, then the Coverage, Chapters and Team tiles.
+    A project manager's Overview: the strip at the top, then the Coverage, Chapters and Team tiles.
 
 ## Every stage, with a chip
 

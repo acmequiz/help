@@ -4,14 +4,14 @@ A new question, a change to one, or a request to remove one waits for sign-off b
 
 ## See what waits for you
 
-Open **Write and review › Overview**. The **Needs you** strip at the top shows **Your chapters** with one button to write the next one, and under **Waiting for you** one button for each set of work:
+Open **Write and review › Overview**. The strip at the top of the page shows **Your chapters** with one button to write the next one, if you have chapters, and under **Waiting for you** one button for each set of work:
 
 - **Sign off 4**: other people's edits waiting for your sign-off. The chapters they are in show beside it.
 - **Accept 3 questions**: questions made with AI or from the verse text, waiting for someone to accept them. See [AI in the editor](ai.md).
 - **Fix 2 rejected**: your own edits that were sent back, in red.
 - **Review 1 outside suggestion**: changes offered by a linked project. See [Linked projects](../project-managers/linked-projects.md).
 
-Each button opens the editor showing only those questions. When nothing is waiting, the strip says so and offers **Open the editor**. The **Write and review** tab in the header also shows how many are waiting.
+Each button opens the editor showing only those questions. When nothing is waiting, the strip says that nothing is waiting for you and offers **Open the editor**. The **Write and review** tab in the header also shows how many are waiting.
 
 ## Sign off or reject in the editor
 

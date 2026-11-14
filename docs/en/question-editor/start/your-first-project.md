@@ -55,13 +55,13 @@ When every required step on **Set up** is done, choose **Start editing**. From t
 
 ## 6. Editors write the questions
 
-An editor opens the project and starts on **Write and review › Overview**. **Needs you** at the top has a button to write the next chapter: choose it. Or click any verse in the Scripture pane, choose **Add question** above the list, choose a type, write the **Question** and the **Answer**, and choose **Save**. The form opens beside the Scripture pane.
+An editor opens the project and starts on **Write and review › Overview**. If you were given a chapter in step 4, the strip at the top shows **Your chapters** and a button such as **Write Philemon 1**: choose it. If you have no chapter and nothing is waiting for you yet, the strip says that nothing is waiting for you and has an **Open the editor** button: choose that. Or click any verse in the Scripture pane, choose **Add question** above the list, choose a type, write the **Question** and the **Answer**, and choose **Save**. The form opens beside the Scripture pane.
 
 See [Write a question](../editors/write-a-question.md), [The Scripture pane](../editors/scripture-pane.md), [Find, filter and sort questions](../editors/find-questions.md) and [AI in the editor](../editors/ai.md).
 
 ## 7. Someone else signs off
 
-A new question, or a change to one, waits for sign-off before it counts. A second person looks at it and chooses **Sign off**, or sends it back with a reason. No one can sign off their own edit. On the Overview, the **Needs you** strip has a button that reads **Sign off** and a number, such as **Sign off 4**: the number is how many edits wait for you. Choose it to open them.
+A new question, or a change to one, waits for sign-off before it counts. A second person looks at it and chooses **Sign off**, or sends it back with a reason. No one can sign off their own edit. On the Overview, the strip at the top has, under **Waiting for you**, a button that reads **Sign off** and a number, such as **Sign off 4**: the number is how many edits wait for you. Choose it to open them.
 
 The project manager sets how many sign-offs an edit needs, in **Sign-offs needed** on **Settings › General** (the new-project form has it too). New projects start at 1, and the most is 10. When only one person works in the project, no one else can sign off, so set **Sign-offs needed** to 0: a saved edit is then approved at once.
 

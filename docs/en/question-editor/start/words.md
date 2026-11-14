@@ -36,7 +36,7 @@ The editor uses a few words again and again. Here is each one in a line, in the 
 | Sign-off | Another person's approval of your edit. A project says how many it needs, and no one signs off their own edit. See [Review and sign off](../editors/review-and-sign-off.md). |
 | Sent back | An edit someone rejected, with the reason. Its author fixes it or withdraws it. See [Review and sign off](../editors/review-and-sign-off.md). |
 | Approved | A question that has all its sign-offs. Approved questions count toward the project's releases. See [Review and sign off](../editors/review-and-sign-off.md). |
-| Needs you | The strip at the top of your Overview. It has one button for each set of work waiting for you: edits to sign off, questions to accept, edits sent back. See [Progress](../project-managers/progress.md). |
+| Needs you | The heading of the strip at the top of an organization's **Projects** tab, which lists what is waiting for you. A project's Overview has the same kind of strip but no heading: it shows **Your chapters** and **Waiting for you**, with one button for each set of work waiting for you: edits to sign off, questions to accept, edits sent back. See [Progress](../project-managers/progress.md). |
 | Linked project | A project that shares a book's questions with another organization's project. Changes approved in one are suggested to the other. See [Linked projects](../project-managers/linked-projects.md). |
 
 ## Releasing
