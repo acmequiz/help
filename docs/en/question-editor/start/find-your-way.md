@@ -4,8 +4,7 @@ New to the editor? Start with [Your first project](your-first-project.md). For t
 
 Every page of the editor has the same frame: a slim sidebar on the left, the project header across the top, a notice line under it when there is something to know, and breadcrumbs above the page. When you sign in, the editor opens the project you last worked on, at its home page.
 
-!!! screenshot "find-your-way-shell"
-    A project open on Write and review: the sidebar, the project switcher, the stage tabs with Now and a count, the notice line and the breadcrumbs.
+![A project open on Overview: the sidebar, the project switcher, the stage tabs with Now and a count, and the breadcrumbs.](../../assets/en/find-your-way-shell.png)
 
 ## Your projects
 
@@ -84,7 +83,6 @@ Press ++ctrl+k++ (++cmd+k++ on a Mac) on any page, or choose **Search** in the h
 2. Or type a verse: "John 3:16", "3:16" or "John 3". The editor opens at that verse or chapter, in the project you're in.
 3. Use ++arrow-up++ and ++arrow-down++ to move, ++enter++ to open, ++esc++ to close.
 
-!!! screenshot "find-your-way-search"
-    The search box with "John 3:16" typed: Verse, Open the editor at this verse.
+![The search box with "John 3:16" typed: the Verse result with the verse's text.](../../assets/en/find-your-way-search.png)
 
 The search finds pages, actions and verses, not the words of questions. To find questions, see [Find questions](../editors/find-questions.md).

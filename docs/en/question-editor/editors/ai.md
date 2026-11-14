@@ -33,8 +33,7 @@ The drafts appear in **AI Agent › Drafts**. Nothing is saved yet: choose **Use
 
 With **Fill with AI** instead of **Choose types**, AI fills the verses to their goals: the new questions go straight into the list, marked as AI questions awaiting acceptance. Open one, edit it if you like, and choose **Accept** to send it for sign-off, or **Reject** to remove it.
 
-!!! screenshot "ai-draft"
-    The Draft questions dialog with verses chosen and a count for each type.
+![The Draft questions dialog with verses chosen and a count for each type.](../../assets/en/ai-draft.png)
 
 ## Ask AI in the chat
 

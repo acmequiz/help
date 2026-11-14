@@ -53,8 +53,7 @@ Open a question's details with the ⋯ button at the end of its row (**Details**
 - **Link in team chat** and the question's **Comments**: see [Comments and team chat](comments-and-chat.md).
 - **History**: every version and who wrote it, and who proposed, accepted, signed off, rejected or withdrew each change.
 
-!!! screenshot "review-details"
-    A question's details with Pending vs approved, the sign-off buttons, Comments and History.
+![A question's details with Pending vs approved, the sign-off buttons, Comments and History.](../../assets/en/review-details.png)
 
 ## When someone else has the question open
 
@@ -71,5 +70,4 @@ On a phone, **Sign off 4** opens **Waiting for your sign-off**: the edits waitin
 
 **Skip** leaves an edit for later, and **List** goes back to the list. When nothing is left, the page says **All done** and offers **Back to Write and review**.
 
-!!! screenshot "review-phone"
-    The phone review at 390 px: one edit, the Undo bar, and Reject and Sign off at the foot.
+![The phone review at 390 px: one edit, the Undo bar, and Reject and Sign off at the foot.](../../assets/en/review-phone.png)

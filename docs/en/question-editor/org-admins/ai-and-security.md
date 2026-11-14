@@ -18,8 +18,7 @@ Keys are stored encrypted, and only their last 4 characters are ever shown. Mode
 
 With two or more of the organization's keys saved, the card also shows **Each job's key**: a row for each AI job (**Checks as you write**, **Drafting**, **Chat**, **Batch review** and **Imports**), each reading **The key in use** until you choose one of the organization's keys for it. A job given to a key uses that key's model for it; every other job uses the key whose **Questions** switch is on. Under the rows, a dimmed line names each job you have given to another key. How it works, step by step: [Give a job to another key](../project-managers/ai-keys-and-costs.md#give-a-job-to-another-key).
 
-!!! screenshot "ai-and-security-org-job-keys"
-    Organization › AI: the organization's keys with Each job's key under them.
+![Organization › AI: the organization's keys with Each job's key under them.](../../assets/en/ai-and-security-org-job-keys.png)
 
 Project managers who are not admins don't see the organization's key. In their project's **Settings › AI** they see their own key and what the project spends.
 
@@ -27,8 +26,7 @@ Project managers who are not admins don't see the organization's key. In their p
 
 The same tab shows **AI spending this month**: the total and number of calls, how much of ACME's allowance is used, the spend **By whose key** (**People's own keys**, **The organization's key**, **ACME's key**) and, under **By job**, what each job cost, and under **By model** what each model cost. Each project's manager sees the same for one project in its **Settings › AI**.
 
-!!! screenshot "ai-and-security-org-ai"
-    Organization › AI: this month's spend, then the organization's AI keys.
+![Organization › AI: this month's spend, then the organization's AI keys.](../../assets/en/ai-and-security-org-ai.png)
 
 ## Two-step sign-in
 

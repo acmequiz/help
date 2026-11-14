@@ -17,8 +17,7 @@ Below the strip, the **Project** tiles are information only: click a tile, or it
 - **This week**: the team's questions written and edits signed off, against last week.
 - **Possible duplicates** and **Quote List gaps**, when there are any, and **Mentions** of you.
 
-!!! screenshot "progress-overview"
-    A project manager's Overview: the strip at the top, then the Coverage, Chapters and Team tiles.
+![A project manager's Overview: the strip at the top, then the Coverage, Chapters and Team tiles.](../../assets/en/progress-overview.png)
 
 ## Every stage, with a chip
 

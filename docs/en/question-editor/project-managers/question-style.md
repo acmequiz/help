@@ -16,8 +16,7 @@ Open **Settings › Question style**. Organization admins and project managers c
 
 To make a new type, choose **Add a type**. To take one out of the project, choose **Delete** on its row, then **Save**. The arrows move a type up or down the list.
 
-!!! screenshot "question-style-type"
-    Settings › Question style with one type open in its editor.
+![Settings › Question style with one type open in its editor.](../../assets/en/question-style-type.png)
 
 ### What a type has
 

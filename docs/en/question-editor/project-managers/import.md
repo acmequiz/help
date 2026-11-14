@@ -20,8 +20,7 @@ The template is the surest way: paste your questions into it and import that. Th
 4. **4. Choose how to import**: set the options (see below).
 5. **5. Check and import**: look over **First questions, as they will import**, choose **Check**, read the report, then choose **Import N questions**.
 
-!!! screenshot "import-check"
-    Import after Check: the preview of the first questions, the summary line and the flagged rows.
+![Import after Check: the preview of the first questions, the summary line and the flagged rows.](../../assets/en/import-check.png)
 
 Your type and collection choices are remembered for your organization, so the next file with the same values starts with them.
 

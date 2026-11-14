@@ -2,8 +2,7 @@
 
 You can write and review a whole chapter without the mouse. The editor lists its keys itself: press ++ctrl+slash++ (++cmd+slash++ on a Mac) or ++question++, or choose **Keyboard shortcuts** in the question form's gear, **Form settings**.
 
-!!! screenshot "keyboard-sheet"
-    The Keyboard list open over the editor.
+![The Keyboard list open over the editor.](../../assets/en/keyboard-sheet.png)
 
 ## The editor's keys
 

@@ -4,8 +4,7 @@ Your **Settings** page holds what is yours alone: your name and picture, the edi
 
 Open it with **Settings** at the foot of the sidebar (on a phone, in the ☰ menu).
 
-!!! screenshot "your-settings-page"
-    The top of Settings: Your name, Picture, Language, Theme and Color.
+![The top of Settings: Your name, Picture, Language, Theme and Color.](../../assets/en/your-settings-page.png)
 
 ## Your name and picture
 
@@ -41,8 +40,7 @@ On the **AI** card, **Check questions as I write** turns AI's look at each quest
 
 With two or more keys saved, the card also shows **Each job's key**: a row for each of the five AI jobs (**Checks as you write**, **Drafting**, **Chat**, **Batch review** and **Imports**). Each reads **The key in use** until you choose one of your keys for it; the choice names the key, its provider and the model it uses for that job. Every job you leave on **The key in use** uses the key whose **Questions** switch is on. Under the rows, a dimmed line names each job you have given to another key, for example "Checks as you write: Cheap checks (OpenRouter)".
 
-!!! screenshot "your-settings-job-keys"
-    The AI card: My AI keys with two keys saved, then Each job's key with one job given to the second key.
+![The AI card: My AI keys with two keys saved, then Each job's key with one job given to the second key.](../../assets/en/your-settings-job-keys.png)
 
 ## Your email digest
 

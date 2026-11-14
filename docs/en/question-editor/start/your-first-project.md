@@ -63,7 +63,7 @@ See [Write a question](../editors/write-a-question.md), [The Scripture pane](../
 
 A new question, or a change to one, waits for sign-off before it counts. A second person looks at it and chooses **Sign off**, or sends it back with a reason. No one can sign off their own edit. On the Overview, the strip at the top has, under **Waiting for you**, a button that reads **Sign off** and a number, such as **Sign off 4**: the number is how many edits wait for you. Choose it to open them.
 
-The project manager sets how many sign-offs an edit needs, in **Sign-offs needed** on **Settings › General** (the new-project form has it too). New projects start at 1, and the most is 10. When only one person works in the project, no one else can sign off, so set **Sign-offs needed** to 0: a saved edit is then approved at once.
+The project manager sets how many sign-offs an edit needs, in **Sign-offs needed** on **Settings › General**. **Settings** is the last tab in the project's header, next to **Team**, and **General** is its first tab (the new-project form has the setting too). New projects start at 1, and the most is 10. When only one person works in the project, no one else can sign off, so set **Sign-offs needed** to 0: a saved edit is then approved at once, and that includes the project manager's own edits.
 
 See [Review and sign off](../editors/review-and-sign-off.md) and [Comments and team chat](../editors/comments-and-chat.md).
 

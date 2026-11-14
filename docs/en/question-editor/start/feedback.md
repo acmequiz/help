@@ -12,8 +12,7 @@ Tell ACME what you'd like the editor to do, what went wrong, or anything else ab
 6. Leave **Email me when it's fixed** checked to hear when it's done, or uncheck it.
 7. Choose **Send**.
 
-!!! screenshot "feedback-form"
-    Help us improve the editor with Report a bug chosen: the three boxes, Screenshot (optional) and Email me when it's fixed.
+![Help us improve the editor with Report a bug chosen: the three boxes, Screenshot (optional) and Email me when it's fixed.](../../assets/en/feedback-form.png)
 
 With what you write, ACME gets the page you were on, the editor's version and your browser. Your name and email stay with ACME and aren't shared.
 
@@ -29,5 +28,4 @@ If ACME needs to know more, its question shows under your item and comes by emai
 
 Items closed more than 90 days ago are tucked away; open them with the "Show … older" link under the list. The same list is on your **Settings** page (see [Your settings](your-settings.md)).
 
-!!! screenshot "feedback-mine"
-    The My feedback tab: three items, one Fixed with New, one with a question from ACME under it.
+![The My feedback tab: three items, one Fixed with New, one with a question from ACME under it.](../../assets/en/feedback-mine.png)

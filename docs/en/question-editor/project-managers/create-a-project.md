@@ -42,8 +42,7 @@ At the top, **Next step** names the next thing to do and has one button that ope
 - **Chapters assigned**: which chapters each editor writes. Once the project has editors, every chapter needs one.
 - **First milestone**: the date of the project's first release.
 
-!!! screenshot "create-a-project-setup"
-    The Set up tab: the Next step card, Start editing waiting, and the step rows.
+![The Set up tab: the Next step card, Start editing waiting, and the step rows.](../../assets/en/create-a-project-setup.png)
 
 **Start editing** stays off while a required step is missing, and the line under it says what is still needed. When nothing is missing, choose **Start editing**: editors can now write questions, and the project opens on its Overview. The **Set up** tab stays, with a button on each row to change that step.
 

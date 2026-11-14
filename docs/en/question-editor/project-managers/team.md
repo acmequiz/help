@@ -16,8 +16,7 @@ The page has three parts: **People**, **Assignments** and **Hand off**. On a wid
 2. To add someone already in your organization, pick them under **Add someone from the organization**, choose their **Role** and choose **Add**. They are emailed at once.
 3. To invite someone new, go to **Or invite by email**: type their **Email address**, choose their **Role** and choose **Send invitation**.
 
-!!! screenshot "team-invite"
-    The Invite people window: someone from the organization above, an email invitation below.
+![The Invite people window: someone from the organization above, an email invitation below.](../../assets/en/team-invite.png)
 
 An invitation's link is good for 14 days. Someone invited by email who isn't in your organization joins this one project only: they don't see the organization's other projects.
 
@@ -57,7 +56,6 @@ You can assign chapters to someone you invited before they accept; the chapters 
 3. Check each editor's share in the list, and pick a **Due** date.
 4. Choose **Assign and tell 3 editors** (the button names how many editors you checked).
 
-!!! screenshot "team-hand-off"
-    Hand off split by chapters, with each editor's share and the Due date.
+![The Team page: People, Assignments with a Due date, and the top of Hand off with its Split by choice.](../../assets/en/team-hand-off.png)
 
 Each editor gets an email with their share, and it shows on their Overview. Their assignments then appear under **Assignments**, where you can change them like any other.

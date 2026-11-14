@@ -23,8 +23,7 @@ Each set is a card with:
 
 You see only released questions, never edits waiting for a release, and only the sets given to you.
 
-!!! screenshot "tournament-sets-page"
-    Tournament sets with two cards, one showing Updated since your last download.
+![Tournament sets with two cards, one showing Updated since your last download.](../../assets/en/tournament-sets-page.png)
 
 ## Download a set
 

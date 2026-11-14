@@ -16,8 +16,7 @@ You can't create an account yourself. Someone invites you, and the invitation ar
 2. Choose its button, "Accept the invitation". The link is good for 14 days.
 3. Sign in with the address the email was sent to, with an email code or with Google. You join the project or organization at once.
 
-!!! screenshot "where-invitation-email"
-    An invitation email: the project named in the subject, the Accept the invitation button and the note that the link works for 14 days.
+![An invitation email: the project named in the subject, the Accept the invitation button and the note that the link works for 14 days.](../../assets/en/where-invitation-email.png)
 
 If you are already in the organization, you get a different email when a manager adds you to another project. Its subject ends "You've been added as" and your role, and its button, "Open the project", takes you straight in. There is nothing to accept.
 

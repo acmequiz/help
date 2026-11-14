@@ -17,8 +17,7 @@ Clean up audits the questions for problems. AI fixes the wording it can, and rem
     - **Now**: one batch at a time from this page; keep it open until it's done.
 6. Choose **Start in the background** or **Start now** (**Audit questions** for a smaller run).
 
-!!! screenshot "clean-up-cost"
-    Clean up before it runs: Background and Now with their prices, and the AI allowance left this month.
+![Clean up before it runs: Background and Now with their prices, and the AI allowance left this month.](../../assets/en/clean-up-cost.png)
 
 On ACME's AI key, the page shows the AI allowance left this month and what is left after this run. A run that doesn't fit is refused: clean fewer chapters, wait until the allowance renews, or have your organization admin add the organization's own AI key.
 
@@ -51,8 +50,7 @@ Trim finds the verses with more questions than their target. Each one keeps the 
 
 The whole trim is one batch: **Undo (N)** brings the same questions back. You can also bring back any question later from **Reserve and removed** (see [Change many at once](change-many.md)).
 
-!!! screenshot "clean-up-trim"
-    Trim's preview by chapter and verse, with Keep and To Reserve, above the Move to the Reserve button.
+![Trim's preview by chapter and verse, with Keep and To Reserve, above the Move to the Reserve button.](../../assets/en/clean-up-trim.png)
 
 ## 5 Fill
 

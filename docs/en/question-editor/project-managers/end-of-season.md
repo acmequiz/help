@@ -10,8 +10,7 @@ To keep the project open longer, choose **Change the date** in the notice, or op
 
 To archive a project sooner, choose **Archived** under **Status** on **Settings › General** and choose **Save**.
 
-!!! screenshot "end-of-season-notice"
-    The notice that the project archives itself soon, with Change the date.
+![The notice that the project archives itself soon, with Change the date.](../../assets/en/end-of-season-notice.png)
 
 ## An archived project
 

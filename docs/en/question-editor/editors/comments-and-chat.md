@@ -12,8 +12,7 @@ To answer a comment, choose **Reply** under it, type, and choose **Reply** again
 
 Comments are part of the question. On a book linked between projects, everyone in the linked organizations sees them (**visible to all linked orgs**), so write them for that wider team. See [Linked projects](../project-managers/linked-projects.md).
 
-!!! screenshot "comments-thread"
-    A question's Comments with a thread of replies and an @mention.
+![A question's Comments with a thread of replies and an @mention.](../../assets/en/comments-thread.png)
 
 ## Mention someone
 
@@ -33,8 +32,7 @@ The **Team chat** tab sits beside **AI Agent** in the editor's right-hand panel.
 - To point the team at a verse, choose the verse's button after **Link:** under the box before you send. To point at a question, choose **Link in team chat** in its details. A link shows on the message; click it to go there.
 - Messages that came while you were on another tab show as a count on the **Team chat** tab.
 
-!!! screenshot "comments-team-chat"
-    The Team chat tab with people online, a message linking a question, and the message box.
+![The Team chat tab with people online, a message linking a question, and the message box.](../../assets/en/comments-team-chat.png)
 
 ## What to use when
 

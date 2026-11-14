@@ -27,8 +27,7 @@ When the project is ready, the strip says how many questions go out. When it isn
 2. **Publish now?** shows the release number, its chapters and how many questions go out: approved questions will be immediately available in the apps, instead of on the milestone's date.
 3. Choose **Publish Project**.
 
-!!! screenshot "releases-publish"
-    The Release page: the next release ready to publish, and the milestone plan below it.
+![The Release page: the next release with its progress and what still stops it from publishing, and the milestone plan below it.](../../assets/en/releases-publish.png)
 
 If nothing changed since the last release, the milestone is marked done and no new release is made.
 
@@ -70,8 +69,7 @@ Nothing is sent to the list automatically. To write to it:
 
 Replies come to you, and each email ends with a line saying why the person got it and an unsubscribe link. **Sent** lists the emails you sent.
 
-!!! screenshot "releases-notify"
-    The Notify list with confirmed and waiting addresses, and Tell your notify list.
+![The Notify list with confirmed and waiting addresses, and Tell your notify list.](../../assets/en/releases-notify.png)
 
 ## The "it went out" email
 

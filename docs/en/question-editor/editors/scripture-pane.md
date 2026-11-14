@@ -2,8 +2,7 @@
 
 The Scripture pane, on the left of the editor, shows the chapter you are working on in the project's translation. It is where you pick a verse to write on, and where you see at a glance which verses still need questions.
 
-!!! screenshot "scripture-pane-colors"
-    The Scripture pane: a section heading, verses with red, yellow and green counts, one with ▲, a Q box, and the chapter line at the top.
+![The Scripture pane beside the question list: a section heading, verses with red, yellow and green counts, and the chapter line at the top.](../../assets/en/scripture-pane-colors.png)
 
 ## Read the chapter
 
@@ -58,8 +57,7 @@ People who may change the Quote Lists can open the selected verse's lists from t
 
 To see which Quote List passages still need quote questions, open the **Quote List gaps** tile on **Write and review**'s overview. It shows when the project has an official Quote List. Under **Quote List coverage**, turn on **Show 7 verses** to list them, and click one to open the editor there.
 
-!!! screenshot "scripture-pane-quote-coverage"
-    The Quote List gaps tile opened: Quote List coverage with its switch on and a row of verse buttons.
+![The Quote List gaps tile opened: Quote List coverage with its switch on and a row of verse buttons.](../../assets/en/scripture-pane-quote-coverage.png)
 
 ## Verses short of their target, with questions in the Reserve
 

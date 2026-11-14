@@ -16,8 +16,7 @@ Each card has three parts:
 - **Who gets it**: each of your active projects, its setting now and when it would change: **Uses it now**, **At its next refresh**, **Has its own; a refresh replaces it**, **Only with Sync all** or **Doesn't use it**. The last row is **New projects**, which start with it unless they are started from another project.
 - **Questions already written**: what the change means for them. Accepting changes no question. For a changed **What counts as a complete answer**, it says that after a refresh the apps judge answers to that type's questions with the new rule.
 
-!!! screenshot "style-review-card"
-    One style change waiting for review: What changes, Who gets it, and the two buttons.
+![One style change waiting for review: What changes, Who gets it, and the two buttons.](../../assets/en/style-review-card.png)
 
 Then choose one:
 

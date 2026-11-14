@@ -17,8 +17,7 @@ The page itself, **Build the questions**, shows every step as a card with what i
 
 On a phone the two lists are one drop-down above the page. Moving to another item saves your unsaved work first, or asks.
 
-!!! screenshot "build-start-steps"
-    The Build page: the step list and the tools at the left, the steps' cards beside them.
+![The Build page: the step list and the tools at the left, the steps' cards beside them.](../../assets/en/build-start-steps.png)
 
 ## Choose how the project starts
 

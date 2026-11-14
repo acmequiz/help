@@ -25,3 +25,22 @@ question-editor/editors/write-a-question.md
 question-editor/project-managers/progress.md
 question-editor/project-managers/linked-projects.md
 question-editor/editors/review-and-sign-off.md
+# English pictures placed (editor help H6, 11-14): these pages' English text now holds a picture where the Spanish page still has the box.
+question-editor/editors/comments-and-chat.md
+question-editor/editors/find-questions.md
+question-editor/editors/keyboard.md
+question-editor/editors/scripture-pane.md
+question-editor/project-managers/build-start.md
+question-editor/project-managers/change-many.md
+question-editor/project-managers/clean-up-and-fill.md
+question-editor/project-managers/collections-and-targets.md
+question-editor/project-managers/create-a-project.md
+question-editor/project-managers/end-of-season.md
+question-editor/project-managers/import.md
+question-editor/project-managers/quote-lists.md
+question-editor/project-managers/releases.md
+question-editor/project-managers/team.md
+question-editor/project-managers/text-updates.md
+question-editor/start/feedback.md
+question-editor/start/sign-in.md
+question-editor/tournament-directors/tournament-sets.md

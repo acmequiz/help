@@ -10,8 +10,7 @@ You can sign in only with an address that has an account. You get one when someo
 2. Open the email. Type its 8-digit code under **Sign-in code**, or click the link in the email.
 3. If the code doesn't come or has expired, choose **Send a new code**. To use another address, choose **Use a different email**.
 
-!!! screenshot "sign-in-code"
-    The sign-in page after the code was sent: the Sign-in code box and Send a new code.
+![The sign-in page after the code was sent: the Sign-in code box and Send a new code.](../../assets/en/sign-in-code.png)
 
 If the page says there is no account for the address, ask your project manager for an invitation.
 
@@ -35,8 +34,7 @@ Organization admins and ACME's team sign in in two steps: after the email code, 
 2. Enter the 6-digit code the app shows under **Authenticator code**.
 3. The editor shows **Your recovery codes**: 10 codes, each good once, that get you in if you lose your phone. Copy, download or print them, keep them somewhere safe, check **I saved these codes** and choose **Continue**.
 
-!!! screenshot "two-step-recovery-codes"
-    Your recovery codes, with Copy, Download and Print.
+![Your recovery codes, with Copy, Download and Print.](../../assets/en/two-step-recovery-codes.png)
 
 ### Each time after that
 

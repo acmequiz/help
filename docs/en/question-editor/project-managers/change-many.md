@@ -36,8 +36,7 @@ A question marked **No matching type** came from another organization's project,
 
 To remove the matches instead, leave everything **Leave as is** and choose **Remove N questions**. A question with a change waiting for sign-off is left alone.
 
-!!! screenshot "change-many-rule"
-    Change many at once: a rule with On a Quote List chosen, the matching questions and Set collection to.
+![Change many at once: a rule with On a Quote List chosen, the matching questions and Set collection to.](../../assets/en/change-many-rule.png)
 
 Name a rule under **Name this rule** and choose **Save rule** to use it again; **Load a saved rule** brings it back. **Clear** clears every choice, so all questions match.
 

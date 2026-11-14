@@ -8,8 +8,7 @@ New to the editor? Start with [Your first project](start/your-first-project.md):
 
 [Free for organizations](terms.md), in return for letting ACME use your open questions in its products.
 
-!!! screenshot "overview-editor"
-    The editor on a chapter: the Scripture pane with its colored counts, the question list, and a question open in the form.
+![The editor on a chapter: the Scripture pane with its colored counts, the question list, and a question open in the form.](../assets/en/overview-editor.png)
 
 ## What it does for your organization
 
@@ -33,8 +32,7 @@ A new question, a change to one or a request to remove one waits for sign-off be
 
 More: [Review and sign off](editors/review-and-sign-off.md) · [Comments and team chat](editors/comments-and-chat.md)
 
-!!! screenshot "overview-sign-off"
-    A question waiting for sign-off: the change marked in the form, with its Details showing the sign-off buttons and History.
+![A question waiting for sign-off: the change marked in the form, with its Details showing the sign-off buttons and History.](../assets/en/overview-sign-off.png)
 
 ### AI that helps, and never decides
 
@@ -46,8 +44,7 @@ AI is paid for by an AI key: a person's own, your organization's, or ACME's, up 
 
 More: [AI in the editor](editors/ai.md) · [AI keys and costs](project-managers/ai-keys-and-costs.md) · [AI and security](org-admins/ai-and-security.md)
 
-!!! screenshot "overview-ai-checks"
-    The AI Agent tab on Checks: two checks on saved questions, each with Use this and Suggest a fix.
+![The AI Agent tab on Checks: two checks on saved questions, each with Use this and Suggest a fix.](../assets/en/overview-ai-checks.png)
 
 ### Start from the questions you already have
 
@@ -57,8 +54,7 @@ Then the steps on the **Build** tab shape the questions: AI cleans up their word
 
 More: [Build and Start](project-managers/build-start.md) · [Import questions](project-managers/import.md) · [Clean up, remove, trim and fill](project-managers/clean-up-and-fill.md) · [Change many questions at once](project-managers/change-many.md)
 
-!!! screenshot "overview-build"
-    The Build page: the steps from 1 Start to Hand off, each card showing what it found.
+![The Build page: the steps from 1 Start to Hand off, each card showing what it found.](../assets/en/overview-build.png)
 
 ### Coverage you can see
 
@@ -89,8 +85,7 @@ Export any part of the project to print, to PDF or to Excel: question lists, rev
 
 More: [Releases](project-managers/releases.md) · [Export](project-managers/export.md) · [Tournament sets](tournament-directors/tournament-sets.md)
 
-!!! screenshot "overview-release"
-    The Release page: the next release ready to publish, and the milestone plan below it.
+![The Release page: the next release with its progress and what still stops it from publishing, and the milestone plan below it.](../assets/en/overview-release.png)
 
 ### Work with other organizations
 

@@ -17,8 +17,7 @@ When there is nothing, it says so.
 
 Below, every project is one row: its name (which opens the project), its status, its stage, its progress, its next milestone and its project manager. Archived projects come last. **New project** starts one (see [Create a project](../project-managers/create-a-project.md)).
 
-!!! screenshot "organization-page-projects"
-    The Projects tab: Needs you with a style change to review, and the projects table.
+![The Projects tab: Needs you with a style change to review, and the projects table.](../../assets/en/organization-page-projects.png)
 
 ## Question style
 

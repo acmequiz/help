@@ -30,8 +30,7 @@ To decide on them:
 
 Anyone on the project can accept or reject suggestions.
 
-!!! screenshot "linked-projects-suggestions"
-    Outside suggestions: the Waiting tab with an edit from a linked project, and Accept and Reject.
+![Outside suggestions: the Waiting tab with an edit from a linked project, and Accept and Reject.](../../assets/en/linked-projects-suggestions.png)
 
 ### Changes in following projects
 

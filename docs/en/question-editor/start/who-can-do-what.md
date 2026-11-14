@@ -11,8 +11,7 @@ What you can do in the editor depends on your role. There are three roles in a p
 
 ACME's own team can do everything, in every organization, and sets up each organization and its first admin.
 
-!!! screenshot "roles-tabs"
-    The project header twice: a project manager's six tabs, and an editor's two tabs, Write and review and Style and lists.
+![The project header twice: a project manager's six tabs, and an editor's two tabs, Write and review and Style and lists.](../../assets/en/roles-tabs.png)
 
 ## In a project
 

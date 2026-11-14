@@ -53,11 +53,12 @@ theme:
         icon: material/weather-sunny
         name: Light mode
 
-# Until the pictures are placed (editor help plan, job H6) a build leaves the
-# unfilled screenshot boxes out, so the public site shows no dashed box. The
-# placeholders stay in the pages, and both checks still see them. Delete this
-# block when the pictures are in; tools/build.py --show-screenshots builds
-# with the boxes meanwhile.
+# A build leaves the unfilled screenshot boxes (`!!! screenshot "id"`) out, so
+# the public site shows no dashed box. English pictures are placed (editor help
+# plan, job H6, 11-14); what is still a box is the Spanish pages and six English
+# pictures waiting for a better take. The placeholders stay in those pages, and
+# both checks still see them. Delete this block when no page has a box left;
+# tools/build.py --show-screenshots builds with the boxes meanwhile.
 extra:
   hide_empty_screenshots: true
 

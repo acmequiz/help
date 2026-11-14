@@ -4,8 +4,7 @@ You write questions in the editor, verse by verse: pick a verse in the Scripture
 
 Open the editor from **Write and review** (or press ++ctrl+k++ and type a verse, such as "John 3:16").
 
-!!! screenshot "write-a-question-form"
-    A new question at John 3:16: the reference, the type buttons with one marked suggested, Collection, Question and Answer, and Save.
+![A new question at John 3:16: the reference, the type buttons, Collection, Question and Answer, and Save.](../../assets/en/write-a-question-form.png)
 
 ## Write a new question
 

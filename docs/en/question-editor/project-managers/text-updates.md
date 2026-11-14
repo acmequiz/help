@@ -19,8 +19,7 @@ By default nothing changes until you apply it: mid-season the text shouldn't cha
     - **Note**: another question on the verse; it gets a note.
 3. Choose **Apply update**, read the confirmation and confirm. Editors see the new text at once, and the apps get it with the next release. This can't be undone.
 
-!!! screenshot "text-updates-review"
-    A text update ready to apply: the changed verses, old and new text, with their questions.
+![A text update ready to apply: the changed verses, old and new text, with their questions.](../../assets/en/text-updates-review.png)
 
 When a revision changes no verse text, only formatting (headings, footnotes or Tags), the page says so: applying it changes no question.
 

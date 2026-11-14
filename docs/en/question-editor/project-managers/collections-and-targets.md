@@ -33,8 +33,7 @@ Every question is in exactly one collection, named for how its questions are use
 4. To give collections a minimum, choose **Collection minimums as**: **Number of questions** or **Percent of the project target**. Then fill in **Minimum count** or **Minimum (% of target)** for each one.
 5. Under **Collection for new questions**, pick where new questions go. Editors can change it on each question.
 
-!!! screenshot "collections-and-targets-collections"
-    The Collections card with three collections, their availability and minimums, and Collection for new questions.
+![The Collections card with three collections, their availability and minimums, and Collection for new questions.](../../assets/en/collections-and-targets-collections.png)
 
 With no collection for new questions, new questions stay **Unassigned**. Unassigned questions are never served to the apps, and approved questions with no collection keep the project from being published.
 
@@ -63,8 +62,7 @@ The **Tournament access** card gives tournament directors the released questions
 
 An address has one access per project: to give it more, change its date or revoke it first.
 
-!!! screenshot "collections-and-targets-access"
-    The Tournament access card with two directors, their status and downloads, and one access code.
+![The Tournament access card with two directors, their status and downloads, and one access code.](../../assets/en/collections-and-targets-access.png)
 
 ### Statuses
 

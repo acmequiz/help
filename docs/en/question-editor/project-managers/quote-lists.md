@@ -38,8 +38,7 @@ A passage is 1 to 3 verses. Open a list; under **Add quotes** there are three wa
 
 Each passage's row shows how many quote questions come from it, or **None yet**. **Delete** takes a passage off. To see only the passages still without questions, check **Only quotes without quote questions (12)**.
 
-!!! screenshot "quote-lists-list"
-    A list quote questions come from, with Add quotes, Generate quote questions and its passages.
+![A list quote questions come from, with Add quotes, Generate quote questions and its passages.](../../assets/en/quote-lists-list.png)
 
 ## Generate quote questions
 
@@ -88,5 +87,4 @@ You can change the lists without leaving the question editor:
 
 Linked lists are read only here. When other projects link to a list, the panel says how many change with it. If quote questions are out of date, a line at the top of the text offers **Generate…**. **Open Quote Lists** goes to the full page.
 
-!!! screenshot "quote-lists-editor-panel"
-    The Quote Lists panel in the question editor, for a verse on two lists.
+![The Quote Lists panel in the question editor, for a verse on two lists.](../../assets/en/quote-lists-editor-panel.png)
