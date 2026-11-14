@@ -173,6 +173,15 @@ class LookColors(unittest.TestCase):
         self.assertEqual(t["--acme-panel"].lower(), "#ffffff")
         self.assertEqual(t["--acme-line"].lower(), "#dcdcdc")
 
+    def test_navy_panel_is_light_gray_and_light_panel_is_navy(self):
+        navy, light = self.tokens("slate"), self.tokens("default")
+        self.assertEqual(navy["--acme-nav-bg"].lower(), light["--acme-bg"].lower())  # Navy's panel is Light's page
+        self.assertEqual(navy["--acme-nav-fg"].lower(), light["--acme-fg"].lower())
+        self.assertEqual(light["--acme-nav-bg"].lower(), "#1d2743")
+        # on the gray panel the current page is dark gold, and bold as well, so color is not the only mark
+        self.assertEqual(navy["--acme-nav-current"].lower(), light["--acme-accent"].lower())
+        self.assertRegex(self.css, r'body\[data-md-color-scheme="slate"\] \.md-sidebar--primary[^{]*__link--active\s*\{[^}]*font-weight:\s*700')
+
     def test_no_cream_is_left_in_light(self):
         block = re.search(r'body\[data-md-color-scheme="default"\]\s*\{(.*?)\n\}', self.css, re.S).group(1)
         for cream in ("f3ecd9", "fbf8ee", "d8ceb0", "e8dfc4", "efe1b0", "8a6510", "251 248 238", "232 223 196", "243 236 217"):
