@@ -147,7 +147,9 @@ class PrunedNav(unittest.TestCase):
 
     def test_the_real_spanish_nav_is_the_english_nav_when_the_list_is_empty(self):
         cfgs = build.configs(ROOT)
-        self.assertEqual(build.nav_files(cfgs["es"]["config"]["nav"]), build.nav_files(cfgs["en"]["config"]["nav"]))
+        left_out = {p for p in siteshape.pending(ROOT) if not (ROOT / "docs" / "es" / p).is_file()}
+        self.assertEqual(build.nav_files(cfgs["es"]["config"]["nav"]),
+                         [f for f in build.nav_files(cfgs["en"]["config"]["nav"]) if f not in left_out])
 
 
 class LabelCheckOverACopy(unittest.TestCase):

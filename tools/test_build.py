@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build  # noqa: E402
 import check_public  # noqa: E402
 import rules  # noqa: E402
+import siteshape  # noqa: E402
 
 ROOT = build.ROOT
 COPY = ["mkdocs.yml", "requirements.txt", "docs", "overrides-zensical", "tools"]
@@ -76,7 +77,10 @@ class Configs(unittest.TestCase):
         titles = [next(iter(i)) for i in es_nav if isinstance(i, dict)]
         self.assertIn("Inicio", titles)
         self.assertIn("Editor de Preguntas", titles)
-        self.assertEqual(build.nav_files(es_nav), build.nav_files(build.configs(ROOT)["en"]["config"]["nav"]))
+        # The Spanish nav is the English nav less the pending pages that have no Spanish page yet.
+        left_out = {p for p in siteshape.pending(ROOT) if not (ROOT / "docs" / "es" / p).is_file()}
+        self.assertEqual(build.nav_files(es_nav), [f for f in build.nav_files(build.configs(ROOT)["en"]["config"]["nav"])
+                                                   if f not in left_out])
 
     def test_site_url_per_language(self):
         import os
