@@ -1,0 +1,21 @@
+{#-
+  Previous / Next under the page: two outlined buttons that name the neighboring
+  pages (the theme's own footer strip, drawn as part of the reading column). Not
+  a copy of a zensical-ui partial. Styled by .acme-pn in docs/assets/extra.css.
+-#}
+{% if page.previous_page or page.next_page %}
+  <nav class="acme-pn" aria-label="{{ lang.t('footer') }}">
+    {% if page.previous_page %}
+      <a href="{{ page.previous_page.url | url }}" class="acme-pn__link acme-pn__link--prev" rel="prev">
+        <small>{{ lang.t("footer.previous") }}</small>
+        <span>{{ page.previous_page.title }}</span>
+      </a>
+    {% endif %}
+    {% if page.next_page %}
+      <a href="{{ page.next_page.url | url }}" class="acme-pn__link acme-pn__link--next" rel="next">
+        <small>{{ lang.t("footer.next") }}</small>
+        <span>{{ page.next_page.title }}</span>
+      </a>
+    {% endif %}
+  </nav>
+{% endif %}

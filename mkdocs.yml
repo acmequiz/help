@@ -37,24 +37,13 @@ theme:
     - navigation.footer
     - search.highlight
     - content.code.copy
-  # Two looks, the NextGEN colors (docs/assets/extra.css holds the values):
-  # Navy (the default, whatever the visitor's system prefers) and Light, with
-  # the switch in the header. "slate" and "default" are the theme's own scheme
-  # names; extra.css gives each its NextGEN colors. tools/build.py translates
-  # the two switch names for Spanish.
+  # One look, the NextGEN colors (docs/assets/extra.css holds the values): a
+  # navy left column on a slight gray reading side, no switch. "default" is the
+  # theme's own scheme name; extra.css gives it the colors.
   palette:
-    - scheme: slate
-      primary: blue grey
-      accent: amber
-      toggle:
-        icon: material/weather-sunny
-        name: Switch to Light
     - scheme: default
       primary: blue grey
       accent: amber
-      toggle:
-        icon: material/weather-night
-        name: Switch to Navy
 
 # A build leaves the unfilled screenshot boxes (`!!! screenshot "id"`) out, so
 # the public site shows no dashed box. English pictures are placed (editor help

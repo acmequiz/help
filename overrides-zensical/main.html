@@ -1,0 +1,32 @@
+{#-
+  Zensical UI 0.0.41's main.html (MIT License, see
+  overrides-zensical/LICENSE-zensical-ui.txt; Copyright (c) 2025-2026 Zensical
+  and contributors; stock: just `{% extends "base.html" %}`), changed in three
+  blocks of base.html's layout (the Read the Docs layout, one look):
+  (1) site_nav keeps the left column and drops the right-hand "On this page"
+  column (the page's sections are listed under it in the left column);
+  (2) content adds the Previous / Next buttons after the page;
+  (3) footer is empty: the Previous / Next buttons are in the column, and the
+  theme's "Made with" line is left out.
+  Copy base.html's site_nav block again when zensical-ui in requirements.txt moves.
+-#}
+{% extends "base.html" %}
+{% block site_nav %}
+  {% if nav %}
+    {% if page.meta and page.meta.hide %}
+      {% set hidden = "hidden" if "navigation" in page.meta.hide %}
+    {% endif %}
+    <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" {{ hidden }}>
+      <div class="md-sidebar__scrollwrap">
+        <div class="md-sidebar__inner">
+          {% include "partials/nav.html" %}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+{% endblock %}
+{% block content %}
+  {% include "partials/content.html" %}
+  {% include "partials/acme-pagination.html" %}
+{% endblock %}
+{% block footer %}{% endblock %}

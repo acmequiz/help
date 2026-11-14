@@ -82,16 +82,15 @@ class Configs(unittest.TestCase):
         self.assertEqual(build.nav_files(es_nav), [f for f in build.nav_files(build.configs(ROOT)["en"]["config"]["nav"])
                                                    if f not in left_out])
 
-    def test_navy_is_the_default_look_and_the_switch_names_follow_the_language(self):
+    def test_there_is_one_look_and_no_switch(self):
         cfgs = build.configs(ROOT)
         for lang in ("en", "es"):
             palette = cfgs[lang]["config"]["theme"]["palette"]
-            self.assertEqual([o["scheme"] for o in palette], ["slate", "default"])  # Navy first, then Light
-            self.assertTrue(all("media" not in o for o in palette))  # the visitor's system setting does not pick the look
-        self.assertEqual([o["toggle"]["name"] for o in cfgs["en"]["config"]["theme"]["palette"]],
-                         ["Switch to Light", "Switch to Navy"])
-        self.assertEqual([o["toggle"]["name"] for o in cfgs["es"]["config"]["theme"]["palette"]],
-                         ["Cambiar a claro", "Cambiar a azul marino"])
+            self.assertEqual(len(palette), 1, palette)  # one look: no Navy, no switch between looks
+            self.assertEqual(palette[0]["scheme"], "default")
+            self.assertNotIn("toggle", palette[0])
+            self.assertNotIn("media", palette[0])  # the visitor's system setting does not pick a look
+            self.assertFalse(cfgs[lang]["config"]["theme"].get("font", True))  # the fonts are ours, no outside request
 
     def test_site_url_per_language(self):
         import os
@@ -120,72 +119,76 @@ def contrast(a: str, b: str) -> float:
 
 
 class LookColors(unittest.TestCase):
-    """docs/assets/extra.css holds the NextGEN colors, Navy and Light, as --acme-* values;
-    every text pair on the site comes from them and must be readable (4.5:1, 3:1 for the
-    thin edge around a screenshot) in both looks."""
+    """docs/assets/extra.css holds the NextGEN colors, one look (a navy left column on the
+    evidence-page gray), as --acme-* values; every text pair on the site comes from them and
+    must be readable (4.5:1, 3:1 for the thin edge around a screenshot, a key, a button)."""
 
     css = (ROOT / "docs" / "assets" / "extra.css").read_text(encoding="utf-8")
 
-    def tokens(self, scheme: str) -> dict[str, str]:
+    def tokens(self, scheme: str = "default") -> dict[str, str]:
         block = re.search(r'body\[data-md-color-scheme="%s"\]\s*\{(.*?)\n\}' % scheme, self.css, re.S)
         self.assertIsNotNone(block, f"no {scheme} block in extra.css")
         return dict(re.findall(r"(--acme-[a-z-]+):\s*(#[0-9a-fA-F]{6})\s*;", block.group(1)))
 
-    def test_both_looks_define_the_same_values(self):
-        navy, light = self.tokens("slate"), self.tokens("default")
-        self.assertEqual(set(navy), set(light))
+    def test_there_is_one_look_only(self):
+        self.assertEqual(re.findall(r'body\[data-md-color-scheme="([^"]+)"\]', self.css), ["default"])
+        self.assertNotRegex(self.css, r"\bslate\b")  # (not "translate")
+        t = self.tokens()
         self.assertTrue({"--acme-bg", "--acme-panel", "--acme-fg", "--acme-muted", "--acme-accent",
-                         "--acme-accent-bg", "--acme-edge"} <= set(navy))
+                         "--acme-accent-bg", "--acme-edge", "--acme-nav-bg", "--acme-nav-band",
+                         "--acme-nav-search-bg"} <= set(t))
 
-    def test_text_pairs_are_readable_in_both_looks(self):
-        for scheme in ("slate", "default"):
-            t = self.tokens(scheme)
-            for fg, bg in [("fg", "bg"), ("fg", "panel"), ("muted", "bg"), ("muted", "chip"), ("accent", "bg"),
-                           ("accent", "panel"), ("accent", "accent-bg"), ("fg", "accent-bg"), ("fg", "chip"),
-                           ("bad", "panel"), ("ok", "panel")]:
-                ratio = contrast(t["--acme-" + fg], t["--acme-" + bg])
-                if (fg, bg) in (("bad", "panel"), ("ok", "panel")):
-                    self.assertGreaterEqual(ratio, 3, f"{scheme}: {fg} on {bg} is {ratio:.2f}")  # icons, not text
-                else:
-                    self.assertGreaterEqual(ratio, 4.5, f"{scheme}: {fg} on {bg} is {ratio:.2f}")
-            edge = contrast(t["--acme-edge"], t["--acme-bg"])
-            self.assertGreaterEqual(edge, 3, f"{scheme}: the screenshot edge on the page is {edge:.2f}")
+    def test_no_switch_or_toggle_script_is_left(self):
+        for f in (ROOT / "docs" / "assets").glob("*.js"):
+            self.assertNotIn("data-md-color-scheme", f.read_text(encoding="utf-8"), f.name)
+            self.assertNotIn("__palette", f.read_text(encoding="utf-8"), f.name)
+        for f in (ROOT / "overrides-zensical").rglob("*.html"):
+            text = f.read_text(encoding="utf-8")
+            self.assertNotIn("palette", text, f.name)
+            self.assertNotIn("__palette", text, f.name)
 
-    def test_the_left_panel_is_readable_and_stands_apart_in_both_looks(self):
-        for scheme in ("slate", "default"):
-            t = self.tokens(scheme)
-            n = {k: t["--acme-nav-" + k] for k in ("bg", "fg", "muted", "line", "hover", "current", "current-bg")}
-            for fg, bg in [("fg", "bg"), ("muted", "bg"), ("fg", "hover"), ("muted", "hover"),
-                           ("current", "current-bg"), ("fg", "current-bg")]:
-                ratio = contrast(n[fg], n[bg])
-                self.assertGreaterEqual(ratio, 4.5, f"{scheme}: nav {fg} on nav {bg} is {ratio:.2f}")
-            # the non-text marks: the panel's edge on the page, the current page's bar on the panel
-            self.assertGreaterEqual(contrast(n["line"], t["--acme-bg"]), 3, f"{scheme}: the panel's edge on the page")
-            self.assertGreaterEqual(contrast(n["current"], n["bg"]), 3, f"{scheme}: the current-page bar on the panel")
-            # and the panel is a different color from the reading area
-            self.assertGreaterEqual(contrast(n["bg"], t["--acme-bg"]), 1.3, f"{scheme}: the panel is too close to the page")
-            self.assertNotEqual(n["bg"].lower(), t["--acme-panel"].lower())
+    def test_text_pairs_are_readable(self):
+        t = self.tokens()
+        for fg, bg in [("fg", "bg"), ("fg", "panel"), ("muted", "bg"), ("muted", "chip"), ("accent", "bg"),
+                       ("accent", "panel"), ("accent", "accent-bg"), ("fg", "accent-bg"), ("fg", "chip"),
+                       ("bad", "panel"), ("ok", "panel")]:
+            ratio = contrast(t["--acme-" + fg], t["--acme-" + bg])
+            if (fg, bg) in (("bad", "panel"), ("ok", "panel")):
+                self.assertGreaterEqual(ratio, 3, f"{fg} on {bg} is {ratio:.2f}")  # icons, not text
+            else:
+                self.assertGreaterEqual(ratio, 4.5, f"{fg} on {bg} is {ratio:.2f}")
+        for what in ("bg", "panel"):
+            edge = contrast(t["--acme-edge"], t["--acme-" + what])
+            self.assertGreaterEqual(edge, 3, f"the edge on {what} is {edge:.2f}")
 
-    def test_light_is_on_the_evidence_page_gray(self):
-        t = self.tokens("default")
-        self.assertEqual(t["--acme-bg"].lower(), "#f6f6f6")  # the gray of ACME's evidence pages
+    def test_the_left_column_is_readable_and_stands_apart(self):
+        t = self.tokens()
+        n = {k: t["--acme-nav-" + k] for k in ("bg", "fg", "muted", "line", "hover", "current", "current-bg", "band")}
+        for fg, bg in [("fg", "bg"), ("muted", "bg"), ("fg", "hover"), ("muted", "hover"), ("current", "current-bg"),
+                       ("fg", "current-bg"), ("fg", "band"), ("current", "band")]:
+            ratio = contrast(n[fg], n[bg])
+            self.assertGreaterEqual(ratio, 4.5, f"nav {fg} on nav {bg} is {ratio:.2f}")
+        # the search pill: its text on its white, its edge on the band
+        self.assertGreaterEqual(contrast(t["--acme-nav-search-fg"], t["--acme-nav-search-bg"]), 4.5)
+        self.assertGreaterEqual(contrast(n["line"], n["band"]), 3, "the pill and switch edges on the band")
+        # the non-text marks: the current page's bar and the column against the gray page
+        self.assertGreaterEqual(contrast(n["current"], n["bg"]), 3, "the current-page bar on the column")
+        self.assertGreaterEqual(contrast(n["bg"], t["--acme-bg"]), 1.3, "the column is too close to the page")
+        self.assertNotEqual(n["bg"].lower(), t["--acme-panel"].lower())
+
+    def test_the_look_is_navy_on_the_evidence_page_gray(self):
+        t = self.tokens()
+        self.assertEqual(t["--acme-bg"].lower(), "#f6f6f6")  # the gray of ACME's evidence pages: the whole reading side
         self.assertEqual(t["--acme-fg"].lower(), "#161616")
         self.assertEqual(t["--acme-panel"].lower(), "#ffffff")
         self.assertEqual(t["--acme-line"].lower(), "#dcdcdc")
+        self.assertEqual(t["--acme-nav-bg"].lower(), "#1d2743")  # NextGEN's Light look: its navy panel
+        self.assertEqual(t["--acme-nav-current"].lower(), "#e6bc45")
 
-    def test_navy_panel_is_light_gray_and_light_panel_is_navy(self):
-        navy, light = self.tokens("slate"), self.tokens("default")
-        self.assertEqual(navy["--acme-nav-bg"].lower(), light["--acme-bg"].lower())  # Navy's panel is Light's page
-        self.assertEqual(navy["--acme-nav-fg"].lower(), light["--acme-fg"].lower())
-        self.assertEqual(light["--acme-nav-bg"].lower(), "#1d2743")
-        # on the gray panel the current page is dark gold, and bold as well, so color is not the only mark
-        self.assertEqual(navy["--acme-nav-current"].lower(), light["--acme-accent"].lower())
-        self.assertRegex(self.css, r'body\[data-md-color-scheme="slate"\] \.md-sidebar--primary[^{]*__link--active\s*\{[^}]*font-weight:\s*700')
-
-    def test_no_cream_is_left_in_light(self):
+    def test_no_cream_is_left(self):
         block = re.search(r'body\[data-md-color-scheme="default"\]\s*\{(.*?)\n\}', self.css, re.S).group(1)
         for cream in ("f3ecd9", "fbf8ee", "d8ceb0", "e8dfc4", "efe1b0", "8a6510", "251 248 238", "232 223 196", "243 236 217"):
-            self.assertNotIn(cream, block.lower(), f"cream value {cream} is still in the Light look")
+            self.assertNotIn(cream, block.lower(), f"cream value {cream} is still in the look")
 
 
 class OutAndServe(unittest.TestCase):
@@ -372,20 +375,26 @@ def header_problems(src: Path, site: Path) -> list[str]:
     return problems
 
 
+# The vendored theme files: each one's comment names the zensical-ui version it is a copy of.
+VENDORED = ["partials/header.html", "partials/nav.html", "partials/nav-item.html", "main.html"]
+
+
 def pin_problems(src: Path) -> list[str]:
-    """Contract 2, the vendored partial: the version its comment names must be the
-    zensical-ui pin, so a bump fails until the partial is copied again."""
-    partial = (src / "overrides-zensical" / "partials" / "header.html").read_text(encoding="utf-8")
-    named = re.search(r"Zensical UI (\d+(?:\.\d+)*)'s partials/header\.html", partial)
+    """Contract 2, the vendored files: the version each comment names must be the
+    zensical-ui pin, so a bump fails until the files are copied again."""
     pinned = re.search(r"^zensical-ui==([0-9][^\s\\]*)", (src / "requirements.txt").read_text(encoding="utf-8"), re.M)
-    if not named:
-        return ["overrides-zensical/partials/header.html: its comment no longer names \"Zensical UI <version>'s partials/header.html\""]
     if not pinned:
         return ["requirements.txt: no zensical-ui== pin"]
-    if named.group(1) != pinned.group(1):
-        return [f"zensical-ui is pinned at {pinned.group(1)} but overrides-zensical/partials/header.html "
-                f"is a copy of {named.group(1)}: copy the new header.html in again (keeping the section-name change)"]
-    return []
+    problems = []
+    for name in VENDORED:
+        text = (src / "overrides-zensical" / name).read_text(encoding="utf-8")
+        named = re.search(r"Zensical UI (\d+(?:\.\d+)*)'s " + re.escape(name), text)
+        if not named:
+            problems.append(f"overrides-zensical/{name}: its comment no longer names \"Zensical UI <version>'s {name}\"")
+        elif named.group(1) != pinned.group(1):
+            problems.append(f"zensical-ui is pinned at {pinned.group(1)} but overrides-zensical/{name} "
+                            f"is a copy of {named.group(1)}: copy the new {name} in again (keeping this repo's changes, listed in its comment)")
+    return problems
 
 
 class ThemeContracts(unittest.TestCase):
@@ -442,10 +451,10 @@ class ThemeContracts(unittest.TestCase):
         self.assertTrue(any(p.startswith("en/question-editor/") for p in problems), problems)
         self.assertTrue(any(p.startswith("es/swordful/") for p in problems), problems)
 
-    def test_the_partial_is_a_copy_of_the_pinned_version(self):
+    def test_the_vendored_files_are_copies_of_the_pinned_version(self):
         self.assertEqual(pin_problems(self.src), [])
 
-    def test_a_bumped_pin_fails_until_the_partial_is_copied_again(self):
+    def test_a_bumped_pin_fails_until_the_files_are_copied_again(self):
         with tempfile.TemporaryDirectory(prefix="help-test-pin-") as tmp:
             src = copy_repo(Path(tmp) / "src")
             req = src / "requirements.txt"
@@ -454,8 +463,10 @@ class ThemeContracts(unittest.TestCase):
             self.assertNotEqual(bumped, text)
             req.write_text(bumped, encoding="utf-8")
             problems = pin_problems(src)
-        self.assertEqual(len(problems), 1, problems)
-        self.assertIn("0.0.99", problems[0])
+        self.assertEqual(len(problems), len(VENDORED), problems)  # every copied file fails, each by name
+        self.assertTrue(all("0.0.99" in p for p in problems), problems)
+        for name in VENDORED:
+            self.assertTrue(any(name in p for p in problems), (name, problems))
 
 
 BOX = 'admonition screenshot'
@@ -617,6 +628,191 @@ class EnlargedPictures(unittest.TestCase):
         self.assertNotRegex(rules_css, r"#[0-9a-fA-F]{3,8}")
         self.assertNotRegex(rules_css, r"rgba?\(")
         self.assertIn("var(--acme-muted)", rules_css)
+
+
+FONT_FILES = {"lato-normal.woff2": ("Lato", "400", "normal"),
+              "lato-bold.woff2": ("Lato", "700", "normal"),
+              "lato-normal-italic.woff2": ("Lato", "400", "italic"),
+              "Roboto-Slab-Bold.woff2": ("Roboto Slab", "700", "normal")}
+
+
+def rule_body(css: str, selector: str, media: str | None = None) -> str:
+    """The declarations of the first rule whose selector list ends with `selector`
+    (inside the @media block that starts with `media`, when given)."""
+    if media:
+        start = css.index(media)
+        depth, end = 0, start
+        for end in range(css.index("{", start), len(css)):
+            depth += {"{": 1, "}": -1}.get(css[end], 0)
+            if depth == 0:
+                break
+        css = css[start:end]
+    m = re.search(r"(?:^|\})\s*(?:[^{}]*,\s*)?" + re.escape(selector) + r"\s*(?:,[^{}]*)?\{([^}]*)\}", css, re.M)
+    return m.group(1) if m else ""
+
+
+class ReadTheDocsLayout(unittest.TestCase):
+    """The Read the Docs layout in ACME's colors, one look (Kevin, 11-14): Lato and Roboto Slab,
+    a 300px navy left column with a band (name, search pill, language), the text at most 800px on
+    the gray, no header bar on a desktop and no right-hand column. The look itself is judged by
+    Test in a browser; these tests hold the files, the markup and the numbers the CSS states."""
+
+    css = (ROOT / "docs" / "assets" / "extra.css").read_text(encoding="utf-8")
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory(prefix="help-test-layout-")
+        cls.site = Path(cls.tmp.name) / "site"
+        if build.build(ROOT, cls.site) != 0:
+            raise RuntimeError("the build failed")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def page(self, lang: str, rel: str = "question-editor/start/feedback/index.html") -> str:
+        root = self.site / "es" if lang == "es" else self.site
+        return (root / rel).read_text(encoding="utf-8")
+
+    # fonts
+
+    def test_the_fonts_are_in_the_repo_with_their_licenses(self):
+        fonts = ROOT / "docs" / "assets" / "fonts"
+        for name in FONT_FILES:
+            data = (fonts / name).read_bytes()
+            self.assertEqual(data[:4], b"wOF2", name)  # a real woff2 file
+            self.assertGreater(len(data), 10_000, name)
+        self.assertIn("Open Font License", (fonts / "LICENSE-lato-OFL.txt").read_text(encoding="utf-8"))
+        self.assertIn("Apache License", (fonts / "LICENSE-roboto-slab-apache-2.0.txt").read_text(encoding="utf-8"))
+        attribution = (ROOT / "ATTRIBUTION.md").read_text(encoding="utf-8")
+        for word in ("Lato", "Roboto Slab", "docs/assets/fonts"):
+            self.assertIn(word, attribution)
+
+    def test_each_font_is_declared_from_a_file_on_this_site(self):
+        faces = re.findall(r"@font-face\s*\{([^}]*)\}", self.css)
+        self.assertEqual(len(faces), len(FONT_FILES), faces)
+        declared = {}
+        for body in faces:
+            src = re.search(r'url\("([^"]+)"\)', body).group(1)
+            self.assertTrue(src.startswith("fonts/"), src)  # relative to the stylesheet: this site, no other server
+            family = re.search(r'font-family:\s*"([^"]+)"', body).group(1)
+            weight = re.search(r"font-weight:\s*(\d+)", body).group(1)
+            style = re.search(r"font-style:\s*(\w+)", body).group(1)
+            declared[src.split("/")[-1]] = (family, weight, style)
+        self.assertEqual(declared, FONT_FILES)
+
+    def test_every_language_ships_the_fonts_and_asks_no_other_server(self):
+        for root in (self.site, self.site / "es"):
+            for name in list(FONT_FILES) + ["LICENSE-lato-OFL.txt", "LICENSE-roboto-slab-apache-2.0.txt"]:
+                self.assertTrue((root / "assets" / "fonts" / name).is_file(), (root.name, name))
+        for lang in ("en", "es"):
+            html = self.page(lang)
+            self.assertNotRegex(html, r"fonts\.(googleapis|gstatic)")
+            self.assertNotRegex(html, r'(?:src|href)="https?://')  # no outside script, style or font
+        self.assertNotIn("@import", self.css)
+        self.assertNotRegex(re.sub(r"url\('data:[^']*'\)", "", self.css), r"https?://")
+        for cfg in build.configs(ROOT).values():
+            self.assertFalse(cfg["config"]["theme"].get("font", True))  # theme.font stays false
+
+    def test_the_text_and_headings_use_the_read_the_docs_sizes(self):
+        self.assertRegex(rule_body(self.css, ".md-typeset"), r"font-size:\s*16px[^}]*line-height:\s*24px")
+        self.assertIn('--md-text-font-family: "Lato"', self.css)
+        heads = rule_body(self.css, "body[data-md-color-scheme] .md-typeset :is(h1, h2, h3, h4, h5, h6)")
+        self.assertIn('"Roboto Slab"', heads)
+        self.assertRegex(heads, r"font-weight:\s*700")
+        for tag, size in (("h1", "28px"), ("h2", "24px"), ("h3", "20px"), ("h4", "18.4px")):
+            self.assertRegex(rule_body(self.css, f"body[data-md-color-scheme] .md-typeset {tag}"),
+                             r"font-size:\s*" + re.escape(size), tag)
+
+    # the page
+
+    def test_the_numbers_of_the_layout(self):
+        self.assertRegex(rule_body(self.css, ".md-content__inner"), r"max-width:\s*800px")
+        desktop = "@media screen and (min-width: 60em)"
+        self.assertRegex(rule_body(self.css, "body[dir] .md-sidebar--primary", desktop), r"width:\s*300px")
+        self.assertRegex(rule_body(self.css, ".md-container", desktop), r"margin-left:\s*300px")
+        bar = re.search(r"@media screen and \(min-width: 60em\)\s*\{\s*\.md-header,\s*\.md-overlay\s*\{([^}]*)\}", self.css)
+        self.assertIsNotNone(bar, "no desktop rule for the header")
+        self.assertRegex(bar.group(1), r"display:\s*none")  # no header bar from 960px up
+        self.assertRegex(rule_body(self.css, ".md-header__inner"), r"height:\s*50px")  # the bar below 960px
+        self.assertRegex(rule_body(self.css, "body[dir] .md-sidebar--primary .md-sidebar__scrollwrap"), r"height:\s*100%\s*!important")
+        self.assertRegex(rule_body(self.css, "body[dir] .md-sidebar--primary"), r"background-color:\s*var\(--acme-nav-bg\)")
+
+    def test_the_reading_side_is_the_gray_with_no_white_box(self):
+        self.assertIn("--md-default-bg-color: var(--acme-bg)", self.css)
+        self.assertNotRegex(rule_body(self.css, ".md-content__inner"), r"background")
+        self.assertNotRegex(rule_body(self.css, ".md-main__inner"), r"background")
+
+    def test_no_right_hand_column_and_no_look_switch_in_the_built_pages(self):
+        for lang in ("en", "es"):
+            for rel in ("index.html", "question-editor/start/feedback/index.html", "swordful/index.html"):
+                html = self.page(lang, rel)
+                where = f"{lang}/{rel}"
+                self.assertNotIn("md-sidebar--secondary", html, where)
+                self.assertNotIn('data-md-component="palette"', html, where)
+                self.assertNotIn("md-header__option", html, where)
+                self.assertNotRegex(html, r"Switch to|Cambiar a (claro|azul)", where)
+                self.assertNotIn("data-md-color-scheme=\"slate\"", html, where)
+                self.assertIn('data-md-color-scheme="default"', html, where)
+
+    def test_the_left_column_holds_the_band_the_search_and_the_language_switch(self):
+        for lang, hello in (("en", "Question Editor Help"), ("es", "Ayuda del Editor de Preguntas")):
+            html = self.page(lang)
+            side = html.split('md-sidebar--primary', 1)[1].split("</nav>", 1)[0]
+            band = side.split("acme-band__langs", 1)[0]
+            self.assertIn("acme-band__title", band)
+            self.assertIn(hello, band)
+            self.assertIn('class="md-search"', band)  # the pill, the theme's own search element
+            self.assertIn('class="md-search__button"', band)
+            switch = side.split("acme-band__langs", 1)[1].split("</div>", 1)[0]
+            self.assertRegex(switch, r'hreflang="en"[^>]*>English<')
+            self.assertRegex(switch, r'hreflang="es"[^>]*>Espa.ol<')
+            self.assertEqual(len(re.findall(r'aria-current="true"', switch)), 1)  # the language you are in
+            self.assertIn(f'hreflang="{lang}" class="acme-band__lang" aria-current="true"', switch)
+            self.assertLess(side.index("acme-band"), side.index('class="md-nav__list"'))  # the band before the tree
+
+    def test_the_search_is_only_in_the_column_and_the_phone_bar_opens_it(self):
+        for lang in ("en", "es"):
+            html = self.page(lang)
+            header = html.split("<header", 1)[1].split("</header>", 1)[0]
+            self.assertNotIn("md-search", header)  # one search element, in the column
+            self.assertEqual(html.count('data-md-component="search"'), 1)
+            self.assertIn('for="__search"', header)  # the Search button of the phone bar
+            self.assertIn('for="__drawer"', header)  # its Menu button
+            self.assertEqual(len(re.findall(r'<label class="md-header__button md-icon"', header)), 2)
+
+    def test_the_tree_shows_the_current_page_and_its_sections(self):
+        for lang in ("en", "es"):
+            html = self.page(lang)
+            self.assertEqual(html.count("acme-current"), 1, lang)  # the one fill, on the page you are on
+            current = re.search(r'acme-current">(.*?)</nav>', html, re.S).group(1)
+            self.assertIn("md-nav__link--active", current)
+            self.assertIn('data-md-component="toc"', current)  # its sections, from its headings
+            toggles = re.findall(r'<input class="md-nav__toggle[^>]*>', html)
+            self.assertGreater(len(toggles), 3)
+            self.assertTrue(all(" checked" in t for t in toggles), toggles)  # every group is open
+
+    def test_previous_and_next_buttons_in_both_languages(self):
+        for lang, words in (("en", ("Previous", "Next")), ("es", ("Anterior", "Siguiente"))):
+            html = self.page(lang)
+            pn = re.search(r'<nav class="acme-pn".*?</nav>', html, re.S).group(0)
+            self.assertIn('rel="prev"', pn)
+            self.assertIn('rel="next"', pn)
+            for word in words:
+                self.assertIn(f"<small>{word}</small>", pn)
+            self.assertLess(html.index("md-content__inner"), html.index('class="acme-pn"'))  # inside the reading column
+        first = self.page("en", "index.html")
+        self.assertIn('rel="next"', first)
+        self.assertNotIn('rel="prev"', first)  # the first page has no Previous
+
+    def test_the_picture_enlarge_files_are_still_loaded(self):
+        for lang in ("en", "es"):
+            self.assertIn("assets/zoom.js", self.page(lang))
+        self.assertIn("/* Click a screenshot to enlarge it", self.css)
+
+    def test_the_stylesheet_has_no_second_look(self):
+        self.assertNotRegex(self.css, r"\bslate\b")
+        self.assertNotRegex(self.css, r"prefers-color-scheme")
 
 
 if __name__ == "__main__":

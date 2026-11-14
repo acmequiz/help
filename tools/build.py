@@ -58,9 +58,6 @@ ROOT = siteshape.ROOT
 BUILD_DIR = ".build-site"  # where a build happens, inside the source folder (not committed)
 STAGE_DIR = ".build-docs"  # the pages as a build reads them, when it changes them (not committed)
 SERVE_DIR = ".serve"  # one folder per language for the preview (not committed)
-# The names of the two color-switch buttons (mkdocs.yml's palette, Navy then Light), for the languages
-# other than English; they say what pressing the button switches to.
-PALETTE_NAMES = {"es": ["Cambiar a claro", "Cambiar a azul marino"]}
 
 
 def translate_nav(nav, names: dict[str, str]):
@@ -114,9 +111,6 @@ def configs(src: Path) -> dict[str, dict]:
         theme["variant"] = "modern"
         theme["language"] = lang
         theme["custom_dir"] = "overrides-zensical"
-        if lang in PALETTE_NAMES:  # the color switch's names, in the page language
-            theme["palette"] = [dict(opt, toggle=dict(opt["toggle"], name=PALETTE_NAMES[lang][i]))
-                                for i, opt in enumerate(theme["palette"])]
         cfg["theme"] = theme
         extra = dict(base.get("extra") or {})
         extra["sections"] = sections

@@ -1,41 +1,14 @@
-/* The NextGEN colors: Navy (the default) and Light, the two looks of the
-   NextGEN and Director apps. The values are copied from the app's theme tokens
-   (MatchMaker packages/theme/tokens.css), not imported. The theme's "slate"
-   scheme is Navy and its "default" scheme is Light (mkdocs.yml, palette); the
-   header's switch moves between them. Every color on the site comes from the
-   few --acme-* values below. Light is on the neutral gray of ACME's evidence
-   pages (page #f6f6f6, white boxes, #dcdcdc lines); in both looks the
-   left navigation panel is the other look's page: Navy's panel is Light's
-   gray, Light's panel is navy (--acme-nav-*), set off from the reading area. */
-body[data-md-color-scheme="slate"] {
-  --acme-bg: #0d1220;
-  --acme-panel: #151c2e;
-  --acme-fg: #e7eaf3;
-  --acme-muted: #9ba4bd;
-  --acme-line: #2a3452;
-  --acme-chip: #222b44;
-  --acme-accent: #e6bc45;      /* links, the current page */
-  --acme-accent-fg: #141b2e;   /* text on an accent fill */
-  --acme-accent-bg: #2c2a1e;   /* the current page's fill */
-  --acme-ok: #62d394;
-  --acme-bad: #ff9a8f;
-  --acme-edge: #5c6890;        /* the thin edge around a screenshot */
-  --acme-nav-bg: #f6f6f6;      /* the left panel: Light's page gray, so each look's panel is the other look's page */
-  --acme-nav-fg: #161616;
-  --acme-nav-muted: #5a5a5a;   /* pages already passed, the chevrons */
-  --acme-nav-line: #767676;    /* the panel's edge, a gray that reads on the navy page */
-  --acme-nav-hover: #e8e8e8;
-  --acme-nav-current: #7a570d; /* the current page: bold text and the bar at its left, Light's darker gold */
-  --acme-nav-current-bg: #f8efc6;
-  /* the search window reads these as space-separated r g b */
-  --color-foreground: 231 234 243;
-  --color-background: 21 28 46;
-  --color-background-subtle: 34 43 68;
-  --color-backdrop: 13 18 32;
-}
+/* The NextGEN colors, one look: a navy left column on a slight gray reading
+   side (Kevin, 11-14: no Light/Navy switch). The values are copied from the
+   NextGEN and Director apps' Light look (MatchMaker packages/theme/tokens.css),
+   not imported. The theme's own "default" scheme carries them (mkdocs.yml,
+   palette). Every color on the site comes from the few --acme-* values below:
+   ACME's evidence-page gray (page #f6f6f6, white boxes, #dcdcdc lines) for the
+   reading side, and the navy --acme-nav-* set for the left column. The layout
+   is Read the Docs': a 300px column at the left, the text at most 800px wide. */
 body[data-md-color-scheme="default"] {
-  --acme-bg: #f6f6f6;          /* the neutral gray of ACME's evidence pages */
-  --acme-panel: #ffffff;       /* header, boxes, code: white */
+  --acme-bg: #f6f6f6;          /* the neutral gray of ACME's evidence pages: the whole reading side */
+  --acme-panel: #ffffff;       /* boxes, code, keys, buttons: white */
   --acme-fg: #161616;
   --acme-muted: #5a5a5a;
   --acme-line: #dcdcdc;
@@ -45,15 +18,19 @@ body[data-md-color-scheme="default"] {
   --acme-accent-bg: #f8efc6;   /* a warning box and a marked word: pale gold, since gold means "take care" */
   --acme-ok: #1d8a50;
   --acme-bad: #b8352f;
-  --acme-edge: #767676;
-  --acme-nav-bg: #1d2743;      /* the left panel: navy on the gray page */
+  --acme-edge: #767676;        /* the thin edge around a screenshot, a key cap, a button */
+  --acme-nav-bg: #1d2743;      /* the left column: navy */
   --acme-nav-fg: #f6f6f6;
-  --acme-nav-muted: #b4bcd2;
+  --acme-nav-muted: #b4bcd2;   /* group names, the chevrons */
   --acme-nav-line: #5c6890;
   --acme-nav-hover: #2b3658;
-  --acme-nav-current: #e6bc45;
+  --acme-nav-current: #e6bc45; /* the current page: its name and the bar at its left */
   --acme-nav-current-bg: #3a4878;
-  --color-foreground: 0 0 0;   /* the search window's quiet lines are this at 54%: only black reaches 4.5 on white */
+  --acme-nav-band: #151c2e;    /* the band at the top of the column: name, search, language */
+  --acme-nav-search-bg: #ffffff;
+  --acme-nav-search-fg: #5a5a5a;
+  /* the search window reads these as space-separated r g b */
+  --color-foreground: 0 0 0;   /* its quiet lines are this at 54%: only black reaches 4.5 on white */
   --color-background: 255 255 255;
   --color-background-subtle: 232 232 232;
   --color-backdrop: 246 246 246;
@@ -61,6 +38,7 @@ body[data-md-color-scheme="default"] {
 }
 body[data-md-color-scheme] {
   --md-hue: 225deg;
+  --md-text-font-family: "Lato", "Helvetica Neue", Arial, sans-serif;
   --md-default-bg-color: var(--acme-bg);
   --md-default-bg-color--light: color-mix(in srgb, var(--acme-bg) 70%, transparent);
   --md-default-bg-color--lighter: color-mix(in srgb, var(--acme-bg) 35%, transparent);
@@ -88,7 +66,7 @@ body[data-md-color-scheme] {
   --md-typeset-table-color--light: color-mix(in srgb, var(--acme-chip) 45%, transparent);
   --md-typeset-kbd-color: var(--acme-chip);
   --md-typeset-kbd-accent-color: var(--acme-chip);
-  --md-typeset-kbd-border-color: var(--acme-line);
+  --md-typeset-kbd-border-color: var(--acme-edge);
   --md-typeset-mark-color: var(--acme-accent-bg);
   --md-admonition-fg-color: var(--acme-fg);
   --md-admonition-bg-color: var(--acme-panel);
@@ -98,32 +76,256 @@ body[data-md-color-scheme] {
   --md-footer-fg-color--light: var(--acme-muted);
   --md-footer-fg-color--lighter: var(--acme-muted);
 }
-body[data-md-color-scheme] .md-header__title,
-body[data-md-color-scheme] h1,
-body[data-md-color-scheme] h2,
-body[data-md-color-scheme] h3,
-body[data-md-color-scheme] h4,
-body[data-md-color-scheme] h5,
-body[data-md-color-scheme] h6 {
-  color: var(--acme-fg);
-}
 
 /* The theme gives each color name its own link color; the NextGEN accent wins. */
 body[data-md-color-scheme][data-md-color-primary] {
   --md-typeset-a-color: var(--acme-accent);
 }
+/* The fonts are the Read the Docs theme's own files, served from this site
+   (docs/assets/fonts, licenses beside them): the site asks nothing of any
+   other server. Lato for the text, Roboto Slab for the headings. */
+@font-face {
+  font-family: "Lato";
+  src: url("fonts/lato-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lato";
+  src: url("fonts/lato-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lato";
+  src: url("fonts/lato-normal-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto Slab";
+  src: url("fonts/Roboto-Slab-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* The text: 16px on a 24px line, the space between blocks 24px; headings in
+   Roboto Slab. In px, not rem: the theme's rem is 20px or more. */
+.md-typeset {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: normal;
+}
+body[data-md-color-scheme] .md-typeset :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0 0 24px;
+  font-family: "Roboto Slab", Georgia, serif;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: normal;
+  color: var(--acme-fg);
+}
+body[data-md-color-scheme] .md-typeset h1 { font-size: 28px; }
+body[data-md-color-scheme] .md-typeset h2 { font-size: 24px; }
+body[data-md-color-scheme] .md-typeset h3 { font-size: 20px; }
+body[data-md-color-scheme] .md-typeset h4 { font-size: 18.4px; }
+.md-typeset p,
+.md-typeset ul,
+.md-typeset ol,
+.md-typeset dl,
+.md-typeset pre,
+.md-typeset blockquote,
+.md-typeset figure,
+.md-typeset .admonition,
+.md-typeset details,
+.md-typeset table:not([class]) {
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+.md-typeset ol li,
+.md-typeset ul li {
+  margin-bottom: 0;
+}
+.md-typeset .admonition,
+.md-typeset details,
+.md-typeset table:not([class]) {
+  font-size: 15px;
+}
 .md-typeset a:hover {
   color: var(--acme-fg);
 }
-.md-header {
+/* Key caps: monospace at 80%, the white of a box, a thin edge with a 2px edge under it. */
+.md-typeset kbd {
+  padding: 2px 6px;
+  font-family: var(--md-code-font-family);
+  font-size: 80%;
+  line-height: 1;
+  vertical-align: baseline;
   background-color: var(--acme-panel);
-  border-bottom: 1px solid var(--acme-line);
+  border: 1px solid var(--acme-edge);
+  border-radius: 4px;
+  box-shadow: 0 2px 0 var(--acme-edge);
 }
 
-/* The left panel: its own navy in both looks, with an edge, and the current
-   page marked by a gold bar and fill. Its colors are set on the panel, so the
-   theme's own nav rules pick them up. On a phone the panel is the drawer, and
-   is opaque. */
+/* The page: the left column is fixed at the window's left edge (the drawer on
+   a phone), the text sits at most 800px wide against it, all on the gray. The
+   theme's script sets a top and a height on the column inline: !important wins. */
+.md-main__inner {
+  max-width: none;
+  margin: 0;
+}
+/* The theme gives the text 24px more at the left beside a left column; here the column floats over the page. */
+body[dir] .md-sidebar--primary:not([hidden]) ~ .md-content > .md-content__inner {
+  margin-left: 0;
+  margin-right: 0;
+}
+.md-content__inner {
+  box-sizing: border-box;
+  max-width: 800px;
+  margin: 0;
+  padding: 20px 20px 32px;
+}
+.md-content__inner::before {
+  display: none;
+}
+body[dir] .md-sidebar--primary {
+  position: fixed;
+  top: 0 !important;
+  left: 0;
+  bottom: 0;
+  z-index: 6;
+  width: 85%;
+  max-width: 320px;
+  height: 100% !important;
+  padding: 0;
+  border-radius: 0;
+  background-color: var(--acme-nav-bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  visibility: hidden;
+  transform: translateX(-102%);
+  transition: transform 0.22s, visibility 0s 0.22s;
+}
+body[dir] [data-md-toggle="drawer"]:checked ~ .md-container .md-sidebar--primary {
+  visibility: visible;
+  transform: none;
+  box-shadow: 4px 0 18px color-mix(in srgb, var(--acme-nav-band) 60%, transparent);
+  transition: transform 0.22s;
+}
+body[dir] .md-sidebar--primary .md-sidebar__scrollwrap {
+  position: absolute;
+  inset: 0;
+  height: 100% !important;
+  margin: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--acme-nav-line) transparent;
+  color: var(--acme-nav-fg);
+}
+body[dir] .md-sidebar--primary .md-sidebar__inner {
+  padding: 0 0 24px;
+}
+@media (prefers-reduced-motion: reduce) {
+  body[dir] .md-sidebar--primary,
+  body[dir] [data-md-toggle="drawer"]:checked ~ .md-container .md-sidebar--primary {
+    transition: none;
+  }
+}
+@media screen and (min-width: 60em) {
+  .md-header,
+  .md-overlay {
+    display: none;
+  }
+  .md-container {
+    margin-left: 300px;
+  }
+  body[dir] .md-sidebar--primary {
+    width: 300px;
+    max-width: none;
+    visibility: visible;
+    transform: none !important;
+    transition: none;
+    box-shadow: none;
+  }
+  .md-content__inner {
+    padding: 26px 52px 40px;
+  }
+}
+/* Back to top: at the right of the window. */
+body[dir] .md-top {
+  right: 16px;
+  margin: 0;
+  transform: none;
+}
+body[dir] .md-top[hidden] {
+  transform: translateY(0.2rem);
+}
+
+/* The bar on a phone: the left column's navy, 50px, a Menu button, the help's
+   name and a Search button. From 960px up there is no bar (above). The theme's
+   script still needs the header in the page, so it is hidden, not removed. */
+.md-header {
+  background-color: var(--acme-nav-bg);
+  color: var(--acme-nav-fg);
+  border-bottom: 1px solid var(--acme-nav-line);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.md-header__inner {
+  height: 50px;
+  padding: 0 10px;
+  gap: 10px;
+}
+.md-header .md-header__button[for] {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--acme-nav-line);
+  border-radius: 7px;
+}
+.md-header .md-header__button svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+.md-header .md-header__title {
+  flex: 1;
+  min-width: 0;
+  height: 50px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 50px;
+  letter-spacing: normal;
+  color: var(--acme-nav-fg);
+}
+.md-header .md-header__topic {
+  left: 0;
+  right: 0;
+  justify-content: center;
+}
+/* Only the help's name: the page title that swaps in on scrolling stays out. */
+.md-header .md-header__topic + .md-header__topic {
+  display: none;
+}
+.md-header .md-header__title--active .md-header__topic:first-child {
+  z-index: auto;
+  pointer-events: auto;
+  opacity: 1;
+  transform: none;
+}
+
+/* The left column. The band (partials/nav.html) stays at its top while the tree
+   scrolls under it: the help's name, the pill that opens the search window, and
+   the English | Español switch. */
 .md-sidebar--primary {
   --md-default-fg-color: var(--acme-nav-fg);
   --md-default-fg-color--light: var(--acme-nav-muted);
@@ -132,34 +334,264 @@ body[data-md-color-scheme][data-md-color-primary] {
   --md-accent-fg-color--transparent: var(--acme-nav-current-bg);
   --md-typeset-a-color: var(--acme-nav-current);
 }
-.md-sidebar--primary .md-sidebar__scrollwrap {
-  background-color: var(--acme-nav-bg);
-  border: 1px solid var(--acme-nav-line);
-  border-radius: 0.6rem;
+.acme-band {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 13px 13px 12px;
+  background-color: var(--acme-nav-band);
+  border-bottom: 1px solid var(--acme-nav-line);
+}
+.acme-band__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 11px;
+  padding: 2px 4px;
   color: var(--acme-nav-fg);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 22px;
+  text-decoration: none;
 }
-.md-sidebar--primary .md-nav--primary {
-  padding-top: 0.2rem;
+.acme-band__title svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
 }
-.md-sidebar--primary {
-  background-color: var(--acme-nav-bg);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+.acme-band__close {
+  display: none;
+  place-items: center;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--acme-nav-line);
+  border-radius: 7px;
+  color: var(--acme-nav-fg);
+  cursor: pointer;
 }
-@media screen and (min-width: 76.25em) {
-  .md-sidebar--primary {
-    background-color: transparent;
+.acme-band__close svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+@media screen and (max-width: 59.984375em) {
+  .acme-band {
+    padding-right: 56px;
+  }
+  .acme-band__close {
+    display: grid;
   }
 }
+.md-sidebar--primary .md-search {
+  display: block;
+  padding: 0;
+}
+.md-sidebar--primary .md-search__button {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 36px;
+  padding: 0 14px 0 38px;
+  background: var(--acme-nav-search-bg);
+  color: var(--acme-nav-search-fg);
+  border: 1px solid var(--acme-nav-line);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: normal;
+  text-align: left;
+  cursor: text;
+}
+.md-sidebar--primary .md-search__button::before {
+  top: 9px;
+  left: 14px;
+  width: 17px;
+  height: 17px;
+  background-color: currentColor;
+}
+.md-sidebar--primary .md-search__button::after {
+  display: none;
+}
+.md-sidebar--primary .md-search__button:focus-visible,
+.acme-band__lang:focus-visible,
+.acme-band__title:focus-visible,
+.acme-band__close:focus-visible {
+  outline: 2px solid var(--acme-nav-current);
+  outline-offset: 2px;
+}
+.acme-band__langs {
+  display: flex;
+  margin-top: 10px;
+  border: 1px solid var(--acme-nav-line);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.acme-band__lang {
+  flex: 1;
+  min-width: 0;
+  padding: 4px;
+  color: var(--acme-nav-fg);
+  font-size: 13px;
+  line-height: 18px;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.acme-band__lang + .acme-band__lang {
+  border-left: 1px solid var(--acme-nav-line);
+}
+.acme-band__lang:hover {
+  background-color: var(--acme-nav-hover);
+}
+.acme-band__lang[aria-current] {
+  background-color: var(--acme-nav-current-bg);
+  color: var(--acme-nav-current);
+  font-weight: 700;
+}
+
+/* The tree: flush links on the full width. Each app's own name is not repeated
+   (its first page carries it); each group is open, its name a small caption;
+   the current page, and its sections under it, share one fill with a gold bar. */
+.md-sidebar--primary .md-nav--primary {
+  margin: 0;
+  padding: 0;
+}
+.md-sidebar--primary .md-nav {
+  font-size: 14.4px;
+  line-height: 18px;
+}
+.md-sidebar--primary .md-nav--primary > .md-nav__list {
+  padding-top: 2px;
+}
+.md-sidebar--primary .md-nav__list {
+  gap: 0;
+}
+.md-sidebar--primary .md-nav__list .md-nav__list {
+  margin-left: 0;
+}
+.md-sidebar--primary .md-nav__link {
+  margin: 0;
+  padding: 5.8px 23px;
+  border-radius: 0;
+  color: var(--acme-nav-fg);
+  text-decoration: none;
+}
+.md-sidebar--primary .md-nav__link .md-typeset {
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: normal;
+}
+.md-sidebar--primary .md-nav__item--section {
+  margin: 0;
+}
+.md-sidebar--primary .md-nav__item--section > .md-nav__link {
+  display: none;
+}
+.md-sidebar--primary .md-nav__item--nested .md-nav__item--nested > .md-nav__link {
+  margin: 12px 0 0;
+  padding: 7px 23px;
+  color: var(--acme-nav-muted);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  pointer-events: none;
+  cursor: default;
+}
+.md-sidebar--primary .md-nav__item--nested .md-nav__item--nested > .md-nav__link .md-nav__icon {
+  display: none;
+}
+.md-sidebar--primary .md-nav--primary .md-nav__link[href]:hover:not(.md-nav__link--active) {
+  color: var(--acme-nav-fg);
+  background-color: var(--acme-nav-hover);
+}
 .md-sidebar--primary .md-nav--primary .md-nav__item .md-nav__link--active {
-  box-shadow: inset 0.15rem 0 0 var(--acme-nav-current);
-  border-radius: 0 0.4rem 0.4rem 0;
+  box-shadow: inset 3px 0 0 var(--acme-nav-current);
+  border-radius: 0;
 }
-body[data-md-color-scheme="slate"] .md-sidebar--primary .md-nav--primary .md-nav__item .md-nav__link--active {
-  font-weight: 700; /* on the gray panel the current page is bold as well as marked */
+.md-sidebar--primary .md-nav--primary .md-nav--secondary .md-nav__item .md-nav__link--active {
+  box-shadow: none; /* the bar marks the page, not the section you are reading */
 }
-.md-sidebar--primary .md-nav .md-nav__title[for=__drawer] {
-  border-bottom-color: var(--acme-nav-line);
+.md-sidebar--primary .acme-current {
+  margin: 2px 0;
+  background-color: var(--acme-nav-current-bg);
+}
+.md-sidebar--primary .acme-current > a.md-nav__link--active {
+  font-weight: 700;
+}
+/* The page's sections, from its headings: the theme hides them in the left
+   column; here they are the list under the page, 35px and 47px in. */
+.md-sidebar--primary .md-nav--primary .md-nav__link[for="__toc"] ~ .md-nav {
+  display: block;
+}
+.md-sidebar--primary .md-nav--secondary,
+.md-sidebar--primary .md-nav--secondary .md-nav {
+  margin: 0;
+}
+.md-sidebar--primary .md-nav--secondary .md-nav__title {
+  display: none;
+}
+.md-sidebar--primary .md-nav--secondary .md-nav__link {
+  margin: 0;
+  padding: 5.8px 23px 5.8px 35px;
+  color: var(--acme-nav-fg);
+}
+.md-sidebar--primary .md-nav--secondary .md-nav .md-nav__link {
+  padding-left: 47px;
+}
+.md-sidebar--primary .md-nav--secondary .md-nav__link--passed {
+  color: var(--acme-nav-fg);
+}
+.md-sidebar--primary .md-nav--secondary .md-nav__link.md-nav__link--active {
+  color: var(--acme-nav-current);
+}
+.md-sidebar--primary .md-nav--secondary .md-nav__link[href]:hover:not(.md-nav__link--active) {
+  color: var(--acme-nav-fg);
+  background-color: var(--acme-nav-hover);
+}
+
+/* Previous / Next: two outlined buttons under a line at the end of the text. */
+.md-typeset .acme-pn {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 24px;
+  border-top: 1px solid var(--acme-line);
+}
+.md-typeset .acme-pn__link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 48%;
+  padding: 8px 14px;
+  background-color: var(--acme-panel);
+  color: var(--acme-fg);
+  border: 1px solid var(--acme-edge);
+  border-radius: 6px;
+  font-size: 15px;
+  line-height: 20px;
+  text-decoration: none;
+}
+.md-typeset .acme-pn__link--next {
+  align-items: flex-end;
+  margin-left: auto;
+  text-align: right;
+}
+.md-typeset .acme-pn__link small {
+  color: var(--acme-muted);
+  font-size: 12px;
+  opacity: 1;
+}
+.md-typeset .acme-pn__link:hover,
+.md-typeset .acme-pn__link:focus-visible {
+  color: var(--acme-fg);
+  border-color: var(--acme-accent);
 }
 
 /* Boxes: a panel with a thin line and a muted icon; a warning is gold, a

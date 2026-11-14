@@ -1,11 +1,16 @@
 {#-
   Zensical UI 0.0.41's partials/header.html (MIT License, see
   overrides-zensical/LICENSE-zensical-ui.txt; Copyright (c) 2025-2026 Zensical
-  and contributors), changed in one place: inside an app's section the header
-  names that app (config.extra.sections, which tools/build.py fills from
+  and contributors), changed in three places. (1) Inside an app's section the
+  header names that app (config.extra.sections, which tools/build.py fills from
   tools/apps.json) instead of the site name, with a shorter name on a phone
   where apps.json gives one (config.extra.sections_short; the CSS that swaps
-  them is in docs/assets/extra.css). MiniJinja: split is a filter.
+  them is in docs/assets/extra.css). MiniJinja: split is a filter. (2) No color
+  switch and no language menu: the one look has no switch, and the language
+  switch is in the left column's band (partials/nav.html). (3) The search
+  window's own element (partials/search.html) is in that band too; the header
+  keeps only the Search button for a phone. From 960px up the CSS hides the
+  whole header (the theme's script still needs it in the page).
   Copy it again when zensical-ui in requirements.txt moves.
 -#}
 {% set _parts = (page.url if page and page.url else "") | split("/") | list %}
@@ -47,17 +52,6 @@
         </div>
       </div>
     </div>
-    {% if config.theme.palette %}
-      {% if not config.theme.palette is mapping %}
-        {% include "partials/palette.html" %}
-      {% endif %}
-    {% endif %}
-    {% if not config.theme.palette is mapping %}
-      {% include "partials/javascripts/palette.html" %}
-    {% endif %}
-    {% if config.extra.alternate %}
-      {% include "partials/alternate.html" %}
-    {% endif %}
     {% if "search" in config.plugins %}
       {% set search = config.plugins["search"] | attr("config") %}
       {% if search.enabled %}
@@ -66,7 +60,6 @@
           {% include ".icons/" ~ icon ~ ".svg" %}
           <span class="md-visually-hidden">{{ lang.t('search') }}</span>
         </label>
-        {% include "partials/search.html" %}
       {% endif %}
     {% endif %}
     <div class="md-header__source">

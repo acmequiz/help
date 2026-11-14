@@ -1,0 +1,54 @@
+{#-
+  Zensical UI 0.0.41's partials/nav.html (MIT License, see
+  overrides-zensical/LICENSE-zensical-ui.txt; Copyright (c) 2025-2026 Zensical
+  and contributors), changed in one place: the stock title (logo and site name)
+  is replaced by the left column's band: the help's name (the app's, inside an
+  app's section, as in partials/header.html) with a home mark, the pill that
+  opens the search window (the theme's own partials/search.html, moved here from
+  the header), and the English | Español switch (config.extra.alternate, which
+  the header's language menu used to list). On a phone the column is the drawer,
+  and the band has a Close button. Copy it again when zensical-ui in
+  requirements.txt moves.
+-#}
+{% import "partials/nav-item.html" as item with context %}
+{% set _parts = (page.url if page and page.url else "") | split("/") | list %}
+{% set _sec = config.extra.sections[_parts[0]] if _parts | length > 1 and _parts[0] in config.extra.sections else none %}
+{% set band_name = (_sec[config.theme.language] if config.theme.language in _sec else _sec["en"]) if _sec else config.site_name %}
+{% set class = "md-nav md-nav--primary" %}
+{% if "navigation.tabs" in features %}
+  {% set class = class ~ " md-nav--lifted" %}
+{% endif %}
+{% if "toc.integrate" in features %}
+  {% set class = class ~ " md-nav--integrated" %}
+{% endif %}
+<nav class="{{ class }}" aria-label="{{ lang.t('nav') }}" data-md-level="0">
+  <div class="acme-band">
+    <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" class="acme-band__title">
+      {% include ".icons/material/home.svg" %}
+      <span>{{ band_name }}</span>
+    </a>
+    <label class="acme-band__close" for="__drawer">
+      {% include ".icons/material/close.svg" %}
+      <span class="md-visually-hidden">{{ "Cerrar" if config.theme.language == "es" else "Close" }}</span>
+    </label>
+    {% if "search" in config.plugins %}
+      {% set search = config.plugins["search"] | attr("config") %}
+      {% if search.enabled %}
+        {% include "partials/search.html" %}
+      {% endif %}
+    {% endif %}
+    {% if config.extra.alternate %}
+      <div class="acme-band__langs" role="group" aria-label="{{ lang.t('select.language') }}">
+        {% for alt in config.extra.alternate %}
+          <a href="{{ alt.link | url }}" hreflang="{{ alt.lang }}" class="acme-band__lang"{% if alt.lang == config.theme.language %} aria-current="true"{% endif %}>{{ alt.name }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+  <ul class="md-nav__list" data-md-scrollfix>
+    {% for nav_item in nav.items %}
+      {% set path = "__nav_" ~ loop.index %}
+      {{ item.render(nav_item, path, 1) }}
+    {% endfor %}
+  </ul>
+</nav>
