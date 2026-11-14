@@ -1,0 +1,10 @@
+# Pages whose Spanish page is pending (the Question Editor's help is written in
+# English first, then gets one Spanish pass; Swordful's pages are not listed).
+# One path per line, as written inside a language's docs folder, for example
+#   question-editor/start/index.md
+# A listed page may be missing from docs/es, or differ from it in screenshot
+# placeholders, and the labels on an existing Spanish page are not checked
+# (the writing and leak rules still are). A missing page is left out of the
+# Spanish nav. Lines starting with # are notes.
+# Empty this list when the Spanish pass is done: with it empty, every check is
+# as strict as it ever was.

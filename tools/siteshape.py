@@ -9,6 +9,9 @@ tools/apps.json:
   apps(src)                the app sections from tools/apps.json
   section_of(rel, langs)   (language, section) of a path in the built site
   page_section(rel)        the section of a path inside a language's docs folder
+  pending(src)             the pages whose other-language pages are pending
+                           (tools/spanish-pending.txt)
+  pending_problems(src)    entries of that list that name no page of the default language
 
 This file is not called site.py on purpose: Python's own `site` module is
 already loaded at startup, so `import site` would never reach it.
@@ -98,3 +101,31 @@ def section_of(rel: str, langs: list[Language]) -> tuple[str, str]:
         if not lang.default and parts and parts[0] == lang.code:
             return lang.code, page_section("/".join(parts[1:]))
     return default, page_section(rel)
+
+
+PENDING_FILE = "spanish-pending.txt"
+
+
+def pending(src: Path = ROOT) -> frozenset[str]:
+    """The pages whose pages in the languages other than the default are
+    pending, from tools/spanish-pending.txt: one path per line, as written
+    inside a language's docs folder (question-editor/start/index.md); blank
+    lines and lines starting with # are notes. A listed page may be missing
+    in another language, or ahead of or behind its page there, without
+    failing the pairing, screenshot or nav checks, and the labels on an
+    existing other-language page are not checked. A missing or empty file
+    lists nothing, and then every check is as strict as it ever was."""
+    f = src / "tools" / PENDING_FILE
+    if not f.is_file():
+        return frozenset()
+    lines = (ln.strip().replace("\\", "/") for ln in f.read_text(encoding="utf-8").splitlines())
+    return frozenset(ln for ln in lines if ln and not ln.startswith("#"))
+
+
+def pending_problems(src: Path, langs: list[Language]) -> list[str]:
+    """A list entry that is not the path of a page in the default language: a
+    typo or a deleted page, which would otherwise excuse nothing and hide it."""
+    default = default_language(langs).code
+    return [f"tools/{PENDING_FILE}: {rel} is not a page in docs/{default}"
+            for rel in sorted(pending(src))
+            if not rel.endswith(".md") or not (src / "docs" / default / rel).is_file()]

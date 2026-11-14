@@ -29,6 +29,11 @@ every page of an app's section (docs/<lang>/<app>/):
    outside the --inside folders; no link from another page into them.
 3. Pairs: every English page has its Spanish page and the reverse, with the
    same screenshot placeholders (!!! screenshot "id").
+A page listed in tools/spanish-pending.txt (English-only work until the Spanish
+pass) may lack its Spanish page, or differ from it in screenshot placeholders,
+and its existing Spanish page's labels are not checked (the writing rules still
+are). A list entry that is not an English page fails. An empty list changes
+nothing.
 Exits 1 when anything fails.
 """
 from __future__ import annotations
@@ -147,23 +152,29 @@ def prose(md: str) -> str:
     return md
 
 
-def missing_pages(pages: dict[str, list[str]]) -> list[str]:
-    """A page in one language with no page at the same path in another."""
+def missing_pages(pages: dict[str, list[str]], pending: frozenset[str] = frozenset(),
+                  default: str = "en") -> list[str]:
+    """A page in one language with no page at the same path in another. A
+    pending page that exists in the default language may lack one in the
+    others."""
     out = []
     for rel in sorted({r for rels in pages.values() for r in rels}):
         have = next(lang for lang, rels in pages.items() if rel in rels)
+        late = rel in pending and rel in pages.get(default, [])
         out += [f"docs/{have}/{rel}: no {lang} page with the same path"
-                for lang, rels in pages.items() if rel not in rels]
+                for lang, rels in pages.items() if rel not in rels and not late]
     return out
 
 
-def shot_differences(shots: dict[str, dict[str, list[str]]], default: str, default_name: str) -> list[str]:
-    """Screenshot placeholders that differ from the default language's page."""
+def shot_differences(shots: dict[str, dict[str, list[str]]], default: str, default_name: str,
+                     pending: frozenset[str] = frozenset()) -> list[str]:
+    """Screenshot placeholders that differ from the default language's page
+    (a pending page excepted)."""
     out = []
     for lang, by_page in shots.items():
         if lang == default:
             continue
-        for rel in sorted(set(shots[default]) & set(by_page)):
+        for rel in sorted(set(shots[default]) & set(by_page) - pending):
             if shots[default][rel] != by_page[rel]:
                 out.append(f"docs/{lang}/{rel}: screenshot placeholders differ from the {default_name} page "
                            f"({default} {shots[default][rel]}, {lang} {by_page[rel]})")
@@ -203,13 +214,15 @@ def main() -> int:
         words[name], commit, total = load_words(apps[name], repo, ref, langs)
         summary.append(f"{name} {total} strings at {ref} ({commit})")
     exceptions = load_exceptions()
+    pending = siteshape.pending(ROOT)
     inside = [f.strip("/") + "/" for f in a.inside]
     errors: list[str] = []
     labels = 0
 
     pages = {lang: sorted(p.relative_to(docs / lang).as_posix()
                           for p in (docs / lang).rglob("*.md")) for lang in langs}
-    errors += missing_pages(pages)
+    errors += siteshape.pending_problems(ROOT, site_langs)
+    errors += missing_pages(pages, pending, default.code)
 
     selected = None
     if a.files:
@@ -234,7 +247,9 @@ def main() -> int:
 
             for n, why in rules.page_problems(text, lang, section, kept, inside=is_inside):
                 err(n - 1, why)
-            if section in apps:
+            # A pending page in another language is behind its English page: its labels wait for the pass.
+            behind = lang != default.code and rel in pending
+            if section in apps and not behind:
                 for i, line in enumerate(lines):
                     for m in re.finditer(r"\*\*(.+?)\*\*", line):
                         for step in m.group(1).split(" › "):
@@ -259,12 +274,13 @@ def main() -> int:
                     errors.append(f"{show}: screenshot id used twice: {sid}")
                 seen.add(sid)
 
-    errors += shot_differences(shots, default.code, default.name)
+    errors += shot_differences(shots, default.code, default.name, pending)
 
     all_shots = sum(len(v) for v in shots[default.code].values())
     counts = ", ".join(f"{lang} {len(pages[lang])}" for lang in langs)
     print(f"Locale strings: {'; '.join(summary)}. Pages: {counts}. "
-          f"Labels checked: {labels}. Screenshot placeholders: {all_shots}.")
+          f"Labels checked: {labels}. Screenshot placeholders: {all_shots}."
+          + (f" Pending in {', '.join(c for c in langs if c != default.code)}: {len(pending)} pages." if pending else ""))
     for e in errors:
         print(e)
     print("FAIL" if errors else "PASS", f"({len(errors)} problems)")

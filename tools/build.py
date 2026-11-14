@@ -9,6 +9,9 @@ Run from the repo root:
   .venv/Scripts/python tools/build.py --src DIR        build another copy of this repo (the leak
                                                        check builds the tree a push would send)
 
+A page listed in tools/spanish-pending.txt that has no page in a language other
+than the default is left out of that language's nav (see siteshape.pending).
+
 mkdocs.yml stays the one source for the nav, the theme settings and the Spanish
 nav labels (the i18n plugin's nav_translations), so the Material build of
 mkdocs.yml keeps working as the fallback. Zensical runs neither that plugin nor
@@ -57,10 +60,29 @@ def translate_nav(nav, names: dict[str, str]):
     return out
 
 
+def prune_nav(nav, drop: set[str]):
+    """The nav without the entries whose file is in drop, and without a
+    section left with none."""
+    out = []
+    for item in nav:
+        if isinstance(item, dict):
+            (title, value), = item.items()
+            if isinstance(value, list):
+                kept = prune_nav(value, drop)
+                if kept:
+                    out.append({title: kept})
+            elif value not in drop:
+                out.append(item)
+        elif item not in drop:
+            out.append(item)
+    return out
+
+
 def configs(src: Path) -> dict[str, dict]:
     base = siteshape.load_mkdocs(src)
     apps = siteshape.apps(src)
     langs = siteshape.languages(src, base)
+    pending = siteshape.pending(src)
     sections = {k: v["header"] for k, v in apps.items()}
     sections_short = {k: v["header_short"] for k, v in apps.items() if v.get("header_short")}
     site_url = (base.get("site_url") or "").rstrip("/")
@@ -88,6 +110,9 @@ def configs(src: Path) -> dict[str, dict]:
         cfg["extra"] = extra
         cfg["plugins"] = ["search"]
         cfg["nav"] = translate_nav(base["nav"], spec.nav_translations)
+        if not spec.default and pending:
+            # A page pending in this language, with no file here yet, is left out of its nav.
+            cfg["nav"] = prune_nav(cfg["nav"], {p for p in pending if not (src / "docs" / lang / p).is_file()})
         out[lang] = {"config": cfg, "default": spec.default}
     return out
 

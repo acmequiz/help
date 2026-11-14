@@ -22,6 +22,7 @@ ACME's own pages, and anything about ACME's internal tools, plans or people, go 
 - Links are relative `.md` links.
 - Each app's section has a What's New page: by month, newest first, dated when a feature reaches the live app, in users' words, with fixes summed up in one line.
 - A new app's section: its folder in both languages, its nav entry in `mkdocs.yml` and its entry in `tools/apps.json` (header name per language, locale files). A new language: its block in `mkdocs.yml` (under the i18n `languages`) and `docs/<lang>/`; the build and both checks read it through `tools/siteshape.py` (not `site.py`: Python has its own `site` module).
+- English first, Spanish later: a page listed in `tools/spanish-pending.txt` (one path per line, as written inside a language's folder; `#` lines are notes) may lack its Spanish page or differ from it in screenshot placeholders, a missing one is left out of the Spanish nav, and the labels on an existing Spanish page are not checked until the list is emptied (the writing and leak rules still are). The English page is checked as always, and an entry that is not an English page fails. Empty the list when its Spanish pass is done; with it empty, every check is as strict as before.
 - Screenshot placeholders (filled by the screenshot script, 1280 and 390 px), only from fixture data, never real people or organizations:
 
   ```
