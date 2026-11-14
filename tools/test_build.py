@@ -363,5 +363,114 @@ class ThemeContracts(unittest.TestCase):
         self.assertIn("0.0.99", problems[0])
 
 
+BOX = 'admonition screenshot'
+
+
+def pages_with_boxes(site: Path) -> list[str]:
+    return sorted(p.relative_to(site).as_posix() for p in site.rglob("*.html")
+                  if BOX in p.read_text(encoding="utf-8"))
+
+
+def placeholder_lines(src: Path, lang: str) -> int:
+    return sum(len(re.findall(r'^!!! screenshot "', p.read_text(encoding="utf-8"), re.M))
+               for p in (src / "docs" / lang).rglob("*.md"))
+
+
+class WithoutPlaceholders(unittest.TestCase):
+    def test_a_placeholder_block_goes_and_the_text_around_it_stays(self):
+        text = ('# Title\n\nBefore.\n\n!!! screenshot "a-b"\n    One line.\n\n'
+                '    Second paragraph of the box.\n\nAfter.\n')
+        self.assertEqual(build.without_placeholders(text), "# Title\n\nBefore.\n\nAfter.\n")
+
+    def test_other_admonitions_stay(self):
+        text = '!!! note ""\n    A notice.\n\n!!! screenshot "x"\n    Box.\n\n!!! tip\n    Tip.\n'
+        self.assertEqual(build.without_placeholders(text), '!!! note ""\n    A notice.\n\n!!! tip\n    Tip.\n')
+
+    def test_a_page_without_placeholders_is_unchanged(self):
+        text = "# Title\n\nText with !!! screenshot inside a line.\n"
+        self.assertEqual(build.without_placeholders(text), text)
+
+    def test_windows_line_ends(self):
+        text = '# T\r\n\r\n!!! screenshot "a"\r\n    Box.\r\n\r\nAfter.\r\n'
+        self.assertEqual(build.without_placeholders(text), "# T\r\n\r\nAfter.\r\n")
+
+
+class ScreenshotSwitch(unittest.TestCase):
+    """The public build hides the unfilled screenshot boxes while mkdocs.yml
+    says extra.hide_empty_screenshots: true; the sources keep them."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix="help-test-shots-")
+        self.src = copy_repo(Path(self.tmp.name) / "src")
+        self.out = Path(self.tmp.name) / "site"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_the_switch_is_on_by_default(self):
+        cfg = build.siteshape.load_mkdocs(ROOT)
+        self.assertIs(cfg["extra"]["hide_empty_screenshots"], True)
+
+    def test_the_default_build_shows_no_box_in_either_language(self):
+        self.assertGreater(placeholder_lines(self.src, "en"), 0)
+        self.assertEqual(build.build(self.src, self.out), 0)
+        self.assertEqual(pages_with_boxes(self.out), [])
+        # nor does the search index carry a box's text
+        search = (self.out / "search.json").read_text(encoding="utf-8")
+        self.assertNotIn("The editor on a chapter", search)
+
+    def test_the_sources_and_the_staging_folder_are_left_clean(self):
+        before = placeholder_lines(self.src, "es")
+        self.assertEqual(build.build(self.src, self.out), 0)
+        self.assertEqual(placeholder_lines(self.src, "es"), before)
+        self.assertFalse((self.src / build.STAGE_DIR).exists())
+
+    def test_the_checks_still_see_the_placeholders(self):
+        import check_labels
+        self.assertEqual(build.build(self.src, self.out), 0)
+        text = (self.src / "docs" / "en" / "question-editor" / "index.md").read_text(encoding="utf-8")
+        self.assertTrue(check_labels.SHOT.search(text))
+
+    def test_show_screenshots_brings_the_boxes_back(self):
+        self.assertEqual(build.build(self.src, self.out, show_screenshots=True), 0)
+        boxes = pages_with_boxes(self.out)
+        self.assertTrue(any(not p.startswith("es/") for p in boxes), boxes)
+        self.assertTrue(any(p.startswith("es/") for p in boxes), boxes)
+
+    def test_a_build_with_the_switch_removed_shows_the_boxes_again(self):
+        yml = self.src / "mkdocs.yml"
+        text = yml.read_text(encoding="utf-8")
+        off = text.replace("extra:\n  hide_empty_screenshots: true\n", "")
+        self.assertNotEqual(off, text)
+        yml.write_text(off, encoding="utf-8")
+        self.assertEqual(build.build(self.src, self.out), 0)
+        boxes = pages_with_boxes(self.out)
+        self.assertTrue(any(not p.startswith("es/") for p in boxes), boxes)
+        self.assertTrue(any(p.startswith("es/") for p in boxes), boxes)
+
+    def test_the_command_line_flag(self):
+        import subprocess
+        run = subprocess.run([sys.executable, str(self.src / "tools" / "build.py"), "--src", str(self.src),
+                              "--out", str(self.out), "--show-screenshots"], capture_output=True)
+        self.assertEqual(run.returncode, 0, run.stdout[-400:])
+        self.assertTrue(pages_with_boxes(self.out))
+
+
+class SpanishNotice(unittest.TestCase):
+    def test_the_spanish_overview_says_the_english_pages_are_newer(self):
+        page = (ROOT / "docs" / "es" / "question-editor" / "index.md").read_text(encoding="utf-8")
+        head = page.split("\n## ", 1)[0]
+        self.assertIn("Las páginas en inglés están más actualizadas", head)
+        self.assertIn("(../../question-editor/)", head)
+
+    def test_the_notice_is_on_the_built_page_and_links_to_the_english_overview(self):
+        with tempfile.TemporaryDirectory(prefix="help-test-notice-") as tmp:
+            self.assertEqual(build.build(ROOT, Path(tmp)), 0)
+            html = (Path(tmp) / "es" / "question-editor" / "index.html").read_text(encoding="utf-8")
+            self.assertIn("Las páginas en inglés están más actualizadas", html)
+            self.assertIn('href="../../question-editor/"', html)
+            self.assertTrue((Path(tmp) / "question-editor" / "index.html").is_file())
+
+
 if __name__ == "__main__":
     unittest.main()

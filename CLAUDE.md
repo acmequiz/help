@@ -31,3 +31,4 @@ ACME's own pages, and anything about ACME's internal tools, plans or people, go 
   ```
 
   Ids are lowercase with hyphens, unique in the language, and the same, in the same order, on the English and Spanish page.
+- Until the pictures are placed, the build leaves the unfilled boxes out of the site: `extra.hide_empty_screenshots: true` in `mkdocs.yml` (delete that block when the pictures are in; `tools/build.py --show-screenshots` builds with the boxes). The pages and both checks still hold the placeholders.

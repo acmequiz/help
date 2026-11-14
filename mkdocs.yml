@@ -53,6 +53,14 @@ theme:
         icon: material/weather-sunny
         name: Light mode
 
+# Until the pictures are placed (editor help plan, job H6) a build leaves the
+# unfilled screenshot boxes out, so the public site shows no dashed box. The
+# placeholders stay in the pages, and both checks still see them. Delete this
+# block when the pictures are in; tools/build.py --show-screenshots builds
+# with the boxes meanwhile.
+extra:
+  hide_empty_screenshots: true
+
 extra_css:
   - assets/extra.css
 

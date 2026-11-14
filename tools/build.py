@@ -4,10 +4,20 @@ root and Spanish under es/, with a language menu to the other language's home.
 Run from the repo root:
   .venv/Scripts/python tools/build.py                  build every language into site/
   .venv/Scripts/python tools/build.py --out DIR        build into DIR instead
+  .venv/Scripts/python tools/build.py --show-screenshots  keep the unfilled screenshot boxes (see below)
   .venv/Scripts/python tools/build.py --serve es       preview one language (http://127.0.0.1:8000),
                                                        with the shared assets; site/ is left alone
   .venv/Scripts/python tools/build.py --src DIR        build another copy of this repo (the leak
                                                        check builds the tree a push would send)
+
+Unfilled screenshot boxes: while mkdocs.yml says extra.hide_empty_screenshots:
+true, a build leaves every `!!! screenshot "id"` placeholder out of the pages it
+builds, so the public site never shows a dashed box (nor puts its text into the
+search). Only the build's staged copy of the pages is changed: the sources keep
+the placeholders, and the screenshot script and both checks still read them.
+Remove the line from mkdocs.yml when the pictures are placed (plan job H6), or
+build once with --show-screenshots to see the boxes. The preview (--serve)
+always shows them.
 
 A page listed in tools/spanish-pending.txt that has no page in a language other
 than the default is left out of that language's nav (see siteshape.pending).
@@ -32,6 +42,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -45,6 +56,7 @@ import siteshape  # noqa: E402  (the languages and apps live there)
 
 ROOT = siteshape.ROOT
 BUILD_DIR = ".build-site"  # where a build happens, inside the source folder (not committed)
+STAGE_DIR = ".build-docs"  # the pages as a build reads them, when it changes them (not committed)
 SERVE_DIR = ".serve"  # one folder per language for the preview (not committed)
 
 
@@ -117,6 +129,46 @@ def configs(src: Path) -> dict[str, dict]:
     return out
 
 
+SHOT = re.compile(r'^!!! screenshot "[a-z0-9-]+"[ \t]*$')
+
+
+def without_placeholders(text: str) -> str:
+    """The page text without its screenshot placeholders: each `!!! screenshot
+    "id"` line, its indented lines and the blank lines after them."""
+    out: list[str] = []
+    lines = text.split("\n")
+    i = 0
+    while i < len(lines):
+        if SHOT.match(lines[i].rstrip("\r")):
+            i += 1
+            while i < len(lines) and (not lines[i].strip() or lines[i].startswith(("    ", "\t"))):
+                i += 1
+            continue
+        out.append(lines[i])
+        i += 1
+    return "\n".join(out)
+
+
+def hide_screenshots(src: Path, base: dict) -> bool:
+    """True when the build leaves the unfilled screenshot boxes out."""
+    return bool((base.get("extra") or {}).get("hide_empty_screenshots"))
+
+
+def stage_docs(src: Path, lang: str) -> Path:
+    """A copy of docs/<lang> without the screenshot placeholders, inside the
+    source folder (Zensical wants the docs there)."""
+    dest = src / STAGE_DIR / lang
+    if dest.exists():
+        shutil.rmtree(dest)
+    shutil.copytree(src / "docs" / lang, dest)
+    for page in dest.rglob("*.md"):
+        text = page.read_text(encoding="utf-8")
+        new = without_placeholders(text)
+        if new != text:
+            page.write_text(new, encoding="utf-8", newline="")
+    return dest
+
+
 def nav_files(nav) -> list[str]:
     out: list[str] = []
     for item in nav:
@@ -156,8 +208,9 @@ def zensical(*args: str, cwd: Path) -> int:
     return subprocess.run(cmd + list(args), cwd=cwd).returncode
 
 
-def build(src: Path, out: Path) -> int:
+def build(src: Path, out: Path, show_screenshots: bool = False) -> int:
     langs = configs(src)
+    hide = not show_screenshots and hide_screenshots(src, siteshape.load_mkdocs(src))
     final, out = out, src / BUILD_DIR
     if out.exists():
         shutil.rmtree(out)
@@ -169,8 +222,10 @@ def build(src: Path, out: Path) -> int:
             print("\n".join(problems))
             print(f"tools/build.py: the {lang} build failed (the nav)")
             return 1
-        cfg = write_config(src, lang, spec["config"], site)
+        cfg = write_config(src, lang, spec["config"], site, stage_docs(src, lang) if hide else None)
         code = zensical("build", "--clean", "--strict", "-f", str(cfg), cwd=src)
+        if hide:
+            shutil.rmtree(src / STAGE_DIR, ignore_errors=True)
         if code != 0:
             print(f"tools/build.py: the {lang} build failed (exit {code})")
             return code
@@ -243,11 +298,13 @@ def main() -> int:
     ap.add_argument("--src", default=str(ROOT))
     ap.add_argument("--out")
     ap.add_argument("--serve", metavar="LANG")
+    ap.add_argument("--show-screenshots", action="store_true",
+                    help="keep the unfilled screenshot boxes in the build")
     a = ap.parse_args()
     src = Path(a.src).resolve()
     if a.serve:
         return serve(src, a.serve)
-    return build(src, Path(a.out).resolve() if a.out else src / "site")
+    return build(src, Path(a.out).resolve() if a.out else src / "site", a.show_screenshots)
 
 
 if __name__ == "__main__":
