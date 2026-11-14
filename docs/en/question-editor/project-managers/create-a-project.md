@@ -19,8 +19,7 @@ Organization admins can create a project in their organization, and so can proje
     - **Quote list** and **Every verse, as a study list**: see Quote list below.
 3. Choose **Create project**. It is ready once the required boxes are filled in. The project opens on its **Set up** tab.
 
-!!! screenshot "create-a-project-form"
-    The New project form, filled in, with the season label under Archive on.
+![The New project form filled in: name, translation, Available from and Archive on dates, with the season label 2026-27 under Archive on, and the Create project button.](../../assets/en/create-a-project-form.png)
 
 You never type the season. As soon as both dates are in, the form shows it under **Archive on**: "2026-27" when the dates fall in two years, or "2027" when both are in one. The season label prints on products.
 

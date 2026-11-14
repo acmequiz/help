@@ -16,12 +16,11 @@ Project managers and organization admins export; editors never do. If ACME has t
 4. To print a » where each question becomes identifiable, check **Mark jump points (»)**. The editor remembers this on your computer.
 5. Choose **Open to print** or **Download Excel**. The print window opens; print it, or choose Save as PDF in the print dialog. If the browser blocks the window, allow pop-ups for the site and try again.
 
-!!! screenshot "export-form"
-    The Export page with Question list chosen, two collections and a chapter range.
+![The Export page with Question list chosen, two collections picked (one of them restricted), Include restricted collections ticked with its orange warning, and chapters 1 to 3 of John.](../../assets/en/export-form.png)
 
 ## Restricted collections
 
-Restricted collections hold questions quizzers mustn't see in advance. To export one, check **Include restricted collections** first; until you do, you can't choose a restricted collection. The page then warns you to keep the export private.
+Restricted collections hold questions quizzers mustn't see in advance. To export one, check **Include restricted collections** first; until you do, you can't choose a restricted collection. An orange warning then appears: "Restricted collections hold questions that quizzers mustn't see in advance. Keep this export private." It means the file you export may hold questions that must not leave your team, so keep it to yourselves.
 
 ## What the files say
 

@@ -34,7 +34,6 @@ If the link has expired, the same person sends it again.
 
 The editor opens the project you worked on last, at its home page. **Projects** in the sidebar lists every project you work on, each with an **Open** button.
 
-!!! screenshot "where-projects-first-time"
-    The Projects page the first time someone signs in: Your projects with one card and its Open button.
+![The Projects page the first time someone signs in: a welcome, Your projects with one project card, and its Open button.](../../assets/en/where-projects-first-time.png)
 
 What comes next: [Your first project](your-first-project.md). How to sign in each time: [Sign in](sign-in.md). How the screen is laid out: [Find your way](find-your-way.md).

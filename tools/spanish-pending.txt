@@ -44,3 +44,4 @@ question-editor/project-managers/text-updates.md
 question-editor/start/feedback.md
 question-editor/start/sign-in.md
 question-editor/tournament-directors/tournament-sets.md
+question-editor/project-managers/export.md

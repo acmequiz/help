@@ -41,8 +41,7 @@ To copy or link a whole project:
 5. Read **What will happen**: how many questions come over, the books (they replace this project's books), and what happens to the types, the style guide and the collections.
 6. Choose **Copy N questions** or **Link N questions**.
 
-!!! screenshot "build-start-summary"
-    1 Start with Copy chosen: the source project, the options and the What will happen summary above the Copy button.
+![The Start step with Copy chosen: the source project and its options, then the blue What will happen summary above the Copy 27 questions button.](../../assets/en/build-start-summary.png)
 
 A Copy can't be undone as such: only ACME can empty a project. A question whose type this organization doesn't use goes to the Reserve, marked **No matching type**: bring it back and change its type, or purge it (see [Change many at once](change-many.md)).
 

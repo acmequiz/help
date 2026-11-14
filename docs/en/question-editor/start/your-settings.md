@@ -64,8 +64,7 @@ The **Delete my account** card is last on the page. It deletes your account, its
 2. If you're the only project manager of a project, or the only admin of an organization, the card says so and links to the page where you hand it to someone else. Do that first, then start again.
 3. Type your email address under **Type your email address to confirm** and choose **Delete my account**.
 
-!!! screenshot "your-settings-delete"
-    Delete my account after the first click: the question with your address and the box to type it.
+![The Delete my account card after the first click: the question with your email address and the box to type it, with Cancel and Delete my account buttons.](../../assets/en/your-settings-delete.png)
 
 The editor signs you out everywhere and shows **Your account is deleted**. You get one email to say it's done. Backups and sign-in logs keep your details for up to 30 days. This can't be undone: to work in the editor again, ask a project manager for a new invitation.
 

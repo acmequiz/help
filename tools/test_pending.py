@@ -175,11 +175,8 @@ class LabelCheckOverACopy(unittest.TestCase):
         self.assertNotIn("Pending in", text)  # an empty list leaves the summary as it was
 
     def test_a_listed_page_whose_pictures_changed_passes_and_an_unlisted_one_fails(self):
-        page = "question-editor/start/index.md"
-        candidates = sorted(p.relative_to(ROOT / "docs" / "en").as_posix()
-                            for p in (ROOT / "docs" / "en").rglob("*.md")
-                            if "!!! screenshot" in p.read_text(encoding="utf-8"))
-        page = candidates[0]
+        # A page with no picture box in either language (the English pages have none left).
+        page = "question-editor/terms.md"
         for pending, code in (([page], 0), ([], 1)):
             with self.subTest(listed=bool(pending)):
                 with tempfile.TemporaryDirectory(prefix="help-test-pending-") as tmp:

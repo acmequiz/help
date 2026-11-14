@@ -72,8 +72,7 @@ Each person's Overview opens on a strip, under **Your chapters** and **Waiting f
 
 More: [Team](project-managers/team.md) · [Progress](project-managers/progress.md) · [Your settings](start/your-settings.md)
 
-!!! screenshot "overview-needs-you"
-    Write and review › Overview: the strip at the top with Your chapters, Sign off 4 and Accept 3 questions, and the project tiles below.
+![The Overview page: a strip at the top with your chapter and the buttons Sign off 5 and Accept 3 questions under Waiting for you, and the project tiles below.](../assets/en/overview-needs-you.png)
 
 ### Release on your dates
 
