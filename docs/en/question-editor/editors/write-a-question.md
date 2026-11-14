@@ -16,6 +16,8 @@ Open the editor from **Write and review** (or press ++ctrl+k++ and type a verse,
 5. Write or finish the **Question** and the **Answer**.
 6. Choose **Save**, or press ++enter++ in the answer.
 
+To have AI draft questions for the verse instead, choose **Draft with AI** next to **Add question**; on a phone it wraps onto its own line under it. It shows only when the project has at least one question type that isn't a quote type. See [AI in the editor](ai.md).
+
 The header's right end says what Save does: **Approved as soon as you save**, or how many sign-offs it waits for, such as **Needs 2 sign-offs**.
 
 After Save, the form clears for the next question at the same verse, with the same type and collection, so you can keep typing. To keep the saved question open instead, choose **Stay on it** under **After saving a new question** in the form's gear, **Form settings** (or in **Settings › Editor**: see [Your settings](../start/your-settings.md)).

@@ -23,9 +23,11 @@ To turn your checks off, open **Settings** and, under **AI**, uncheck **Check qu
 ## Draft with AI
 
 1. Click a verse in the Scripture text.
-2. Choose **Draft with AI**, in the row above the questions, beside **Add question**.
+2. Choose **Draft with AI**, in the row above the questions, next to **Add question**. On a phone it wraps onto its own line under **Add question**.
 3. Set **From verse** and **To verse**, or choose **Whole chapter**.
 4. Choose **Choose types** and set how many of each type you want, then choose **Draft 6**.
+
+**Draft with AI** shows only when you can write in the project and it has at least one question type that isn't a quote type. A project whose only types are quote types has no such button; those questions come from Quote Lists (see [Quote Lists](../project-managers/quote-lists.md)).
 
 The drafts appear in **AI Agent › Drafts**. Nothing is saved yet: choose **Use** to put a draft in the form, change it as you like and save it as your own question. **Dismiss** removes one draft and **Dismiss all** removes them all. You can draft up to 20 at a time, on at most 10 verses.
 

@@ -8,6 +8,14 @@ If a word is new, see [Words the editor uses](words.md). To see what each role m
 
 ACME sets up your organization and invites its first admin. That person starts the path below. Everyone else joins by invitation, by email: see [Where to find the editor](where-to-find-the-editor.md) and [Sign in](sign-in.md).
 
+## Which steps are yours
+
+Each heading below says who does that step.
+
+- Editor: accept your invitation, then go to step 6, and to step 7 when someone else's edit waits for you.
+- Project manager: steps 2 to 5 and step 8. You can also do steps 6 and 7.
+- Organization admin: step 1. An organization admin can do everything a project manager can, so you can also do steps 2 to 8.
+
 ## 1. An organization admin starts the project
 
 1. Sign in with the address your invitation was sent to.
@@ -47,13 +55,15 @@ When every required step on **Set up** is done, choose **Start editing**. From t
 
 ## 6. Editors write the questions
 
-An editor opens the project and starts on **Write and review › Overview**. **Needs you** at the top has a button to write the next chapter. Each question is written in the form beside the Scripture pane.
+An editor opens the project and starts on **Write and review › Overview**. **Needs you** at the top has a button to write the next chapter: choose it. Or click any verse in the Scripture pane, choose **Add question** above the list, choose a type, write the **Question** and the **Answer**, and choose **Save**. The form opens beside the Scripture pane.
 
 See [Write a question](../editors/write-a-question.md), [The Scripture pane](../editors/scripture-pane.md), [Find, filter and sort questions](../editors/find-questions.md) and [AI in the editor](../editors/ai.md).
 
 ## 7. Someone else signs off
 
-A new question, or a change to one, waits for sign-off before it counts. A second person looks at it and chooses **Sign off**, or sends it back with a reason. No one can sign off their own edit. **Sign off 4** on the Overview opens what waits for you.
+A new question, or a change to one, waits for sign-off before it counts. A second person looks at it and chooses **Sign off**, or sends it back with a reason. No one can sign off their own edit. On the Overview, the **Needs you** strip has a button that reads **Sign off** and a number, such as **Sign off 4**: the number is how many edits wait for you. Choose it to open them.
+
+The project manager sets how many sign-offs an edit needs, in **Sign-offs needed** on **Settings › General** (the new-project form has it too). New projects start at 1, and the most is 10. When only one person works in the project, no one else can sign off, so set **Sign-offs needed** to 0: a saved edit is then approved at once.
 
 See [Review and sign off](../editors/review-and-sign-off.md) and [Comments and team chat](../editors/comments-and-chat.md).
 

@@ -21,3 +21,4 @@ question-editor/start/who-can-do-what.md
 question-editor/start/words.md
 question-editor/index.md
 question-editor/start/find-your-way.md
+question-editor/editors/write-a-question.md
