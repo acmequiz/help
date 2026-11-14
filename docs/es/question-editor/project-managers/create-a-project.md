@@ -58,7 +58,7 @@ Abra **Configuración › Libros** (el paso **Elegir libros** también la abre).
 3. Mueva los libros hacia arriba o hacia abajo con las flechas. Este orden es el orden de libros del proyecto, que usan las apps y los archivos de listas de citas.
 4. Elija **Guardar**.
 
-Con dos o más libros, cada libro necesita un **Nombre corto**: hasta 3 letras o dígitos, terminando en una letra. Va antes de una referencia para distinguir los libros, como en G1:3 y E2:7. Un proyecto de un solo libro no lo necesita: sus referencias muestran solo capítulo y versículo, como en 3:16.
+Con dos o más libros, cada libro necesita un **Nombre corto del libro**: hasta 3 letras o dígitos, terminando en una letra. Va antes de una referencia para distinguir los libros, como en G1:3 y E2:7. Un proyecto de un solo libro no lo necesita: sus referencias muestran solo capítulo y versículo, como en 3:16.
 
 ## Lista de citas
 

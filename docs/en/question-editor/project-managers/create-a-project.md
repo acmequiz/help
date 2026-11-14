@@ -58,7 +58,7 @@ Open **Settings › Books** (the **Choose books** step opens it too).
 3. Move books up or down with the arrows. The order here is the project's book order, which the apps and Quote List files use.
 4. Choose **Save**.
 
-With two or more books, each book needs a **Short name**: up to 3 letters or digits, ending in a letter. It goes before a reference to tell the books apart, as in G1:3 and E2:7. A project with one book needs none: its references show only chapter and verse, as in 3:16.
+With two or more books, each book needs a **Book short name**: up to 3 letters or digits, ending in a letter. It goes before a reference to tell the books apart, as in G1:3 and E2:7. A project with one book needs none: its references show only chapter and verse, as in 3:16.
 
 ## Quote list
 
