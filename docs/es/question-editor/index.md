@@ -1,5 +1,8 @@
 # Editor de Preguntas
 
+!!! note ""
+    Las páginas en inglés están más actualizadas que estas. Para ver la información más reciente, consulte la [descripción general en inglés](../../question-editor/).
+
 El Editor de Preguntas es un solo lugar donde su organización escribe sus preguntas de concurso sobre el texto bíblico, revisa cada cambio y publica las preguntas en las aplicaciones que usan los concursantes. Mantiene el estilo de preguntas propio de su organización en cada pregunta, pone a la IA a revisar y redactar, y le muestra en todo momento cuánto han avanzado las preguntas de la temporada.
 
 Funciona en el navegador, en una computadora o en un teléfono, sin nada que instalar, en inglés y en español.
