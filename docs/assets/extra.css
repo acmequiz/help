@@ -814,3 +814,10 @@ dialog.acme-zoom-dialog img.acme-zoom-img {
   border-radius: 6px;
   background: var(--acme-panel);
 }
+/* On a wide window the picture may shrink a hair so the page's own scroll bar
+   and the padding never force a sideways scroll; a phone keeps full size. */
+@media (min-width: 900px) {
+  dialog.acme-zoom-dialog img.acme-zoom-img {
+    max-width: 100%;
+  }
+}
