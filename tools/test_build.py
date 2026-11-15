@@ -167,16 +167,25 @@ class LookColors(unittest.TestCase):
 
     def test_the_left_column_is_readable_and_stands_apart(self):
         t = self.tokens()
-        n = {k: t["--acme-nav-" + k] for k in ("bg", "fg", "muted", "line", "hover", "current", "current-bg", "band")}
-        for fg, bg in [("fg", "bg"), ("muted", "bg"), ("fg", "hover"), ("muted", "hover"), ("current", "current-bg"),
-                       ("fg", "current-bg"), ("fg", "band"), ("current", "band")]:
+        n = {k: t["--acme-nav-" + k] for k in ("bg", "fg", "muted", "line", "hover", "current", "current-bg", "band",
+                                               "current-fg", "current-mark", "current-hover", "quiet-line")}
+        for fg, bg in [("fg", "bg"), ("muted", "bg"), ("fg", "hover"), ("muted", "hover"), ("fg", "band"), ("current", "band"),
+                       ("current", "bg"),
+                       # the current page's light gray block: its text, the section in view, and both on its hover
+                       ("current-fg", "current-bg"), ("current-mark", "current-bg"),
+                       ("current-fg", "current-hover"), ("current-mark", "current-hover")]:
             ratio = contrast(n[fg], n[bg])
             self.assertGreaterEqual(ratio, 4.5, f"nav {fg} on nav {bg} is {ratio:.2f}")
+        # the language menu: its outline on the column (a control's edge, 3:1)
+        self.assertGreaterEqual(contrast(n["quiet-line"], n["bg"]), 3, "the language menu's outline on the column")
+        # no blue fill is left in the column: the current block is a neutral gray
+        r, g, b = (int(n["current-bg"][i:i + 2], 16) for i in (1, 3, 5))
+        self.assertLessEqual(max(r, g, b) - min(r, g, b), 8, "the current page's block must be gray, not blue")
         # the search pill: its text on its white, its edge on the band
         self.assertGreaterEqual(contrast(t["--acme-nav-search-fg"], t["--acme-nav-search-bg"]), 4.5)
         self.assertGreaterEqual(contrast(n["line"], n["band"]), 3, "the pill and switch edges on the band")
         # the non-text marks: the current page's bar and the column against the gray page
-        self.assertGreaterEqual(contrast(n["current"], n["bg"]), 3, "the current-page bar on the column")
+        self.assertGreaterEqual(contrast(n["current-mark"], n["current-bg"]), 3, "the current-page bar on its block")
         self.assertGreaterEqual(contrast(n["bg"], t["--acme-bg"]), 1.3, "the column is too close to the page")
         self.assertNotEqual(n["bg"].lower(), t["--acme-panel"].lower())
 
@@ -755,22 +764,18 @@ class ReadTheDocsLayout(unittest.TestCase):
                 self.assertNotIn("data-md-color-scheme=\"slate\"", html, where)
                 self.assertIn('data-md-color-scheme="default"', html, where)
 
-    def test_the_left_column_holds_the_chooser_the_search_and_the_language_switch(self):
+    def test_the_left_column_holds_the_chooser_and_the_search_and_the_band_has_no_language_switch(self):
         for lang, hello in (("en", "Question Editor"), ("es", "Editor de Preguntas")):
             html = self.page(lang)
             side = html.split('md-sidebar--primary', 1)[1].split("</nav>", 1)[0]
-            band = side.split("acme-band__langs", 1)[0]
+            self.assertNotIn("acme-band__lang", side)  # the English | Español switch is gone from the band
+            band = side.split('class="md-nav__list"', 1)[0]
             self.assertIn("acme-chooser", band)
             self.assertIn(hello, band)
             self.assertNotIn("acme-band__title", band)  # no help name with a home mark any more
             self.assertLess(band.index("acme-chooser"), band.index('class="md-search"'))  # the chooser above the search
             self.assertIn('class="md-search"', band)  # the pill, the theme's own search element
             self.assertIn('class="md-search__button"', band)
-            switch = side.split("acme-band__langs", 1)[1].split("</div>", 1)[0]
-            self.assertRegex(switch, r'hreflang="en"[^>]*>English<')
-            self.assertRegex(switch, r'hreflang="es"[^>]*>Espa.ol<')
-            self.assertEqual(len(re.findall(r'aria-current="true"', switch)), 1)  # the language you are in
-            self.assertIn(f'hreflang="{lang}" class="acme-band__lang" aria-current="true"', switch)
             self.assertLess(side.index("acme-band"), side.index('class="md-nav__list"'))  # the band before the tree
 
     def test_the_search_is_only_in_the_column_and_the_phone_bar_opens_it(self):
@@ -930,7 +935,7 @@ class ProductChooser(unittest.TestCase):
                 where = f"{lang}/{rel}"
                 side = html.split("md-sidebar--primary", 1)[1]
                 self.assertLess(side.index("acme-chooser"), side.index('class="md-search"'), where)  # above the search
-                self.assertLess(side.index('class="md-search"'), side.index("acme-band__langs"), where)
+                self.assertNotIn("acme-band__lang", side, where)
                 self.assertNotIn("acme-band__title", html, where)  # the help's name with the home mark is gone
                 label = "Producto" if lang == "es" else "Product"
                 self.assertIn(f'<label class="md-visually-hidden" for="acme-product">{label}</label>', html, where)
@@ -971,15 +976,117 @@ class ProductChooser(unittest.TestCase):
         self.assertNotIn("question-editor", " ".join(page_links(sw)))
         self.assertNotIn("For editors", sw)
 
-    def test_the_language_switch_stays_in_the_product(self):
-        for base, rel, other, want in ((self.site, "question-editor/start/feedback/index.html", "es", "/es/question-editor/"),
-                                       (self.site, "swordful/index.html", "es", "/es/swordful/"),
-                                       (self.site, "index.html", "es", "/es/"),
-                                       (self.site / "es", "swordful/index.html", "en", "/swordful/"),
-                                       (self.site / "es", "index.html", "en", "/")):
-            html = (base / rel).read_text(encoding="utf-8")
-            href = re.search(r'<a href="([^"]+)" hreflang="%s" class="acme-band__lang"' % other, html).group(1)
-            self.assertEqual(href, want, f"{base.name}/{rel}")
+    def menu(self, html: str) -> tuple[str, list[tuple[str, str, str, bool]]]:
+        """The language menu of a built page: its markup, and its options as (value, lang, name, selected)."""
+        self.assertEqual(html.count("data-acme-lang"), 1)  # one language menu on the page
+        markup = html.split('class="acme-lang"', 1)[1].split("</nav>", 1)[0]
+        opts = re.findall(r'<option value="([^"]*)" lang="([^"]+)" data-lang="[^"]+"( selected)?>([^<]*)</option>', markup)
+        return markup, [(v, lang, name, bool(sel)) for v, lang, sel, name in opts]
+
+    def test_every_page_has_one_language_menu_at_the_columns_bottom_with_an_option_per_language(self):
+        for lang, label in (("en", "Language"), ("es", "Idioma")):
+            for rel, html in self.pages(lang):
+                where = f"{lang}/{rel}"
+                side = html.split("md-sidebar--primary", 1)[1]
+                self.assertLess(side.index('class="md-nav__list"'), side.index('class="acme-lang"'), where)  # after the tree
+                markup, opts = self.menu(html)
+                self.assertIn(f'<label class="md-visually-hidden" for="acme-lang">{label}</label>', markup, where)
+                self.assertEqual([(o[1], o[2]) for o in opts], [("en", "English"), ("es", "Español")], where)  # each in its own name
+                self.assertEqual([o[1] for o in opts if o[3]], [lang], where)  # the page's own language is selected
+
+    def test_a_language_option_opens_the_same_page_when_it_is_built_else_the_products_start_page(self):
+        built = {"en": {p.relative_to(self.site).as_posix() for p in self.site.rglob("index.html")
+                        if not p.relative_to(self.site).as_posix().startswith(("es/", "assets/"))},
+                 "es": {p.relative_to(self.site / "es").as_posix() for p in (self.site / "es").rglob("index.html")
+                        if "assets" not in p.relative_to(self.site / "es").parts}}
+        for lang in ("en", "es"):
+            for rel, html in self.pages(lang):
+                where = f"{lang}/{rel}"
+                section = rel.split("/")[0] if "/" in rel else ""
+                for value, code, _, _ in self.menu(html)[1]:
+                    path = value[len("/es"):] if code == "es" else value  # the address inside that language's site
+                    target = path.lstrip("/") + "index.html"
+                    self.assertIn(target, built[code], f"{where}: the {code} option opens a page that is not built")
+                    if code == lang:
+                        self.assertEqual(target, rel, where)  # your own language: this page
+                    elif rel in built[code]:
+                        self.assertEqual(target, rel, f"{where}: the page exists in {code}, the option must open it")
+                    else:  # not built there yet: the product's start page, or the home page
+                        self.assertEqual(target, (section + "/index.html") if section else "index.html", where)
+
+    def test_a_page_with_no_spanish_twin_opens_the_spanish_start_page_of_its_product(self):
+        pending = [line.strip() for line in (ROOT / "tools" / "spanish-pending.txt").read_text(encoding="utf-8").splitlines()
+                   if line.strip() and not line.startswith("#")]
+        missing = [p for p in pending if not (ROOT / "docs" / "es" / p).is_file() and (ROOT / "docs" / "en" / p).is_file()]
+        for p in missing[:3]:
+            page = self.site / (p[:-3] + "/index.html" if not p.endswith("index.md") else p[:-3] + ".html")
+            es = next(o for o in self.menu(page.read_text(encoding="utf-8"))[1] if o[1] == "es")
+            self.assertEqual(es[0], "/es/" + p.split("/")[0] + "/", p)
+
+    def test_the_language_menu_is_a_select_not_a_row_of_links(self):
+        html = (self.site / "question-editor" / "start" / "feedback" / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("<a ", self.menu(html)[0].split("</nav>", 1)[0])  # the menu holds no links
+        self.assertEqual(html.count("<select"), 2)  # the product chooser and the language menu
+
+    def test_the_language_script_remembers_the_choice_and_every_storage_call_is_guarded(self):
+        js = (ROOT / "docs" / "assets" / "language.js").read_text(encoding="utf-8")
+        self.assertIn('"acme-help-lang"', js)
+        self.assertIn("data-acme-lang", js)
+        self.assertIn('"change"', js)
+        self.assertIn("window.location.assign(option.value)", js)
+        self.assertEqual(js.count("localStorage"), 2)  # the comment and the one call
+        self.assertRegex(js, r"try \{\s*if \(code\) window\.localStorage\.setItem\(KEY, code\);\s*\} catch")
+        for banned in ("document.cookie", "fetch(", "XMLHttpRequest", "sendBeacon"):
+            self.assertNotIn(banned, js)  # the choice stays in the browser
+        for base in (self.site, self.site / "es"):
+            self.assertIn("assets/language.js", (base / "question-editor" / "index.html").read_text(encoding="utf-8"))
+            self.assertTrue((base / "assets" / "language.js").is_file())
+
+    def test_only_the_english_home_page_follows_the_remembered_language(self):
+        home = (self.site / "index.html").read_text(encoding="utf-8")
+        self.assertIn('try { want = localStorage.getItem("acme-help-lang") || ""; } catch (e) {}', home)
+        self.assertIn('var homes = { "en": "/","es": "/es/" };', home)
+        self.assertIn("navigator.languages", home)
+        self.assertIn("location.replace(homes[want])", home)
+        self.assertLess(home.index("acme-help-lang"), home.index("</head>"))  # in the head: no English flash
+        for rel in ("es/index.html", "question-editor/index.html", "es/question-editor/index.html", "swordful/index.html"):
+            self.assertNotIn("acme-help-lang", (self.site / rel).read_text(encoding="utf-8"), rel)  # a link that names a language wins
+
+    def test_group_names_are_capitals_under_a_line_and_their_topics_are_indented_12px_more(self):
+        name = rule_body(self.css, ".md-sidebar--primary .md-nav__item--nested .md-nav__item--nested > .md-nav__link")
+        for want in (r"font-size:\s*14px", r"letter-spacing:\s*0\.06em", r"text-transform:\s*uppercase", r"font-weight:\s*700",
+                     r"border-top:\s*1px solid var\(--acme-nav-line\)", r"color:\s*var\(--acme-nav-fg\)", r"padding:\s*12px 23px 6px"):
+            self.assertRegex(name, want)
+        topic = rule_body(self.css, ".md-sidebar--primary .md-nav__item--nested .md-nav__item--nested > .md-nav > .md-nav__list > .md-nav__item > .md-nav__link")
+        self.assertRegex(topic, r"padding-left:\s*35px")  # 23px + 12px
+        self.assertRegex(rule_body(self.css, ".md-sidebar--primary .md-nav__item--nested .md-nav__item--nested .md-nav--secondary .md-nav__link"), r"padding-left:\s*47px")
+        self.assertRegex(rule_body(self.css, ".md-sidebar--primary .md-nav__item--nested .md-nav__item--nested .md-nav--secondary .md-nav .md-nav__link"), r"padding-left:\s*59px")
+        html = (self.site / "question-editor" / "start" / "feedback" / "index.html").read_text(encoding="utf-8")
+        for group in ("Getting started", "For editors", "For project managers", "For organization admins", "For tournament directors"):
+            self.assertIn(group, html)  # the names stay as written; the capitals come from the CSS
+
+    def test_the_current_block_is_light_gray_with_dark_text_and_no_blue_is_left(self):
+        t = LookColors.tokens(LookColors)
+        self.assertEqual(t["--acme-nav-current-bg"].lower(), "#e3e3e3")
+        block = rule_body(self.css, ".md-sidebar--primary .acme-current")
+        self.assertRegex(block, r"background-color:\s*var\(--acme-nav-current-bg\)")
+        self.assertRegex(rule_body(self.css, ".md-sidebar--primary .md-nav--primary .acme-current > a.md-nav__link--active"),
+                         r"box-shadow:\s*inset 3px 0 0 var\(--acme-nav-current-mark\)")
+        self.assertRegex(rule_body(self.css, ".md-sidebar--primary .md-nav--secondary .md-nav__link.md-nav__link--active"),
+                         r"color:\s*var\(--acme-nav-current-mark\)")  # the section in view
+        self.assertNotIn("3a4878", self.css.lower())
+
+    def test_the_language_menu_is_pinned_at_the_bottom_and_shows_focus_and_a_phone_press(self):
+        box = rule_body(self.css, ".acme-lang")
+        for want in (r"position:\s*sticky", r"bottom:\s*0", r"border-top:\s*1px solid var\(--acme-nav-line\)", r"background-color:\s*var\(--acme-nav-bg\)"):
+            self.assertRegex(box, want)
+        select = rule_body(self.css, ".acme-lang__select")
+        for want in (r"height:\s*30px", r"font-size:\s*13px", r"border:\s*1px solid var\(--acme-nav-quiet-line\)", r"appearance:\s*none"):
+            self.assertRegex(select, want)
+        self.assertNotRegex(re.sub(r"url\(.*?\)", "", select), r"#[0-9a-fA-F]{3,6}\b|rgb\(")  # tokens only
+        self.assertIn(".acme-lang__select:focus-visible", self.css)
+        self.assertRegex(self.css, r"@media \(hover: none\) \{\s*\.acme-lang__select:active \{\s*transform: scale\(0\.96\)")
+        self.assertRegex(self.css, r"prefers-reduced-motion: reduce\) \{\s*\.acme-lang__select:active \{\s*transform: none")
 
     def test_the_script_opens_the_chosen_product_and_is_loaded_in_both_languages(self):
         js = (ROOT / "docs" / "assets" / "product-chooser.js").read_text(encoding="utf-8")

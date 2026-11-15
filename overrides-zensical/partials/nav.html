@@ -7,9 +7,9 @@
   tools/apps.json; it shows the product of the page you are on, and
   assets/product-chooser.js opens the one you pick), the pill that opens the
   search window (the theme's own partials/search.html, moved here from the
-  header), and the English | Español switch (config.extra.alternate, which the
-  header's language menu used to list). The tree below lists only the current
-  product's pages: the home page lists none. On a phone the column is the
+  header). The language menu (a native select, config.extra.alternate, one option
+  per built language) sits after the tree, pinned at the column's bottom. The
+  tree lists only the current product's pages: the home page lists none. On a phone the column is the
   drawer, and the band has a Close button. Copy it again when zensical-ui in
   requirements.txt moves.
 -#}
@@ -47,13 +47,6 @@
         {% include "partials/search.html" %}
       {% endif %}
     {% endif %}
-    {% if config.extra.alternate %}
-      <div class="acme-band__langs" role="group" aria-label="{{ lang.t('select.language') }}">
-        {% for alt in config.extra.alternate %}
-          <a href="{{ (alt.link ~ _parts[0] ~ '/' if _sec else alt.link) | url }}" hreflang="{{ alt.lang }}" class="acme-band__lang"{% if alt.lang == config.theme.language %} aria-current="true"{% endif %}>{{ alt.name }}</a>
-        {% endfor %}
-      </div>
-    {% endif %}
   </div>
   <ul class="md-nav__list" data-md-scrollfix>
     {# acme: only the current product's pages (an app's section is a nav item with children); the home page lists none #}
@@ -64,4 +57,18 @@
       {% endif %}
     {% endfor %}
   </ul>
+  {% if config.extra.alternate | length > 1 %}
+    {# acme: the language menu, pinned at the column's bottom. An option opens the same page in that language when it is built there (alt.pages, from tools/build.py), else that language's start page of the product, else its home. assets/language.js remembers the pick. #}
+    <div class="acme-lang">
+      <label class="md-visually-hidden" for="acme-lang">{{ "Idioma" if _es else "Language" }}</label>
+      <div class="acme-lang__box">
+        <select id="acme-lang" class="acme-lang__select" data-acme-lang>
+          {% for alt in config.extra.alternate %}
+            {% set _u = page.url if page and page.url in alt.pages else (_parts[0] ~ '/' if _sec and (_parts[0] ~ '/') in alt.pages else '') %}
+            <option value="{{ (alt.link ~ _u) | url }}" lang="{{ alt.lang }}" data-lang="{{ alt.lang }}"{% if alt.lang == config.theme.language %} selected{% endif %}>{{ alt.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+  {% endif %}
 </nav>

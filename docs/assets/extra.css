@@ -24,9 +24,13 @@ body[data-md-color-scheme="default"] {
   --acme-nav-muted: #b4bcd2;   /* group names, the chevrons */
   --acme-nav-line: #5c6890;
   --acme-nav-hover: #2b3658;
-  --acme-nav-current: #e6bc45; /* the current page: its name and the bar at its left */
-  --acme-nav-current-bg: #3a4878;
-  --acme-nav-band: #151c2e;    /* the band at the top of the column: name, search, language */
+  --acme-nav-current: #e6bc45; /* the keyboard focus ring and the page links' color in the column */
+  --acme-nav-current-bg: #e3e3e3; /* the current page's block (light gray, dark text, as Read the Docs) */
+  --acme-nav-current-fg: #161616;   /* the page's name and sections on that block */
+  --acme-nav-current-mark: #7a570d; /* the bar at the page's left, and the section in view */
+  --acme-nav-current-hover: #d6d6d6;
+  --acme-nav-quiet-line: #6f7ba0;   /* the language menu's outline */
+  --acme-nav-band: #151c2e;    /* the band at the top of the column: product chooser, search */
   --acme-nav-search-bg: #ffffff;
   --acme-nav-search-fg: #5a5a5a;
   /* the search window reads these as space-separated r g b */
@@ -227,7 +231,11 @@ body[dir] .md-sidebar--primary .md-sidebar__scrollwrap {
   color: var(--acme-nav-fg);
 }
 body[dir] .md-sidebar--primary .md-sidebar__inner {
-  padding: 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: 0;
 }
 @media (prefers-reduced-motion: reduce) {
   body[dir] .md-sidebar--primary,
@@ -324,14 +332,14 @@ body[dir] .md-top[hidden] {
 }
 
 /* The left column. The band (partials/nav.html) stays at its top while the tree
-   scrolls under it: the help's name, the pill that opens the search window, and
-   the English | Español switch. */
+   scrolls under it: the product chooser and the pill that opens the search
+   window. The language menu (.acme-lang) stays at its bottom. */
 .md-sidebar--primary {
   --md-default-fg-color: var(--acme-nav-fg);
   --md-default-fg-color--light: var(--acme-nav-muted);
   --md-default-fg-color--lightest: var(--acme-nav-hover);
   --md-accent-fg-color: var(--acme-nav-current);
-  --md-accent-fg-color--transparent: var(--acme-nav-current-bg);
+  --md-accent-fg-color--transparent: var(--acme-nav-hover);
   --md-typeset-a-color: var(--acme-nav-current);
 }
 .acme-band {
@@ -439,45 +447,16 @@ body[dir] .md-top[hidden] {
   display: none;
 }
 .md-sidebar--primary .md-search__button:focus-visible,
-.acme-band__lang:focus-visible,
 .acme-chooser__select:focus-visible,
 .acme-band__close:focus-visible {
   outline: 2px solid var(--acme-nav-current);
   outline-offset: 2px;
 }
-.acme-band__langs {
-  display: flex;
-  margin-top: 10px;
-  border: 1px solid var(--acme-nav-line);
-  border-radius: 7px;
-  overflow: hidden;
-}
-.acme-band__lang {
-  flex: 1;
-  min-width: 0;
-  padding: 4px;
-  color: var(--acme-nav-fg);
-  font-size: 13px;
-  line-height: 18px;
-  text-align: center;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.acme-band__lang + .acme-band__lang {
-  border-left: 1px solid var(--acme-nav-line);
-}
-.acme-band__lang:hover {
-  background-color: var(--acme-nav-hover);
-}
-.acme-band__lang[aria-current] {
-  background-color: var(--acme-nav-current-bg);
-  color: var(--acme-nav-current);
-  font-weight: 700;
-}
 
 /* The tree: flush links on the full width. Each app's own name is not repeated
-   (its first page carries it); each group is open, its name a small caption;
-   the current page, and its sections under it, share one fill with a gold bar. */
+   (its first page carries it); each group is open, its name in capitals under
+   a line; the current page, and its sections under it, share one light gray
+   block (dark text, a dark gold bar at its left). */
 .md-sidebar--primary .md-nav--primary {
   margin: 0;
   padding: 0;
@@ -514,16 +493,21 @@ body[dir] .md-top[hidden] {
   display: none;
 }
 .md-sidebar--primary .md-nav__item--nested .md-nav__item--nested > .md-nav__link {
-  margin: 12px 0 0;
-  padding: 7px 23px;
-  color: var(--acme-nav-muted);
-  font-size: 13px;
+  margin: 14px 0 2px;
+  padding: 12px 23px 6px;
+  border-top: 1px solid var(--acme-nav-line);
+  color: var(--acme-nav-fg);
+  font-size: 14px;
   font-weight: 700;
-  line-height: 18px;
-  letter-spacing: 0.02em;
+  line-height: 20px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   pointer-events: none;
   cursor: default;
+}
+/* the topics of a group sit 12px in from the group's name line */
+.md-sidebar--primary .md-nav__item--nested .md-nav__item--nested > .md-nav > .md-nav__list > .md-nav__item > .md-nav__link {
+  padding-left: 35px;
 }
 .md-sidebar--primary .md-nav__item--nested .md-nav__item--nested > .md-nav__link .md-nav__icon {
   display: none;
@@ -543,8 +527,18 @@ body[dir] .md-top[hidden] {
   margin: 2px 0;
   background-color: var(--acme-nav-current-bg);
 }
+.md-sidebar--primary .acme-current .md-nav__link,
 .md-sidebar--primary .acme-current > a.md-nav__link--active {
+  color: var(--acme-nav-current-fg);
+}
+.md-sidebar--primary .md-nav--primary .acme-current > a.md-nav__link--active {
+  background-color: transparent; /* the block shows through, no second fill */
   font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--acme-nav-current-mark);
+}
+.md-sidebar--primary .acme-current .md-nav__link[href]:hover:not(.md-nav__link--active) {
+  color: var(--acme-nav-current-fg);
+  background-color: var(--acme-nav-current-hover);
 }
 /* The page's sections, from its headings: the theme hides them in the left
    column; here they are the list under the page, 35px and 47px in. */
@@ -561,20 +555,129 @@ body[dir] .md-top[hidden] {
 .md-sidebar--primary .md-nav--secondary .md-nav__link {
   margin: 0;
   padding: 5.8px 23px 5.8px 35px;
-  color: var(--acme-nav-fg);
+  color: var(--acme-nav-current-fg);
 }
 .md-sidebar--primary .md-nav--secondary .md-nav .md-nav__link {
   padding-left: 47px;
 }
 .md-sidebar--primary .md-nav--secondary .md-nav__link--passed {
-  color: var(--acme-nav-fg);
+  color: var(--acme-nav-current-fg);
 }
 .md-sidebar--primary .md-nav--secondary .md-nav__link.md-nav__link--active {
-  color: var(--acme-nav-current);
+  color: var(--acme-nav-current-mark);
+  font-weight: 700;
 }
 .md-sidebar--primary .md-nav--secondary .md-nav__link[href]:hover:not(.md-nav__link--active) {
+  color: var(--acme-nav-current-fg);
+  background-color: var(--acme-nav-current-hover);
+}
+/* a page inside a group: its sections are 12px further in (47px and 59px) */
+.md-sidebar--primary .md-nav__item--nested .md-nav__item--nested .md-nav--secondary .md-nav__link {
+  padding-left: 47px;
+}
+.md-sidebar--primary .md-nav__item--nested .md-nav__item--nested .md-nav--secondary .md-nav .md-nav__link {
+  padding-left: 59px;
+}
+
+/* The language menu: a small outlined native select pinned at the bottom of
+   the column (the drawer's bottom on a phone), after the tree. On a short
+   tree, and on the home page, it still sits at the bottom. The globe and the
+   chevron are drawn from the text color. */
+.md-sidebar--primary .md-nav--primary {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+.md-sidebar--primary .md-nav--primary > .md-nav__list {
+  flex: 1;
+}
+.acme-lang {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: 8px 13px 9px;
+  background-color: var(--acme-nav-bg);
+  border-top: 1px solid var(--acme-nav-line);
+}
+@media screen and (max-width: 59.984375em) {
+  .acme-lang {
+    padding-bottom: max(9px, env(safe-area-inset-bottom));
+  }
+}
+.acme-lang__box {
+  position: relative;
+  display: inline-block;
+  color: var(--acme-nav-muted);
+}
+.acme-lang__box:hover {
   color: var(--acme-nav-fg);
+}
+.acme-lang__box::before,
+.acme-lang__box::after {
+  content: "";
+  position: absolute;
+  background-color: currentColor;
+  pointer-events: none;
+}
+.acme-lang__box::before {
+  top: 8px;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  -webkit-mask: var(--acme-globe-icon) center / contain no-repeat;
+  mask: var(--acme-globe-icon) center / contain no-repeat;
+}
+.acme-lang__box::after {
+  top: 7px;
+  right: 9px;
+  width: 16px;
+  height: 16px;
+  -webkit-mask: var(--acme-chevron-icon) center / contain no-repeat;
+  mask: var(--acme-chevron-icon) center / contain no-repeat;
+}
+.acme-lang__select {
+  display: block;
+  box-sizing: border-box;
+  height: 30px;
+  margin: 0;
+  padding: 0 28px 0 31px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--acme-nav-quiet-line);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  cursor: pointer;
+}
+.acme-lang__select option {
+  color: var(--acme-fg);
+  background: var(--acme-panel);
+}
+.acme-lang__box:hover .acme-lang__select {
   background-color: var(--acme-nav-hover);
+}
+.acme-lang__select:focus-visible {
+  outline: 2px solid var(--acme-nav-current);
+  outline-offset: 2px;
+}
+/* pressed on a phone: a slight shrink; with reduced motion, a shade instead */
+@media (hover: none) {
+  .acme-lang__select:active {
+    transform: scale(0.96);
+  }
+}
+@media (hover: none) and (prefers-reduced-motion: reduce) {
+  .acme-lang__select:active {
+    transform: none;
+    background-color: var(--acme-nav-hover);
+  }
+}
+:root {
+  --acme-globe-icon: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2m6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8M12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96M4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A8 8 0 0 1 5.08 16m2.95-8H5.08a8 8 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8M12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96M14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2m.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2z"/></svg>');
+  --acme-chevron-icon: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>');
 }
 
 /* Previous / Next: two outlined buttons under a line at the end of the text. */

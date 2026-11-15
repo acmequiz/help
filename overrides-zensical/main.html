@@ -1,13 +1,18 @@
 {#-
   Zensical UI 0.0.41's main.html (MIT License, see
   overrides-zensical/LICENSE-zensical-ui.txt; Copyright (c) 2025-2026 Zensical
-  and contributors; stock: just `{% extends "base.html" %}`), changed in three
+  and contributors; stock: just `{% extends "base.html" %}`), changed in four
   blocks of base.html's layout (the Read the Docs layout, one look):
   (1) site_nav keeps the left column and drops the right-hand "On this page"
   column (the page's sections are listed under it in the left column);
   (2) content adds the Previous / Next buttons after the page;
   (3) footer is empty: the Previous / Next buttons are in the column, and the
   theme's "Made with" line is left out.
+  (4) extrahead holds one small inline script, on the default language's home
+  page only (the bare help address): it opens the language the reader chose
+  last (localStorage acme-help-lang, set by assets/language.js), or on a first
+  visit the browser's own language, when that is another built language. Every
+  other address opens as it is.
   Copy base.html's site_nav block again when zensical-ui in requirements.txt moves.
 -#}
 {% extends "base.html" %}
@@ -30,3 +35,26 @@
   {% include "partials/acme-pagination.html" %}
 {% endblock %}
 {% block footer %}{% endblock %}
+{% block extrahead %}
+  {# the home page's address is empty (page.is_homepage is not set in this theme) #}
+  {% if page and not page.url and config.extra.alternate | length > 1 %}
+    {% for alt in config.extra.alternate %}{% if alt.link == "/" and alt.lang == config.theme.language %}
+<script>
+(function () {
+  var homes = { {% for a in config.extra.alternate %}{{ a.lang | tojson | safe }}: {{ a.link | url | tojson | safe }}{{ "," if not loop.last }}{% endfor %} };
+  var want = "";
+  try { want = localStorage.getItem("acme-help-lang") || ""; } catch (e) {}
+  if (!homes.hasOwnProperty(want)) {
+    want = "";
+    var prefs = navigator.languages || [navigator.language || ""];
+    for (var i = 0; i < prefs.length && !want; i++) {
+      var code = String(prefs[i]).toLowerCase().split("-")[0];
+      if (homes.hasOwnProperty(code)) want = code;
+    }
+  }
+  if (want && want !== document.documentElement.lang) location.replace(homes[want]);
+})();
+</script>
+    {% endif %}{% endfor %}
+  {% endif %}
+{% endblock %}

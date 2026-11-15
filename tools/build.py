@@ -1,5 +1,5 @@
 """Build ACME Help with Zensical: one build per language, English at the site
-root and Spanish under es/, with a language menu to the other language's home.
+root and Spanish under es/, with a language menu at the bottom of the left column.
 
 Run from the repo root:
   .venv/Scripts/python tools/build.py                  build every language into site/
@@ -28,7 +28,7 @@ mkdocs.yml keeps working as the fallback. Zensical runs neither that plugin nor
 hooks, so this script writes one Zensical config per language,
 <src>/.zensical-<lang>.yml (not committed), with docs_dir docs/<lang>, the nav with that language's labels,
 theme.language, the product chooser's list and the section names from tools/apps.json, the language
-menu, and overrides-zensical as the theme's custom_dir. The shared
+menu (each language's address and built pages), and overrides-zensical as the theme's custom_dir. The shared
 docs/assets/ folder is copied into each language's build. Every build is strict.
 
 A build happens in <src>/.build-site/ and is then copied to --out (site/ when
@@ -100,6 +100,18 @@ def products(src: Path, lang: str, apps: dict[str, dict]) -> list[dict]:
             if (src / "docs" / lang / section / "index.md").is_file()]
 
 
+def page_url(file: str) -> str:
+    """The address (page.url) of a page file, as the built site writes it:
+    index.md is its folder's address ("" at the root), another page its own
+    folder."""
+    stem = file[:-3] if file.endswith(".md") else file
+    if stem == "index":
+        return ""
+    if stem.endswith("/index"):
+        return stem[: -len("index")]
+    return stem + "/"
+
+
 def configs(src: Path) -> dict[str, dict]:
     base = siteshape.load_mkdocs(src)
     apps = siteshape.apps(src)
@@ -107,6 +119,13 @@ def configs(src: Path) -> dict[str, dict]:
     pending = siteshape.pending(src)
     site_url = (base.get("site_url") or "").rstrip("/")
     out: dict[str, dict] = {}
+    navs: dict[str, list] = {}
+    for spec in langs:
+        nav = translate_nav(base["nav"], spec.nav_translations)
+        if not spec.default and pending:
+            # A page pending in this language, with no file here yet, is left out of its nav.
+            nav = prune_nav(nav, {p for p in pending if not (src / "docs" / spec.code / p).is_file()})
+        navs[spec.code] = nav
     for spec in langs:
         lang = spec.code
         cfg = {k: v for k, v in base.items() if k not in ("plugins", "hooks", "nav", "docs_dir", "site_dir")}
@@ -124,16 +143,16 @@ def configs(src: Path) -> dict[str, dict]:
         extra["products"] = products(src, lang, apps)
         extra["sections"] = {p["section"]: p["name"] for p in extra["products"]}
         cfg["extra_javascript"] = list(base.get("extra_javascript") or []) + [
-            "assets/search-close.js", "assets/zoom.js", "assets/product-chooser.js"]
+            "assets/search-close.js", "assets/zoom.js", "assets/product-chooser.js", "assets/language.js"]
+        # The language menu: each language's name, its address, and the pages built in it,
+        # so an option can open the page you are on in that language when it is there.
         extra["alternate"] = [
-            {"name": s.name, "link": "/" if s.default else f"/{s.code}/", "lang": s.code}
+            {"name": s.name, "link": "/" if s.default else f"/{s.code}/", "lang": s.code,
+             "pages": [page_url(f) for f in nav_files(navs[s.code])]}
             for s in langs]
         cfg["extra"] = extra
         cfg["plugins"] = ["search"]
-        cfg["nav"] = translate_nav(base["nav"], spec.nav_translations)
-        if not spec.default and pending:
-            # A page pending in this language, with no file here yet, is left out of its nav.
-            cfg["nav"] = prune_nav(cfg["nav"], {p for p in pending if not (src / "docs" / lang / p).is_file()})
+        cfg["nav"] = navs[lang]
         out[lang] = {"config": cfg, "default": spec.default}
     return out
 
