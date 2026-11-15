@@ -821,7 +821,7 @@ class ReadTheDocsLayout(unittest.TestCase):
                 pages = [pn(p.read_text(encoding="utf-8")) for p in (root / sec).rglob("*.html")]
                 self.assertEqual(sum('rel="next"' not in h for h in pages), 1, (lang, sec))  # one last page
                 self.assertEqual(sum('rel="prev"' not in h for h in pages), 1, (lang, sec))
-        last = re.search(r'<nav class="acme-pn".*?</nav>', self.page("en", "swordful/read/index.html"), re.S).group(0)
+        last = re.search(r'<nav class="acme-pn".*?</nav>', self.page("en", "swordful/memorize/index.html"), re.S).group(0)
         self.assertNotIn('rel="next"', last)  # a product's last page: no Next
         self.assertIn('rel="prev"', last)
 
