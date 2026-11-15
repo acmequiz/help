@@ -1076,6 +1076,21 @@ class ProductChooser(unittest.TestCase):
                          r"color:\s*var\(--acme-nav-current-mark\)")  # the section in view
         self.assertNotIn("3a4878", self.css.lower())
 
+    def test_no_row_in_the_column_keeps_the_themes_navy_fill_while_a_section_is_active(self):
+        # the theme paints an active link with --md-accent-fg-color--transparent, which the column sets to the
+        # navy hover color, so each active row has to clear it itself (a browser showed the section in view navy)
+        self.assertEqual(LookColors.tokens(LookColors)["--acme-nav-hover"].lower(), "#2b3658")
+        self.assertRegex(self.css, r"--md-accent-fg-color--transparent:\s*var\(--acme-nav-hover\)")
+        for selector in (".md-sidebar--primary .md-nav--secondary .md-nav__link.md-nav__link--active",  # the section in view
+                         ".md-sidebar--primary .md-nav--primary .acme-current > a.md-nav__link--active"):  # the page
+            self.assertRegex(rule_body(self.css, selector), r"background-color:\s*transparent", selector)
+        # and no rule for an active row in the column puts any other fill on it
+        for selectors, body in re.findall(r"(?:^|\})\s*([^{}@]+)\{([^}]*)\}", self.css):
+            for sel in selectors.split(","):
+                if ".md-sidebar--primary" in sel and "md-nav__link--active" in sel and ":not(.md-nav__link--active)" not in sel:
+                    for fill in re.findall(r"background(?:-color)?:\s*([^;]+);", body):
+                        self.assertEqual(fill.strip().split(" ")[0], "transparent", sel.strip())
+
     def test_the_language_menu_is_pinned_at_the_bottom_and_shows_focus_and_a_phone_press(self):
         box = rule_body(self.css, ".acme-lang")
         for want in (r"position:\s*sticky", r"bottom:\s*0", r"border-top:\s*1px solid var\(--acme-nav-line\)", r"background-color:\s*var\(--acme-nav-bg\)"):
