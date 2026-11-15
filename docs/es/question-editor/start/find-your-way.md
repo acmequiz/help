@@ -7,7 +7,7 @@ Todas las páginas del editor tienen el mismo marco: una barra lateral angosta a
 
 ## Sus proyectos
 
-**Proyectos**, arriba en la barra lateral, muestra todos los proyectos en que trabaja en **Sus proyectos**, en dos pestañas que muestran cuántos hay, como **Activos (4)** y **Archivados (1)**. Cada tarjeta tiene un solo botón, **Abrir**. Si usted administra una organización, primero aparece **Organizaciones que administra**, con cuántos proyectos tiene cada una y dónde puede empezar uno nuevo (vea [Crear un proyecto](../project-managers/create-a-project.md)).
+**Proyectos**, arriba en la barra lateral, muestra todos los proyectos en que trabaja en **Sus proyectos**, en dos pestañas que muestran cuántos hay, como **Activos (4)** y **Archivados (1)**. Cada tarjeta tiene un solo botón, **Abrir**. Si usted administra una organización, primero aparece **Organizaciones que administra**, con una tarjeta por organización que muestra su código, su nombre, cuántos proyectos tiene y, cuando los hay, cuántos cambios de estilo esperan revisión. Para empezar un proyecto, use **Nuevo proyecto**, a la derecha de **Sus proyectos** (vea [Crear un proyecto](../project-managers/create-a-project.md)).
 
 ## La barra lateral
 

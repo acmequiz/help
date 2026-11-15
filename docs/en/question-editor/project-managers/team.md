@@ -33,7 +33,7 @@ Under **People**, each person's row shows their **Role**, the chapters they have
 
 Assignments guide editors to where they're needed. They never stop anyone editing elsewhere.
 
-1. Under **Assignments**, choose **Assign chapters**.
+1. Under **Assignments**, find the form. On a project with no assignments yet it is already open; once there are assignments, choose **Assign chapters** to open it.
 2. Pick the **Person**, the **Book** and the **Chapters**, for example 1-4, 6. Leave **Chapters** blank for the whole book.
 3. To give someone one kind of question, pick one or more **Types**. Leave it blank for every type.
 4. Optionally pick a **Collection**, a **Due** date and a **Note**.

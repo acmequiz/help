@@ -10,7 +10,7 @@ Two ways to talk with your team in the editor: comments on one question, and the
 
 To answer a comment, choose **Reply** under it, type, and choose **Reply** again. Replies stay with their comment as a thread. The question's author hears about new comments in their email digest.
 
-Comments are part of the question. On a book linked between projects, everyone in the linked organizations sees them (**visible to all linked orgs**), so write them for that wider team. See [Linked projects](../project-managers/linked-projects.md).
+Comments are part of the question. In a question's details, the **Comments** heading always adds **visible to all linked orgs**, even in a project with no linked book. It matters on a book linked between projects, where everyone in the linked organizations sees the comments, so write them for that wider team. See [Linked projects](../project-managers/linked-projects.md).
 
 ![A question's Comments with a thread of replies and an @mention.](../../assets/en/comments-thread.png)
 

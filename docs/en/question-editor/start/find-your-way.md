@@ -8,7 +8,7 @@ Every page of the editor has the same frame: a slim sidebar on the left, the pro
 
 ## Your projects
 
-**Projects**, at the top of the sidebar, lists every project you work on under **Your projects**, on two tabs that show their counts, such as **Active (4)** and **Archived (1)**. Each card has one button, **Open**. If you administer an organization, **Organizations you manage** comes first, with how many projects each has and where you can start a new one (see [Create a project](../project-managers/create-a-project.md)).
+**Projects**, at the top of the sidebar, lists every project you work on under **Your projects**, on two tabs that show their counts, such as **Active (4)** and **Archived (1)**. Each card has one button, **Open**. If you administer an organization, **Organizations you manage** comes first, with a card for each organization that shows its code, its name, how many projects it has and, when there are any, how many style changes wait for review. To start a project, use **New project**, at the right of **Your projects** (see [Create a project](../project-managers/create-a-project.md)).
 
 ## The sidebar
 

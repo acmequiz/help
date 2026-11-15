@@ -35,9 +35,9 @@ At the top, **Next step** names the next thing to do and has one button that ope
 - **Question types**: the kinds of questions the project writes (see [Question style](question-style.md)).
 - **Style guide**: how editors word questions and answers.
 - **Collections**: how questions are grouped for releases.
-- **Quote Lists**: the verses quizzers quote. Optional, and shown only when the project has a quote list.
+- **Quote Lists**: the verses quizzers quote. Optional. The row shows unless **Quote list** is set to **No: quote questions can be on any verse**.
 - **Questions**: import questions or copy them from another project. Optional (see [Copy, link or import questions](build-start.md)).
-- **Editors**: the people who write the questions. Optional: people can join later.
+- **Editors**: the people who write the questions. The row reads **Optional** while no one is on the team, so people can join later; then it shows how many people there are.
 - **Chapters assigned**: which chapters each editor writes. Once the project has editors, every chapter needs one.
 - **First milestone**: the date of the project's first release.
 

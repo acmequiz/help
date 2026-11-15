@@ -10,12 +10,13 @@ La franja **Le esperan**, arriba, tiene un botón por cada grupo de trabajo que 
 
 Debajo de la franja, los mosaicos de **Proyecto** son solo información: haga clic en un mosaico, o en sus **Detalles**, para ver más.
 
-- **Cobertura**: cuánto de la meta está hecho, con cada etapa. El selector del mosaico cuenta por **Versículos**, **Preguntas** o **Colecciones**. Una línea debajo dice lo que todavía necesita la próxima publicación, por ejemplo «Juan 1–3 para el 1 mar: faltan 120 aprobadas para la publicación.»
+- **Cobertura**: cuánto de la meta está hecho, con cada etapa. El selector del mosaico cuenta por **Versículos** o **Preguntas**, y también por **Colecciones** cuando las colecciones tienen metas. Una línea debajo dice lo que todavía necesita la próxima publicación, por ejemplo «Juan 1–3 para el 1 mar: faltan 120 aprobadas para la publicación.»
 - **Capítulos**: un cuadro por capítulo, coloreado según lo hecho, y los capítulos menos avanzados por nombre.
 - **Equipo**: quién está atrasado con una asignación y qué capítulos todavía no tienen editor.
 - **Mezcla de tipos**: el tipo más lejos de su proporción meta, en todo el proyecto o en una colección. Solo aparece cuando el proyecto tiene más de un tipo.
 - **Esta semana**: las preguntas escritas y las ediciones aprobadas por el equipo, frente a la semana pasada.
 - **Posibles duplicadas** y **Huecos de la Lista de citas**, cuando los hay, y las **Menciones** de usted.
+- **Medidas de éxito**: el proyecto en las últimas 12 semanas, con **Días de la importación a la primera publicación**, **Ediciones por semana**, **Ediciones hechas con IA** y **Solicitudes de soporte**. Una medida dice **Aún no hay datos suficientes** hasta que haya datos.
 
 !!! screenshot "progress-overview"
     El Resumen de un administrador del proyecto: la franja Le esperan y luego los mosaicos Cobertura, Capítulos y Equipo.

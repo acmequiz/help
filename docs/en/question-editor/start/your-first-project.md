@@ -45,7 +45,7 @@ See [Build and Start](../project-managers/build-start.md), [Import questions](..
 
 1. Open the **Team** tab and choose **Invite people**.
 2. Type each editor's **Email address**, choose their **Role** and choose **Send invitation**.
-3. Choose **Assign chapters** to say who writes which chapters.
+3. To say who writes which chapters, fill in the form under **Assignments** (**Person**, **Book**, **Chapters**) and choose **Assign**. When the project already has assignments, the form opens with **Assign chapters**.
 
 You can do this before or after editing starts. See [Team](../project-managers/team.md).
 

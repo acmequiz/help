@@ -34,7 +34,7 @@ En **Personas**, la fila de cada persona muestra su **Función**, los capítulos
 
 Las asignaciones orientan a los editores hacia donde hacen falta. Nunca impiden editar en otra parte.
 
-1. En **Asignaciones**, elija **Asignar capítulos**.
+1. En **Asignaciones**, busque el formulario. En un proyecto que todavía no tiene asignaciones ya está abierto; cuando ya hay asignaciones, elija **Asignar capítulos** para abrirlo.
 2. Escoja la **Persona**, el **Libro** y los **Capítulos**, por ejemplo 1-4, 6. Deje **Capítulos** en blanco para todo el libro.
 3. Para dar a alguien un tipo de pregunta, escoja uno o más **Tipos**. Déjelo en blanco para todos los tipos.
 4. Si quiere, escoja una **Colección**, una **Fecha límite** y una **Nota**.

@@ -10,12 +10,13 @@ The strip at the top has, under **Waiting for you**, one button for each set of 
 
 Below the strip, the **Project** tiles are information only: click a tile, or its **Details**, for more.
 
-- **Coverage**: how much of the goal is done, with every stage. The switch on the tile counts by **Verses**, **Questions** or **Collections**. A line under it says what the next release still needs, such as "John 1–3 by Mar 1: 120 more approved needed for the release."
+- **Coverage**: how much of the goal is done, with every stage. The switch on the tile counts by **Verses** or **Questions**, and by **Collections** too when the collections have targets. A line under it says what the next release still needs, such as "John 1–3 by Mar 1: 120 more approved needed for the release."
 - **Chapters**: one square per chapter, colored by how much is done, and the least-done chapters by name.
 - **Team**: who is late with an assignment, and which chapters have no editor yet.
 - **Type mix**: the type furthest from its target share, in the whole project or one collection. It shows only when the project has more than one type.
 - **This week**: the team's questions written and edits signed off, against last week.
 - **Possible duplicates** and **Quote List gaps**, when there are any, and **Mentions** of you.
+- **Success measures**: the project over the last 12 weeks, with **Days from import to first publish**, **Edits a week**, **Edits made with AI** and **Support requests**. A measure says **Not enough data yet** until there is data.
 
 ![A project manager's Overview: the strip at the top, then the Coverage, Chapters and Team tiles.](../../assets/en/progress-overview.png)
 

@@ -36,9 +36,9 @@ Arriba, **Siguiente paso** indica lo siguiente que hay que hacer y tiene un bot�
 - **Tipos de pregunta**: las clases de preguntas que escribe el proyecto (vea [Estilo de preguntas](question-style.md)).
 - **Guía de estilo**: cómo redactan los editores las preguntas y respuestas.
 - **Colecciones**: cómo se agrupan las preguntas para las publicaciones.
-- **Listas de citas**: los versículos que citan los concursantes. Opcional, y solo aparece cuando el proyecto tiene lista de citas.
+- **Listas de citas**: los versículos que citan los concursantes. Opcional. La fila aparece a menos que **Lista de citas** esté en **No: las preguntas de cita pueden ser de cualquier versículo**.
 - **Preguntas**: importe preguntas o cópielas de otro proyecto. Opcional (vea [Copiar, vincular o importar preguntas](build-start.md)).
-- **Editores**: las personas que escriben las preguntas. Opcional: pueden unirse más tarde.
+- **Editores**: las personas que escriben las preguntas. La fila dice **Opcional** mientras no haya nadie en el equipo, así que las personas pueden unirse más tarde; después muestra cuántas hay.
 - **Capítulos asignados**: qué capítulos escribe cada editor. Cuando el proyecto tiene editores, cada capítulo necesita uno.
 - **Primer hito**: la fecha de la primera publicación del proyecto.
 

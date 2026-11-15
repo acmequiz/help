@@ -10,7 +10,7 @@ Hay dos formas de hablar con su equipo en el editor: los comentarios sobre una p
 
 Para contestar un comentario, elija **Responder** debajo de él, escriba y vuelva a elegir **Responder**. Las respuestas quedan con su comentario, como un hilo. El autor de la pregunta se entera de los comentarios nuevos en su resumen por correo.
 
-Los comentarios son parte de la pregunta. En un libro vinculado entre proyectos, todos en las organizaciones vinculadas los ven (**visibles para todas las organizaciones vinculadas**), así que escríbalos para ese equipo más amplio. Vea [Proyectos vinculados](../project-managers/linked-projects.md).
+Los comentarios son parte de la pregunta. En los detalles de una pregunta, el título **Comentarios** siempre añade **visibles para todas las organizaciones vinculadas**, incluso en un proyecto sin libros vinculados. Importa en un libro vinculado entre proyectos, donde todos en las organizaciones vinculadas ven los comentarios, así que escríbalos para ese equipo más amplio. Vea [Proyectos vinculados](../project-managers/linked-projects.md).
 
 !!! screenshot "comments-thread"
     Los Comentarios de una pregunta con un hilo de respuestas y una @mención.
