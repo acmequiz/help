@@ -74,6 +74,7 @@ class Configs(unittest.TestCase):
         self.assertIn("assets/search-close.js", es["extra_javascript"])
         self.assertIn("assets/product-chooser.js", es["extra_javascript"])
         self.assertNotIn("hooks", en)
+        self.assertNotIn("languages", en)  # the site's own list, not Zensical's setting
         self.assertEqual(en["plugins"], ["search"])
 
     def test_spanish_nav_labels(self):

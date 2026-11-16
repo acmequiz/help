@@ -31,8 +31,8 @@ THREE = [siteshape.Language("en", True, "English"), siteshape.Language("es", Fal
 def repo_with_french(dest: Path) -> Path:
     """A copy of mkdocs.yml and apps.json with a third language, French."""
     base = siteshape.load_mkdocs(ROOT)
-    siteshape.i18n_block(base)["languages"].append(
-        {"locale": "fr", "name": "Français", "site_name": "Aide d'ACME", "build": True,
+    siteshape.language_block(base).append(
+        {"locale": "fr", "name": "Français", "site_name": "Aide d'ACME",
          "nav_translations": {"Home": "Accueil"}})
     (dest / "tools").mkdir(parents=True)
     (dest / "mkdocs.yml").write_text(yaml.safe_dump(base, allow_unicode=True, sort_keys=False), encoding="utf-8")
@@ -82,6 +82,16 @@ class Readers(unittest.TestCase):
         menu = [(a["lang"], a["name"], a["link"]) for a in fr["extra"]["alternate"]]
         self.assertEqual(menu, [("en", "English", "/"), ("es", "Español", "/es/"), ("fr", "Français", "/fr/")])
         self.assertEqual([k for k, v in cfgs.items() if v["default"]], ["en"])
+
+    def test_the_languages_are_a_top_level_list_and_no_material_fallback_is_left(self):
+        base = siteshape.load_mkdocs(ROOT)
+        self.assertEqual([s["locale"] for s in base["languages"]], ["en", "es"])
+        for key in ("plugins", "hooks"):
+            self.assertNotIn(key, base)
+        self.assertNotIn("name", base["theme"])
+        self.assertNotIn("custom_dir", base["theme"])
+        for gone in ("overrides", "tools/mkdocs_hooks.py", "requirements-material.txt"):
+            self.assertFalse((ROOT / gone).exists(), gone)
 
     def test_the_build_sections_are_the_apps(self):
         extra = build.configs(ROOT)["en"]["config"]["extra"]

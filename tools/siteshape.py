@@ -58,9 +58,9 @@ def load_mkdocs(src: Path = ROOT) -> dict:
     return yaml.load((src / "mkdocs.yml").read_text(encoding="utf-8"), Loader=Loader)
 
 
-def i18n_block(base: dict) -> dict:
-    """The i18n plugin's settings in a loaded mkdocs.yml (where the languages are written)."""
-    return next(p["i18n"] for p in base["plugins"] if isinstance(p, dict) and "i18n" in p)
+def language_block(base: dict) -> list[dict]:
+    """The top-level `languages` list of a loaded mkdocs.yml (where the languages are written)."""
+    return base["languages"]
 
 
 def languages(src: Path = ROOT, base: dict | None = None) -> list[Language]:
@@ -68,7 +68,7 @@ def languages(src: Path = ROOT, base: dict | None = None) -> list[Language]:
     base = base or load_mkdocs(src)
     return [Language(code=s["locale"], default=bool(s.get("default")), name=s.get("name", s["locale"]),
                      site_name=s.get("site_name"), nav_translations=dict(s.get("nav_translations") or {}))
-            for s in i18n_block(base)["languages"]]
+            for s in language_block(base)]
 
 
 def codes(langs: list[Language]) -> list[str]:

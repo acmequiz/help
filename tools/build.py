@@ -22,10 +22,10 @@ always shows them.
 A page listed in tools/spanish-pending.txt that has no page in a language other
 than the default is left out of that language's nav (see siteshape.pending).
 
-mkdocs.yml stays the one source for the nav, the theme settings and the Spanish
-nav labels (the i18n plugin's nav_translations), so the Material build of
-mkdocs.yml keeps working as the fallback. Zensical runs neither that plugin nor
-hooks, so this script writes one Zensical config per language,
+mkdocs.yml stays the one source for the nav, the theme settings and the
+languages (its top-level `languages` list, with each one's nav_translations for
+the nav labels; tools/siteshape.py reads it). This script writes one Zensical
+config per language, leaving `languages` out,
 <src>/.zensical-<lang>.yml (not committed), with docs_dir docs/<lang>, the nav with that language's labels,
 theme.language, the product chooser's list and the section names from tools/apps.json, the language
 menu (each language's address and built pages), and overrides-zensical as the theme's custom_dir. The shared
@@ -128,7 +128,7 @@ def configs(src: Path) -> dict[str, dict]:
         navs[spec.code] = nav
     for spec in langs:
         lang = spec.code
-        cfg = {k: v for k, v in base.items() if k not in ("plugins", "hooks", "nav", "docs_dir", "site_dir")}
+        cfg = {k: v for k, v in base.items() if k not in ("languages", "nav", "docs_dir", "site_dir")}
         cfg["site_name"] = spec.site_name or base["site_name"]
         if site_url:
             cfg["site_url"] = f"{site_url}/" if spec.default else f"{site_url}/{lang}/"

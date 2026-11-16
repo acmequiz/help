@@ -2,14 +2,14 @@
 # section per app (docs/<lang>/<section>/). Public at help.acmequiz.com from
 # the go; until then nothing is published (no GitHub Pages, no DNS). ACME's
 # own pages are never here: they live in the private repo acmequiz/help-acme.
-# The build is plain static files with relative links, so it can be served
-# from any host. Section header names: tools/apps.json.
+# The site is plain static files served at a domain's root (English at /,
+# Spanish at /es/). Section header names: tools/apps.json.
 # tools/build.py builds it with Zensical, one config per language written from
-# this file (its i18n nav_translations give the Spanish nav). The plugins and
-# hooks below are for the MkDocs + Material fallback build only.
+# this file: `languages` below (read through tools/siteshape.py, not passed on
+# to Zensical) gives each language's name, site name and nav labels.
 site_name: ACME Help
-# Left empty on purpose: the site works under any address. A host that wants
-# canonical links sets DOCS_SITE_URL at build time.
+# Left empty on purpose. A host that wants canonical links sets DOCS_SITE_URL
+# at build time.
 site_url: !ENV [DOCS_SITE_URL, ""]
 docs_dir: docs
 site_dir: site
@@ -27,8 +27,6 @@ validation:
     absolute_links: warn
 
 theme:
-  name: material
-  custom_dir: overrides
   # No Google Fonts: the site loads nothing from outside its own files.
   font: false
   features:
@@ -67,34 +65,24 @@ markdown_extensions:
   - pymdownx.keys
   - pymdownx.superfences
 
-hooks:
-  - tools/mkdocs_hooks.py
-
-plugins:
-  - search
-  - i18n:
-      docs_structure: folder
-      fallback_to_default: false
-      reconfigure_material: true
-      reconfigure_search: true
-      languages:
-        - locale: en
-          default: true
-          name: English
-          build: true
-        - locale: es
-          name: Español
-          build: true
-          site_name: Ayuda de ACME
-          nav_translations:
-            Home: Inicio
-            Question Editor: Editor de Preguntas
-            What's New: Novedades
-            Getting started: Primeros pasos
-            For editors: Para editores
-            For project managers: Para administradores del proyecto
-            For organization admins: Para administradores de la organización
-            For tournament directors: Para directores de torneo
+# The languages of the site, in menu order; the default one is built at the root.
+# nav_translations gives the nav labels of a language other than the default.
+languages:
+  - locale: en
+    default: true
+    name: English
+  - locale: es
+    name: Español
+    site_name: Ayuda de ACME
+    nav_translations:
+      Home: Inicio
+      Question Editor: Editor de Preguntas
+      What's New: Novedades
+      Getting started: Primeros pasos
+      For editors: Para editores
+      For project managers: Para administradores del proyecto
+      For organization admins: Para administradores de la organización
+      For tournament directors: Para directores de torneo
 
 nav:
   - Home: index.md

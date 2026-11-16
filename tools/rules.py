@@ -69,9 +69,10 @@ SECRETS = [
 SECRETS = [re.compile(s) for s in SECRETS]
 EMAIL = re.compile(r"\b[\w.+-]+@([\w-]+(?:\.[\w-]+)+)\b")
 # The only real addresses a public file may hold: ACME's public contact
-# (Kevin, 2026-11-08) and the author line of the Material theme's license
-# (overrides/LICENSE-mkdocs-material.txt, the fallback build). Addresses at the
-# reserved example domains are allowed too: they can't reach anyone.
+# (Kevin, 2026-11-08) and the author line of the Material theme's license. The
+# license file is gone from the tree, but it stays in history and `--history`
+# reads every old commit. Addresses at the reserved example domains are allowed
+# too: they can't reach anyone.
 PUBLIC_CONTACT = "support@acmequiz.com"
 EMAIL_OK_ADDRESSES = {PUBLIC_CONTACT, "martin.donath@squidfunk.com"}
 EMAIL_OK_DOMAINS = re.compile(r"(?i)^example\.(?:com|org|net)$")

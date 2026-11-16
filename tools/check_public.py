@@ -281,13 +281,11 @@ def check_site(rep: Report, kept: rules.KeptWords, site: Path, label: str = "sit
         elif f.name in ("search.json", "search_index.json"):
             for n, why in rules.leak_problems(text, kept):
                 rep.add(kept, where, n, why)
-            # Zensical: {"items": [...]}, locations relative to that language's
-            # build; Material: {"docs": [...]}, locations from the site root.
+            # Zensical: {"items": [...]}, locations relative to that language's build.
             index = json.loads(text)
-            for d in index.get("items", index.get("docs", [])):
-                dlang, dsec = section_of(d.get("location", ""))
-                if "items" in index:
-                    dlang = lang
+            for d in index.get("items", []):
+                dsec = section_of(d.get("location", ""))[1]
+                dlang = lang
                 body = rules.html_text(f"{d.get('title', '')}\n{d.get('text', '')}")
                 for n, why in rules.page_problems(body, dlang, dsec, kept):
                     rep.add(kept, f"{where} ({d.get('location', '')})", n, why)

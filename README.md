@@ -14,9 +14,7 @@ git config core.hooksPath .githooks          # the leak check runs before every 
 .venv/Scripts/python tools/build.py --serve es   # preview one language at http://127.0.0.1:8000 (own folder .serve/, so site/ stays)
 ```
 
-`mkdocs.yml` is the one source: the nav, the theme settings and the Spanish nav labels (under the i18n plugin's `nav_translations`). `tools/build.py` writes one Zensical config per language from it (`.zensical-<lang>.yml`, not committed) and builds each. Set `DOCS_SITE_URL` only when a host wants canonical links (the Pages workflow sets https://help.acmequiz.com/).
-
-**Fallback until the switch is final:** the same `mkdocs.yml` still builds with MkDocs and Material in a separate venv (`pip install -r requirements-material.txt`, then `mkdocs build`), with `overrides/` and `tools/mkdocs_hooks.py`.
+`mkdocs.yml` is the one source: the nav, the theme settings and the languages (the top-level `languages` list, with each one's `nav_translations` for the nav labels). `tools/build.py` writes one Zensical config per language from it (`.zensical-<lang>.yml`, not committed) and builds each. Set `DOCS_SITE_URL` only when a host wants canonical links (the Pages workflow sets https://help.acmequiz.com/).
 
 ## Checks
 
@@ -44,4 +42,4 @@ git config core.hooksPath .githooks          # the leak check runs before every 
 
 ## Licenses
 
-`overrides-zensical/partials/header.html` is changed from Zensical UI (MIT License, `overrides-zensical/LICENSE-zensical-ui.txt`); `overrides/partials/header.html` (the fallback) from Material for MkDocs (MIT License, `overrides/LICENSE-mkdocs-material.txt`).
+`overrides-zensical/main.html` and `overrides-zensical/partials/header.html`, `nav.html` and `nav-item.html` are changed copies of Zensical UI's own files (MIT License, `overrides-zensical/LICENSE-zensical-ui.txt`); each file's top comment names the version it copies. `overrides-zensical/partials/acme-pagination.html` is ACME's own.

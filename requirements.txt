@@ -1,6 +1,5 @@
 # The Zensical build (tools/build.py), every package pinned. Zensical is 0.x:
-# read each release's notes before moving a pin. The Material fallback build
-# of mkdocs.yml uses requirements-material.txt until the switch is final.
+# read each release's notes before moving a pin.
 # Installed with --require-hashes: each package lists the sha256 of every file
 # PyPI holds for that version, so any platform can install it. Moving a pin
 # means replacing its hashes too (pypi.org/pypi/<name>/<version>/json).
