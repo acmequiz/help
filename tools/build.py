@@ -42,7 +42,6 @@ from __future__ import annotations
 
 import argparse
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -52,6 +51,7 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import shots  # noqa: E402  (the screenshot syntax lives there)
 import siteshape  # noqa: E402  (the languages and apps live there)
 
 ROOT = siteshape.ROOT
@@ -157,9 +157,6 @@ def configs(src: Path) -> dict[str, dict]:
     return out
 
 
-SHOT = re.compile(r'^!!! screenshot "[a-z0-9-]+"[ \t]*$')
-
-
 def without_placeholders(text: str) -> str:
     """The page text without its screenshot placeholders: each `!!! screenshot
     "id"` line, its indented lines and the blank lines after them."""
@@ -167,7 +164,7 @@ def without_placeholders(text: str) -> str:
     lines = text.split("\n")
     i = 0
     while i < len(lines):
-        if SHOT.match(lines[i].rstrip("\r")):
+        if shots.placeholder_id(lines[i]) is not None:
             i += 1
             while i < len(lines) and (not lines[i].strip() or lines[i].startswith(("    ", "\t"))):
                 i += 1

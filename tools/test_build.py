@@ -628,10 +628,10 @@ class ScreenshotSwitch(unittest.TestCase):
         self.assertFalse((self.src / build.STAGE_DIR).exists())
 
     def test_the_checks_still_see_the_placeholders(self):
-        import check_labels
+        import shots
         self.assertEqual(build.build(self.src, self.out), 0)
         text = (self.src / "docs" / "en" / "question-editor" / "index.md").read_text(encoding="utf-8")
-        self.assertTrue(check_labels.SHOT.search(text))
+        self.assertTrue(shots.shots(text, "en"))
 
     def test_show_screenshots_brings_the_boxes_back(self):
         self.assertEqual(build.build(self.src, self.out, show_screenshots=True), 0)

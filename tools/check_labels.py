@@ -28,9 +28,14 @@ every page of an app's section (docs/<lang>/<app>/):
    name; American spelling in English; no word from tools/kept-words.txt
    outside the --inside folders; no link from another page into them.
 3. Pairs: every English page has its Spanish page and the reverse, with the
-   same screenshot placeholders (!!! screenshot "id").
+   same screenshots (placeholders and pictures alike: the ids, in the same
+   order). tools/shots.py reads the syntax.
+4. Screenshots, over the whole site: an id is used once in a language; a
+   picture is a file of its page's language (docs/assets/<lang>/<id>.png) that
+   exists; every file there is used by a page; a line that looks like a
+   placeholder or a picture but is not in the strict form fails.
 A page listed in tools/spanish-pending.txt (English-only work until the Spanish
-pass) may lack its Spanish page, or differ from it in screenshot placeholders,
+pass) may lack its Spanish page, or differ from it in screenshots,
 and its existing Spanish page's labels are not checked (the writing rules still
 are). A list entry that is not an English page fails. An empty list changes
 nothing.
@@ -47,10 +52,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rules  # noqa: E402
+import shots  # noqa: E402
 import siteshape  # noqa: E402
 
 ROOT = siteshape.ROOT
-SHOT = re.compile(r'^!!! screenshot "([a-z0-9-]+)"', re.M)
 
 
 def git_show(repo: Path, ref: str, path: str) -> str:
@@ -228,12 +233,14 @@ def main() -> int:
     if a.files:
         selected = {Path(f).as_posix().removeprefix("docs/") for f in a.files}
 
-    shots: dict[str, dict[str, list[str]]] = {lang: {} for lang in langs}
+    found: dict[str, dict[str, list[shots.Shot]]] = {lang: {} for lang in langs}
+    texts: dict[str, dict[str, str]] = {lang: {} for lang in langs}
     for lang in langs:
         for rel in pages[lang]:
             path = docs / lang / rel
             md = path.read_text(encoding="utf-8")
-            shots[lang][rel] = SHOT.findall(md)
+            found[lang][rel] = shots.shots(md, lang)
+            texts[lang][rel] = md
             if selected is not None and f"{lang}/{rel}" not in selected:
                 continue
             show = f"docs/{lang}/{rel}"
@@ -268,18 +275,19 @@ def main() -> int:
                         target = (path.parent / m.group(1).split("#")[0]).resolve()
                         if any((docs / lang / f) in target.parents for f in inside):
                             err(i, f"links into an --inside folder: {m.group(1)}")
-            seen = set()
-            for sid in shots[lang][rel]:
-                if sid in seen:
-                    errors.append(f"{show}: screenshot id used twice: {sid}")
-                seen.add(sid)
 
-    errors += shot_differences(shots, default.code, default.name, pending)
+    # Screenshots are checked over the whole site, like the pairing.
+    ids = {lang: {rel: [s.id for s in by_page] for rel, by_page in pages_.items()}
+           for lang, pages_ in found.items()}
+    errors += shot_differences(ids, default.code, default.name, pending)
+    errors += shots.problems(docs, found, texts, langs)
 
-    all_shots = sum(len(v) for v in shots[default.code].values())
+    every = [s for by_page in found[default.code].values() for s in by_page]
+    placeholders = sum(s.kind == "placeholder" for s in every)
+    pictures = len(every) - placeholders
     counts = ", ".join(f"{lang} {len(pages[lang])}" for lang in langs)
     print(f"Locale strings: {'; '.join(summary)}. Pages: {counts}. "
-          f"Labels checked: {labels}. Screenshot placeholders: {all_shots}."
+          f"Labels checked: {labels}. Screenshots: {len(every)} ({placeholders} placeholders, {pictures} pictures)."
           + (f" Pending in {', '.join(c for c in langs if c != default.code)}: {len(pending)} pages." if pending else ""))
     for e in errors:
         print(e)

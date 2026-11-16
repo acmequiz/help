@@ -20,6 +20,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build  # noqa: E402
 import check_labels  # noqa: E402
+import shots  # noqa: E402
 import siteshape  # noqa: E402
 
 ROOT = siteshape.ROOT
@@ -34,6 +35,10 @@ def neutralize_real_pending(dest: Path) -> None:
     in the copy, and one with no Spanish page leaves the copy (and its nav line)."""
     for page in sorted(siteshape.pending(ROOT)):
         en, es = dest / "docs" / "en" / page, dest / "docs" / "es" / page
+        if en.exists():  # the English pictures go with the English page (an unused picture file fails the check)
+            for s in shots.shots(en.read_text(encoding="utf-8"), "en"):
+                if s.kind == "picture":
+                    (dest / "docs" / "assets" / s.folder / f"{s.id}.png").unlink(missing_ok=True)
         if es.exists():
             shutil.copyfile(es, en)
         elif en.exists():

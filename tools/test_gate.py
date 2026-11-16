@@ -605,7 +605,7 @@ class KeptWordsFile(unittest.TestCase):
     def scratch(self, kept_text: str | None) -> Path:
         """A copy of the tools, as a scratch clone is, with this kept-words file (None: no file)."""
         root = self.dir / "clone"
-        for name in ("rules.py", "check_public.py", "check_labels.py", "siteshape.py"):
+        for name in ("rules.py", "check_public.py", "check_labels.py", "shots.py", "siteshape.py"):
             self.write((check_public.ROOT / "tools" / name).read_text(encoding="utf-8"), root / "tools" / name)
         self.write((check_public.ROOT / "mkdocs.yml").read_text(encoding="utf-8"), root / "mkdocs.yml")
         self.write("<p>Choose Save.</p>\n", root / "built" / "index.html")
