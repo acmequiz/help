@@ -6,6 +6,8 @@ are put together at run time, so this file itself passes the leak check.
 """
 from __future__ import annotations
 
+import atexit
+import functools
 import json
 import posixpath
 import re
@@ -38,6 +40,46 @@ def copy_repo(dest: Path) -> Path:
     return dest
 
 
+@functools.lru_cache(maxsize=None)
+def nav_pages(lang: str, section: str) -> tuple[str, ...]:
+    """The page files (as written in the nav) of one product in one language's built nav."""
+    nav = build.configs(ROOT)[lang]["config"]["nav"]
+    return tuple(f for f in build.nav_files(nav) if f.startswith(section + "/"))
+
+
+def last_page(section: str) -> str:
+    """The product's last page in the English nav (the one with no Next)."""
+    return nav_pages("en", section)[-1]
+
+
+def inner_page(section: str) -> str:
+    """A page of the product that is not its start page and is built in every language."""
+    built = set.intersection(*(set(nav_pages(lang, section)) for lang in build.configs(ROOT)))
+    return next(f for f in nav_pages("en", section) if f in built and f != f"{section}/index.md")
+
+
+def site_file(page: str) -> str:
+    """Where a built page is, from its language's site root."""
+    return build.page_url(page) + "index.html"
+
+
+_REAL_SITE: Path | None = None
+
+
+def real_site() -> Path:
+    """The real pages built once per run, from a copy of the repo, so a test run writes
+    nothing into the checkout. Read it; never change it."""
+    global _REAL_SITE
+    if _REAL_SITE is None:
+        tmp = tempfile.mkdtemp(prefix="help-test-real-")
+        atexit.register(shutil.rmtree, tmp, ignore_errors=True)
+        src = copy_repo(Path(tmp) / "src")
+        if build.build(src, Path(tmp) / "site") != 0:
+            raise RuntimeError("the build failed")
+        _REAL_SITE = Path(tmp) / "site"
+    return _REAL_SITE
+
+
 def kept() -> rules.KeptWords:
     k = rules.KeptWords()
     k.by_hash[rules.term_hash("zorkfellowship")] = "org"
@@ -54,7 +96,7 @@ def run_check(src: Path) -> list[str]:
 
 
 def plant(src: Path, lang: str, line: str) -> None:
-    page = src / "docs" / lang / "question-editor" / "start" / "feedback.md"
+    page = src / "docs" / lang / inner_page("question-editor")
     page.write_text(page.read_text(encoding="utf-8") + "\n" + line + "\n", encoding="utf-8")
 
 
@@ -307,14 +349,14 @@ class LeakCheckOnTheBuild(unittest.TestCase):
     def test_a_bad_english_page_fails(self):
         plant(self.src, "en", "ACME " + "team only: ask the Zork" + "Fellowship, or " + "Clau" + "de.")
         problems = run_check(self.src)
-        self.assertTrue(any(p.startswith("site/question-editor/start/feedback/") for p in problems), problems)
+        self.assertTrue(any(p.startswith("site/" + site_file(inner_page("question-editor"))) for p in problems), problems)
         self.assertTrue(any("search.json" in p and not p.startswith("site/es/") for p in problems), problems)
         self.assertFalse(any(p.startswith("site/es/") for p in problems), problems)
 
     def test_a_bad_spanish_page_fails(self):
         plant(self.src, "es", "Solo para el equipo " + "de ACME. sk-" + "ant-" + "x9" * 12)
         problems = run_check(self.src)
-        self.assertTrue(any(p.startswith("site/es/question-editor/start/feedback/") for p in problems), problems)
+        self.assertTrue(any(p.startswith("site/es/" + site_file(inner_page("question-editor"))) for p in problems), problems)
         self.assertTrue(any(p.startswith("site/es/search.json") for p in problems), problems)
         self.assertTrue(any("a secret-shaped string" in p for p in problems), problems)
 
@@ -584,12 +626,11 @@ class SpanishNotice(unittest.TestCase):
         self.assertIn("(../../question-editor/)", head)
 
     def test_the_notice_is_on_the_built_page_and_links_to_the_english_overview(self):
-        with tempfile.TemporaryDirectory(prefix="help-test-notice-") as tmp:
-            self.assertEqual(build.build(ROOT, Path(tmp)), 0)
-            html = (Path(tmp) / "es" / "question-editor" / "index.html").read_text(encoding="utf-8")
-            self.assertIn("Las páginas en inglés están más actualizadas", html)
-            self.assertIn('href="../../question-editor/"', html)
-            self.assertTrue((Path(tmp) / "question-editor" / "index.html").is_file())
+        site = real_site()
+        html = (site / "es" / "question-editor" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Las páginas en inglés están más actualizadas", html)
+        self.assertIn('href="../../question-editor/"', html)
+        self.assertTrue((site / "question-editor" / "index.html").is_file())
 
 
 class EnlargedPictures(unittest.TestCase):
@@ -605,21 +646,20 @@ class EnlargedPictures(unittest.TestCase):
             self.assertIn("assets/zoom.js", spec["config"]["extra_javascript"], lang)
 
     def test_the_built_pages_load_it_and_hold_their_pictures_in_the_content(self):
-        with tempfile.TemporaryDirectory(prefix="help-test-zoom-") as tmp:
-            self.assertEqual(build.build(ROOT, Path(tmp)), 0)
-            for rel, root in (("index.html", "./"), ("es/index.html", "./")):
-                html = (Path(tmp) / rel).read_text(encoding="utf-8")
-                self.assertIn(f'src="{root}assets/zoom.js"', html, rel)
-            self.assertTrue((Path(tmp) / "assets" / "zoom.js").is_file())
-            self.assertTrue((Path(tmp) / "es" / "assets" / "zoom.js").is_file())
-            pages = [p for p in (Path(tmp) / "question-editor").rglob("index.html") if "<img" in p.read_text(encoding="utf-8")]
-            self.assertTrue(pages, "no English page has a picture")
-            for page in pages:
-                html = page.read_text(encoding="utf-8")
-                content = html.split('class="md-content"', 1)[1]  # the script's own selector
-                before = html.split('class="md-content"', 1)[0]
-                self.assertIn("<img", content, page)
-                self.assertNotRegex(before, r'<img[^>]+assets/en/', page)  # none outside the content
+        site = real_site()
+        for rel, root in (("index.html", "./"), ("es/index.html", "./")):
+            html = (site / rel).read_text(encoding="utf-8")
+            self.assertIn(f'src="{root}assets/zoom.js"', html, rel)
+        self.assertTrue((site / "assets" / "zoom.js").is_file())
+        self.assertTrue((site / "es" / "assets" / "zoom.js").is_file())
+        pages = [p for p in (site / "question-editor").rglob("index.html") if "<img" in p.read_text(encoding="utf-8")]
+        self.assertTrue(pages, "no English page has a picture")
+        for page in pages:
+            html = page.read_text(encoding="utf-8")
+            content = html.split('class="md-content"', 1)[1]  # the script's own selector
+            before = html.split('class="md-content"', 1)[0]
+            self.assertIn("<img", content, page)
+            self.assertNotRegex(before, r'<img[^>]+assets/en/', page)  # none outside the content
 
     def test_the_script_covers_the_ways_to_open_and_close_in_both_languages(self):
         for need in ("showModal", "aria-label", "Click to enlarge", "Tap to enlarge", "Close",
@@ -671,16 +711,10 @@ class ReadTheDocsLayout(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.tmp = tempfile.TemporaryDirectory(prefix="help-test-layout-")
-        cls.site = Path(cls.tmp.name) / "site"
-        if build.build(ROOT, cls.site) != 0:
-            raise RuntimeError("the build failed")
+        cls.site = real_site()
 
-    @classmethod
-    def tearDownClass(cls):
-        cls.tmp.cleanup()
-
-    def page(self, lang: str, rel: str = "question-editor/start/feedback/index.html") -> str:
+    def page(self, lang: str, rel: str | None = None) -> str:
+        rel = rel or site_file(inner_page("question-editor"))
         root = self.site / "es" if lang == "es" else self.site
         return (root / rel).read_text(encoding="utf-8")
 
@@ -755,7 +789,7 @@ class ReadTheDocsLayout(unittest.TestCase):
 
     def test_no_right_hand_column_and_no_look_switch_in_the_built_pages(self):
         for lang in ("en", "es"):
-            for rel in ("index.html", "question-editor/start/feedback/index.html", "swordful/index.html"):
+            for rel in ("index.html", site_file(inner_page("question-editor")), "swordful/index.html"):
                 html = self.page(lang, rel)
                 where = f"{lang}/{rel}"
                 self.assertNotIn("md-sidebar--secondary", html, where)
@@ -827,9 +861,10 @@ class ReadTheDocsLayout(unittest.TestCase):
                 pages = [pn(p.read_text(encoding="utf-8")) for p in (root / sec).rglob("*.html")]
                 self.assertEqual(sum('rel="next"' not in h for h in pages), 1, (lang, sec))  # one last page
                 self.assertEqual(sum('rel="prev"' not in h for h in pages), 1, (lang, sec))
-        last = re.search(r'<nav class="acme-pn".*?</nav>', self.page("en", "swordful/memorize/index.html"), re.S).group(0)
-        self.assertNotIn('rel="next"', last)  # a product's last page: no Next
-        self.assertIn('rel="prev"', last)
+        for sec in ("question-editor", "swordful"):
+            last = re.search(r'<nav class="acme-pn".*?</nav>', self.page("en", site_file(last_page(sec))), re.S).group(0)
+            self.assertNotIn('rel="next"', last, sec)  # a product's last page: no Next
+            self.assertIn('rel="prev"', last, sec)
 
     def test_the_picture_enlarge_files_are_still_loaded(self):
         for lang in ("en", "es"):
@@ -869,14 +904,7 @@ class ProductChooser(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.tmp = tempfile.TemporaryDirectory(prefix="help-test-chooser-")
-        cls.site = Path(cls.tmp.name) / "site"
-        if build.build(ROOT, cls.site) != 0:
-            raise RuntimeError("the build failed")
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.tmp.cleanup()
+        cls.site = real_site()
 
     @staticmethod
     def options(html: str) -> list[tuple[str, str, bool, bool]]:
@@ -968,12 +996,12 @@ class ProductChooser(unittest.TestCase):
                 self.assertTrue(all(l == section or l.startswith(section + "/") for l in links), (where, links))
 
     def test_the_question_editor_tree_keeps_its_groups_and_swordful_has_no_editor_pages(self):
-        html = (self.site / "question-editor" / "start" / "feedback" / "index.html").read_text(encoding="utf-8")
+        html = (self.site / site_file(inner_page("question-editor"))).read_text(encoding="utf-8")
         for group in ("Getting started", "For editors", "For project managers"):
             self.assertIn(group, html)
         self.assertNotIn("swordful", " ".join(page_links(html)))
         self.assertEqual(html.count("acme-current"), 1)  # the one fill, as before
-        sw = (self.site / "swordful" / "read" / "index.html").read_text(encoding="utf-8")
+        sw = (self.site / site_file(inner_page("swordful"))).read_text(encoding="utf-8")
         self.assertNotIn("question-editor", " ".join(page_links(sw)))
         self.assertNotIn("For editors", sw)
 
@@ -1016,16 +1044,18 @@ class ProductChooser(unittest.TestCase):
                         self.assertEqual(target, (section + "/index.html") if section else "index.html", where)
 
     def test_a_page_with_no_spanish_twin_opens_the_spanish_start_page_of_its_product(self):
-        pending = [line.strip() for line in (ROOT / "tools" / "spanish-pending.txt").read_text(encoding="utf-8").splitlines()
-                   if line.strip() and not line.startswith("#")]
-        missing = [p for p in pending if not (ROOT / "docs" / "es" / p).is_file() and (ROOT / "docs" / "en" / p).is_file()]
+        cfgs = build.configs(ROOT)
+        spanish = set(build.nav_files(cfgs["es"]["config"]["nav"]))
+        missing = [p for p in build.nav_files(cfgs["en"]["config"]["nav"]) if p not in spanish and "/" in p]
+        if not missing:
+            self.skipTest("every English page has a Spanish page")
         for p in missing[:3]:
-            page = self.site / (p[:-3] + "/index.html" if not p.endswith("index.md") else p[:-3] + ".html")
+            page = self.site / site_file(p)
             es = next(o for o in self.menu(page.read_text(encoding="utf-8"))[1] if o[1] == "es")
             self.assertEqual(es[0], "/es/" + p.split("/")[0] + "/", p)
 
     def test_the_language_menu_is_a_select_not_a_row_of_links(self):
-        html = (self.site / "question-editor" / "start" / "feedback" / "index.html").read_text(encoding="utf-8")
+        html = (self.site / site_file(inner_page("question-editor"))).read_text(encoding="utf-8")
         self.assertNotIn("<a ", self.menu(html)[0].split("</nav>", 1)[0])  # the menu holds no links
         self.assertEqual(html.count("<select"), 2)  # the product chooser and the language menu
 
@@ -1062,7 +1092,7 @@ class ProductChooser(unittest.TestCase):
         self.assertRegex(topic, r"padding-left:\s*35px")  # 23px + 12px
         self.assertRegex(rule_body(self.css, ".md-sidebar--primary .md-nav__item--nested .md-nav__item--nested .md-nav--secondary .md-nav__link"), r"padding-left:\s*47px")
         self.assertRegex(rule_body(self.css, ".md-sidebar--primary .md-nav__item--nested .md-nav__item--nested .md-nav--secondary .md-nav .md-nav__link"), r"padding-left:\s*59px")
-        html = (self.site / "question-editor" / "start" / "feedback" / "index.html").read_text(encoding="utf-8")
+        html = (self.site / site_file(inner_page("question-editor"))).read_text(encoding="utf-8")
         for group in ("Getting started", "For editors", "For project managers", "For organization admins", "For tournament directors"):
             self.assertIn(group, html)  # the names stay as written; the capitals come from the CSS
 
