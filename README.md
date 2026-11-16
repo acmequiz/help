@@ -1,6 +1,6 @@
 # ACME Help
 
-Written help for ACME's apps, in English (`docs/en`) and Spanish (`docs/es`): a shared start page, then one section per app (the Question Editor now, Swordful soon). Built with [Zensical](https://zensical.org/) (its modern look), once per language: English at the site root, Spanish under `/es/`, with a language menu in the header that goes to the other language's home page.
+Written help for ACME's apps, in English (`docs/en`) and Spanish (`docs/es`): a shared start page, then one section per app (the Question Editor, and Swordful, whose pages are coming one by one). Built with [Zensical](https://zensical.org/) (its modern look), once per language: English at the site root, Spanish under `/es/`, with a language menu at the bottom of the left column that opens the same page in the other language (its start page or the home page when that page is not built there).
 
 **Not yet published.** The site goes public at help.acmequiz.com on ACME's go. The build is plain static files with no outside fonts, scripts or trackers.
 
@@ -34,11 +34,11 @@ git config core.hooksPath .githooks          # the leak check runs before every 
 
 - `docs/<lang>/index.md`: the start page, listing each app.
 - `docs/<lang>/question-editor/`: the editor's help, by role (`start`, `editors`, `project-managers`, `org-admins`, `tournament-directors`), its overview (`index.md`), terms and What's New. The same path in both languages.
-- `docs/<lang>/swordful/`: Swordful's section, coming soon.
+- `docs/<lang>/swordful/`: Swordful's section: a start page and the pages written so far (see its nav in `mkdocs.yml`).
 - `docs/assets/`: shared files, copied into each language's build.
-- `overrides-zensical/partials/header.html`: inside a section, the header names its app (names in `tools/apps.json`).
+- `overrides-zensical/`: the theme's changed templates (`main.html` and the header, nav and nav-item partials; inside a section the header names its app, names in `tools/apps.json`) and ACME's own `acme-pagination.html`.
 - `tools/`: the build, the checks and their rules. `tools/siteshape.py` holds the site's shape (the languages from `mkdocs.yml`, the apps from `tools/apps.json`, which section a path is in); every tool reads it there.
-- Screenshots come later: each place for one is a `!!! screenshot "id"` placeholder.
+- Screenshots: each place for one is a `!!! screenshot "id"` placeholder until the picture is filled in; the build leaves the unfilled boxes out (`--show-screenshots` shows them).
 
 ## Licenses
 
