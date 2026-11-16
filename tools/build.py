@@ -177,7 +177,7 @@ def without_placeholders(text: str) -> str:
     return "\n".join(out)
 
 
-def hide_screenshots(src: Path, base: dict) -> bool:
+def hide_screenshots(base: dict) -> bool:
     """True when the build leaves the unfilled screenshot boxes out."""
     return bool((base.get("extra") or {}).get("hide_empty_screenshots"))
 
@@ -230,15 +230,19 @@ def write_config(src: Path, lang: str, cfg: dict, site_dir: Path, docs_dir: Path
     return path
 
 
-def zensical(*args: str, cwd: Path) -> int:
+def zensical_cmd() -> list[str]:
+    """The command that runs Zensical: its executable beside this Python, else the module."""
     exe = Path(sys.executable).with_name("zensical.exe" if os.name == "nt" else "zensical")
-    cmd = [str(exe)] if exe.exists() else [sys.executable, "-m", "zensical"]
-    return subprocess.run(cmd + list(args), cwd=cwd).returncode
+    return [str(exe)] if exe.exists() else [sys.executable, "-m", "zensical"]
+
+
+def zensical(*args: str, cwd: Path) -> int:
+    return subprocess.run(zensical_cmd() + list(args), cwd=cwd).returncode
 
 
 def build(src: Path, out: Path, show_screenshots: bool = False) -> int:
     langs = configs(src)
-    hide = not show_screenshots and hide_screenshots(src, siteshape.load_mkdocs(src))
+    hide = not show_screenshots and hide_screenshots(siteshape.load_mkdocs(src))
     final, out = out, src / BUILD_DIR
     if out.exists():
         shutil.rmtree(out)
@@ -266,13 +270,19 @@ def build(src: Path, out: Path, show_screenshots: bool = False) -> int:
     return 0
 
 
-def sync_dir(source: Path, dest: Path) -> None:
-    """Make dest hold the same files as source: copy what is new or changed
-    (size or modified time), remove what is gone."""
+def sync_dir(dest: Path, *sources: tuple[Path, str]) -> None:
+    """Make dest hold the files of the sources, each given as (folder, the
+    folder inside dest it fills; "" for dest itself): copy what is new or
+    changed (size or modified time), remove what is gone. A later source wins
+    when two hold the same path."""
     dest.mkdir(parents=True, exist_ok=True)
-    wanted = {p.relative_to(source) for p in source.rglob("*") if p.is_file()}
-    for rel in wanted:
-        a, b = source / rel, dest / rel
+    wanted: dict[Path, Path] = {}
+    for folder, inside in sources:
+        for p in folder.rglob("*"):
+            if p.is_file():
+                wanted[Path(inside) / p.relative_to(folder)] = p
+    for rel, a in wanted.items():
+        b = dest / rel
         if not b.is_file() or (a.stat().st_size, a.stat().st_mtime_ns) != (b.stat().st_size, b.stat().st_mtime_ns):
             b.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(a, b)
@@ -288,30 +298,30 @@ def serve_docs_dir(src: Path, lang: str) -> Path:
     """The preview's docs folder: docs/<lang> and the shared docs/assets/, as
     in the built site. Called again, it brings the folder up to date."""
     docs = src / SERVE_DIR / lang / "docs"
-    stage = src / SERVE_DIR / lang / "stage"
-    if stage.exists():
-        shutil.rmtree(stage)
-    shutil.copytree(src / "docs" / lang, stage, copy_function=shutil.copy2)
-    assets = src / "docs" / "assets"
-    if assets.is_dir():
-        shutil.copytree(assets, stage / "assets", dirs_exist_ok=True, copy_function=shutil.copy2)
-    sync_dir(stage, docs)
-    shutil.rmtree(stage)
+    sources = [(src / "docs" / lang, "")]
+    if (src / "docs" / "assets").is_dir():
+        sources.append((src / "docs" / "assets", "assets"))
+    sync_dir(docs, *sources)
     return docs
 
 
 def serve_config(src: Path, lang: str) -> Path:
-    """Write the preview's config for one language and return its path."""
+    """Write the preview's config for one language and return its path. The
+    preview serves that one language at the root, so its language menu lists
+    only it: the other options would open addresses the preview does not serve,
+    and the home page would redirect to one of them."""
     spec = configs(src)[lang]
+    cfg = dict(spec["config"])
+    extra = dict(cfg["extra"])
+    extra["alternate"] = [dict(a, link="/") for a in extra["alternate"] if a["lang"] == lang]
+    cfg["extra"] = extra
     docs = serve_docs_dir(src, lang)
-    return write_config(src, lang, spec["config"], src / SERVE_DIR / lang / "site", docs)
+    return write_config(src, lang, cfg, src / SERVE_DIR / lang / "site", docs)
 
 
 def serve(src: Path, lang: str) -> int:
     cfg = serve_config(src, lang)
-    exe = Path(sys.executable).with_name("zensical.exe" if os.name == "nt" else "zensical")
-    cmd = [str(exe)] if exe.exists() else [sys.executable, "-m", "zensical"]
-    proc = subprocess.Popen(cmd + ["serve", "-f", str(cfg)], cwd=src)
+    proc = subprocess.Popen(zensical_cmd() + ["serve", "-f", str(cfg)], cwd=src)
     try:
         while proc.poll() is None:
             time.sleep(1)

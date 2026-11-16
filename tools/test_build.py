@@ -297,6 +297,46 @@ class OutAndServe(unittest.TestCase):
         self.assertEqual(cfg["site_dir"], ".serve/es/site")
         self.assertEqual(cfg["theme"]["language"], "es")
 
+    def test_the_preview_menu_lists_only_the_language_it_serves(self):
+        for lang in ("en", "es"):
+            cfg = yaml.safe_load(build.serve_config(self.src, lang).read_text(encoding="utf-8"))
+            alternate = cfg["extra"]["alternate"]
+            self.assertEqual([(a["lang"], a["link"]) for a in alternate], [(lang, "/")], lang)
+        # the full build keeps every language, and is not changed by a preview config
+        self.assertEqual([a["lang"] for a in build.configs(self.src)["en"]["config"]["extra"]["alternate"]], ["en", "es"])
+
+    def test_a_preview_page_has_no_language_menu_and_the_home_page_no_redirect(self):
+        for lang in ("en", "es"):
+            cfg = build.serve_config(self.src, lang)
+            site = self.src / build.SERVE_DIR / lang / "site"
+            self.assertEqual(build.zensical("build", "--clean", "--strict", "-f", str(cfg), cwd=self.src), 0)
+            for rel in ("index.html", "question-editor/index.html"):
+                html = (site / rel).read_text(encoding="utf-8")
+                self.assertNotIn("data-acme-lang", html, f"{lang}/{rel}: a menu to a language the preview does not serve")
+                self.assertNotIn("acme-help-lang", html, f"{lang}/{rel}: a redirect to a remembered language")
+
+    def test_the_preview_docs_come_from_the_sources_with_no_stage_copy(self):
+        docs = build.serve_docs_dir(self.src, "es")
+        self.assertEqual(sorted(p.name for p in (self.src / build.SERVE_DIR / "es").iterdir()), ["docs"])
+        self.assertEqual((docs / "index.md").read_bytes(), (self.src / "docs" / "es" / "index.md").read_bytes())
+        self.assertEqual((docs / "assets" / "extra.css").read_bytes(), (self.src / "docs" / "assets" / "extra.css").read_bytes())
+
+    def test_sync_dir_fills_one_folder_from_several_and_leaves_unchanged_files_alone(self):
+        a, b, dest = (Path(self.tmp.name) / n for n in ("a", "b", "dest"))
+        (a / "sub").mkdir(parents=True)
+        (b).mkdir()
+        (a / "one.txt").write_text("one", encoding="utf-8")
+        (a / "sub" / "two.txt").write_text("two", encoding="utf-8")
+        (b / "three.txt").write_text("three", encoding="utf-8")
+        (dest).mkdir()
+        (dest / "stale.txt").write_text("gone", encoding="utf-8")
+        build.sync_dir(dest, (a, ""), (b, "extra"))
+        self.assertEqual(sorted(p.relative_to(dest).as_posix() for p in dest.rglob("*") if p.is_file()),
+                         ["extra/three.txt", "one.txt", "sub/two.txt"])
+        first = (dest / "one.txt").stat().st_mtime_ns
+        build.sync_dir(dest, (a, ""), (b, "extra"))
+        self.assertEqual((dest / "one.txt").stat().st_mtime_ns, first)
+
 
 class SiteCheckSawNothing(unittest.TestCase):
     """--site on a folder with nothing to check must fail, not pass."""
