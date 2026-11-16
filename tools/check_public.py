@@ -127,10 +127,11 @@ def site_languages(root: Path) -> list[siteshape.Language]:
     return siteshape.languages(root)
 
 
-def section_of(rel: str) -> tuple[str, str]:
+def section_of(rel: str, langs: list[siteshape.Language] | None = None) -> tuple[str, str]:
     """(language, section) of a path in the built site; the languages are
-    those of mkdocs.yml (tools/siteshape.py)."""
-    return siteshape.section_of(rel, site_languages(ROOT))
+    those of mkdocs.yml (tools/siteshape.py), of the tree being checked when
+    langs is given, else of this checkout."""
+    return siteshape.section_of(rel, langs or site_languages(ROOT))
 
 
 def read_text(rep: Report, kept: rules.KeptWords, where: str, path: str, data: bytes) -> str | None:
@@ -256,9 +257,11 @@ def build(rep: Report, kept: rules.KeptWords, src: Path, out: Path) -> bool:
     return True
 
 
-def check_site(rep: Report, kept: rules.KeptWords, site: Path, label: str = "site") -> int:
+def check_site(rep: Report, kept: rules.KeptWords, site: Path, label: str = "site",
+               langs: list[siteshape.Language] | None = None) -> int:
     """Check every file of a built site. A missing or empty folder, or one
-    without a home page, fails: a check that saw nothing must not pass."""
+    without a home page, fails: a check that saw nothing must not pass. langs
+    are the languages of the tree the site was built from (default: this checkout's)."""
     count = 0
     if not site.is_dir():
         rep.problems.append(f"{label}: no built site at {site}")
@@ -274,7 +277,7 @@ def check_site(rep: Report, kept: rules.KeptWords, site: Path, label: str = "sit
         if text is None:
             continue
         count += 1
-        lang, section = section_of(rel)
+        lang, section = section_of(rel, langs)
         if f.suffix == ".html":
             for n, why in rules.all_problems(text, lang, section, kept, visible=rules.html_text(text)):
                 rep.add(kept, where, n, why)
@@ -284,7 +287,7 @@ def check_site(rep: Report, kept: rules.KeptWords, site: Path, label: str = "sit
             # Zensical: {"items": [...]}, locations relative to that language's build.
             index = json.loads(text)
             for d in index.get("items", []):
-                dsec = section_of(d.get("location", ""))[1]
+                dsec = section_of(d.get("location", ""), langs)[1]
                 dlang = lang
                 body = rules.html_text(f"{d.get('title', '')}\n{d.get('text', '')}")
                 for n, why in rules.page_problems(body, dlang, dsec, kept):
@@ -301,7 +304,7 @@ def build_and_check(rep: Report, kept: rules.KeptWords, src: Path, label: str) -
     with tempfile.TemporaryDirectory(prefix="help-site-") as tmp:
         out = Path(tmp) / "site"
         if build(rep, kept, src, out):
-            n = check_site(rep, kept, out, label)
+            n = check_site(rep, kept, out, label, siteshape.languages(src))
             print(f"Built {label}: {n} files checked.")
 
 

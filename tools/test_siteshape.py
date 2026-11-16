@@ -99,14 +99,15 @@ class Readers(unittest.TestCase):
 
     def test_the_leak_check_reads_a_third_language_as_its_own(self):
         with tempfile.TemporaryDirectory(prefix="help-test-shape-") as tmp:
-            root = repo_with_french(Path(tmp))
-            with mock.patch.object(check_public, "ROOT", root):
-                self.assertEqual(check_public.section_of("fr/question-editor/x/index.html"),
-                                 ("fr", "question-editor"))
-                self.assertEqual(check_public.section_of("es/question-editor/x/index.html"),
-                                 ("es", "question-editor"))
-                self.assertEqual(check_public.section_of("question-editor/x/index.html"),
-                                 ("en", "question-editor"))
+            langs = siteshape.languages(repo_with_french(Path(tmp)))  # the checked tree's, not this checkout's
+            self.assertEqual(check_public.section_of("fr/question-editor/x/index.html", langs),
+                             ("fr", "question-editor"))
+            self.assertEqual(check_public.section_of("es/question-editor/x/index.html", langs),
+                             ("es", "question-editor"))
+            self.assertEqual(check_public.section_of("question-editor/x/index.html", langs),
+                             ("en", "question-editor"))
+        # with no languages given, this checkout's own are read: French is not one of them
+        self.assertEqual(check_public.section_of("fr/question-editor/x/index.html"), ("en", "fr"))
 
     def test_the_pairing_check_sees_a_third_language(self):
         pages = {"en": ["index.md", "a.md"], "es": ["index.md", "a.md"], "fr": ["index.md", "b.md"]}
