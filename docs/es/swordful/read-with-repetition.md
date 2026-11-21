@@ -27,12 +27,22 @@ Cuando terminas, el capítulo cuenta como leído: su número en la cuadrícula d
 
 ## Fin de una parte
 
-En el último paso de una parte, abajo en la pantalla dice, por ejemplo, **Último paso de la parte 1 de 4.** Elige una opción:
+En el último paso de una parte, abajo en la pantalla dice, por ejemplo, **Último paso de la parte 1 de 4. La parte siguiente estará en Hoy mañana.** Elige una opción:
 
-- **Listo por hoy**: la parte se guarda como leída y vuelves a Hoy (o al capítulo, si no llegaste desde Hoy). La próxima vez la pantalla se abre al comienzo de la parte siguiente.
+- **Listo por hoy**: la parte se guarda como leída. Si llegaste desde Hoy, abajo en la pantalla dice entonces, por ejemplo, **Parte 1 de 4 hecha. La parte 2 estará en Hoy mañana.**, con un botón para lo siguiente en Hoy, **Volver a Hoy** y un botón para volver al capítulo. Si llegaste desde Leer, vuelves al capítulo. La próxima vez la pantalla se abre al comienzo de la parte siguiente.
 - **Seguir con la parte 2**: la parte se guarda como leída y sigues directo con la parte siguiente.
 
 Una parte se guarda una sola vez. Volver atrás por su final y seguir de nuevo no la guarda otra vez.
+
+## Una parte al día en Hoy
+
+Cuando empiezas a leer un capítulo con repetición, Hoy te muestra una parte cada día, por ejemplo **Leer Juan 1 con repetición, parte 2 de 4** con los minutos que toma más o menos. Tócala para abrir la pantalla al comienzo de esa parte, o en el paso donde paraste.
+
+- La parte cuenta como hecha ese día en cuanto la guardas. La parte siguiente estará en Hoy el próximo día que estudies.
+- Si paras en medio de una parte, se queda en Hoy, marcada **Empezado**, con los minutos que le faltan.
+- Si tocas **Seguir con la parte 2** y lees más partes en un día, Hoy pasa a la siguiente parte que no has leído.
+- Si la lectura de capítulos de tu Hoy tiene el mismo capítulo, ese capítulo no aparece dos veces: Hoy te muestra las partes.
+- Si no lees nada del capítulo en 7 días, sale de Hoy. Tu lugar sigue guardado: la línea al comienzo del capítulo en Leer sigue diciendo **Continuar**.
 
 ## Parar y volver
 

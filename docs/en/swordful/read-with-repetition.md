@@ -27,12 +27,22 @@ When you finish, the chapter counts as read: its number in the chapter grid show
 
 ## End of a part
 
-On the last step of a part, the bottom of the screen says, for example, **Last step of part 1 of 4.** Choose one:
+On the last step of a part, the bottom of the screen says, for example, **Last step of part 1 of 4. The next part is on Today tomorrow.** Choose one:
 
-- **Done for today**: the part is saved as read, and you go back to Today (or to the chapter, if you did not come from Today). Next time the screen opens at the start of the next part.
+- **Done for today**: the part is saved as read. If you came from Today, the bottom of the screen then says, for example, **Part 1 of 4 done. Part 2 is on Today tomorrow.**, with a button for your next thing on Today, **Back to Today** and a button back to the chapter. If you came from Read, you go back to the chapter. Next time the screen opens at the start of the next part.
 - **Keep going to part 2**: the part is saved as read, and you go straight on to the next part.
 
 A part is saved once. Going back over its end and on again does not save it a second time.
+
+## One part a day on Today
+
+Once you start reading a chapter with repetition, Today shows one part of it each day, for example **Read John 1 with repetition, part 2 of 4** with about how many minutes it takes. Press it to open the screen at the start of that part, or at the step where you stopped.
+
+- The part counts as done for the day once you save it. The next part is on Today the next day you study.
+- If you stop in the middle of a part, it stays on Today, marked **Started**, with the minutes left in it.
+- If you press **Keep going to part 2** and read more parts in one day, Today simply moves on to the next part you have not read.
+- If your chapter reading on Today holds the same chapter, that chapter is not listed a second time: Today shows the parts instead.
+- If you do not read any of the chapter for 7 days, it leaves Today. Your place is still kept: the line at the top of the chapter in Read still reads **Continue**.
 
 ## Stop and come back
 
