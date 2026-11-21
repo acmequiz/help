@@ -44,6 +44,15 @@ Cuando empiezas a leer un capítulo con repetición, Hoy te muestra una parte ca
 - Si la lectura de capítulos de tu Hoy tiene el mismo capítulo, ese capítulo no aparece dos veces: Hoy te muestra las partes.
 - Si no lees nada del capítulo en 7 días, sale de Hoy. Tu lugar sigue guardado: la línea al comienzo del capítulo en Leer sigue diciendo **Continuar**.
 
+## Cuando tu entrenador lo asigna
+
+Tu entrenador puede asignarte un capítulo para leer con repetición. Hoy te lo muestra como **Leer Juan 3 con repetición, parte 1 de 3**, para que termines el día que vence. Tócalo para abrir la pantalla, igual que con tu propio capítulo.
+
+- Si la lectura es para la semana, Hoy reparte las partes entre los días que estudias hasta que vence: una parte al día, o más si quedan pocos días.
+- Si vence en un solo día, cada parte aparece en su propio día: la última el día que vence, y cada parte anterior el día de estudio de antes. Una parte que no leíste se queda en Hoy. Si tu entrenador la asigna demasiado tarde para una parte al día, el primer día te pide las partes de más, por ejemplo **Leer Juan 3 con repetición, partes 1-2 de 3**.
+- Solo terminar el capítulo con repetición cuenta para esta lectura; leerlo de la forma normal no cuenta. Terminar un capítulo con repetición también cuenta para una lectura normal de ese capítulo.
+- Tu entrenador ve cuánto llevas, por ejemplo **Empezada, parte 2 de 3**, y luego que está hecha.
+
 ## Parar y volver
 
 Puedes salir en cualquier paso. Tu lugar se guarda en este dispositivo: la línea de arriba del capítulo dice entonces **Continuar** con tu paso y tu parte, y la pantalla se abre donde te quedaste.

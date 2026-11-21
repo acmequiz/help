@@ -44,6 +44,15 @@ Once you start reading a chapter with repetition, Today shows one part of it eac
 - If your chapter reading on Today holds the same chapter, that chapter is not listed a second time: Today shows the parts instead.
 - If you do not read any of the chapter for 7 days, it leaves Today. Your place is still kept: the line at the top of the chapter in Read still reads **Continue**.
 
+## When your coach assigns it
+
+Your coach can assign a chapter to read with repetition. Today then shows it as **Read John 3 with repetition, part 1 of 3**, so you finish by the day it is due. Press it to open the screen, as with your own chapter.
+
+- If the reading is for the week, Today spreads the parts over the days you study until it is due: one part a day, or more when the days left are few.
+- If it is due on one day, each part shows up on its own day: the last part on the due day, and each earlier part on the study day before. A part you missed stays on Today. If your coach assigns it too late for one part a day, the first day asks the extra parts, for example **Read John 3 with repetition, parts 1-2 of 3**.
+- Only finishing the chapter with repetition counts for this reading; reading the chapter the plain way does not. Finishing a chapter with repetition also counts for a plain reading of that chapter.
+- Your coach sees how far you are, for example **Started, part 2 of 3**, then **Done**.
+
 ## Stop and come back
 
 You can leave at any step. Your place is kept on this device: the line at the top of the chapter then reads **Continue** with your step and part, and the screen opens where you stopped.
