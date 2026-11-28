@@ -4,7 +4,7 @@ Memorize helps you learn Bible verses by heart and keep them. You add verses, le
 
 ![The Memorize page: the verses to review with Start review, Learn next, the review ladder, your recordings and your lists.](../assets/en/memorize-home.png)
 
-## Add verses
+## Add verses {#add-verses}
 
 1. Open **Memorize** and press **Add verses**.
 2. Pick the chapter, then **From verse** and **To verse**.
@@ -14,7 +14,7 @@ To learn 2 to 20 verses of one chapter as one piece, choose **Passage** before y
 
 ![The Add verses window with John 3, verses 6 to 8, and the button Add 3 verses.](../assets/en/memorize-add-verses.png)
 
-## Learn a verse
+## Learn a verse {#learn}
 
 On the **Learn next** card, press the button for the next verse. Each new verse goes through short steps, in this order. A step that is switched off is skipped.
 
@@ -30,7 +30,7 @@ The row of steps at the top shows where you are. Press **End** to stop, and the 
 
 ![Learning John 3:4 on the Phrases step: the row of steps, the first phrase, and the Hide and say it button.](../assets/en/memorize-learn-phrases.png)
 
-## Review
+## Review {#review}
 
 A verse in review comes back on a schedule: the same day, the next day, 3 days, 1 week, then longer. A right answer moves the verse up one step. A miss moves it back one step. **Your review ladder** shows how many verses are on each step.
 
@@ -44,7 +44,7 @@ To review more than what is due, press **Choose what to review**. You can pick a
 
 ![A review card on John 3:1: a box for every word, with the first letters typed so far.](../assets/en/memorize-review.png)
 
-## Settings
+## Settings {#settings}
 
 Press **Settings** on the Memorize page, change what you want, and press **Save**.
 
@@ -57,7 +57,7 @@ A verse for quizzing always needs every word right.
 
 ![Memorize settings: Learning steps with a switch for each step, then the last step to pick.](../assets/en/memorize-settings.png)
 
-## More you can do
+## More you can do {#more}
 
 - **Say it**: on a phone that can check speech, you say the verse out loud and the phone marks the words you missed. You can pick it as the last step in **Memorize settings**. Nothing you say is saved.
 - **Open record and loop**: record yourself reading a verse with **Record a new take**, then press **Play**, **Loop** or **Speak along**. Recordings stay on your device and are never uploaded. **Delete all** in **Memorize settings** removes them.

@@ -5,14 +5,14 @@ Leer con repetición te lleva por un capítulo paso a paso, para que las palabra
 !!! screenshot "swordful-repeat-line"
     Leer en Juan 1, con la línea arriba del capítulo que abre la lectura con repetición.
 
-## Empezar
+## Empezar {#start}
 
 1. Abre un capítulo en Leer.
 2. Arriba del capítulo, pulsa **Leer con repetición**. La línea de al lado dice cuántos pasos tiene el capítulo, cuánto tiempo toma más o menos y en cuántas partes.
 
 En una computadora también puedes pulsar ++ctrl+k++, escribir "repetición" y elegir **Leer con repetición**: abre el capítulo que tienes abierto.
 
-## Leer los pasos
+## Leer los pasos {#steps}
 
 !!! screenshot "swordful-repeat-step"
     Leer con repetición en Juan 1, en el paso 4: los versículos del paso con toda su fuerza, el resto del capítulo atenuado, Siguiente y Atrás abajo.
@@ -25,7 +25,7 @@ En una computadora también puedes pulsar ++ctrl+k++, escribir "repetición" y e
 
 Cuando terminas, el capítulo cuenta como leído: su número en la cuadrícula de capítulos lo muestra, igual que cuando lo lees de corrido.
 
-## Fin de una parte
+## Fin de una parte {#end-of-part}
 
 En el último paso de una parte, abajo en la pantalla dice, por ejemplo, **Último paso de la parte 1 de 4. La parte siguiente estará en Hoy mañana.** Elige una opción:
 
@@ -34,7 +34,7 @@ En el último paso de una parte, abajo en la pantalla dice, por ejemplo, **Últi
 
 Una parte se guarda una sola vez. Volver atrás por su final y seguir de nuevo no la guarda otra vez.
 
-## Una parte al día en Hoy
+## Una parte al día en Hoy {#today}
 
 Cuando empiezas a leer un capítulo con repetición, Hoy te muestra una parte cada día, por ejemplo **Leer Juan 1 con repetición, parte 2 de 4** con los minutos que toma más o menos. Tócala para abrir la pantalla al comienzo de esa parte, o en el paso donde paraste.
 
@@ -44,7 +44,7 @@ Cuando empiezas a leer un capítulo con repetición, Hoy te muestra una parte ca
 - Si la lectura de capítulos de tu Hoy tiene el mismo capítulo, ese capítulo no aparece dos veces: Hoy te muestra las partes.
 - Si no lees nada del capítulo en 7 días, sale de Hoy. Tu lugar sigue guardado: la línea al comienzo del capítulo en Leer sigue diciendo **Continuar**.
 
-## Cuando tu entrenador lo asigna
+## Cuando tu entrenador lo asigna {#coach}
 
 Tu entrenador puede asignarte un capítulo para leer con repetición. Hoy te lo muestra como **Leer Juan 3 con repetición, parte 1 de 3**, para que termines el día que vence. Tócalo para abrir la pantalla, igual que con tu propio capítulo.
 
@@ -53,7 +53,7 @@ Tu entrenador puede asignarte un capítulo para leer con repetición. Hoy te lo 
 - Solo terminar el capítulo con repetición cuenta para esta lectura; leerlo de la forma normal no cuenta. Terminar un capítulo con repetición también cuenta para una lectura normal de ese capítulo.
 - Tu entrenador ve cuánto llevas, por ejemplo **Empezada, parte 2 de 3**, y luego que está hecha.
 
-## Parar y volver
+## Parar y volver {#stop}
 
 Puedes salir en cualquier paso. Tu lugar se guarda en este dispositivo: la línea de arriba del capítulo dice entonces **Continuar** con tu paso y tu parte, y la pantalla se abre donde te quedaste.
 
@@ -61,7 +61,7 @@ En otro dispositivo, la pantalla se abre al comienzo de la siguiente parte que n
 
 Para empezar el capítulo otra vez, pulsa **Empezar de nuevo** y confírmalo. Vuelves al paso 1. Si no querías hacerlo, pulsa **Deshacer**.
 
-## Qué saber
+## Qué saber {#know}
 
 - Tu paso exacto se guarda solo en este dispositivo y se borra cuando cierras sesión. Las partes que terminaste se guardan con tu cuenta.
 - Una parte dura unos 12 minutos. Puedes leer más de una parte seguida, o parar a la mitad de una.

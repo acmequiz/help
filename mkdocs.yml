@@ -132,6 +132,10 @@ nav:
       - question-editor/tournament-directors/tournament-sets.md
   - Swordful:
     - swordful/index.md
+    - swordful/start.md
+    - swordful/today.md
     - swordful/read.md
     - swordful/read-with-repetition.md
     - swordful/memorize.md
+    - swordful/notes.md
+    - swordful/coach/question-pools.md

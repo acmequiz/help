@@ -5,14 +5,14 @@ Reading with repetition takes you through a chapter step by step, so the words s
 !!! screenshot "swordful-repeat-line"
     Read on John 1, with the line at the top of the chapter that opens reading with repetition.
 
-## Start
+## Start {#start}
 
 1. Open a chapter in Read.
 2. At the top of the chapter, press **Read with repetition**. The line beside it says how many steps the chapter has, about how long it takes, and in how many parts.
 
 On a computer you can also press ++ctrl+k++, type "repetition" and choose **Read with repetition**: it opens the chapter you have open.
 
-## Read the steps
+## Read the steps {#steps}
 
 !!! screenshot "swordful-repeat-step"
     Reading with repetition on John 1 at step 4: the step's verses bright, the rest of the chapter dimmed, Next and Back at the bottom.
@@ -25,7 +25,7 @@ On a computer you can also press ++ctrl+k++, type "repetition" and choose **Read
 
 When you finish, the chapter counts as read: its number in the chapter grid shows it, just as when you read it straight through.
 
-## End of a part
+## End of a part {#end-of-part}
 
 On the last step of a part, the bottom of the screen says, for example, **Last step of part 1 of 4. The next part is on Today tomorrow.** Choose one:
 
@@ -34,7 +34,7 @@ On the last step of a part, the bottom of the screen says, for example, **Last s
 
 A part is saved once. Going back over its end and on again does not save it a second time.
 
-## One part a day on Today
+## One part a day on Today {#today}
 
 Once you start reading a chapter with repetition, Today shows one part of it each day, for example **Read John 1 with repetition, part 2 of 4** with about how many minutes it takes. Press it to open the screen at the start of that part, or at the step where you stopped.
 
@@ -44,7 +44,7 @@ Once you start reading a chapter with repetition, Today shows one part of it eac
 - If your chapter reading on Today holds the same chapter, that chapter is not listed a second time: Today shows the parts instead.
 - If you do not read any of the chapter for 7 days, it leaves Today. Your place is still kept: the line at the top of the chapter in Read still reads **Continue**.
 
-## When your coach assigns it
+## When your coach assigns it {#coach}
 
 Your coach can assign a chapter to read with repetition. Today then shows it as **Read John 3 with repetition, part 1 of 3**, so you finish by the day it is due. Press it to open the screen, as with your own chapter.
 
@@ -53,7 +53,7 @@ Your coach can assign a chapter to read with repetition. Today then shows it as 
 - Only finishing the chapter with repetition counts for this reading; reading the chapter the plain way does not. Finishing a chapter with repetition also counts for a plain reading of that chapter.
 - Your coach sees how far you are, for example **Started, part 2 of 3**, then **Done**.
 
-## Stop and come back
+## Stop and come back {#stop}
 
 You can leave at any step. Your place is kept on this device: the line at the top of the chapter then reads **Continue** with your step and part, and the screen opens where you stopped.
 
@@ -61,7 +61,7 @@ On another device, the screen opens at the start of the next part you have not f
 
 To begin the chapter again, press **Start over** and confirm. You are back at step 1. If you did not mean it, press **Undo**.
 
-## What to know
+## What to know {#know}
 
 - Your exact step is kept on this device only, and it is cleared when you sign out. The parts you finished are saved with your account.
 - A part is about 12 minutes. You can read more than one part at a time, or stop in the middle of one.

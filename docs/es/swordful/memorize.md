@@ -4,7 +4,7 @@ Memorizar te ayuda a aprender versículos de memoria y a no olvidarlos. Agregas 
 
 ![La página Memorizar: los versículos para repasar con Empezar repaso, Aprende ahora, la escalera de repaso, tus grabaciones y tus listas.](../assets/es/memorize-home.png)
 
-## Agrega versículos
+## Agrega versículos {#add-verses}
 
 1. Abre **Memorizar** y pulsa **Agregar versículos**.
 2. Elige el capítulo y luego **Desde el versículo** y **Hasta el versículo**.
@@ -14,7 +14,7 @@ Para aprender de 2 a 20 versículos de un capítulo como una sola pieza, elige *
 
 ![La ventana Agregar versículos con Juan 3, versículos 6 al 8, y el botón Agregar 3 versículos.](../assets/es/memorize-add-verses.png)
 
-## Aprende un versículo
+## Aprende un versículo {#learn}
 
 En la tarjeta **Aprende ahora**, pulsa el botón del siguiente versículo. Cada versículo nuevo pasa por pasos cortos, en este orden. Un paso apagado se salta.
 
@@ -30,7 +30,7 @@ La fila de pasos de arriba muestra dónde vas. Pulsa **Terminar** para parar, y 
 
 ![Aprendiendo Juan 3:4 en el paso Frases: la fila de pasos, la primera frase y el botón Esconder y decirla.](../assets/es/memorize-learn-phrases.png)
 
-## Repasa
+## Repasa {#review}
 
 Un versículo en repaso vuelve según un calendario: el mismo día, al día siguiente, a los 3 días, a la semana y luego más tarde. Un acierto sube el versículo un paso. Un fallo lo baja un paso. **Tu escalera de repaso** muestra cuántos versículos hay en cada paso.
 
@@ -44,7 +44,7 @@ Para repasar más de lo que toca, pulsa **Elegir qué repasar**. Puedes escoger 
 
 ![Una tarjeta de repaso de Juan 3:1: una casilla por cada palabra, con las primeras letras escritas hasta ahora.](../assets/es/memorize-review.png)
 
-## Ajustes
+## Ajustes {#settings}
 
 Pulsa **Ajustes** en la página Memorizar, cambia lo que quieras y pulsa **Guardar**.
 
@@ -57,7 +57,7 @@ Un versículo para quiz siempre necesita todas las palabras bien.
 
 ![Ajustes de Memorizar: Pasos para aprender con un interruptor para cada paso, y luego el último paso a elegir.](../assets/es/memorize-settings.png)
 
-## Más que puedes hacer
+## Más que puedes hacer {#more}
 
 - **Dilo**: en un teléfono que puede comprobar la voz, dices el versículo en voz alta y el teléfono marca las palabras que fallaste. Puedes elegirlo como último paso en **Ajustes de Memorizar**. Nada de lo que dices se guarda.
 - **Abrir grabar y repetir**: grábate leyendo un versículo con **Grabar una toma nueva** y luego pulsa **Reproducir**, **Repetir** o **Decir a la par**. Las grabaciones se quedan en tu dispositivo y nunca se suben. **Eliminar todas** en **Ajustes de Memorizar** las borra.
