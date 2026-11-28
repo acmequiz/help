@@ -6,6 +6,8 @@ Today is your day of study in one place: what to do today, what is due this week
 
 Your list can hold a memory review, reading, reading with repetition, practice, review activities, and anything your coach assigned. Each item has a button to start it, or to continue it when you have begun. On a computer, Enter runs the next item.
 
+Each kind of item has its own help: [memory review](memorize.md#review), [Read](read.md) and [Read with repetition](read-with-repetition.md).
+
 A ring shows how many items are done. When all are done, Today says **Done for today**. When nothing is due, it says **Nothing is due today** and offers **Practice more** and **Review activities**.
 
 ## Short on time {#short}
