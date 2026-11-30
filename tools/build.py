@@ -19,6 +19,9 @@ Remove the line from mkdocs.yml when the pictures are placed (plan job H6), or
 build once with --show-screenshots to see the boxes. The preview (--serve)
 always shows them.
 
+Every built language's search worker gets the phrase ranking of tools/search-phrase.js
+(tools/searchpatch.py): the theme's search ranks scattered words like a phrase.
+
 A page listed in tools/spanish-pending.txt that has no page in a language other
 than the default is left out of that language's nav (see siteshape.pending).
 
@@ -53,6 +56,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import shots  # noqa: E402  (the screenshot syntax lives there)
 import siteshape  # noqa: E402  (the languages and apps live there)
+import searchpatch  # noqa: E402  (the search ranking is put into the theme's worker)
 
 ROOT = siteshape.ROOT
 BUILD_DIR = ".build-site"  # where a build happens, inside the source folder (not committed)
@@ -261,6 +265,10 @@ def build(src: Path, out: Path, show_screenshots: bool = False) -> int:
         assets = src / "docs" / "assets"
         if assets.is_dir():
             shutil.copytree(assets, site / "assets", dirs_exist_ok=True)
+        if searchpatch.patch_site(site) == 0:
+            print(f"tools/build.py: the {lang} build has no search worker to patch")
+            return 1
+        searchpatch.add_labels(site)
     if final.exists():
         shutil.rmtree(final)
     shutil.copytree(out, final)
@@ -323,6 +331,11 @@ def serve(src: Path, lang: str) -> int:
         while proc.poll() is None:
             time.sleep(1)
             serve_docs_dir(src, lang)  # an edited page reaches the preview
+            try:
+                searchpatch.patch_site(src / SERVE_DIR / lang / "site")  # the search ranking, once the build has written the worker
+                searchpatch.add_labels(src / SERVE_DIR / lang / "site")
+            except (OSError, RuntimeError, ValueError):
+                pass
     except KeyboardInterrupt:
         proc.terminate()
     return proc.wait()

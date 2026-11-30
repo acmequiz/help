@@ -37,7 +37,7 @@ git config core.hooksPath .githooks          # the leak check runs before every 
 - `docs/<lang>/swordful/`: Swordful's section: a start page and the pages written so far (see its nav in `mkdocs.yml`).
 - `docs/assets/`: shared files, copied into each language's build.
 - `overrides-zensical/`: the theme's changed templates (`main.html` and the header, nav and nav-item partials; inside a section the header names its app, names in `tools/apps.json`) and ACME's own `acme-pagination.html`.
-- `tools/`: the build, the checks and their rules. `tools/siteshape.py` holds the site's shape (the languages from `mkdocs.yml`, the apps from `tools/apps.json`, which section a path is in); every tool reads it there.
+- `tools/`: the build, the checks and their rules. The search ranking is `tools/search-phrase.js`, put into each language's search worker by `tools/searchpatch.py` at build time (a typed phrase, or a label from the app's screen, finds its explanation first; the build also adds each section's bold labels to `search.json`); `tools/test_search.py` runs the real worker in node. `tools/siteshape.py` holds the site's shape (the languages from `mkdocs.yml`, the apps from `tools/apps.json`, which section a path is in); every tool reads it there.
 - Screenshots: each place for one is a `!!! screenshot "id"` placeholder until the picture is filled in; the build leaves the unfilled boxes out (`--show-screenshots` shows them).
 
 ## Licenses
