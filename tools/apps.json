@@ -16,6 +16,9 @@
   },
   "matchmaker-nextgen": {
     "name": {"en": "MatchMaker NextGEN", "es": "MatchMaker NextGEN"},
-    "repo": null
+    "repo": "../MatchMaker",
+    "ref": "origin/dev",
+    "locales": ["apps/nextgen/locales/{lang}.json"],
+    "locale_pattern": "apps/nextgen/src/renderer/commands/strings\\..+\\.{lang}\\.json$"
   }
 }
