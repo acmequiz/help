@@ -6,7 +6,7 @@ The Question Editor runs in a web browser, on a computer or a phone. There is no
 
 Open [edit.acmequiz.com](https://edit.acmequiz.com). Bookmark it: that is where you sign in every time.
 
-This help is at help.acmequiz.com. Inside the editor, **Help** in the sidebar opens it in a new tab.
+This help is at help.acmequiz.com. Inside the editor, the **Help** button at the upper right of every page shows the help for that page beside your work, and **Open the full help** there opens this site in a new tab (see [Find your way](find-your-way.md)).
 
 ## How an invitation arrives
 
@@ -32,7 +32,7 @@ If the link has expired, the same person sends it again.
 
 ## What you see after you sign in
 
-The editor opens the project you worked on last, at its home page. **Projects** in the sidebar lists every project you work on, each with an **Open** button.
+The editor opens where your next step is (see [Find your way](find-your-way.md)). **Projects** in the sidebar lists every project you work on, each with an **Open** button.
 
 ![The Projects page the first time someone signs in: a welcome, Your projects with one project card, and its Open button.](../../assets/en/where-projects-first-time.png)
 

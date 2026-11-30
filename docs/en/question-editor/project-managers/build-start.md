@@ -1,12 +1,12 @@
 # Build and Start
 
-The **Build** tab is where you take a project from no questions to full coverage, ready to hand to the editors. Its first step, **1 Start**, decides where the questions come from: another project, a file, or nothing at all.
+The **Build** page is where you take a project from no questions to full coverage, ready to hand to the editors. Its first step, **1 Start**, decides where the questions come from: another project, a file, or nothing at all.
 
 Build is for project managers, organization admins and ACME. Anyone else who opens it sees **Only the project manager builds the questions.**
 
 ## The Build page
 
-Open the **Build** tab. Beside the open page are two lists:
+Open the **Build** page. Beside the open page are two lists:
 
 - **Build the questions**: the steps in order, **1 Start**, **2 Clean up**, **3 Remove kinds**, **4 Trim**, **5 Fill** and **Hand off**, which is done in Team.
 - **Tools for any time**: **Change many at once**, **Possible duplicates**, **Reserve and removed**, **Text updates** and **Import history**.

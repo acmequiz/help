@@ -1,6 +1,6 @@
 # Ubíquese en el editor
 
-Todas las páginas del editor tienen el mismo marco: la barra lateral a la izquierda, que es el único menú, una fila de ruta de navegación en lo alto de la página con un botón **Ayuda** en su extremo derecho, y una línea de avisos debajo cuando hay algo que saber. Al iniciar sesión, el editor abre el proyecto en el que trabajó por última vez, en su página de inicio.
+Todas las páginas del editor tienen el mismo marco: la barra lateral a la izquierda, que es el único menú, una fila de ruta de navegación en lo alto de la página con un botón **Ayuda** en su extremo derecho, y una línea de avisos debajo cuando hay algo que saber. Al iniciar sesión, el editor abre donde está su próximo paso. Un editor llega al editor de preguntas, en el próximo capítulo que le dieron o donde se quedó (al Resumen mientras el proyecto aún se está preparando). Un administrador del proyecto llega a la página de inicio del proyecto en el que trabajó por última vez: **Preparar** mientras se prepara, y si no, **Resumen**. Un administrador de la organización llega a la página de su organización.
 
 !!! screenshot "find-your-way-shell"
     Un proyecto abierto en Resumen: la barra lateral con Escribir preguntas arriba y las etapas debajo, la ruta de navegación, el botón Ayuda y la línea de avisos.
@@ -18,7 +18,7 @@ La barra lateral junta todo en un solo lugar, de arriba abajo:
 - **Buscar**, para páginas, acciones y versículos (vea Buscar con Ctrl+K, abajo).
 - Las páginas del proyecto, por etapa (vea abajo).
 - Los lugares fuera de un proyecto: **Proyectos**, **Organización**, si administra una (con varias, un elemento por organización, con su código), y **Torneos**, si una organización le dio preguntas para sus torneos.
-- Al pie: **Comentarios** (vea [Enviar comentarios](feedback.md)), **Ayuda**, **Configuración** (vea [Su configuración](your-settings.md)) y su foto o sus iniciales. Esta última abre el menú de la cuenta: su rol, un interruptor **Modo oscuro** y **Cerrar sesión**.
+- Al pie: **Comentarios** (vea [Enviar comentarios](feedback.md)), **Configuración** (vea [Su configuración](your-settings.md)) y su foto o sus iniciales. Esta última abre el menú de la cuenta: su rol, un interruptor **Modo oscuro** y **Cerrar sesión**.
 
 Cuando abre el editor de preguntas, la barra lateral se pliega a una columna de íconos para que las preguntas tengan el espacio. Elija **Mostrar el menú** para abrirla otra vez y **Ocultar el menú** para plegarla de nuevo. El editor recuerda su elección en este navegador. El menú de la cuenta, con **Modo oscuro**, queda a un clic también con la barra plegada.
 
@@ -35,16 +35,16 @@ El nombre del proyecto, arriba en la barra lateral, es el selector de proyectos.
 
 Bajo **Buscar**, la barra lateral lista las páginas del proyecto. Los administradores del proyecto ven:
 
-- **Resumen**: lo que le espera y cómo va el proyecto.
 - **Preparar**: los pasos antes de que los editores escriban.
 - **Construir**: empezar o importar las preguntas, depurar, recortar, completar con IA y entregar. Un proyecto archivado no tiene Construir.
+- **Resumen**: lo que le espera y cómo va el proyecto.
 - **Publicar**: los hitos, qué sale y cuándo, y la exportación.
 - **Equipo**: las personas, sus roles y sus capítulos.
 - **Configuración del proyecto**: la configuración del proyecto.
 
 Una etapa con páginas debajo tiene una flecha. Ábrala para verlas; la etapa en que está queda abierta.
 
-**Preparar**, **Construir** y **Publicar** muestran dónde está el proyecto: una marca cuando una etapa está hecha, **Ahora** en la etapa en que está y el nombre atenuado en las que faltan.
+**Preparar**, **Construir**, **Resumen** y **Publicar** muestran dónde está el proyecto: una marca cuando una etapa está hecha, **Ahora** en la etapa en que está y el nombre atenuado en las que faltan.
 
 Los editores ven **Resumen** y las páginas de estilo, cada una con su nombre: **Guía de estilo**, **Colecciones y metas** y **Listas de citas**.
 
@@ -74,6 +74,12 @@ La ruta de navegación sobre la página guarda el camino que usted siguió, no e
 - Una ruta larga conserva su primer paso y los dos últimos.
 
 En el editor, el paso del editor queda primero aunque elija en un menú, por ejemplo "Editor · Juan 3:6 › Configuración › General". Elíjalo para volver a ese versículo, con la pregunta a medio escribir todavía en el formulario.
+
+## Ayuda
+
+Elija **Ayuda**, en el extremo derecho de la ruta de navegación, para leer la ayuda de la página en que está junto a su trabajo. En un teléfono el botón queda a la derecha de la barra de arriba. En el editor de preguntas, en una pantalla ancha, la ayuda se abre como la pestaña **Ayuda** junto a **Agente de IA** y **Chat del equipo** en el panel de la derecha. Mientras la ayuda está abierta, el botón **Ayuda** se quita del camino: cierre la ayuda con su botón de cerrar, o pulse ++esc++ o ++f1++. ++f1++ la abre otra vez, y también lo hace **Ayuda para esta página** en la búsqueda (vea abajo).
+
+En la ayuda, **Toda la ayuda** lista todas las páginas, y **Abrir la ayuda completa** abre este sitio de ayuda en una pestaña nueva.
 
 ## Buscar con Ctrl+K
 

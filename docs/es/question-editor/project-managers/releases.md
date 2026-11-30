@@ -1,6 +1,6 @@
 # Publicaciones
 
-La pestaña **Publicar** es donde planifica qué reciben los concursantes y cuándo, publica y avisa a la gente. La usan los administradores del proyecto y de la organización; los editores ven la próxima publicación en su Resumen.
+La página **Publicar** es donde planifica qué reciben los concursantes y cuándo, publica y avisa a la gente. La usan los administradores del proyecto y de la organización; los editores ven la próxima publicación en su Resumen.
 
 ## Planificar hitos
 

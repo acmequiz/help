@@ -1,6 +1,6 @@
 # Releases
 
-The **Release** tab is where you plan what quizzers get and when, publish, and tell people. Project managers and organization admins use it; editors see the next release on their Overview.
+The **Release** page is where you plan what quizzers get and when, publish, and tell people. Project managers and organization admins use it; editors see the next release on their Overview.
 
 ## Plan milestones
 

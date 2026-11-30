@@ -17,7 +17,7 @@ El nombre, **Disponible desde**, **Archivar el** y **Lista de citas** se explica
 
 Casi ninguno de estos se elige aquí:
 
-1. Un proyecto pasa de **En preparación** a **En edición** con **Empezar a editar** en su pestaña **Preparar** (vea [Crear un proyecto](create-a-project.md)), no desde este cuadro.
+1. Un proyecto pasa de **En preparación** a **En edición** con **Empezar a editar** en su página **Preparar** (vea [Crear un proyecto](create-a-project.md)), no desde este cuadro.
 2. Un proyecto pasa a **Publicado** cuando usted publica una versión (vea [Publicaciones](releases.md)).
 3. El único cambio que hace aquí es archivar un proyecto antes de tiempo: abra **Estado**, elija **Archivado** y elija **Guardar**.
 

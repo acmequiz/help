@@ -54,7 +54,7 @@ Más: [La IA en el editor](editors/ai.md) · [Claves de IA y costos](project-man
 
 Traiga las preguntas de la temporada pasada desde otro proyecto, o importe una hoja de cálculo, un archivo de texto, un documento de Word o un PDF. Usted relaciona las columnas y los valores del archivo con el proyecto y revisa cada fila antes de que entre algo.
 
-Después, los pasos de la pestaña **Construir** dan forma a las preguntas: la IA depura su redacción y las duplicadas, usted quita los tipos de pregunta que no quiere, recorta los versículos que tienen demasiadas y completa los que tienen pocas. Cada paso muestra lo que encontró antes de cambiar algo, y las herramientas para cualquier momento cambian muchas preguntas a la vez según una regla.
+Después, los pasos de la página **Construir** dan forma a las preguntas: la IA depura su redacción y las duplicadas, usted quita los tipos de pregunta que no quiere, recorta los versículos que tienen demasiadas y completa los que tienen pocas. Cada paso muestra lo que encontró antes de cambiar algo, y las herramientas para cualquier momento cambian muchas preguntas a la vez según una regla.
 
 Más: [Construir y Comenzar](project-managers/build-start.md) · [Importar preguntas](project-managers/import.md) · [Depurar, quitar, recortar y completar](project-managers/clean-up-and-fill.md) · [Cambiar muchas preguntas a la vez](project-managers/change-many.md)
 

@@ -55,7 +55,7 @@ When every required step on **Set up** is done, choose **Start editing**. From t
 
 ## 6. Editors write the questions
 
-An editor opens the project and starts on **Overview**. If you were given a chapter in step 4, the strip at the top shows **Your chapters** and a button such as **Write Philemon 1**: choose it. If you have no chapter and nothing is waiting for you yet, the strip says that nothing is waiting for you and has an **Open the editor** button: choose that. Or click any verse in the Scripture pane, choose **Add question** above the list, choose a type, write the **Question** and the **Answer**, and choose **Save**. The form opens beside the Scripture pane.
+An editor who signs in lands in the question editor, at the first chapter you gave them in step 4, or else where they left off. While the project is still in **Set up**, they land on **Overview**, which says so. **Write questions**, at the top of the sidebar, opens the editor from any page. On **Overview**, if you were given a chapter in step 4, the strip at the top shows **Your chapters** and a button such as **Write Philemon 1**: choose it. If you have no chapter and nothing is waiting for you yet, the strip says that nothing is waiting for you and has an **Open the editor** button: choose that. Or click any verse in the Scripture pane, choose **Add question** above the list, choose a type, write the **Question** and the **Answer**, and choose **Save**. The form opens beside the Scripture pane.
 
 See [Write a question](../editors/write-a-question.md), [The Scripture pane](../editors/scripture-pane.md), [Find, filter and sort questions](../editors/find-questions.md) and [AI in the editor](../editors/ai.md).
 

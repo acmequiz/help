@@ -50,7 +50,7 @@ More: [AI in the editor](editors/ai.md) · [AI keys and costs](project-managers/
 
 Bring last season's questions over from another project, or import a spreadsheet, a text file, a Word document or a PDF. You match the file's columns and values to the project and check every row before anything comes in.
 
-Then the steps on the **Build** tab shape the questions: AI cleans up their wording and duplicates, you remove the kinds you don't want, trim the verses that have too many and fill the verses that have too few. Each step shows what it found before it changes anything, and tools for any time change many questions at once by rule.
+Then the steps on the **Build** page shape the questions: AI cleans up their wording and duplicates, you remove the kinds you don't want, trim the verses that have too many and fill the verses that have too few. Each step shows what it found before it changes anything, and tools for any time change many questions at once by rule.
 
 More: [Build and Start](project-managers/build-start.md) · [Import questions](project-managers/import.md) · [Clean up, remove, trim and fill](project-managers/clean-up-and-fill.md) · [Change many questions at once](project-managers/change-many.md)
 
