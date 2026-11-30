@@ -1,6 +1,6 @@
 # Ajustes generales
 
-**Configuración › General** es la primera pestaña de la **Configuración** de un proyecto. Contiene los ajustes propios del proyecto: su nombre, sus fechas, de dónde salen sus preguntas de cita, y los cuatro de abajo. Los administradores del proyecto, los administradores de la organización y ACME pueden cambiarlos. Las demás personas del proyecto no ven esta pestaña.
+**Configuración del proyecto › General** es la primera pestaña de la **Configuración del proyecto**. Contiene los ajustes propios del proyecto: su nombre, sus fechas, de dónde salen sus preguntas de cita, y los cuatro de abajo. Los administradores del proyecto, los administradores de la organización y ACME pueden cambiarlos. Las demás personas del proyecto no ven esta pestaña.
 
 Cambie lo que necesite y elija **Guardar**. No se puede cambiar nada cuando el proyecto está archivado.
 

@@ -4,14 +4,14 @@ What you can do in the editor depends on your role. There are three roles in a p
 
 ## The roles
 
-- Editor: writes questions and signs off other people's. An editor sees two tabs in a project, **Write and review** and **Style and lists**.
-- Project manager: sets up and runs one project: its style, its team, its builds and its releases. A project can have more than one. A project manager sees six tabs: **Set up**, **Build**, **Write and review**, **Release**, **Team** and **Settings**.
+- Editor: writes questions and signs off other people's. An editor sees **Overview** and the style pages in a project's sidebar, besides the **Write questions** button.
+- Project manager: sets up and runs one project: its style, its team, its builds and its releases. A project can have more than one. A project manager sees **Overview** and five stages in the sidebar: **Set up**, **Build**, **Release**, **Team** and **Project settings**.
 - Organization admin: looks after the whole organization and is a project manager in every project of it. The app shows an organization admin's role as Admin. An admin also has **Organization** in the sidebar. Admins sign in in two steps (see [Sign in](sign-in.md)).
 - Tournament director: downloads the question sets an organization gave them. See [Tournament sets](../tournament-directors/tournament-sets.md).
 
 ACME's own team can do everything, in every organization, and sets up each organization and its first admin.
 
-![The project header twice: a project manager's six tabs, and an editor's two tabs, Write and review and Style and lists.](../../assets/en/roles-tabs.png)
+![The project's sidebar twice: a project manager's, with the stages, and an editor's, with Overview and the style pages.](../../assets/en/roles-tabs.png)
 
 ## In a project
 
@@ -36,7 +36,7 @@ ACME's own team can do everything, in every organization, and sets up each organ
 
 A project that is still in Set up is read only for editors: they can open it and read the text, but they write only after the project manager chooses **Start editing**. After a project's last release, with no other release planned, everyone's questions are locked until the next release is planned (see [Releases](../project-managers/releases.md)). An archived project is read only for everyone.
 
-An editor never sees the **Build**, **Release** or **Team** tabs. The editor still sees the next release on their Overview.
+An editor never sees **Build**, **Release** or **Team** in the sidebar. The editor still sees the next release on their Overview.
 
 ## In the organization
 

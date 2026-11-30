@@ -12,7 +12,7 @@ El editor toma la primera clave que encuentra, en este orden:
 
 Las claves se guardan cifradas. Una vez guardada, de una clave solo se muestran sus últimos 4 caracteres, a cualquier persona.
 
-Para ver qué claves usa su proyecto, abra **Configuración › IA**. **Qué clave se usa** muestra su propia clave y, para los administradores de la organización, la de la organización. **Su Configuración** y **Página de la organización** lo llevan a donde se guarda cada una.
+Para ver qué claves usa su proyecto, abra **Configuración del proyecto › IA**. **Qué clave se usa** muestra su propia clave y, para los administradores de la organización, la de la organización. **Su Configuración** y **Página de la organización** lo llevan a donde se guarda cada una.
 
 ## El gasto de este mes
 

@@ -78,7 +78,7 @@ El Resumen de cada persona empieza con **Le esperan**: las ediciones que esperan
 Más: [Equipo](project-managers/team.md) · [Avance](project-managers/progress.md) · [Su configuración](start/your-settings.md)
 
 !!! screenshot "overview-needs-you"
-    Escribir y revisar › Resumen: Le esperan con Sus capítulos, Aprobar 4 y Aceptar 3 preguntas, y debajo los mosaicos del proyecto.
+    Resumen: Le esperan con Sus capítulos, Aprobar 4 y Aceptar 3 preguntas, y debajo los mosaicos del proyecto.
 
 ### Publicar en sus fechas
 

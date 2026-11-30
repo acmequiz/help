@@ -51,7 +51,7 @@ Si indicó otro administrador del proyecto, la pestaña **Preparar** dice que es
 
 ## Libros
 
-Abra **Configuración › Libros** (el paso **Elegir libros** también la abre).
+Abra **Configuración del proyecto › Libros** (el paso **Elegir libros** también la abre).
 
 1. Escoja un libro en **Agregar un libro**.
 2. Elija **Libro completo**, o **Capítulos** y escríbalos, por ejemplo 1-4, 6, 9-12. Los capítulos no necesitan ser seguidos.
@@ -62,7 +62,7 @@ Con dos o más libros, cada libro necesita un **Nombre corto del libro**: hasta 
 
 ## Lista de citas
 
-**Lista de citas** indica de dónde vienen las preguntas de cita. Se elige en el formulario y puede cambiarse después en **Configuración › General**:
+**Lista de citas** indica de dónde vienen las preguntas de cita. Se elige en el formulario y puede cambiarse después en **Configuración del proyecto › General**:
 
 - **Sí: las preguntas de cita se generan de ella**: las listas de citas del proyecto producen sus preguntas de cita.
 - **Sugerida: una guía para preguntas de cita escritas a mano**: los editores escriben las preguntas de cita, y la lista los orienta.
@@ -72,5 +72,5 @@ Más sobre las listas: [Listas de citas](quote-lists.md).
 
 ## Qué debe saber
 
-- **Configuración › General** guarda el nombre, las fechas, **Lista de citas** y los demás ajustes del proyecto (vea [Ajustes generales](general-settings.md)). La traducción no se cambia ahí; mientras el proyecto no tenga preguntas, puede cambiarla en [Comenzar](build-start.md).
+- **Configuración del proyecto › General** guarda el nombre, las fechas, **Lista de citas** y los demás ajustes del proyecto (vea [Ajustes generales](general-settings.md)). La traducción no se cambia ahí; mientras el proyecto no tenga preguntas, puede cambiarla en [Comenzar](build-start.md).
 - Para mover la fecha de **Archivar el** más adelante, vea [Fin de temporada](end-of-season.md).

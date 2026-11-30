@@ -10,7 +10,7 @@ Abra **Construir › 1 Comenzar › Importar de un archivo**, o elija **Ir a Imp
 
 **Descargar plantilla** le da un archivo de Excel hecho para este proyecto. Su hoja **Preguntas** tiene una columna para cada parte de una pregunta, con listas desplegables para el libro, el tipo y la colección, y filas de ejemplo de cada tipo de pregunta. Su hoja **Instrucciones** explica cada columna y enumera los tipos de pregunta del proyecto.
 
-La plantilla es la forma más segura: pegue sus preguntas en ella e importe eso. Antes, el proyecto necesita sus libros (**Configuración › Libros**): hasta entonces la plantilla no tiene ninguno.
+La plantilla es la forma más segura: pegue sus preguntas en ella e importe eso. Antes, el proyecto necesita sus libros (**Configuración del proyecto › Libros**): hasta entonces la plantilla no tiene ninguno.
 
 ## Importar un archivo
 
@@ -36,7 +36,7 @@ Un documento de Word o un PDF hecho de líneas ("1:1 ¿Pregunta? Respuesta") mue
 
 ## Tipos, colecciones y letras de libro
 
-- Un código de tipo que el proyecto no tiene se puede crear con **Crear los N como borradores**: cada tipo borrador tiene solo su código. Póngale un nombre y su regla en **Configuración › Estilo de preguntas**.
+- Un código de tipo que el proyecto no tiene se puede crear con **Crear los N como borradores**: cada tipo borrador tiene solo su código. Póngale un nombre y su regla en **Configuración del proyecto › Estilo de preguntas**.
 - Una colección que el archivo nombra y el proyecto no tiene se puede crear con **Crear las N**.
 - Cuando las preguntas terminan con referencias como "J 3:16", el importador pregunta qué libro significa cada letra, porque las letras cambian de un archivo a otro. Elija un libro para cada una, o **No es una referencia (dejar el texto)**. Las referencias se quitan del texto y pasan a ser las referencias de la pregunta.
 

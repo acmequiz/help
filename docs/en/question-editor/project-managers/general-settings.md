@@ -1,6 +1,6 @@
 # General settings
 
-**Settings › General** is the first tab of a project's **Settings**. It holds the project's own settings: its name, its dates, where its quote questions come from, and the four below. Project managers, organization admins and ACME can change them. Everyone else on the project doesn't see this tab.
+**Project settings › General** is the first tab of a project's **Project settings**. It holds the project's own settings: its name, its dates, where its quote questions come from, and the four below. Project managers, organization admins and ACME can change them. Everyone else on the project doesn't see this tab.
 
 Change what you need, then choose **Save**. Nothing can be changed once the project is archived.
 

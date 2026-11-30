@@ -18,7 +18,7 @@ En **Idioma**, elija English o Español. Todo el editor cambia de una vez, tambi
 
 ## Claro u oscuro, y su color
 
-- **Tema**: **Igual que mi dispositivo** sigue a su computadora o su teléfono; **Claro** y **Oscuro** no cambian. El interruptor de claro y oscuro cerca del pie de la barra lateral también lo cambia (en un teléfono, la fila **Modo oscuro** del menú ☰).
+- **Tema**: **Igual que mi dispositivo** sigue a su computadora o su teléfono; **Claro** y **Oscuro** no cambian. El interruptor **Modo oscuro** del menú de la cuenta también lo cambia: elija su foto o sus iniciales al pie de la barra lateral (en un teléfono, en el menú ☰).
 - **Color**: **Azul**, **Verde**, **Violeta**, **Rosa** o **Naranja**. Colorea lo que tiene seleccionado, los enlaces y los resaltados, en los dos modos. Los botones quedan neutros.
 
 ## El formulario de la pregunta

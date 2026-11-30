@@ -6,7 +6,7 @@ Organization admins can delete a project in their organization until it has been
 
 ## Delete this project {#delete-this-project}
 
-1. Open the project and go to **Settings › General**.
+1. Open the project and go to **Project settings › General**.
 2. At the bottom, in the red **Delete this project** card, choose **Delete project**.
 3. A window says what goes: the project's questions (unless another project uses them), history, comments, chat, releases and AI work. Only a short record that the project was deleted remains.
 4. Type the project's name exactly as the window shows it, then choose **Delete project**. **Cancel** closes the window and changes nothing.

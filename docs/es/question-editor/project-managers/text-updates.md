@@ -8,7 +8,7 @@ Las actualizaciones del texto son para los administradores del proyecto, los adm
 
 Cuando hay un texto más nuevo, un aviso dice **Hay una actualización del texto bíblico para este proyecto (2026-08-01 → 2026-10-15).**, con las fechas de las dos revisiones, y **Revisarla** abre la actualización. **Actualizaciones del texto**, en las herramientas de Construir, muestra un punto mientras espera.
 
-De forma predeterminada nada cambia hasta que usted la aplica: a mitad de temporada el texto no debe cambiar para quienes ya tienen su material de estudio. Para que las actualizaciones se apliquen al llegar, marque **Aplicar automáticamente las actualizaciones del texto** en **Configuración › General**. Está desactivado por defecto.
+De forma predeterminada nada cambia hasta que usted la aplica: a mitad de temporada el texto no debe cambiar para quienes ya tienen su material de estudio. Para que las actualizaciones se apliquen al llegar, marque **Aplicar automáticamente las actualizaciones del texto** en **Configuración del proyecto › General**. Está desactivado por defecto.
 
 ## Revisar y aplicar una actualización
 

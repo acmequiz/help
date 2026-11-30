@@ -4,14 +4,14 @@ Una pregunta nueva, un cambio a una pregunta o una solicitud para quitarla esper
 
 ## Ver lo que le espera
 
-Abra **Escribir y revisar › Resumen**. La franja **Le esperan**, arriba, muestra **Sus capítulos** con un botón para escribir el siguiente y, bajo **Esperan por usted**, un botón por cada grupo de trabajo:
+Abra **Resumen** en la barra lateral. La franja **Le esperan**, arriba, muestra **Sus capítulos** con un botón para escribir el siguiente y, bajo **Esperan por usted**, un botón por cada grupo de trabajo:
 
 - **Aprobar 4**: ediciones de otras personas que esperan su aprobación. Al lado se ven los capítulos donde están.
 - **Aceptar 3 preguntas**: preguntas hechas con IA o a partir del texto del versículo, que esperan que alguien las acepte. Vea [La IA en el editor](ai.md).
 - **Corregir 2 rechazadas**: sus propias ediciones devueltas, en rojo.
 - **Revisar 1 sugerencia externa**: cambios que ofrece un proyecto vinculado. Vea [Proyectos vinculados](../project-managers/linked-projects.md).
 
-Cada botón abre el editor solo con esas preguntas. Cuando no hay nada en espera, la franja lo dice y ofrece **Abrir el editor**. La pestaña **Escribir y revisar** del encabezado también muestra cuántas esperan.
+Cada botón abre el editor solo con esas preguntas. Cuando no hay nada en espera, la franja lo dice y ofrece **Abrir el editor**. **Resumen**, en la barra lateral, también muestra cuántas esperan.
 
 ## Aprobar o rechazar en el editor
 
@@ -69,7 +69,7 @@ En un teléfono, **Aprobar 4** abre **En espera de su aprobación**: las edicion
 3. Elija **Aprobar**, o **Rechazar**, escriba el motivo y vuelva a elegir **Rechazar**. Se abre la siguiente edición.
 4. Durante cinco segundos una barra dice lo que hizo y ofrece **Deshacer**. Después, la decisión se envía.
 
-**Saltar** deja una edición para después, y **Lista** vuelve a la lista. Cuando no queda nada, la página dice **Todo listo** y ofrece **Volver a Escribir y revisar**.
+**Saltar** deja una edición para después, y **Lista** vuelve a la lista. Cuando no queda nada, la página dice **Todo listo** y ofrece **Volver al Resumen**.
 
 !!! screenshot "review-phone"
     La revisión en el teléfono a 390 px: una edición, la barra de Deshacer, y Rechazar y Aprobar al pie.

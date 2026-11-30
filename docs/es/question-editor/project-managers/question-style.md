@@ -6,7 +6,7 @@ Su organización guarda una plantilla con todo esto. Cada proyecto nuevo recibe 
 
 ## Dónde está
 
-Abra **Configuración › Estilo de preguntas**. Los administradores de la organización y los administradores del proyecto pueden cambiarlo. Los editores leen la misma página, sin poder cambiarla, en **Estilo y listas › Estilo de preguntas** (su menú la llama **Guía de estilo**).
+Abra **Configuración del proyecto › Estilo de preguntas**. Los administradores de la organización y los administradores del proyecto pueden cambiarlo. Los editores leen la misma página, sin poder cambiarla, en la barra lateral, donde se llama **Guía de estilo**.
 
 ## Cambiar un tipo de pregunta
 

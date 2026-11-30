@@ -1,10 +1,10 @@
 # Listas de citas
 
-Las listas de citas son los pasajes de los que salen las preguntas de cita. Están en **Configuración › Listas de citas**.
+Las listas de citas son los pasajes de los que salen las preguntas de cita. Están en **Configuración del proyecto › Listas de citas**.
 
-Los administradores del proyecto y los administradores de la organización cambian las listas. Los editores las ven, solo para lectura, en **Estilo y listas › Listas de citas**. No se puede cambiar nada mientras el proyecto está archivado, o bloqueado después de su última publicación.
+Los administradores del proyecto y los administradores de la organización cambian las listas. Los editores las ven, solo para lectura, en la barra lateral, como **Listas de citas**. No se puede cambiar nada mientras el proyecto está archivado, o bloqueado después de su última publicación.
 
-Cómo usa el proyecto sus listas es su ajuste **Lista de citas**: Sí (las preguntas de cita se generan de las listas), Sugerida (las listas guían las preguntas de cita escritas a mano) o No. Lo elige al crear el proyecto y puede cambiarlo después en **Configuración › General**; vea [Crear un proyecto](create-a-project.md).
+Cómo usa el proyecto sus listas es su ajuste **Lista de citas**: Sí (las preguntas de cita se generan de las listas), Sugerida (las listas guían las preguntas de cita escritas a mano) o No. Lo elige al crear el proyecto y puede cambiarlo después en **Configuración del proyecto › General**; vea [Crear un proyecto](create-a-project.md).
 
 ## Listas de las que salen las preguntas de cita, y listas de estudio
 
@@ -54,7 +54,7 @@ La fila de cada pasaje muestra cuántas preguntas de cita salen de él, o **Ning
 En un proyecto con Sí, las preguntas de cita se generan de las listas y se mantienen al día con ellas.
 
 1. Abra una lista de la que salen las preguntas de cita y elija **Generar preguntas de cita…**.
-2. En **Formas**, marque las formas que quiere crear: **Cita**, **Termine**, **Termine y dé la referencia**. Desmarque una forma para dejarla por ahora, por ejemplo para poner las preguntas Termine en una colección y las Cita en otra. El tipo y la redacción de cada forma están en **Configuración › Estilo de preguntas** (vea [Estilo de preguntas](question-style.md)).
+2. En **Formas**, marque las formas que quiere crear: **Cita**, **Termine**, **Termine y dé la referencia**. Desmarque una forma para dejarla por ahora, por ejemplo para poner las preguntas Termine en una colección y las Cita en otra. El tipo y la redacción de cada forma están en **Configuración del proyecto › Estilo de preguntas** (vea [Estilo de preguntas](question-style.md)).
 3. En **Poner las nuevas preguntas generadas en**, no elija ninguna colección (quedan sin asignar hasta que alguien las ponga en una), elija una (todas van allí) o varias (el mismo número en cada una, y cada forma repartida también).
 4. Para poner al día la redacción y el tipo de las preguntas generadas antes, marque **Actualizar también las preguntas generadas que ya existen**. Para incluir las editadas a mano, marque también **Restablecer también las preguntas editadas a mano a la redacción de la receta**: se pierden sus ediciones.
 5. Elija **Ver los cambios**. **Sincronizar preguntas de cita** muestra lo que se agregaría, quitaría y actualizaría. Nada cambia hasta que elija **Aplicar**; **Atrás** lo lleva a sus opciones.

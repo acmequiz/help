@@ -56,7 +56,7 @@ Quienes pueden cambiar las listas de citas pueden abrir las listas del versícul
 
 ### Cobertura de las listas de citas
 
-Para ver qué pasajes de las listas de citas todavía necesitan preguntas de cita, abra el panel **Huecos de la Lista de citas** en el resumen de **Escribir y revisar**. Aparece cuando el proyecto tiene una lista de citas oficial. En **Cobertura de las listas de citas**, active **Mostrar 7 versículos** para verlos, y haga clic en uno para abrir el editor allí.
+Para ver qué pasajes de las listas de citas todavía necesitan preguntas de cita, abra el panel **Huecos de la Lista de citas** en el **Resumen**. Aparece cuando el proyecto tiene una lista de citas oficial. En **Cobertura de las listas de citas**, active **Mostrar 7 versículos** para verlos, y haga clic en uno para abrir el editor allí.
 
 !!! screenshot "scripture-pane-quote-coverage"
     El panel Huecos de la Lista de citas abierto: Cobertura de las listas de citas con su interruptor activado y una fila de botones de versículos.

@@ -2,7 +2,7 @@
 
 You write questions in the editor, verse by verse: pick a verse in the Scripture pane, choose a type, and the form fills in what it can from the type and the text. Editors and project managers can write. Editors can start once the project leaves setup; in a project that is locked or archived, you can still read, comment and chat.
 
-Open the editor from **Write and review** (or press ++ctrl+k++ and type a verse, such as "John 3:16").
+Open the editor with **Write questions**, the button at the top of the sidebar (or press ++ctrl+k++ and type a verse, such as "John 3:16").
 
 ![A new question at John 3:16: the reference, the type buttons, Collection, Question and Answer, and Save.](../../assets/en/write-a-question-form.png)
 
@@ -88,7 +88,7 @@ The mark reads past the ways a question rewords the verse: "did he say" for "sai
 
 ## Leave a question half written
 
-If you leave the editor with a question half written (a stage tab, the sidebar, another project, even closing the tab), the editor keeps it on this device, one per project:
+If you leave the editor with a question half written (a stage in the sidebar, another project, even closing the tab), the editor keeps it on this device, one per project:
 
 - The editor's crumb shows it, for example "John 3:16 (draft)". Choose it to go back.
 - Anywhere else in the project, the notice line says **Draft at John 3:16**, with **Open**.

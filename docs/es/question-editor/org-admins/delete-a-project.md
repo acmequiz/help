@@ -6,7 +6,7 @@ Los administradores de la organización pueden eliminar un proyecto de su organi
 
 ## Eliminar este proyecto {#delete-this-project}
 
-1. Abra el proyecto y vaya a **Configuración › General**.
+1. Abra el proyecto y vaya a **Configuración del proyecto › General**.
 2. Al final, en la tarjeta roja **Eliminar este proyecto**, elija **Eliminar proyecto**.
 3. Una ventana dice lo que se va: las preguntas del proyecto (salvo que otro proyecto las use), el historial, los comentarios, el chat, las versiones y el trabajo de IA. Solo queda un breve registro de que el proyecto se eliminó.
 4. Escriba el nombre del proyecto exactamente como lo muestra la ventana y elija **Eliminar proyecto**. **Cancelar** cierra la ventana y no cambia nada.

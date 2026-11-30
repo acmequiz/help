@@ -49,7 +49,7 @@ If you named another project manager, the **Set up** tab says that it is waiting
 
 ## Books
 
-Open **Settings › Books** (the **Choose books** step opens it too).
+Open **Project settings › Books** (the **Choose books** step opens it too).
 
 1. Pick a book from **Add a book**.
 2. Choose **Whole book**, or **Chapters** and type them, for example 1-4, 6, 9-12. The chapters don't need to be next to each other.
@@ -60,7 +60,7 @@ With two or more books, each book needs a **Book short name**: up to 3 letters o
 
 ## Quote list
 
-**Quote list** says where quote questions come from. You choose it on the form, and can change it later on **Settings › General**:
+**Quote list** says where quote questions come from. You choose it on the form, and can change it later on **Project settings › General**:
 
 - **Yes: quote questions are generated from it**: the project's Quote Lists produce its quote questions.
 - **Suggested: a guide for hand-written quote questions**: editors write quote questions, and the list guides them.
@@ -70,5 +70,5 @@ More about the lists themselves: [Quote Lists](quote-lists.md).
 
 ## What to know
 
-- **Settings › General** holds the name, the dates, **Quote list** and the project's other settings (see [General settings](general-settings.md)). The translation can't change there; while the project has no questions, you can change it on [Start](build-start.md).
+- **Project settings › General** holds the name, the dates, **Quote list** and the project's other settings (see [General settings](general-settings.md)). The translation can't change there; while the project has no questions, you can change it on [Start](build-start.md).
 - To move the **Archive on** date later, see [End of season](end-of-season.md).

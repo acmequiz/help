@@ -28,7 +28,7 @@ You can also leave **Project manager (email)** empty and set the project up your
 ## 2. The project manager accepts and sets up the project
 
 1. Open the invitation email and choose its button. Sign in with the address it was sent to. You join the project at once.
-2. The project opens on its **Set up** tab. **Next step** at the top names the next thing to do.
+2. The project opens on **Set up**. **Next step** at the top names the next thing to do.
 3. Work down the steps: the books, the question types, the style guide and the collections. Then plan the first release, the **First milestone**.
 
 See [Create a project](../project-managers/create-a-project.md) for each step, [Question style](../project-managers/question-style.md) for the types and the style guide, and [Collections and targets](../project-managers/collections-and-targets.md) for the collections and how many questions are enough.
@@ -43,7 +43,7 @@ See [Build and Start](../project-managers/build-start.md), [Import questions](..
 
 ## 4. The project manager invites the editors
 
-1. Open the **Team** tab and choose **Invite people**.
+1. Open **Team** in the sidebar and choose **Invite people**.
 2. Type each editor's **Email address**, choose their **Role** and choose **Send invitation**.
 3. To say who writes which chapters, fill in the form under **Assignments** (**Person**, **Book**, **Chapters**) and choose **Assign**. When the project already has assignments, the form opens with **Assign chapters**.
 
@@ -55,7 +55,7 @@ When every required step on **Set up** is done, choose **Start editing**. From t
 
 ## 6. Editors write the questions
 
-An editor opens the project and starts on **Write and review › Overview**. If you were given a chapter in step 4, the strip at the top shows **Your chapters** and a button such as **Write Philemon 1**: choose it. If you have no chapter and nothing is waiting for you yet, the strip says that nothing is waiting for you and has an **Open the editor** button: choose that. Or click any verse in the Scripture pane, choose **Add question** above the list, choose a type, write the **Question** and the **Answer**, and choose **Save**. The form opens beside the Scripture pane.
+An editor opens the project and starts on **Overview**. If you were given a chapter in step 4, the strip at the top shows **Your chapters** and a button such as **Write Philemon 1**: choose it. If you have no chapter and nothing is waiting for you yet, the strip says that nothing is waiting for you and has an **Open the editor** button: choose that. Or click any verse in the Scripture pane, choose **Add question** above the list, choose a type, write the **Question** and the **Answer**, and choose **Save**. The form opens beside the Scripture pane.
 
 See [Write a question](../editors/write-a-question.md), [The Scripture pane](../editors/scripture-pane.md), [Find, filter and sort questions](../editors/find-questions.md) and [AI in the editor](../editors/ai.md).
 
@@ -63,14 +63,14 @@ See [Write a question](../editors/write-a-question.md), [The Scripture pane](../
 
 A new question, or a change to one, waits for sign-off before it counts. A second person looks at it and chooses **Sign off**, or sends it back with a reason. No one can sign off their own edit. On the Overview, the strip at the top has, under **Waiting for you**, a button that reads **Sign off** and a number, such as **Sign off 4**: the number is how many edits wait for you. Choose it to open them.
 
-The project manager sets how many sign-offs an edit needs, in **Sign-offs needed** on **Settings › General**. **Settings** is the last tab in the project's header, next to **Team**, and **General** is its first tab (the new-project form has the setting too). New projects start at 1, and the most is 10. When only one person works in the project, no one else can sign off, so set **Sign-offs needed** to 0: a saved edit is then approved at once, and that includes the project manager's own edits.
+The project manager sets how many sign-offs an edit needs, in **Sign-offs needed** on **Project settings › General**. **Project settings** is in the sidebar, under **Team**, and **General** is its first tab (the new-project form has the setting too). New projects start at 1, and the most is 10. When only one person works in the project, no one else can sign off, so set **Sign-offs needed** to 0: a saved edit is then approved at once, and that includes the project manager's own edits.
 
 See [Review and sign off](../editors/review-and-sign-off.md) and [Comments and team chat](../editors/comments-and-chat.md).
 
 ## 8. The project manager publishes
 
 1. Watch the **Overview** and [Progress](../project-managers/progress.md): which chapters lag, and what the next release still needs.
-2. Open the **Release** tab. When the project is ready, choose **Publish Project**. When it isn't, the page lists what is missing, each item a link to where you fix it.
+2. Open **Release** in the sidebar. When the project is ready, choose **Publish Project**. When it isn't, the page lists what is missing, each item a link to where you fix it.
 3. A release also publishes itself on its milestone's date, if the project is ready.
 
 Published questions go to the apps quizzers use. See [Releases](../project-managers/releases.md).
