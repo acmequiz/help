@@ -59,9 +59,30 @@ Click a row to edit it; your edits go into the check and the import. **Save edit
 - **Import as pending edits (each needs sign-off) instead of approved**.
 - **Make a Quote List from the quote rows**, under the name you give.
 
-## Undo an import
+## Undo an import {#undo-an-import}
 
 Each import is kept as one batch. Until the project is first published, you can delete it with all its questions: open **Import history** on 1 Start, find the import under **Past imports** and choose **Delete**. It can't be undone.
+
+## Remove all questions {#remove-all-questions}
+
+**Remove all questions** puts a project back to where it was before any question was imported or written. It is for starting over, for example when you have tried an import several times and want a clean project again, and not for taking out a few questions (use [Undo an import](#undo-an-import) or [Change many at once](change-many.md) for that).
+
+Only ACME staff have this button. You won't see it on your Import page or on 1 Start, and no one else in your organization will either. If a project needs a fresh start, ask ACME.
+
+For ACME staff, a red card at the bottom of Import, and of 1 Start once the project has questions, holds it. It is there only before the project's first publish.
+
+1. Choose **Remove all questions**.
+2. Read the window. It lists what goes: every question with its edits, sign-offs, comments, AI work and history, and every import, so that **Past imports** is empty.
+3. Type the project's name, then choose **Remove all questions** again. **Cancel** closes the window and changes nothing.
+
+A green note says how many questions were removed.
+
+What to know:
+
+- It can't be undone.
+- What stays: the books, question types, style guide, collections and targets, Quote Lists, team and assignments, milestones, team chat and the project's status.
+- Quote questions come back. They are made again from the Quote Lists, and the note says how many.
+- A question that another project still uses stays in that project.
 
 ## When the file doesn't import right
 

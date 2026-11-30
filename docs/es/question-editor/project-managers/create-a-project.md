@@ -16,7 +16,7 @@ Los administradores de la organización pueden crear un proyecto en su organizac
     - **Archivar el**: el día en que el proyecto pasa a ser de solo lectura. Debe ser posterior a **Disponible desde**.
     - **Administrador del proyecto (correo)**: opcional. Escríbalo cuando otra persona vaya a preparar el proyecto: recibe una invitación de inmediato y termina la preparación.
     - **Primer hito**: opcional. La fecha de la primera publicación de preguntas, a más tardar en **Disponible desde**. Si lo deja en blanco, lo planifica durante la preparación.
-    - **Lista de citas** y **Cada versículo, como lista de estudio**: vea Lista de citas más abajo.
+    - **Lista de citas**: vea Lista de citas más abajo.
 3. Elija **Crear proyecto**. Queda disponible cuando los campos obligatorios están llenos. El proyecto se abre en su pestaña **Preparar**.
 
 !!! screenshot "create-a-project-form"
@@ -68,11 +68,9 @@ Con dos o más libros, cada libro necesita un **Nombre corto del libro**: hasta 
 - **Sugerida: una guía para preguntas de cita escritas a mano**: los editores escriben las preguntas de cita, y la lista los orienta.
 - **No: las preguntas de cita pueden ser de cualquier versículo**: el proyecto no tiene lista de citas.
 
-**Cada versículo, como lista de estudio** va con cualquiera de las tres. El proyecto mantiene una lista de estudio con cada versículo de su texto, un versículo por pasaje, para materiales de estudio. No se generan preguntas de cita de ella.
-
 Más sobre las listas: [Listas de citas](quote-lists.md).
 
 ## Qué debe saber
 
-- **Configuración › General** guarda el nombre, las fechas, **Lista de citas** y los demás ajustes del proyecto. La traducción no se cambia ahí; mientras el proyecto no tenga preguntas, puede cambiarla en [Comenzar](build-start.md).
+- **Configuración › General** guarda el nombre, las fechas, **Lista de citas** y los demás ajustes del proyecto (vea [Ajustes generales](general-settings.md)). La traducción no se cambia ahí; mientras el proyecto no tenga preguntas, puede cambiarla en [Comenzar](build-start.md).
 - Para mover la fecha de **Archivar el** más adelante, vea [Fin de temporada](end-of-season.md).

@@ -45,7 +45,7 @@ Para copiar o vincular un proyecto entero:
 !!! screenshot "build-start-summary"
     1 Comenzar con Copiar elegido: el proyecto de origen, las opciones y el resumen Qué pasará sobre el botón Copiar.
 
-Una copia no se puede deshacer como tal: solo ACME puede vaciar un proyecto. Una pregunta cuyo tipo no usa esta organización pasa a la Reserva, marcada **Sin tipo equivalente**: recupérela y cambie su tipo, o quítela de la Reserva (vea [Cambiar varias a la vez](change-many.md)).
+Una copia no se puede deshacer como tal: solo ACME puede vaciar un proyecto (vea [Quitar todas las preguntas](import.md#remove-all-questions)). Una pregunta cuyo tipo no usa esta organización pasa a la Reserva, marcada **Sin tipo equivalente**: recupérela y cambie su tipo, o quítela de la Reserva (vea [Cambiar varias a la vez](change-many.md)).
 
 ## Copiar o vincular más libros
 

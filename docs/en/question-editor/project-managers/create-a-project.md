@@ -16,7 +16,7 @@ Organization admins can create a project in their organization, and so can proje
     - **Archive on**: the day the project becomes read-only. It must come after **Available from**.
     - **Project manager (email)**: optional. Give it when someone else will set the project up: they get an invitation at once and finish the setup.
     - **First milestone**: optional. The date of the first release of questions, due no later than **Available from**. Leave it blank and you plan it during setup.
-    - **Quote list** and **Every verse, as a study list**: see Quote list below.
+    - **Quote list**: see Quote list below.
 3. Choose **Create project**. It is ready once the required boxes are filled in. The project opens on its **Set up** tab.
 
 ![The New project form filled in: name, translation, Available from and Archive on dates, with the season label 2026-27 under Archive on, and the Create project button.](../../assets/en/create-a-project-form.png)
@@ -66,11 +66,9 @@ With two or more books, each book needs a **Book short name**: up to 3 letters o
 - **Suggested: a guide for hand-written quote questions**: editors write quote questions, and the list guides them.
 - **No: quote questions can be on any verse**: the project has no quote list.
 
-**Every verse, as a study list** goes with any of the three. The project keeps a study list of every verse of its text, one verse to a passage, for study materials. No quote questions come from it.
-
 More about the lists themselves: [Quote Lists](quote-lists.md).
 
 ## What to know
 
-- **Settings › General** holds the name, the dates, **Quote list** and the project's other settings. The translation can't change there; while the project has no questions, you can change it on [Start](build-start.md).
+- **Settings › General** holds the name, the dates, **Quote list** and the project's other settings (see [General settings](general-settings.md)). The translation can't change there; while the project has no questions, you can change it on [Start](build-start.md).
 - To move the **Archive on** date later, see [End of season](end-of-season.md).

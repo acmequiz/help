@@ -60,9 +60,30 @@ Haga clic en una fila para editarla; sus ediciones entran en la revisión y en l
 - **Importar como ediciones pendientes (cada una necesita aprobación) en vez de aprobadas**.
 - **Crear una lista de citas con las filas de cita**, con el nombre que usted le dé.
 
-## Deshacer una importación
+## Deshacer una importación {#undo-an-import}
 
 Cada importación se guarda como un lote. Hasta la primera publicación del proyecto, puede eliminarla con todas sus preguntas: abra **Historial** en 1 Comenzar, busque la importación en **Importaciones anteriores** y elija **Eliminar**. No se puede deshacer.
+
+## Quitar todas las preguntas {#remove-all-questions}
+
+**Quitar todas las preguntas** deja el proyecto como estaba antes de que se importara o escribiera cualquier pregunta. Sirve para empezar de nuevo, por ejemplo cuando ha probado una importación varias veces y quiere un proyecto limpio otra vez, y no para quitar unas pocas preguntas (para eso use [Deshacer una importación](#undo-an-import) o [Cambiar muchas a la vez](change-many.md)).
+
+Solo el personal de ACME tiene este botón. Usted no lo verá en su página Importar ni en 1 Comenzar, ni nadie más de su organización. Si un proyecto necesita empezar de cero, pídaselo a ACME.
+
+Para el personal de ACME, una tarjeta roja al final de Importar, y de 1 Comenzar cuando el proyecto ya tiene preguntas, lo contiene. Está ahí solo antes de la primera publicación del proyecto.
+
+1. Elija **Quitar todas las preguntas**.
+2. Lea la ventana. Lista lo que se va: cada pregunta con sus ediciones, aprobaciones, comentarios, trabajo de IA e historial, y todas las importaciones, de modo que **Importaciones anteriores** queda vacío.
+3. Escriba el nombre del proyecto y elija **Quitar todas las preguntas** otra vez. **Cancelar** cierra la ventana y no cambia nada.
+
+Un aviso verde dice cuántas preguntas se quitaron.
+
+Qué debe saber:
+
+- No se puede deshacer.
+- Lo que se queda: los libros, los tipos de pregunta, la guía de estilo, las colecciones y metas, las listas de citas, el equipo y las asignaciones, los hitos, el chat del equipo y el estado del proyecto.
+- Las preguntas de cita vuelven. Se crean de nuevo desde las listas de citas, y el aviso dice cuántas.
+- Una pregunta que otro proyecto todavía usa se queda en ese proyecto.
 
 ## Cuando el archivo no se importa bien
 

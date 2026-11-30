@@ -20,13 +20,21 @@ You can rename an open list in **Name**, and check or uncheck the same box later
 - Suggested: the list's verses are marked in the editor, and a quote question on a verse that is on no list gets a warning.
 - No: quote questions can be on any verse, and every list is a study list.
 
-**Delete list…** deletes the list and its passages once you confirm with **Delete list**. Questions generated from it stay until you generate again, which offers to remove them so you can review that first.
+To remove a list you no longer need, see [Delete a list](#delete-a-list).
 
-## The every-verse list
+## Delete a list {#delete-a-list}
 
-When **Every verse, as a study list** is checked in **Settings › General**, the project keeps a study list of every verse of its text, one verse to a passage. No quote questions come from it. It follows the book list and text updates, so you don't add or delete its passages.
+Delete a list when you don't want its passages any more, for example a list you made by mistake. It goes, with all its passages, for good. Project managers and organization admins can delete lists, and not while the project is archived or locked after its last release.
 
-If you uncheck the box, the list stays as an ordinary study list, without **Generate quote questions**, and you can delete it.
+1. Open the list you want to delete.
+2. Choose **Delete list…**, above the list's passages. A window asks whether to delete the list by name and says how many passages go with it.
+3. Choose **Delete list**, or **Cancel** to keep it. A green note says the list is deleted.
+
+What to know:
+
+- Deleting can't be undone. The list and its passages are gone, and nothing brings them back.
+- Quote questions already made from the list stay. In a project set to Yes, the window says so: they stay until you generate again, and then the preview offers to remove them, so you can look at them first. See [Generate quote questions](#generate-quote-questions).
+- A list in another project that was linked to this one is not deleted. It stops following this list. A list that is linked here can be deleted too; the list it came from is not touched.
 
 ## Add passages
 
@@ -40,7 +48,7 @@ Each passage's row shows how many quote questions come from it, or **None yet**.
 
 ![A list quote questions come from, with Add quotes, Generate quote questions and its passages.](../../assets/en/quote-lists-list.png)
 
-## Generate quote questions
+## Generate quote questions {#generate-quote-questions}
 
 In a project set to Yes, quote questions are generated from the lists and kept in step with them.
 

@@ -109,6 +109,7 @@ nav:
       - question-editor/editors/ai.md
     - For project managers:
       - question-editor/project-managers/create-a-project.md
+      - question-editor/project-managers/general-settings.md
       - question-editor/project-managers/question-style.md
       - question-editor/project-managers/team.md
       - question-editor/project-managers/build-start.md
@@ -128,6 +129,7 @@ nav:
       - question-editor/org-admins/organization-page.md
       - question-editor/org-admins/style-review.md
       - question-editor/org-admins/ai-and-security.md
+      - question-editor/org-admins/delete-a-project.md
     - For tournament directors:
       - question-editor/tournament-directors/tournament-sets.md
   - Swordful:

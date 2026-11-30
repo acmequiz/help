@@ -20,13 +20,21 @@ Puede cambiar el nombre de una lista abierta en **Nombre**, y marcar o desmarcar
 - Sugerida: los versículos de la lista se marcan en el editor, y una pregunta de cita en un versículo que no está en ninguna lista recibe un aviso.
 - No: las preguntas de cita pueden ser de cualquier versículo, y toda lista es de estudio.
 
-**Eliminar la lista…** elimina la lista y sus pasajes cuando usted confirma con **Eliminar la lista**. Las preguntas generadas a partir de ella se quedan hasta que vuelva a generar, lo que ofrecerá quitarlas para que primero las revise.
+Para quitar una lista que ya no necesita, vea [Eliminar una lista](#delete-a-list).
 
-## La lista de cada versículo
+## Eliminar una lista {#delete-a-list}
 
-Cuando **Cada versículo, como lista de estudio** está marcada en **Configuración › General**, el proyecto mantiene una lista de estudio con cada versículo de su texto, un versículo por pasaje. No salen preguntas de cita de ella. Sigue la lista de libros y las actualizaciones del texto, así que usted no agrega ni elimina sus pasajes.
+Elimine una lista cuando ya no quiera sus pasajes, por ejemplo una lista que hizo por error. Se va con todos sus pasajes, para siempre. Los administradores del proyecto y los administradores de la organización pueden eliminar listas, y no cuando el proyecto está archivado o bloqueado después de su última publicación.
 
-Si desmarca la casilla, la lista se queda como una lista de estudio normal, sin **Generar preguntas de cita**, y puede eliminarla.
+1. Abra la lista que quiere eliminar.
+2. Elija **Eliminar la lista…**, encima de los pasajes de la lista. Una ventana pregunta si desea eliminar la lista, con su nombre, y dice cuántos pasajes se van con ella.
+3. Elija **Eliminar la lista**, o **Cancelar** para conservarla. Un aviso verde dice que la lista se eliminó.
+
+Qué debe saber:
+
+- Eliminar no se puede deshacer. La lista y sus pasajes desaparecen, y nada los trae de vuelta.
+- Las preguntas de cita ya hechas con la lista se quedan. En un proyecto con el ajuste Sí, la ventana lo dice: se quedan hasta que vuelva a generar, y entonces la vista previa ofrece quitarlas, para que primero las revise. Vea [Generar preguntas de cita](#generate-quote-questions).
+- Una lista de otro proyecto que estaba enlazada con esta no se elimina. Deja de seguirla. También se puede eliminar una lista que está enlazada aquí; la lista de la que viene no se toca.
 
 ## Agregar pasajes
 
@@ -41,7 +49,7 @@ La fila de cada pasaje muestra cuántas preguntas de cita salen de él, o **Ning
 !!! screenshot "quote-lists-list"
     Una lista de la que salen las preguntas de cita, con Agregar citas, Generar preguntas de cita y sus pasajes.
 
-## Generar preguntas de cita
+## Generar preguntas de cita {#generate-quote-questions}
 
 En un proyecto con Sí, las preguntas de cita se generan de las listas y se mantienen al día con ellas.
 
