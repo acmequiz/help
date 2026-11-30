@@ -139,3 +139,5 @@ nav:
     - swordful/memorize.md
     - swordful/notes.md
     - swordful/coach/question-pools.md
+  - MatchMaker NextGEN:
+    - matchmaker-nextgen/index.md

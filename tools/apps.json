@@ -13,5 +13,9 @@
     "ref": "origin/main",
     "locales": ["app/src/locales/{lang}.json"],
     "locale_pattern": "app/src/commands/.+/strings\\.{lang}\\.json$"
+  },
+  "matchmaker-nextgen": {
+    "name": {"en": "MatchMaker NextGEN", "es": "MatchMaker NextGEN"},
+    "repo": null
   }
 }

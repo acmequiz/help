@@ -45,6 +45,12 @@ def neutralize_real_pending(dest: Path) -> None:
             en.unlink()
             text = (dest / "mkdocs.yml").read_text(encoding="utf-8")
             keep = [ln for ln in text.splitlines() if not ln.strip().endswith(page)]
+            # a nav section left with no page (a new product whose only page is pending) goes too
+            def indent(ln: str) -> int:
+                return len(ln) - len(ln.lstrip())
+
+            keep = [ln for i, ln in enumerate(keep)
+                    if not (re.match(r"^\s*- [^:#]+:$", ln) and not (i + 1 < len(keep) and indent(keep[i + 1]) > indent(ln)))]
             (dest / "mkdocs.yml").write_text("\n".join(keep) + "\n", encoding="utf-8")
 
 

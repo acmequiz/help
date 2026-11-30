@@ -25,7 +25,8 @@ into `pictures/<lang>/`. `https://help.acmequiz.com/...` and `mailto:support@acm
 It FAILS (exit 1, one line per problem naming the page) on:
   - any tag or attribute outside the short lists below, and on any script, style, iframe, form or event attribute;
   - a link to anywhere else, to a section that does not exist, or to a picture that is not in the site;
-  - a page or a section id that one language has and another lacks (a section's id is written `## Title {#id}`, the
+  - a page that one language lacks, unless tools/spanish-pending.txt lists it (then that language's file is written
+    without it), and a section id that one language has and another lacks (a section's id is written `## Title {#id}`, the
     same in every language, so a link from the app keeps working in each).
 """
 from __future__ import annotations
@@ -372,9 +373,12 @@ def build_bundles(site: Path, app: str, src: Path = ROOT, head: str | None = Non
     bundles: dict[str, dict] = {}
     pictures: dict[str, list[str]] = {}
     by_lang: dict[str, dict[str, Page]] = {}
+    pending = siteshape.pending(src)
     for lang in langs:
         pages: dict[str, Page] = {}
-        for slug in slugs:
+        for slug, md in zip(slugs, pages_md):  # md: the nav's path, as spanish-pending.txt writes it
+            if lang.code != default and md in pending and not (lang_base(site, lang.code, default) / html_path_of(slug, app) / "index.html").is_file():
+                continue  # a page whose Spanish pass is pending, so not built: this language's file is written without it
             p = read_page(site, lang.code, default, app, slug, set(slugs), problems)
             if p:
                 pages[slug] = p

@@ -70,13 +70,14 @@ GOOD = {
 class Site:
     """A made-up built site in a temporary folder."""
 
-    def __init__(self, pages=None, mkdocs=MKDOCS, pictures=("today-list.png",)):
+    def __init__(self, pages=None, mkdocs=MKDOCS, pictures=("today-list.png",), pending=()):
         self.tmp = tempfile.TemporaryDirectory()
         self.src = Path(self.tmp.name) / "repo"
         self.site = Path(self.tmp.name) / "site"
         (self.src / "tools").mkdir(parents=True)
         (self.src / "mkdocs.yml").write_text(mkdocs, encoding="utf-8")
         (self.src / "tools" / "apps.json").write_text(json.dumps(APPS), encoding="utf-8")
+        (self.src / "tools" / "spanish-pending.txt").write_text("".join(p + chr(10) for p in pending), encoding="utf-8")
         pages = pages or GOOD
         for lang, by_path in pages.items():
             base = self.site if lang == "en" else self.site / lang
@@ -152,6 +153,60 @@ class GoodBundle(unittest.TestCase):
         data = json.loads((out / "swordful.es.json").read_text(encoding="utf-8"))
         self.assertEqual(data["pages"][1]["title"], "Hoy")
         self.assertEqual((out / "pictures" / "es" / "today-list.png").read_bytes(), b"\x89PNG es")
+
+
+class PendingSpanish(unittest.TestCase):
+    """A page listed in tools/spanish-pending.txt may lack its Spanish page: the Spanish file is still written,
+    without that page (M9 H0: NextGEN's help starts English-only). Anything not listed still fails."""
+
+    def pages_without(self, *paths: str) -> dict:
+        pages = {k: dict(v) for k, v in GOOD.items()}
+        for p in paths:
+            del pages["es"][p]
+        return pages
+
+    def run_site(self, pages, pending):
+        s = Site(pages, pending=pending)
+        try:
+            return s.run(), s
+        finally:
+            s.close()
+
+    def test_a_pending_page_without_a_spanish_page_is_left_out_of_the_spanish_file_only(self):
+        (bundles, _, problems), _ = self.run_site(self.pages_without("swordful/coach/pools"), ["swordful/coach/pools.md"])
+        self.assertEqual(problems, [])
+        self.assertEqual([p["slug"] for p in bundles["en"]["pages"]], ["index", "today", "coach/pools"])
+        self.assertEqual([p["slug"] for p in bundles["es"]["pages"]], ["index", "today"])
+
+    def test_every_page_pending_still_writes_both_files(self):
+        pages = self.pages_without("swordful", "swordful/today", "swordful/coach/pools")
+        s = Site(pages, pending=["swordful/index.md", "swordful/today.md", "swordful/coach/pools.md"])
+        try:
+            bundles, pictures, problems = s.run()
+            out = Path(s.tmp.name) / "out"
+            bundle.write_bundles(out, "swordful", bundles, pictures, s.site, "en")
+            self.assertEqual(problems, [])
+            self.assertEqual(sorted(p.name for p in out.glob("*.json")), ["swordful.en.json", "swordful.es.json"])
+            self.assertEqual(json.loads((out / "swordful.es.json").read_text(encoding="utf-8"))["pages"], [])
+            self.assertEqual(pictures["es"], [])
+        finally:
+            s.close()
+
+    def test_a_missing_page_that_is_not_pending_still_fails(self):
+        (_, _, problems), _ = self.run_site(self.pages_without("swordful/today"), ["swordful/coach/pools.md"])
+        self.assertTrue(any("es/swordful/today" in p and "missing" in p for p in problems), problems)
+
+    def test_a_pending_page_that_exists_in_spanish_is_checked_as_ever(self):
+        es = article(h2("build", "Crear") + "<p>x</p>" + h2("extra", "Más"), "Bancos de preguntas")
+        pages = with_page("es", "swordful/coach/pools", es)
+        (_, _, problems), _ = self.run_site(pages, ["swordful/coach/pools.md"])
+        self.assertTrue(any("extra" in p for p in problems), problems)
+
+    def test_the_default_language_is_never_excused(self):
+        pages = {k: dict(v) for k, v in GOOD.items()}
+        del pages["en"]["swordful/today"]
+        (_, _, problems), _ = self.run_site(pages, ["swordful/today.md"])
+        self.assertTrue(any("en/swordful/today" in p and "missing" in p for p in problems), problems)
 
 
 class Faults(unittest.TestCase):
@@ -270,6 +325,32 @@ class TheRealPages(unittest.TestCase):
             for p in b["pages"]:
                 self.assertTrue(p["title"], f"{lang}/{p['slug']} has no title")
                 self.assertTrue(p["intro"] or p["sections"], f"{lang}/{p['slug']} is empty")
+
+
+class TheNextGenSection(unittest.TestCase):
+    """MatchMaker NextGEN's help section (M9 H0): an English start page, no label check yet (repo null), Spanish pending."""
+
+    def test_the_section_is_listed_with_no_checkout_yet(self):
+        app = siteshape.apps()["matchmaker-nextgen"]
+        self.assertEqual(app["name"], {"en": "MatchMaker NextGEN", "es": "MatchMaker NextGEN"})
+        self.assertIsNone(app["repo"])
+        self.assertIn("matchmaker-nextgen/index.md", siteshape.pending())
+
+    def test_the_bundle_writer_writes_both_files(self):
+        import build
+
+        with tempfile.TemporaryDirectory() as tmp:
+            site, out = Path(tmp) / "site", Path(tmp) / "out"
+            self.assertEqual(build.build(siteshape.ROOT, site), 0)
+            self.assertEqual(bundle.main(["--app", "matchmaker-nextgen", "--site", str(site), "--out", str(out)]), 0)
+            files = sorted(p.name for p in out.glob("*.json"))
+            self.assertEqual(files, ["matchmaker-nextgen.en.json", "matchmaker-nextgen.es.json"])
+            en = json.loads((out / "matchmaker-nextgen.en.json").read_text(encoding="utf-8"))
+            es = json.loads((out / "matchmaker-nextgen.es.json").read_text(encoding="utf-8"))
+        self.assertEqual((en["app"], en["lang"], es["lang"]), ("matchmaker-nextgen", "en", "es"))
+        self.assertEqual([p["slug"] for p in en["pages"]], ["index"])
+        self.assertEqual(en["pages"][0]["title"], "MatchMaker NextGEN")
+        self.assertEqual(es["pages"], [])  # the Spanish page waits for its pass (tools/spanish-pending.txt)
 
 
 if __name__ == "__main__":
