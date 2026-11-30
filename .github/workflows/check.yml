@@ -29,4 +29,5 @@ jobs:
           python-version: "3.13"
       - run: python -m pip install --require-hashes -r requirements.txt
       - run: python -m unittest discover -s tools -p "test_*.py"
-      - run: python tools/check_public.py --history
+      - if: always()
+        run: python tools/check_public.py --history

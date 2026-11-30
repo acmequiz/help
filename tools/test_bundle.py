@@ -328,12 +328,13 @@ class TheRealPages(unittest.TestCase):
 
 
 class TheNextGenSection(unittest.TestCase):
-    """MatchMaker NextGEN's help section (M9 H0): an English start page, no label check yet (repo null), Spanish pending."""
+    """MatchMaker NextGEN's help section (M9 H0): an English start page, labels checked against ../MatchMaker at origin/dev, Spanish pending."""
 
-    def test_the_section_is_listed_with_no_checkout_yet(self):
+    def test_the_section_is_listed_with_its_checkout(self):
         app = siteshape.apps()["matchmaker-nextgen"]
         self.assertEqual(app["name"], {"en": "MatchMaker NextGEN", "es": "MatchMaker NextGEN"})
-        self.assertIsNone(app["repo"])
+        self.assertEqual(app["repo"], "../MatchMaker")
+        self.assertEqual(app["ref"], "origin/dev")
         self.assertIn("matchmaker-nextgen/index.md", siteshape.pending())
 
     def test_the_bundle_writer_writes_both_files(self):
