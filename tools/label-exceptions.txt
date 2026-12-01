@@ -1,0 +1,20 @@
+# lang|text|reason  (one label per line; the text is a word on a screen that is not in the app's locale file)
+en|Practice team|Settings tab name: the app keeps it in code, not in its locale file
+en|Equipment|Settings tab name: the app keeps it in code, not in its locale file
+en|Displays|Settings tab name: the app keeps it in code, not in its locale file
+en|Sounds and recording|Settings tab name: the app keeps it in code, not in its locale file
+en|Ad-hoc tournament|Settings tab name: the app keeps it in code, not in its locale file
+en|Tournament room|Settings tab name: the app keeps it in code, not in its locale file
+en|Account|Settings tab name: the app keeps it in code, not in its locale file
+en|Language|Settings tab name: the app keeps it in code, not in its locale file
+en|Help and feedback|Settings tab name: the app keeps it in code, not in its locale file
+en|Edit|Button on the Rules tab: the app keeps it in code, not in its locale file
+en|View|Button on the Rules tab: the app keeps it in code, not in its locale file
+en|Teams and seats|Rule builder area name: it comes from the rules package, not the locale file
+en|Match length|Rule builder area name: it comes from the rules package, not the locale file
+en|Time-outs and breaks|Rule builder area name: it comes from the rules package, not the locale file
+en|Jump period|Rule builder area name: it comes from the rules package, not the locale file
+en|Appeals and challenges|Rule builder area name: it comes from the rules package, not the locale file
+en|Question types|Rule builder area name: it comes from the rules package, not the locale file
+en|Placement and ranking|Rule builder area name: it comes from the rules package, not the locale file
+en|Scoring|Rule builder area name: it comes from the rules package, not the locale file

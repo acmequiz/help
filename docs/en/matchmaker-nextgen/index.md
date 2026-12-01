@@ -11,6 +11,10 @@ MatchMaker NextGEN runs a quiz match at the table: the board, the clock, the qui
 - [What's New](whats-new.md): what changed after an update.
 - [Old and new NextGEN on one laptop](old-and-new.md): which program holds the Interface.
 - [After a power cut](power-cut.md): clear a damaged room and join again.
+- [Rules and the rule builder](rules.md): choose, make and check the rules of a match.
+- [Match Review](review.md): events, the scoresheet and protests after a match.
+- [Export a summary](export.md): save the results to a file.
+- [Settings](settings.md): the tabs, the rules list and the ad-hoc tournament.
 
 More pages are on the way; this list grows with them.
 

@@ -1,4 +1,4 @@
-# Rules
+# Rules and the rule builder
 
 Rules say how a match is played: how many teams and quizzers, how long it runs, what each question is worth, and what a foul costs. This page shows how to read the rules in the rule builder and how to look one up in the middle of a match.
 

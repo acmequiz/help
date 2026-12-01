@@ -133,7 +133,7 @@ When a match ends, or a correction in Review reopens it, the page works out the 
 
 ## Displays {#displays}
 
-The **Displays** tab is for which screen shows what, each display's look, and the animations. Its help is on the way.
+The **Displays** tab is for which screen shows what, each display's look, and the animations. It has its own page: [Displays and room windows](displays.md).
 
 ## Practice team {#practice}
 
