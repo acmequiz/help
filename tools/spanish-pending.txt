@@ -47,3 +47,10 @@ question-editor/tournament-directors/tournament-sets.md
 question-editor/project-managers/export.md
 # MatchMaker NextGEN help is English-only until its Spanish pass (no Spanish words before then).
 matchmaker-nextgen/index.md
+matchmaker-nextgen/getting-started.md
+matchmaker-nextgen/new-match.md
+matchmaker-nextgen/board.md
+matchmaker-nextgen/displays.md
+matchmaker-nextgen/whats-new.md
+matchmaker-nextgen/old-and-new.md
+matchmaker-nextgen/power-cut.md

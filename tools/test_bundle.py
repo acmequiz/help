@@ -349,7 +349,7 @@ class TheNextGenSection(unittest.TestCase):
             en = json.loads((out / "matchmaker-nextgen.en.json").read_text(encoding="utf-8"))
             es = json.loads((out / "matchmaker-nextgen.es.json").read_text(encoding="utf-8"))
         self.assertEqual((en["app"], en["lang"], es["lang"]), ("matchmaker-nextgen", "en", "es"))
-        self.assertEqual([p["slug"] for p in en["pages"]], ["index"])
+        self.assertEqual([p["slug"] for p in en["pages"]], ["index", "getting-started", "new-match", "board", "displays", "whats-new", "old-and-new", "power-cut"])  # H2a: the first pages, in nav order
         self.assertEqual(en["pages"][0]["title"], "MatchMaker NextGEN")
         self.assertEqual(es["pages"], [])  # the Spanish page waits for its pass (tools/spanish-pending.txt)
 
