@@ -15,8 +15,7 @@ Match Review shows everything that happened in a match, in order, and lets you t
 
 Right-click the question number on the board, or press ++tab++ to it and then ++shift+f10++, and pick **Match Review...**. The window takes the focus. Press ++tab++ to move between its tabs and buttons, and ++esc++ to close it.
 
-!!! screenshot "review-events"
-    Match Review on the Events tab, with the team tiles at the top, the event list on the left and the picked event on the right.
+![Match Review on the Events tab, with the team tiles at the top, the event list on the left and the picked event on the right.](../assets/en/review-events.png)
 
 At the top you see the match, whether it is in progress, with the question number, or **Match over**, and the buttons **Undo last event** and **Export summary...**. Under them, one tile for each team shows its score and how many errors (E), fouls (F) and time-outs (TO) it has. The rules of the match and the time it started are on the right of the tiles.
 
@@ -26,12 +25,11 @@ While the match is running, a line says that an undo changes the board and the r
 
 The **Events** tab lists every event in order. The number on the tab is how many there are. With nothing yet, it says that nothing has happened in this match.
 
-!!! screenshot "review-event-detail"
-    The Events tab with an answer event picked, showing the time, the team and quizzer, and the table At this point.
+![The Events tab on the Answers filter with one event picked, its table At this point on the right, and the rows that were undone struck through.](../assets/en/review-event-detail.png)
 
 - Press a filter to see one kind: **All**, **Answers**, **Fouls and errors**, **Time-outs** or **Match**.
 - Type in **Search events** to find a word. Press **Clear search** to clear it.
-- Undone events are hidden. Tick **Show undone** to see them. They stay in the record, struck through.
+- **Show undone** is ticked at first, so undone events show, struck through. They stay in the record. Clear the tick to hide them.
 - Press an event, or use ++arrow-up++ and ++arrow-down++ on the list, to see it on the right: its time and question, its team, its quizzer and its detail.
 - The table **At this point** shows each team's **Score**, **Errors**, **Fouls** and **TOs** right after that event. A figure in gold is one that has changed since.
 - A gold bar marks the last event.
@@ -51,8 +49,7 @@ To go back further, pick an event and press **Undo everything after this event**
 
 The **Scoresheet** tab shows the match as it prints: one page for each two teams, with each quizzer's answers and the running totals, then the protests. Question text, answers, verses and flags are never printed.
 
-!!! screenshot "review-scoresheet"
-    The Scoresheet tab with the Layout box, Save as PDF and Print buttons, and the first page of the match as it prints.
+![The Scoresheet tab with the Layout box, Save as PDF and Print buttons, and the first page of the match as it prints.](../assets/en/review-scoresheet.png)
 
 - Pick a **Layout** to change the columns and the rows on a page. General is the one that comes with the app.
 - Press **Print...** to print. The print dialog of the computer opens.
@@ -63,8 +60,7 @@ The **Scoresheet** tab shows the match as it prints: one page for each two teams
 
 A protest is an objection to a call. It is part of the match record and goes with the result. The **Protests** tab lists them in order, with the time, the team, the question, the reason, the ruling and the notes.
 
-!!! screenshot "review-protests"
-    The Protests tab with one pending protest in the list and the form Log a protest under it.
+![The Protests tab with no protest yet and the form Log a protest on the right.](../assets/en/review-protests.png)
 
 ### Log a protest {#log}
 

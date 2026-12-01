@@ -13,8 +13,7 @@ Export saves a match as one spreadsheet file. It opens in Excel, Numbers or Goog
 
 Open Match Review (see [Match Review](review.md#open)) and press **Export summary...**. The window **Export summary** opens, with the name of the file ready to type over.
 
-!!! screenshot "export-dialog"
-    The Export summary window with the File name box, the lists In the file and Never in the file, and the first rows of the file.
+![The Export summary window with the File name box, the lists In the file and Never in the file, and the first rows of the file.](../assets/en/export-dialog.png)
 
 1. Check **File name**. The name starts with the date and the time the match began, for example 2026-11-21 Match 20-00. A match played from an ad-hoc tournament starts with the date, then the round, the match and the room. Type another name if you like. Leave off the ending: the app adds it.
 2. Read **In the file** and **Never in the file** (see the lists below).

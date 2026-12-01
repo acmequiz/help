@@ -16,8 +16,7 @@ To choose, copy, import or download rules, see [Settings, Rules](settings.md#rul
 
 The rule builder opens in the Settings window. Open it from the **Rules** tab: pick a row and press Edit for your own rules, or View for any other rules. Press **← Rules** to go back to the list.
 
-!!! screenshot "rules-builder-teams"
-    The rule builder on a copy of the rules, area 1, with the areas list on the left, the Error Check button under it, and the Save bar at the bottom.
+![The rule builder on a copy of the rules, area 1, with the areas list on the left, the Error Check button under it, and the Save bar at the bottom.](../assets/en/rules-builder-teams.png)
 
 At the top you see the name of the rules, a pill that says whose they are (**Your own**, **Official** or **From an organization**), the version, and the buttons **History** and **Push…**.
 
@@ -48,8 +47,7 @@ An area that is not ready yet is marked **Later**.
 
 A point cell shows a number, or the word equation when it holds one. Press the cell to open the equation editor.
 
-!!! screenshot "rules-equation-editor"
-    The equation editor open on a point cell, with the Number or equation box, the Variables and Functions lists, and Try it.
+![The equation editor open on a point cell, with the Number or equation box, the Variables and Functions lists, and Try it.](../assets/en/rules-equation-editor.png)
 
 - Type a number, or an equation, in **Number or equation**. Under it the editor says whether the equation works. **In words** says what it does, and a problem is marked where it is.
 - **Variables** and **Functions** list what an equation may use. Press one to add it to what you typed.
@@ -85,8 +83,7 @@ If someone changed the same rules on this laptop since you opened them, Save say
 
 During a match, a quizmaster can look up a rule in the plain words of the rules in force, without leaving the board. The window is read only, and the match keeps running behind it.
 
-!!! screenshot "rules-lookup"
-    The Look up a rule window over the board, with the areas list on the left, the search box and two topics found for a word.
+![The Look up a rule window over the board, with the areas list on the left, the word time-out in the search box and the two areas that mention it.](../assets/en/rules-lookup.png)
 
 Open it in either of these ways:
 

@@ -13,8 +13,7 @@ Settings is where you set up this laptop and your rules: the rules, an ad-hoc to
 
 Press the **Settings** button on the board, or press ++ctrl+k++ and type what you want to change: Ctrl+K finds any setting. Press ++esc++, or the **Close** button, to close it.
 
-!!! screenshot "settings-window"
-    The Settings window over the board, with the tabs on the left in their three groups and the Rules tab open.
+![The Settings window over the board, with the tabs on the left in their three groups and the Rules tab open.](../assets/en/settings-window.png)
 
 The tabs are in a list on the left, in three groups:
 
@@ -28,8 +27,7 @@ The rest of this page has one section for each tab. A tab whose help is not writ
 
 The **Rules** tab lists the rules on this laptop: the official rules first, then the rules of the organizations, then the ones you made. Each row shows the name, where the rules are **From**, and their **Version**. The row of the rules of the match that is running says **In this match**.
 
-!!! screenshot "settings-rules"
-    The Rules tab with the list of rules, a row picked, and the buttons for it under the list.
+![The Rules tab with the three buttons above the list and the list of rules, one row picked.](../assets/en/settings-rules.png)
 
 Rules are chosen when you start a match with New match, and they stay pinned to that match: a match keeps its rules, even if you change them later. Settings only keeps the list.
 
@@ -64,8 +62,7 @@ It needs no ACME account.
 
 With no tournament on the laptop, the tab says **No ad-hoc tournament on this laptop**. Press **New tournament** to start one.
 
-!!! screenshot "adhoc-empty"
-    The Ad-hoc tournament tab with no tournament, and the New tournament button.
+![The Ad-hoc tournament tab with no tournament, and the New tournament button.](../assets/en/adhoc-empty.png)
 
 ### The top row {#adhoc-top}
 
@@ -88,8 +85,7 @@ The tournament has three pages: **Participants**, **Schedule** and **Standings**
 
 Participants has three lists side by side: **Churches**, **Teams** and **Quizzers**.
 
-!!! screenshot "adhoc-participants"
-    The Participants page with the three lists, each with its Add row under it.
+![The Participants page with the three lists, each with its Add row under it.](../assets/en/adhoc-participants.png)
 
 - Each list has its own add row. Type a name, pick the church or the team it belongs to, and press **Add**. A quizzer is a first name and a last initial.
 - Press **Remove** on a row to remove it. The row asks first, in place, and says what else goes with it.
@@ -101,8 +97,7 @@ Participants has three lists side by side: **Churches**, **Teams** and **Quizzer
 
 Schedule lays out the day: which teams play which, where and when. You set every match by hand.
 
-!!! screenshot "adhoc-schedule"
-    The Schedule page with the day's settings on top, the grid of matches by round and room, and a match picked.
+![The Schedule page with the day's settings on top, the grid of matches by round and room, and a match picked.](../assets/en/adhoc-schedule.png)
 
 At the top:
 
@@ -128,11 +123,10 @@ The match you pick shows its round, room, time and status on the right. Press **
 
 Standings works out the places from the matches played, so there is nothing to save. A line says how many matches are done, for example after 3 of 4 matches.
 
-!!! screenshot "adhoc-standings"
-    The Standings page with the table Team standings beside Quizzer standings.
+![The Standings page with the tables Teams and Quizzers side by side.](../assets/en/adhoc-standings.png)
 
-- **Team standings** has one row for each team: its place **#**, **Team**, **Played** and **Points**.
-- **Quizzer standings** has one row for each quizzer: **Quizzer**, **Team**, **Points**, **Correct**, **Errors** and **Average**.
+- **Teams** has one row for each team: its place **#**, **Team**, **Played**, **Points** and **Average**, the points over the matches played.
+- **Quizzers** has one row for each quizzer: its place **#**, **Quizzer**, **Team**, **Points**, **Correct** and **Errors**.
 - Press a column heading to sort by it. Numbers sort the most first, and names A to Z. Press again to reverse. The place **#** is always the place by points.
 
 When a match ends, or a correction in Review reopens it, the page works out the standings again.
