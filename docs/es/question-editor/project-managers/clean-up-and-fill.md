@@ -28,7 +28,7 @@ Mientras una revisión espera, Depurar muestra quién la empezó, cuándo y cuá
 
 ### Trabajar con los resultados
 
-**Lo que encontró la auditoría** tiene una tarjeta por cada tipo de hallazgo: **Gramática**, **Estilo**, **Texto del versículo**, **Palabras de salto**, **Duplicadas**, **Dos lugares** y **Sin tipo**, en ese orden, y solo las que tienen algo. Cada tarjeta dice cuántas encontró, cuántas traen una corrección lista y cuántas requieren la decisión de una persona: "4 encontradas · 2 con corrección · 2 requieren la decisión de una persona".
+**Lo que encontró la auditoría** tiene una tarjeta por cada tipo de hallazgo: **Gramática**, **Estilo**, **Texto del versículo**, **Palabras de salto**, **Duplicadas**, **Dos lugares** y **Sin tipo**, en ese orden, y solo las que tienen algo. Cada tarjeta dice cuántas encontró, cuántas traen una corrección lista y cuántas requieren la decisión de una persona: "4 encontradas · 2 con corrección · 2 requieren la decisión de una persona". Los botones de toda la tarjeta están bajo su nombre.
 
 !!! screenshot "clean-up-cards"
     Lo que encontró la auditoría: una tarjeta por cada tipo de hallazgo, con sus cuentas y los botones de toda la tarjeta.
@@ -55,20 +55,49 @@ Elija el nombre de una tarjeta, o la flecha a su lado, para ver sus preguntas. L
 !!! screenshot "clean-up-apply"
     La tarjeta Gramática preguntando en el mismo lugar: ¿Aplicar 2 correcciones (Gramática)?, con Aplicar 2 correcciones y Cancelar.
 
+#### Corregir con IA
+
+Algunas preguntas vuelven para una persona porque la IA no pudo elegir. **Corregir el resto con IA**, en una tarjeta, le pide a la IA que lo intente otra vez con esas preguntas, y **Corregir todo con IA**, al final de la línea **Mostrar**, lo hace con todas las tarjetas a la vez. El precio está en el botón ("unos $0.02"). Sale de un cálculo gratuito, así que no se gasta nada hasta que confirme.
+
+1. Elija el botón. La tarjeta pregunta en el mismo lugar: "¿Corregir 1 con IA por unos $0.02?" Dice cuántas llamadas a la IA hace la ejecución (una por cada capítulo) y de dónde sale el dinero: el límite mensual de IA de su organización, con lo que queda y lo que quedará después de esta ejecución, o la clave de IA que su organización agregó. Con Corregir todo dice además cuánto menos es que corregir tarjeta por tarjeta.
+2. Elija otra vez **Corregir 1 con IA** (muestra el precio) para confirmar, o **Cancelar**. Mientras corre, el botón muestra cuánto va.
+3. Las correcciones nuevas se suman a la tarjeta, marcadas, para que las aplique como arriba. No cambia nada hasta que las aplique. Una pregunta que la IA tampoco puede corregir queda para una persona, con el motivo de la IA como nota.
+
+!!! screenshot "clean-up-fix-ai"
+    La tarjeta Gramática preguntando en el mismo lugar: ¿Corregir 1 con IA por unos $0.02?, con de dónde sale el dinero.
+
 #### Deshacer
 
-Después de aplicar, la tarjeta dice cuándo se aplicó y como qué ("Aplicadas 7:31 AM como Aprobadas"), y aparece el botón **Deshacer: N correcciones (Gramática)**. Elíjalo y confirme: vuelve la redacción anterior, y las correcciones y los problemas de esas preguntas regresan a la tarjeta, marcados como antes. Una pregunta que alguien cambió después se deja como está y se muestra en la lista. Esto se ofrece hasta la primera publicación; el cambio también está en **Cambios recientes**, en Cambiar varias a la vez. Después de la primera publicación, un cambio hecho aquí pasa por aprobación como cualquier otro. Salir de la página olvida el botón Deshacer, pero no el cambio.
+Después de aplicar, la tarjeta dice cuándo se aplicó y como qué ("Aplicadas 7:31 AM como Aprobadas"), y aparece el botón **Deshacer: N correcciones (Gramática)**. Cada tarjeta tiene su propio Deshacer, ya sea que los cambios hayan quedado **Aprobadas**, **Esperando aprobación** o **Retenidas para revisión**. Elíjalo y confirme: vuelve la redacción anterior, un cambio que aún espera aprobación se retira, y las correcciones y los problemas de esas preguntas regresan a la tarjeta, marcados como antes.
 
 !!! screenshot "clean-up-undo"
     Después de aplicar: Aplicadas como Aprobadas, con el botón Deshacer.
 
+!!! screenshot "clean-up-undo-confirm"
+    La confirmación de Deshacer en el mismo lugar: ¿Deshacer 2 correcciones (Gramática)?, con lo que vuelve.
+
+- Una pregunta que alguien cambió después se deja como está y se muestra en la lista, con el motivo: cambió después de la auditoría, tiene un cambio que espera aprobación o tiene trabajo de otra persona.
+- Después de la primera publicación, Deshacer sigue funcionando. Devuelve la redacción anterior como un cambio nuevo, así que el historial conserva ambas. Una eliminación sigue eliminada, y la lista lo dice.
+- El cambio también está en **Cambios recientes**, en Cambiar varias a la vez. Si lo deshace allí, la tarjeta ya no ofrece Deshacer para él cuando vuelva a abrir la auditoría.
+- Deshacer vuelve cuando abre otra vez una auditoría guardada, porque la auditoría guarda lo que aplicó cada tarjeta. Salir de la página no pierde nada.
+
 #### Dos lugares
 
-Una pregunta cuyas palabras encajan en dos lugares del texto no está mal. Cada fila tiene **Convertirla en Según** y, cuando encaja en dos a cuatro lugares, **Convertirla en Contexto**. Para toda la tarjeta a la vez, elija **Pasarlas a «Según»**; pregunta en el mismo lugar y no tiene botón Deshacer, porque cambia el tipo de cada pregunta.
+Una pregunta cuyas palabras encajan en dos lugares del texto no está mal. Cada fila muestra su **Redacción nueva**, la pregunta tal como quedaría en «Según», y tiene **Convertirla en Según** y, cuando encaja en dos a cuatro lugares, **Convertirla en Contexto**.
+
+Para toda la tarjeta, elija **Pasarlas a «Según»**. La tarjeta pregunta en el mismo lugar: "¿Pasar 2 preguntas a «Según»?" Cada pregunta pasa a ser un cambio suyo: se aplica de inmediato si el proyecto no necesita aprobación y, si la necesita, espera a que otra persona la apruebe. Cada pregunta recibe el tipo «Según» y la redacción que se ve en su fila.
+
+!!! screenshot "clean-up-two-places"
+    La tarjeta Dos lugares: cada pregunta con su redacción nueva, y Pasarlas a «Según» preguntando en el mismo lugar.
+
+Después, la tarjeta tiene **Deshacer: N cambios (Dos lugares)**. Devuelve a cada pregunta su redacción y su tipo anteriores, como un cambio nuevo. Un proyecto sin tipo «Según» no tiene esos botones: sus preguntas son para una persona.
 
 #### Sin revisar
 
-Cuando la IA no dio respuesta para un capítulo, **Sin revisar** lista ese capítulo. Nunca se envía a los editores: audite de nuevo.
+Cuando la IA no dio respuesta para un capítulo, **Sin revisar** lista ese capítulo. Nunca se envía a los editores. Elija **Revisar estos capítulos de nuevo** (el precio está en el botón, como en Corregir con IA). La tarjeta pregunta en el mismo lugar: "¿Revisar Juan 1 de nuevo por unos $0.02?" Dice cuántas preguntas se revisan, como en la auditoría, y de dónde sale el dinero. Elija **Revisar de nuevo** para confirmar. Los hallazgos del capítulo se unen a las tarjetas cuando termine. Un capítulo que la IA tampoco puede revisar queda aquí.
+
+!!! screenshot "clean-up-not-reviewed"
+    La tarjeta Sin revisar preguntando en el mismo lugar: ¿Revisar Juan 1 de nuevo por unos $0.02?
 
 #### Enviar el resto a los editores
 
