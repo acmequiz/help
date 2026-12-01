@@ -6,7 +6,7 @@ Estos pasos son para los administradores del proyecto, los administradores de la
 
 ## 2 Depurar con IA
 
-Depurar revisa las preguntas en busca de problemas. La IA corrige la redacción que puede, y quita un duplicado solo cuando ninguna nueva redacción lo salva; usted elige qué aplicar. Todo lo demás vuelve a los editores como trabajo por hacer. La lista de pasos dice **Sin depurar** hasta la primera depuración.
+Depurar revisa las preguntas en busca de problemas. La IA corrige la redacción que puede, y quita un duplicado solo cuando ninguna nueva redacción lo salva; usted elige qué aplicar. Todo lo demás vuelve a los editores como trabajo por hacer. Los resultados vienen en tarjetas, una por cada tipo de hallazgo. La lista de pasos dice **Sin depurar** hasta la primera depuración.
 
 1. Abra **2 Depurar**, o **Abrir Depurar** en la página Construir.
 2. Arriba, elija cómo quedan las preguntas cambiadas en **Las preguntas cambiadas quedan**: **Aprobadas**, **Esperando aprobación** o **Retenidas para revisión**.
@@ -28,10 +28,60 @@ Mientras una revisión espera, Depurar muestra quién la empezó, cuándo y cuá
 
 ### Trabajar con los resultados
 
-- **Correcciones y eliminaciones (N)**: cada corrección muestra la nueva redacción, y una eliminación está marcada **Quitar**. Marque las que quiera y elija **Aplicar N cambios**. Una pregunta que encaja en dos lugares se puede cambiar con **Convertirla en Según** o **Convertirla en Contexto**.
-- **Problemas para los editores (N)**: cada uno va al editor asignado a su capítulo (o al último autor de la pregunta) en Necesita atención, con su nota. Edite una **Nota** si quiere y luego elija **Enviar N a los editores**. Marque **Enviar también las correcciones que no aplicó, como sugerencias** para enviarlas también.
+**Lo que encontró la auditoría** tiene una tarjeta por cada tipo de hallazgo: **Gramática**, **Estilo**, **Texto del versículo**, **Palabras de salto**, **Duplicadas**, **Dos lugares** y **Sin tipo**, en ese orden, y solo las que tienen algo. Cada tarjeta dice cuántas encontró, cuántas traen una corrección lista y cuántas necesitan a una persona: "4 encontradas · 2 con corrección · 2 necesitan a una persona".
 
-La revisión se guarda mientras trabaja, así que salir de la página no pierde nada. Salir mientras una revisión corre en la página pregunta primero, porque esa revisión se detiene.
+!!! screenshot "clean-up-cards"
+    Lo que encontró la auditoría: una tarjeta por cada tipo de hallazgo, con sus cuentas y los botones de toda la tarjeta.
+
+**Mostrar**, sobre las tarjetas, oculta los tipos que no quiere mirar. Última auditoría dice cuándo se hizo y quién la empezó; la auditoría se guarda mientras trabaja, así que salir de la página no pierde nada.
+
+#### Abrir una tarjeta
+
+Elija el nombre de una tarjeta, o la flecha a su lado, para ver sus preguntas. Las tarjetas **Duplicadas**, **Dos lugares**, **Sin tipo** y **Sin revisar** se abren solas, porque una persona tiene que leer cada una.
+
+!!! screenshot "clean-up-card-open"
+    La tarjeta Gramática abierta: cada corrección con la redacción anterior sobre la nueva, y luego las preguntas que necesitan a una persona.
+
+- Las correcciones van primero. Cada fila tiene una casilla (marcada quiere decir que se aplicará), el lugar y el tipo de la pregunta, la redacción anterior sobre la nueva y el motivo. Una eliminación está marcada **Quitar**, y una etiqueta como "También: Estilo" dice que otro tipo de hallazgo nombra la misma pregunta. **Elegir todos** y **Ninguno** marcan o desmarcan todas las filas de la tarjeta.
+- **Necesitan a una persona (N)** viene después: las preguntas donde la IA no pudo elegir, cada una con una **Nota** que dice por qué. Edite la nota si quiere; va al editor.
+- Una fila marcada **Aún no creada** es una pregunta que todavía espera aprobación. El cambio de la IA para ella es solo una sugerencia, que se ve en su nota, así que decide su autor.
+
+#### Aplicar las correcciones de una tarjeta
+
+1. Marque las correcciones que quiere. Deje sin marcar las demás.
+2. Elija **Aplicar N correcciones** arriba en la tarjeta. En una tarjeta cerrada esto abre primero la tarjeta, para que vea cada antes y después; elija el botón otra vez para seguir.
+3. La tarjeta pregunta en el mismo lugar, sin ventana: "¿Aplicar N correcciones (Gramática)?" Dice cómo quedan las preguntas cambiadas (la opción **Las preguntas cambiadas quedan** de arriba de la página) y, si hay una eliminación entre ellas, que la pregunta va a **Reserva y quitadas**, de donde se puede recuperar. Elija **Aplicar N correcciones** otra vez para confirmar, o **Cancelar**.
+
+!!! screenshot "clean-up-apply"
+    La tarjeta Gramática preguntando en el mismo lugar: ¿Aplicar 2 correcciones (Gramática)?, con Aplicar 2 correcciones y Cancelar.
+
+#### Deshacer
+
+Después de aplicar, la tarjeta dice cuándo se aplicó y como qué ("Aplicadas 7:31 AM como Aprobadas"), y aparece el botón **Deshacer: N correcciones (Gramática)**. Elíjalo y confirme: vuelve la redacción anterior, y las correcciones y los problemas de esas preguntas regresan a la tarjeta, marcados como antes. Una pregunta que alguien cambió después se deja como está y se muestra en la lista. Esto se ofrece hasta la primera publicación; el cambio también está en **Cambios recientes**, en Cambiar varias a la vez. Después de la primera publicación, un cambio hecho aquí pasa por aprobación como cualquier otro. Salir de la página olvida el botón Deshacer, pero no el cambio.
+
+!!! screenshot "clean-up-undo"
+    Después de aplicar: Aplicadas como Aprobadas, con el botón Deshacer.
+
+#### Dos lugares
+
+Una pregunta cuyas palabras encajan en dos lugares del texto no está mal. Cada fila tiene **Convertirla en Según** y, cuando encaja en dos a cuatro lugares, **Convertirla en Contexto**. Para toda la tarjeta a la vez, elija **Pasarlas a «Según»**; pregunta en el mismo lugar y no tiene botón Deshacer, porque cambia el tipo de cada pregunta.
+
+#### Sin revisar
+
+Cuando la IA no dio respuesta para un capítulo, **Sin revisar** lista ese capítulo. Nunca se envía a los editores: audite de nuevo.
+
+#### Enviar el resto a los editores
+
+Lo que debe decidir una persona va al editor asignado al capítulo (o al último autor de la pregunta), en Requieren atención con su nota, y se menciona al editor en la pregunta.
+
+1. Marque los problemas que quiere enviar, en cada tarjeta, y edite sus notas.
+2. Marque **Enviar también las correcciones que no aplicó, como sugerencias** para enviarlas también.
+3. Elija **Enviar N a los editores**, debajo de las tarjetas.
+
+!!! screenshot "clean-up-send"
+    La última tarjeta y, debajo de las tarjetas, la casilla y el botón Enviar.
+
+Cuando todas las tarjetas están atendidas, la página dice "No queda nada de esta auditoría", con cuántas correcciones aplicó y cuántas envió. Salir mientras una auditoría corre en la página pregunta primero, porque esa auditoría se detiene.
 
 ## 3 Quitar tipos
 

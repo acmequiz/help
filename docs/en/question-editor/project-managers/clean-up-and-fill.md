@@ -6,7 +6,7 @@ These steps are for project managers, organization admins and ACME. Steps 3 to 5
 
 ## 2 Clean up with AI
 
-Clean up audits the questions for problems. AI fixes the wording it can, and removes a duplicate only when no rewording saves it; you choose what to apply. Everything else goes back to the editors as work to be done. The step list says **Not cleaned yet** until the first clean-up.
+Clean up audits the questions for problems. AI fixes the wording it can, and removes a duplicate only when no rewording saves it; you choose what to apply. Everything else goes back to the editors as work to be done. The results come as cards, one for each kind of finding. The step list says **Not cleaned yet** until the first clean-up.
 
 1. Open **2 Clean up**, or **Open Clean up** on the Build page.
 2. At the top, choose how the changed questions are kept under **Changed questions are**: **Approved**, **Waiting for sign-off** or **Held for review**.
@@ -27,10 +27,55 @@ While a run waits, Clean up shows who started it, when, and how many batches are
 
 ### Work through the results
 
-- **Fixes and removals (N)**: each fix shows the new wording, and a removal is marked **Remove**. Check the ones you want and choose **Apply N changes**. A question that fits two places can be changed with **Make it According To** or **Make it Context**.
-- **Problems for the editors (N)**: each goes to the editor assigned its chapter (or the question's last author) under Needs attention with your note. Edit a **Note** if you like, then choose **Send N to editors**. Check **Also send the fixes you didn't apply, as suggestions** to send those too.
+**What the audit found** has one card for each kind of finding: **Grammar**, **Style**, **Verse text**, **Jump words**, **Duplicates**, **Two places** and **No type**, in that order, and only the ones with something in them. Each card says how many it found, how many come with a fix ready, and how many need a person: "4 found · 2 with a fix · 2 need a person".
 
-The audit is kept as you work, so leaving the page loses nothing. Leaving while an audit runs on the page asks first, since that run stops.
+![What the audit found: a card for each kind of finding, with its counts and the buttons for the whole card.](../../assets/en/clean-up-cards.png)
+
+**Show**, above the cards, hides the kinds you don't want to look at. Last audit says when it ran and who started it; the audit is kept as you work, so leaving the page loses nothing.
+
+#### Open a card
+
+Choose a card's name, or the arrow beside it, to see its questions. The cards for **Duplicates**, **Two places**, **No type** and **Not reviewed** open by themselves, because a person has to read each one.
+
+![The Grammar card open: each fix with the old wording above the new, then the questions that need a person.](../../assets/en/clean-up-card-open.png)
+
+- The fixes come first. Each row has a check box (checked means it will be applied), the question's place and type, the old wording above the new wording, and the reason. A removal is marked **Remove**, and a tag such as "Also: Style" says another kind of finding names the same question. **Select all** and **Clear** check or uncheck every row in the card.
+- **Need a person (N)** follows: the questions where AI could not choose, each with a **Note** that says why. Edit the note if you like; it goes to the editor.
+- A row marked **Not created yet** is a question still waiting for sign-off. AI's change for it is only a suggestion, shown in its note, so its author decides.
+
+#### Apply a card's fixes
+
+1. Check the fixes you want. Leave the rest unchecked.
+2. Choose **Apply N fixes** at the top of the card. On a folded card this opens the card first, so you see each before and after; choose the button again to go on.
+3. The card asks in place, with no window: **Apply N Grammar fixes?** It names how the changed questions are kept (the **Changed questions are** choice at the top of the page) and, when a removal is among them, says the question goes to **Reserve and removed**, where it can be brought back. Choose **Apply N fixes** again to confirm, or **Cancel**.
+
+![The Grammar card asking in place: Apply 2 Grammar fixes? with Apply 2 fixes and Cancel.](../../assets/en/clean-up-apply.png)
+
+#### Undo
+
+After an apply, the card says when it applied and as what ("Applied 7:31 AM as Approved"), and the button **Undo: N Grammar fixes** appears. Choose it and confirm: the old wording comes back, and the fixes and problems of those questions return to the card, checked as before. A question someone changed since is left alone and listed. This is offered until the project's first release; the change is also in **Recent changes** under Change many at once. After the first release, a change made here goes for sign-off like any other. Leaving the page forgets the Undo button, but not the change.
+
+![After an apply: Applied as Approved, with the Undo button.](../../assets/en/clean-up-undo.png)
+
+#### Two places
+
+A question whose words fit two places in the text isn't wrong. Each row has **Make it According To** and, when it fits two to four places, **Make it Context**. For all of the card at once, choose **Make them According To**; it asks in place, and it has no Undo button, since it changes the type of each question.
+
+#### Not reviewed
+
+When AI gave no answer for a chapter, **Not reviewed** lists that chapter. It is never sent to the editors: audit again.
+
+#### Send the rest to the editors
+
+What a person must decide goes to the editor assigned the chapter (or the question's last author), under Needs attention with your note, and the editor is mentioned on the question.
+
+1. Check the problems to send, in each card, and edit their notes.
+2. Check **Also send the fixes you didn't apply, as suggestions** to send those too.
+3. Choose **Send N to the editors**, below the cards.
+
+![The last card and, under the cards, the check box and the Send button.](../../assets/en/clean-up-send.png)
+
+When every card is handled, the page says "Nothing left from this audit", with how many fixes you applied and how many you sent. Leaving while an audit runs on the page asks first, since that run stops.
 
 ## 3 Remove kinds
 
