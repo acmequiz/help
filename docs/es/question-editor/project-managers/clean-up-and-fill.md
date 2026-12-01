@@ -68,7 +68,7 @@ Algunas preguntas vuelven para una persona porque la IA no pudo elegir. **Correg
 
 #### Deshacer
 
-Después de aplicar, la tarjeta dice cuándo se aplicó y como qué ("Aplicadas 7:31 AM como Aprobadas"), y aparece el botón **Deshacer: N correcciones (Gramática)**. Cada tarjeta tiene su propio Deshacer, ya sea que los cambios hayan quedado **Aprobadas**, **Esperando aprobación** o **Retenidas para revisión**. Elíjalo y confirme: vuelve la redacción anterior, un cambio que aún espera aprobación se retira, y las correcciones y los problemas de esas preguntas regresan a la tarjeta, marcados como antes.
+Después de aplicar, la tarjeta dice cuándo se aplicó y como qué ("Aplicadas 13:43 como Aprobadas"), y aparece el botón **Deshacer: N correcciones (Gramática)**. Cada tarjeta tiene su propio Deshacer, ya sea que los cambios hayan quedado **Aprobadas**, **Esperando aprobación** o **Retenidas para revisión**. Elíjalo y confirme: vuelve la redacción anterior, un cambio que aún espera aprobación se retira, y las correcciones y los problemas de esas preguntas regresan a la tarjeta, marcados como antes.
 
 !!! screenshot "clean-up-undo"
     Después de aplicar: Aplicadas como Aprobadas, con el botón Deshacer.
@@ -83,12 +83,12 @@ Después de aplicar, la tarjeta dice cuándo se aplicó y como qué ("Aplicadas 
 
 #### Dos lugares
 
-Una pregunta cuyas palabras encajan en dos lugares del texto no está mal. Cada fila muestra su **Redacción nueva**, la pregunta tal como quedaría en «Según», y tiene **Convertirla en Según** y, cuando encaja en dos a cuatro lugares, **Convertirla en Contexto**.
+Una pregunta cuyas palabras encajan en dos lugares del texto no está mal. Cada fila muestra su **Redacción nueva**, la pregunta tal como quedaría en «Según», y tiene **Convertirla en «Según»** y, cuando encaja en dos a cuatro lugares, **Convertirla en Contexto**.
 
-Para toda la tarjeta, elija **Pasarlas a «Según»**. La tarjeta pregunta en el mismo lugar: "¿Pasar 2 preguntas a «Según»?" Cada pregunta pasa a ser un cambio suyo: se aplica de inmediato si el proyecto no necesita aprobación y, si la necesita, espera a que otra persona la apruebe. Cada pregunta recibe el tipo «Según» y la redacción que se ve en su fila.
+Para toda la tarjeta, elija **Convertirlas en «Según»**. La tarjeta pregunta en el mismo lugar: "¿Pasar 2 preguntas a «Según»?" Cada pregunta pasa a ser un cambio suyo: se aplica de inmediato si el proyecto no necesita aprobación y, si la necesita, espera a que otra persona la apruebe. Cada pregunta recibe el tipo «Según» y la redacción que se ve en su fila.
 
 !!! screenshot "clean-up-two-places"
-    La tarjeta Dos lugares: cada pregunta con su redacción nueva, y Pasarlas a «Según» preguntando en el mismo lugar.
+    La tarjeta Dos lugares: cada pregunta con su redacción nueva, y Convertirlas en «Según» preguntando en el mismo lugar.
 
 Después, la tarjeta tiene **Deshacer: N cambios (Dos lugares)**. Devuelve a cada pregunta su redacción y su tipo anteriores, como un cambio nuevo. Un proyecto sin tipo «Según» no tiene esos botones: sus preguntas son para una persona.
 
