@@ -67,7 +67,7 @@ CLASS_OK = re.compile(r"^[a-z0-9 _-]{1,80}$")
 # Only an admonition's own div and the keys' markup carry a class.
 DIV_CLASS_OK = re.compile(r"^admonition( [a-z-]+)?$")
 SLUG_OK = re.compile(r"^[a-z]+(-[a-z]+)*(/[a-z]+(-[a-z]+)*)*$")
-MONTH_ID = re.compile(r"^\d{4}-\d{2}$")
+MONTH_ID = re.compile(r"^m?\d{4}-\d{2}$")  # an app's help allowlist only takes ids that start with a letter, so `m2026-11` is a month too
 
 
 class Problem(Exception):
@@ -422,7 +422,7 @@ def build_bundles(site: Path, app: str, src: Path = ROOT, head: str | None = Non
         if wn and wn.sections:
             top = wn.sections[0]["id"]
             if MONTH_ID.match(top):
-                news = top
+                news = top.lstrip("m")
             else:
                 problems.append(f"{lang.code}/{app}/whats-new: the first section's id must be a month like 2026-11 ({top!r}); name each month's heading `## November 2026 {{#2026-11}}`")
         bundles[lang.code] = {

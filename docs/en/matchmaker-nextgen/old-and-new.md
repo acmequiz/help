@@ -14,7 +14,7 @@ The Interface is the box that listens to the quizzers' buttons. If both programs
 
 When it is running, **Settings** then **Equipment** shows this on the device card, and the new NextGEN does not open the Interface:
 
-> Old NextGEN has the Interface. Close it to use the Interface here.
+The line reads: *Old NextGEN has the Interface. Close it to use the Interface here.*
 
 Nothing is sent to the box while you see this line.
 

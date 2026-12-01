@@ -2,7 +2,7 @@
 
 New features in MatchMaker NextGEN, by month, newest first. Each month lists what you will notice; fixes are summed up in one line. The app also has its own **What's New** window, which tells you what changed in each update; the last section explains it.
 
-## November 2026 {#2026-11}
+## November 2026 {#m2026-11}
 
 - The first release of NextGEN. The match screen runs a match from start to finish: arm the buzzers, rule on each jump, run the clock, call time-outs and fouls, and fix a mistake with **Undo**. See [The match screen](board.md).
 - Two looks for the board, **Classic** and **NextGEN**, on each display. See [Displays and room windows](displays.md).
