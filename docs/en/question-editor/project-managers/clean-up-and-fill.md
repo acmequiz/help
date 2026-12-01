@@ -41,7 +41,7 @@ Choose a card's name, or the arrow beside it, to see its questions. The cards fo
 
 - The fixes come first. Each row has a check box (checked means it will be applied), the question's place and type, the old wording above the new wording, and the reason. A removal is marked **Remove**, and a tag such as "Also: Style" says another kind of finding names the same question. **Select all** and **Clear** check or uncheck every row in the card.
 - **Need a person (N)** follows: the questions where AI could not choose, each with a **Note** that says why. Edit the note if you like; it goes to the editor.
-- A row marked **Not created yet** is a question still waiting for sign-off. AI's change for it is only a suggestion, shown in its note, so its author decides.
+- A row marked **Not created yet** is a question still waiting for sign-off. AI's change for it is only a suggestion, shown in its note, so its author decides. Its note waits on the card: the row says "Not sent yet: its note goes out once this question is created", and its check box is off and can't be checked. It isn't counted in **Send N to the editors**. Once the question is created, open Clean up again and the note can be sent.
 
 #### Apply a card's fixes
 
@@ -70,8 +70,8 @@ When AI gave no answer for a chapter, **Not reviewed** lists that chapter. It is
 What a person must decide goes to the editor assigned the chapter (or the question's last author), under Needs attention with your note, and the editor is mentioned on the question.
 
 1. Check the problems to send, in each card, and edit their notes.
-2. Check **Also send the fixes you didn't apply, as suggestions** to send those too.
-3. Choose **Send N to the editors**, below the cards.
+2. Check **Also send the fixes you didn't apply, as suggestions** to send those too. It starts unchecked.
+3. Choose **Send N to the editors**, below the cards. N counts the checked notes that can go now, plus the fixes you didn't apply when the box above is checked. A note that waits for a question to be created isn't in N; a line under the button says how many wait.
 
 ![The last card and, under the cards, the check box and the Send button.](../../assets/en/clean-up-send.png)
 

@@ -28,7 +28,7 @@ Mientras una revisión espera, Depurar muestra quién la empezó, cuándo y cuá
 
 ### Trabajar con los resultados
 
-**Lo que encontró la auditoría** tiene una tarjeta por cada tipo de hallazgo: **Gramática**, **Estilo**, **Texto del versículo**, **Palabras de salto**, **Duplicadas**, **Dos lugares** y **Sin tipo**, en ese orden, y solo las que tienen algo. Cada tarjeta dice cuántas encontró, cuántas traen una corrección lista y cuántas necesitan a una persona: "4 encontradas · 2 con corrección · 2 necesitan a una persona".
+**Lo que encontró la auditoría** tiene una tarjeta por cada tipo de hallazgo: **Gramática**, **Estilo**, **Texto del versículo**, **Palabras de salto**, **Duplicadas**, **Dos lugares** y **Sin tipo**, en ese orden, y solo las que tienen algo. Cada tarjeta dice cuántas encontró, cuántas traen una corrección lista y cuántas requieren la decisión de una persona: "4 encontradas · 2 con corrección · 2 requieren la decisión de una persona".
 
 !!! screenshot "clean-up-cards"
     Lo que encontró la auditoría: una tarjeta por cada tipo de hallazgo, con sus cuentas y los botones de toda la tarjeta.
@@ -40,17 +40,17 @@ Mientras una revisión espera, Depurar muestra quién la empezó, cuándo y cuá
 Elija el nombre de una tarjeta, o la flecha a su lado, para ver sus preguntas. Las tarjetas **Duplicadas**, **Dos lugares**, **Sin tipo** y **Sin revisar** se abren solas, porque una persona tiene que leer cada una.
 
 !!! screenshot "clean-up-card-open"
-    La tarjeta Gramática abierta: cada corrección con la redacción anterior sobre la nueva, y luego las preguntas que necesitan a una persona.
+    La tarjeta Gramática abierta: cada corrección con la redacción anterior sobre la nueva, y luego las preguntas que requieren la decisión de una persona.
 
 - Las correcciones van primero. Cada fila tiene una casilla (marcada quiere decir que se aplicará), el lugar y el tipo de la pregunta, la redacción anterior sobre la nueva y el motivo. Una eliminación está marcada **Quitar**, y una etiqueta como "También: Estilo" dice que otro tipo de hallazgo nombra la misma pregunta. **Elegir todos** y **Ninguno** marcan o desmarcan todas las filas de la tarjeta.
-- **Necesitan a una persona (N)** viene después: las preguntas donde la IA no pudo elegir, cada una con una **Nota** que dice por qué. Edite la nota si quiere; va al editor.
-- Una fila marcada **Aún no creada** es una pregunta que todavía espera aprobación. El cambio de la IA para ella es solo una sugerencia, que se ve en su nota, así que decide su autor.
+- **Requieren la decisión de una persona (N)** viene después: las preguntas donde la IA no pudo elegir, cada una con una **Nota** que dice por qué. Edite la nota si quiere; va al editor.
+- Una fila marcada **Aún no creada** es una pregunta que todavía espera aprobación. El cambio de la IA para ella es solo una sugerencia, que se ve en su nota, así que decide su autor. Su nota espera en la tarjeta: la fila dice "Aún no se envía: su nota saldrá cuando se cree esta pregunta", y su casilla está desmarcada y no se puede marcar. No cuenta en **Enviar N a los editores**. Cuando se cree la pregunta, abra Depurar otra vez y la nota se podrá enviar.
 
 #### Aplicar las correcciones de una tarjeta
 
 1. Marque las correcciones que quiere. Deje sin marcar las demás.
 2. Elija **Aplicar N correcciones** arriba en la tarjeta. En una tarjeta cerrada esto abre primero la tarjeta, para que vea cada antes y después; elija el botón otra vez para seguir.
-3. La tarjeta pregunta en el mismo lugar, sin ventana: "¿Aplicar N correcciones (Gramática)?" Dice cómo quedan las preguntas cambiadas (la opción **Las preguntas cambiadas quedan** de arriba de la página) y, si hay una eliminación entre ellas, que la pregunta va a **Reserva y quitadas**, de donde se puede recuperar. Elija **Aplicar N correcciones** otra vez para confirmar, o **Cancelar**.
+3. La tarjeta pregunta en el mismo lugar, sin ventana: "¿Aplicar N correcciones (Gramática)?" Dice cómo quedan las preguntas cambiadas (la opción **Las preguntas cambiadas quedan** de arriba de la página) y, si hay una eliminación entre ellas, que la pregunta va a Reservadas y eliminadas (**Reserva y quitadas** en el menú), de donde se puede recuperar. Elija **Aplicar N correcciones** otra vez para confirmar, o **Cancelar**.
 
 !!! screenshot "clean-up-apply"
     La tarjeta Gramática preguntando en el mismo lugar: ¿Aplicar 2 correcciones (Gramática)?, con Aplicar 2 correcciones y Cancelar.
@@ -75,8 +75,8 @@ Cuando la IA no dio respuesta para un capítulo, **Sin revisar** lista ese capí
 Lo que debe decidir una persona va al editor asignado al capítulo (o al último autor de la pregunta), en Requieren atención con su nota, y se menciona al editor en la pregunta.
 
 1. Marque los problemas que quiere enviar, en cada tarjeta, y edite sus notas.
-2. Marque **Enviar también las correcciones que no aplicó, como sugerencias** para enviarlas también.
-3. Elija **Enviar N a los editores**, debajo de las tarjetas.
+2. Marque **Enviar también las correcciones que no aplicó, como sugerencias** para enviarlas también. Empieza sin marcar.
+3. Elija **Enviar N a los editores**, debajo de las tarjetas. N cuenta las notas marcadas que pueden salir ahora, más las correcciones que no aplicó cuando la casilla de arriba está marcada. Una nota que espera a que se cree su pregunta no está en N; una línea bajo el botón dice cuántas esperan.
 
 !!! screenshot "clean-up-send"
     La última tarjeta y, debajo de las tarjetas, la casilla y el botón Enviar.
