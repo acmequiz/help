@@ -36,7 +36,7 @@ If the app cannot save there, it says **Save failed: choose another place.** and
 
 - Question text, answers or verses.
 - The word where reading stopped.
-- Recordings or transcripts.
+- Recordings.
 - Flags. They go to the question editors only.
 - Last names. Quizzers are a first name and a last initial.
 

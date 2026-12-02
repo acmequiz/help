@@ -28,7 +28,7 @@ While a run waits, Clean up shows who started it, when, and how many batches are
 ### Work through the results
 
 - **Fixes and removals (N)**: each fix shows the new wording, and a removal is marked **Remove**. Check the ones you want and choose **Apply N changes**. A question that fits two places can be changed with **Make it According To** or **Make it Context**.
-- **Problems for the editors (N)**: each goes to the editor assigned its chapter (or the question's last author) under Needs attention with your note. Edit a **Note** if you like, then choose **Send N to editors**. Check **Also send the fixes you didn't apply, as suggestions** to send those too.
+- The problems for the editors: each goes to the editor assigned its chapter (or the question's last author) under Needs attention with your note. Edit a **Note** if you like, then choose **Send N to the editors**. Check **Also send the fixes you didn't apply, as suggestions** to send those too.
 
 The audit is kept as you work, so leaving the page loses nothing. Leaving while an audit runs on the page asks first, since that run stops.
 

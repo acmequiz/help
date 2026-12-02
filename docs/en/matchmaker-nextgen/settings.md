@@ -144,7 +144,7 @@ The **Equipment** tab is for the Interface or Console that is plugged in, the pa
 
 ## Sounds and recording {#sounds}
 
-The **Sounds and recording** tab is for the theme, the sound of each event, and recording and transcribing answers. The recording part has its own page: [Recordings](recordings.md).
+The **Sounds and recording** tab is for the theme, the sound of each event, and recording the reading and the answers. The recording part has its own page: [Recordings](recordings.md).
 
 ## Tournament room {#room}
 
