@@ -18,8 +18,6 @@ MatchMaker NextGEN runs a quiz match at the table: the board, the clock, the qui
 - [Tournament room](tournament-room.md): join an event, leave a room, and clear a damaged one.
 - [Recordings](recordings.md): record the reading and the answers, and play them back.
 
-More pages are on the way; this list grows with them.
-
 ## Help inside the app {#in-app}
 
 In the app, press ++f1++ to open the help for the screen you are on. You do not need a connection to read it, and a match keeps running while the help is open.

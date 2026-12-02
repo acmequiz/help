@@ -7,7 +7,6 @@ Settings is where you set up this laptop and your rules: the rules, an ad-hoc to
 - Open Settings from the board, and move between its tabs.
 - Choose, copy, import, export and delete rules, and open them in the rule builder.
 - Run a small tournament on this laptop: enter the churches, teams and quizzers, lay out the rounds, play each match, and see the standings.
-- Find out which tabs have their help on the way.
 
 ## Open Settings {#open}
 
@@ -137,15 +136,15 @@ The **Displays** tab is for which screen shows what, each display's look, and th
 
 ## Practice team {#practice}
 
-The **Practice team** tab is for the quizzers who practice on this laptop. Its help is on the way.
+The **Practice team** tab is for the quizzers who practice on this laptop.
 
 ## Equipment {#equipment}
 
-The **Equipment** tab is for the Interface or Console that is plugged in, the pads, how each team is wired, and updates. Its help is on the way.
+The **Equipment** tab is for the Interface or Console that is plugged in, the pads, how each team is wired, and updates.
 
 ## Sounds and recording {#sounds}
 
-The **Sounds and recording** tab is for the theme, the sound of each event, and recording and transcribing answers. The recording part has its own page: [Recordings](recordings.md). The rest of this tab is on the way.
+The **Sounds and recording** tab is for the theme, the sound of each event, and recording and transcribing answers. The recording part has its own page: [Recordings](recordings.md).
 
 ## Tournament room {#room}
 
@@ -153,12 +152,12 @@ The **Tournament room** tab is for joining the room of a tournament run from the
 
 ## Account {#account}
 
-The **Account** tab is for your ACME account. A single match, an ad-hoc tournament and a tournament room need none. Its help is on the way.
+The **Account** tab is for your ACME account. A single match, an ad-hoc tournament and a tournament room need none.
 
 ## Language {#language}
 
-The **Language** tab is for the language of the app on this computer. Its help is on the way.
+The **Language** tab is for the language of the app on this computer.
 
 ## Help and feedback {#help}
 
-The **Help and feedback** tab is for help, what's new, feedback and updates. Press ++f1++ anywhere to open the help for the screen you are on. The rest of this tab is on the way.
+The **Help and feedback** tab is for help, what's new, feedback and updates. Press ++f1++ anywhere to open the help for the screen you are on.
