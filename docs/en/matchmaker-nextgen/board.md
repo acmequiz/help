@@ -16,6 +16,7 @@ The board is the screen you run the match from. It shows both teams, the questio
 
 - The team panels, left and right: the team name and score, then **Errors**, **Fouls** and **Appeals denied** when the rules count them. Under the figures, each quizzer has a row with points and errors. Quizzers who are not seated wait under BENCH.
 - The middle: the question number, the clock, the ruling panel and the **QUIZ AT A GLANCE** chart, with a square for each question below it. The big button at the bottom says what comes next: ARMED, PLACE QUIZZERS or **Match over**.
+- When recording is on, the **Recordings** section sits under the answer and lists each recorded answer with the quizzer's name. To play one back, see [Recordings](recordings.md).
 - The bottom bar: **Settings**, **New match**, **Undo**, **Restart** and **Tally**. At the right it says whether the Interface is connected, for example “Gen 1 Interface not connected”.
 
 ## Run a question {#question}
