@@ -65,6 +65,8 @@ A rule that names a type the organization no longer has shows a note in its row.
 - **Between positions**: **From** one number **to** another, counted from **The start** or **The end** (**Counted from**).
 - **The last question**: the type is always the last question of the section.
 
+A placement that names a type the organization no longer has shows the same note: the type is no longer one of the organization's types, and coaches see "This edition has no P questions." Change or delete its placement.
+
 ### Printing and scoring
 
 The summary beside **Printing and scoring** tells how the section prints (for example, "Numbered 1 to 20 · Always printed · No points"). Choose **Change** to set it, and **Hide** to fold it away:

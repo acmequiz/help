@@ -19,7 +19,7 @@ Una organización puede tener hasta 10 formatos. Abajo, "3 de 10 formatos" los c
 
 ## Añadir un formato
 
-1. Elija **Añadir formato**. Un formato nuevo se abre en su lugar, como copia del predeterminado (con "(copy)" añadido a su nombre). El primer formato que añade una organización empieza con una sección de 20 preguntas y sin reglas.
+1. Elija **Añadir formato**. Un formato nuevo se abre en su lugar, como copia del predeterminado (con "(copia)" añadido a su nombre). El primer formato que añade una organización empieza con una sección de 20 preguntas y sin reglas.
 2. Póngale un **Nombre**.
 3. Prepare sus secciones (vea [Una sección](#una-seccion)).
 4. Elija **Guardar** en la barra al pie de la página. **Guardar** está desactivado hasta que el formato esté completo; la barra dice qué falta.
@@ -66,6 +66,8 @@ Una regla que nombra un tipo que la organización ya no tiene muestra una nota e
 - **En posiciones**: escriba los números de las preguntas, separados por comas (por ejemplo 4, 8, 12).
 - **Entre posiciones**: **Desde** un número **hasta** otro, contando desde **El principio** o **El final** (**Contando desde**).
 - **La última pregunta**: el tipo es siempre la última pregunta de la sección.
+
+Una colocación que nombra un tipo que la organización ya no tiene muestra la misma nota: el tipo ya no es uno de los tipos de la organización, y los entrenadores ven "Esta edición no tiene preguntas P." Cambie o elimine su colocación.
 
 ### Impresión y puntos
 
