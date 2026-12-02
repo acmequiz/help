@@ -1,0 +1,3 @@
+# lang|text|reason  (one label per line; the text is a word on a screen that is not in the app's locale file)
+en|Edit|Button on the Rules tab: the app keeps it in code, not in its locale file
+en|View|Button on the Rules tab: the app keeps it in code, not in its locale file

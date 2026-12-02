@@ -307,6 +307,19 @@ class Faults(unittest.TestCase):
         self.assertEqual(problems, [])
         self.assertEqual(bundles["en"]["news"], "2026-12")
 
+    def test_a_month_id_may_start_with_m_for_apps_whose_allowlist_wants_a_letter(self):
+        mk = MKDOCS + "    - swordful/whats-new.md" + chr(10)
+        pages = {k: dict(v) for k, v in GOOD.items()}
+        pages["en"]["swordful/whats-new"] = article(h2("m2026-12", "December 2026") + h2("m2026-11", "November 2026"), "What's New")
+        pages["es"]["swordful/whats-new"] = article(h2("m2026-12", "Diciembre de 2026") + h2("m2026-11", "Noviembre de 2026"), "Novedades")
+        s = Site(pages, mkdocs=mk)
+        try:
+            bundles, _, problems = s.run()
+        finally:
+            s.close()
+        self.assertEqual(problems, [])
+        self.assertEqual(bundles["en"]["news"], "2026-12")
+
 
 class TheRealPages(unittest.TestCase):
     """The repo's own Swordful pages go through the same writer: built once, both languages."""
@@ -349,7 +362,7 @@ class TheNextGenSection(unittest.TestCase):
             en = json.loads((out / "matchmaker-nextgen.en.json").read_text(encoding="utf-8"))
             es = json.loads((out / "matchmaker-nextgen.es.json").read_text(encoding="utf-8"))
         self.assertEqual((en["app"], en["lang"], es["lang"]), ("matchmaker-nextgen", "en", "es"))
-        self.assertEqual([p["slug"] for p in en["pages"]], ["index"])
+        self.assertEqual([p["slug"] for p in en["pages"]], ["index", "getting-started", "new-match", "board", "displays", "whats-new", "old-and-new", "power-cut", "rules", "review", "export", "settings", "tournament-room", "recordings"])  # H2a: the first pages, in nav order
         self.assertEqual(en["pages"][0]["title"], "MatchMaker NextGEN")
         self.assertEqual(es["pages"], [])  # the Spanish page waits for its pass (tools/spanish-pending.txt)
 

@@ -12,6 +12,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check_labels  # noqa: E402
 import rules  # noqa: E402
 
 
@@ -148,6 +149,25 @@ class SiteText(unittest.TestCase):
         self.assertNotIn("colour", t)
         self.assertIn("Hi & bye", t)
         self.assertIn("Zz", t)
+
+
+class RefPerApp(unittest.TestCase):
+    APPS = {"a": {"ref": "origin/dev"}, "b": {"ref": "origin/main"}}
+
+    def test_no_ref_uses_each_apps_own(self):
+        self.assertEqual(check_labels.pick_ref([], "a", self.APPS), "origin/dev")
+        self.assertEqual(check_labels.pick_ref([], "b", self.APPS), "origin/main")
+
+    def test_app_ref_applies_to_that_app_only(self):
+        self.assertEqual(check_labels.pick_ref(["a=x1"], "a", self.APPS), "x1")
+        self.assertEqual(check_labels.pick_ref(["a=x1"], "b", self.APPS), "origin/main")
+
+    def test_bare_ref_still_applies_to_every_app(self):
+        self.assertEqual(check_labels.pick_ref(["zz"], "b", self.APPS), "zz")
+
+    def test_app_ref_beats_bare_ref(self):
+        self.assertEqual(check_labels.pick_ref(["zz", "a=x1"], "a", self.APPS), "x1")
+        self.assertEqual(check_labels.pick_ref(["a=x1", "zz"], "b", self.APPS), "zz")
 
 
 if __name__ == "__main__":

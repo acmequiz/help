@@ -2,8 +2,9 @@
 
 Run from the repo root:  .venv/Scripts/python tools/check_labels.py
 Options:
-  --ref REF          the git ref to read every app's locale files at (default: each
-                     app's ref in tools/apps.json); the files are read with
+  --ref REF|APP=REF  the git ref to read locale files at: a bare REF is used for
+                     every app, APP=REF for that app only and may be repeated
+                     (default: each app's ref in tools/apps.json); the files are read with
                      `git show`, so the app's checkout is never changed
   --repo APP=PATH    an app's checkout (default: its repo in tools/apps.json,
                      relative to this repo's folder)
@@ -186,9 +187,23 @@ def shot_differences(shots: dict[str, dict[str, list[str]]], default: str, defau
     return out
 
 
+def pick_ref(refs: list[str], name: str, apps: dict) -> str:
+    """The ref to read an app's locale files at: its own `APP=REF` from --ref, else a bare
+    --ref, else the app's ref in apps.json."""
+    bare = None
+    for r in refs:
+        key, sep, val = r.partition("=")
+        if sep and key in apps:
+            if key == name:
+                return val
+        elif not sep:
+            bare = r
+    return bare or apps[name].get("ref", "origin/main")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ref")
+    ap.add_argument("--ref", action="append", default=[], metavar="REF|APP=REF")
     ap.add_argument("--repo", action="append", default=[], metavar="APP=PATH")
     ap.add_argument("--docs", default=str(ROOT / "docs"))
     ap.add_argument("--inside", action="append", default=[])
@@ -215,7 +230,7 @@ def main() -> int:
     words: dict[str, dict[str, Words]] = {}
     summary: list[str] = []
     for name, repo in repos.items():
-        ref = a.ref or apps[name].get("ref", "origin/main")
+        ref = pick_ref(a.ref, name, apps)
         words[name], commit, total = load_words(apps[name], repo, ref, langs)
         summary.append(f"{name} {total} strings at {ref} ({commit})")
     exceptions = load_exceptions()
