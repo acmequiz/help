@@ -50,7 +50,7 @@ More: [AI in the editor](editors/ai.md) · [AI keys and costs](project-managers/
 
 Bring last season's questions over from another project, or import a spreadsheet, a text file, a Word document or a PDF. You match the file's columns and values to the project and check every row before anything comes in.
 
-Then the steps on the **Build** tab shape the questions: AI cleans up their wording and duplicates, you remove the kinds you don't want, trim the verses that have too many and fill the verses that have too few. Each step shows what it found before it changes anything, and tools for any time change many questions at once by rule.
+Then the steps on the **Build** page shape the questions: AI cleans up their wording and duplicates, you remove the kinds you don't want, trim the verses that have too many and fill the verses that have too few. Each step shows what it found before it changes anything, and tools for any time change many questions at once by rule.
 
 More: [Build and Start](project-managers/build-start.md) · [Import questions](project-managers/import.md) · [Clean up, remove, trim and fill](project-managers/clean-up-and-fill.md) · [Change many questions at once](project-managers/change-many.md)
 
@@ -128,7 +128,7 @@ What you see depends on your role in each project and organization.
 |---|---|---|
 | An editor | write questions on your chapters and sign off others' | [Write a question](editors/write-a-question.md) |
 | A project manager | set up the project, build its questions, run the team and publish | [Create a project](project-managers/create-a-project.md) |
-| An organization admin | look after the organization: its admins, question style and AI key | [The organization page](org-admins/organization-page.md) |
+| An organization admin | look after the organization: its admins, question style, quiz formats and AI key | [The organization page](org-admins/organization-page.md) |
 | A tournament director | download the question sets you were given | [Tournament sets](tournament-directors/tournament-sets.md) |
 
 Project managers and admins can do everything editors can, so the editors' pages are for them too.

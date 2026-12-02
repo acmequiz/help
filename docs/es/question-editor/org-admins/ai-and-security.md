@@ -14,11 +14,11 @@ Sin clave propia, el trabajo con IA de la organización usa la clave de ACME, ha
 
 Las claves se guardan cifradas, y solo se muestran sus últimos 4 caracteres. Modelos, Probar, Copiar, Cambiar nombre y Eliminar funcionan como en su propia clave: vea [Claves de IA y costos](../project-managers/ai-keys-and-costs.md).
 
-Los administradores del proyecto que no son administradores de la organización no ven la clave de la organización. En **Configuración › IA** de su proyecto ven su propia clave y lo que gasta el proyecto.
+Los administradores del proyecto que no son administradores de la organización no ven la clave de la organización. En **Configuración del proyecto › IA** de su proyecto ven su propia clave y lo que gasta el proyecto.
 
 ## Lo que gasta la organización
 
-La misma pestaña muestra **Gasto en IA este mes**: el total y el número de llamadas, cuánto del límite de ACME se ha usado, el gasto **Por clave** (**Claves propias de las personas**, **La clave de la organización**, **La clave de ACME**) y, en **Por tarea**, lo que costó cada tarea. El administrador de cada proyecto ve lo mismo para un proyecto en su **Configuración › IA**.
+La misma pestaña muestra **Gasto en IA este mes**: el total y el número de llamadas, cuánto del límite de ACME se ha usado, el gasto **Por clave** (**Claves propias de las personas**, **La clave de la organización**, **La clave de ACME**) y, en **Por tarea**, lo que costó cada tarea. El administrador de cada proyecto ve lo mismo para un proyecto en su **Configuración del proyecto › IA**.
 
 !!! screenshot "ai-and-security-org-ai"
     Organización › IA: el gasto de este mes y luego las claves de IA de la organización.

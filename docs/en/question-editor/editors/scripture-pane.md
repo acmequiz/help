@@ -55,7 +55,7 @@ People who may change the Quote Lists can open the selected verse's lists from t
 
 ### Quote List coverage
 
-To see which Quote List passages still need quote questions, open the **Quote List gaps** tile on **Write and review**'s overview. It shows when the project has an official Quote List. Under **Quote List coverage**, turn on **Show 7 verses** to list them, and click one to open the editor there.
+To see which Quote List passages still need quote questions, open the **Quote List gaps** tile on the **Overview**. It shows when the project has an official Quote List. Under **Quote List coverage**, turn on **Show 7 verses** to list them, and click one to open the editor there.
 
 ![The Quote List gaps tile opened: Quote List coverage with its switch on and a row of verse buttons.](../../assets/en/scripture-pane-quote-coverage.png)
 

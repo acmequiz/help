@@ -1,6 +1,6 @@
 # General settings
 
-**Settings › General** is the first tab of a project's **Settings**. It holds the project's own settings: its name, its dates, where its quote questions come from, and the four below. Project managers, organization admins and ACME can change them. Everyone else on the project doesn't see this tab.
+**Project settings › General** is the first tab of a project's **Project settings**. It holds the project's own settings: its name, its dates, where its quote questions come from, and the four below. Project managers, organization admins and ACME can change them. Everyone else on the project doesn't see this tab.
 
 Change what you need, then choose **Save**. Nothing can be changed once the project is archived.
 
@@ -17,7 +17,7 @@ The name, **Available from**, **Archive on** and **Quote list** are explained in
 
 You don't pick most of these here:
 
-1. A project moves from **Setup** to **Editing** with **Start editing** on its **Set up** tab (see [Create a project](create-a-project.md)), not from this box.
+1. A project moves from **Setup** to **Editing** with **Start editing** on its **Set up** page (see [Create a project](create-a-project.md)), not from this box.
 2. A project becomes **Published** when you publish a release (see [Releases](releases.md)).
 3. The one change you make here is to archive a project early: open **Status**, choose **Archived** and choose **Save**.
 

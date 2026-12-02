@@ -1,8 +1,8 @@
 # Collections and targets
 
-Collections group a project's questions by how they are used. Targets say how many questions are enough. Both are on **Settings › Collections & targets**.
+Collections group a project's questions by how they are used. Targets say how many questions are enough. Both are on **Project settings › Collections & targets**.
 
-Project managers and organization admins change this tab. Editors see the same tab, read only, under **Style and lists › Collections & targets**. Change what you need, then choose **Save** at the foot of the page. While the project is locked after its last release, the tab waits until another release is planned (see [Releases](releases.md)).
+Project managers and organization admins change this tab. Editors see the same tab, read only, in the sidebar, as **Collections & targets**. Change what you need, then choose **Save** at the foot of the page. While the project is locked after its last release, the tab waits until another release is planned (see [Releases](releases.md)).
 
 ## Set the project target
 

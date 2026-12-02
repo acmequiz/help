@@ -1,12 +1,12 @@
 # Construir y Comenzar
 
-La pestaña **Construir** es donde usted lleva un proyecto desde ninguna pregunta hasta la cobertura completa, listo para entregarlo a los editores. Su primer paso, **1 Comenzar**, decide de dónde vienen las preguntas: de otro proyecto, de un archivo o de nada.
+La página **Construir** es donde usted lleva un proyecto desde ninguna pregunta hasta la cobertura completa, listo para entregarlo a los editores. Su primer paso, **1 Comenzar**, decide de dónde vienen las preguntas: de otro proyecto, de un archivo o de nada.
 
 Construir es para los administradores del proyecto, los administradores de la organización y ACME. Cualquier otra persona que la abra ve **Solo el administrador del proyecto construye las preguntas.**
 
 ## La página Construir
 
-Abra la pestaña **Construir**. Junto a la página abierta hay dos listas:
+Abra la página **Construir**. Junto a la página abierta hay dos listas:
 
 - **Construir las preguntas**: los pasos en orden, **1 Comenzar**, **2 Depurar**, **3 Quitar tipos**, **4 Recortar**, **5 Completar** y **Entregar**, que se hace en Equipo.
 - **Herramientas**: **Cambiar varias a la vez**, **Posibles duplicadas**, **Reserva y quitadas**, **Actualizaciones del texto** e **Historial**.

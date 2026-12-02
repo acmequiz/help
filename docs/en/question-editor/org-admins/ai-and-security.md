@@ -20,11 +20,11 @@ With two or more of the organization's keys saved, the card also shows **Each jo
 
 ![Organization › AI: the organization's keys with Each job's key under them.](../../assets/en/ai-and-security-org-job-keys.png)
 
-Project managers who are not admins don't see the organization's key. In their project's **Settings › AI** they see their own key and what the project spends.
+Project managers who are not admins don't see the organization's key. In their project's **Project settings › AI** they see their own key and what the project spends.
 
 ## What the organization spends
 
-The same tab shows **AI spending this month**: the total and number of calls, how much of ACME's allowance is used, the spend **By whose key** (**People's own keys**, **The organization's key**, **ACME's key**) and, under **By job**, what each job cost, and under **By model** what each model cost. Each project's manager sees the same for one project in its **Settings › AI**.
+The same tab shows **AI spending this month**: the total and number of calls, how much of ACME's allowance is used, the spend **By whose key** (**People's own keys**, **The organization's key**, **ACME's key**) and, under **By job**, what each job cost, and under **By model** what each model cost. Each project's manager sees the same for one project in its **Project settings › AI**.
 
 ![Organization › AI: this month's spend, then the organization's AI keys.](../../assets/en/ai-and-security-org-ai.png)
 

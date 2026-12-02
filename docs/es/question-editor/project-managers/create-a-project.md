@@ -1,6 +1,6 @@
 # Crear un proyecto
 
-Un proyecto es el conjunto de preguntas de una temporada: sus libros, su traducción, sus fechas y su equipo. Usted lo crea con un formulario breve y luego lo termina en la pestaña **Preparar**, paso a paso, hasta que los editores pueden empezar a escribir.
+Un proyecto es el conjunto de preguntas de una temporada: sus libros, su traducción, sus fechas y su equipo. Usted lo crea con un formulario breve y luego lo termina en la página **Preparar**, paso a paso, hasta que los editores pueden empezar a escribir.
 
 ## Quién puede crear un proyecto
 
@@ -17,7 +17,7 @@ Los administradores de la organización pueden crear un proyecto en su organizac
     - **Administrador del proyecto (correo)**: opcional. Escríbalo cuando otra persona vaya a preparar el proyecto: recibe una invitación de inmediato y termina la preparación.
     - **Primer hito**: opcional. La fecha de la primera publicación de preguntas, a más tardar en **Disponible desde**. Si lo deja en blanco, lo planifica durante la preparación.
     - **Lista de citas**: vea Lista de citas más abajo.
-3. Elija **Crear proyecto**. Queda disponible cuando los campos obligatorios están llenos. El proyecto se abre en su pestaña **Preparar**.
+3. Elija **Crear proyecto**. Queda disponible cuando los campos obligatorios están llenos. El proyecto se abre en su página **Preparar**.
 
 !!! screenshot "create-a-project-form"
     El formulario Nuevo proyecto lleno, con la temporada debajo de Archivar el.
@@ -28,7 +28,7 @@ Un proyecto nuevo empieza con una meta de 5,000 preguntas. Se cambia en [Colecci
 
 ## Preparar el proyecto
 
-Mientras un proyecto está en preparación, la pestaña **Preparar** es su inicio. Los editores pueden abrir el proyecto y leer el texto, pero no pueden escribir preguntas hasta que usted empiece la edición.
+Mientras un proyecto está en preparación, la página **Preparar** es su inicio. Los editores pueden abrir el proyecto y leer el texto, pero no pueden escribir preguntas hasta que usted empiece la edición.
 
 Arriba, **Siguiente paso** indica lo siguiente que hay que hacer y tiene un botón que lo abre. Debajo, una fila por paso muestra si está hecho, su valor, la pestaña donde se hace y un botón para abrirla:
 
@@ -43,15 +43,15 @@ Arriba, **Siguiente paso** indica lo siguiente que hay que hacer y tiene un bot�
 - **Primer hito**: la fecha de la primera publicación del proyecto.
 
 !!! screenshot "create-a-project-setup"
-    La pestaña Preparar: la tarjeta Siguiente paso, Empezar la edición en espera y las filas de los pasos.
+    La página Preparar: la tarjeta Siguiente paso, Empezar la edición en espera y las filas de los pasos.
 
-**Empezar la edición** queda desactivado mientras falte un paso obligatorio, y la línea de abajo dice qué falta. Cuando no falta nada, elija **Empezar la edición**: los editores ya pueden escribir preguntas, y el proyecto se abre en su Resumen. La pestaña **Preparar** sigue ahí, con un botón en cada fila para cambiar ese paso.
+**Empezar la edición** queda desactivado mientras falte un paso obligatorio, y la línea de abajo dice qué falta. Cuando no falta nada, elija **Empezar la edición**: los editores ya pueden escribir preguntas, y el proyecto se abre en su Resumen. La página **Preparar** sigue ahí, con un botón en cada fila para cambiar ese paso.
 
-Si indicó otro administrador del proyecto, la pestaña **Preparar** dice que espera a que acepte la invitación, y luego quién lo está preparando.
+Si indicó otro administrador del proyecto, la página **Preparar** dice que espera a que acepte la invitación, y luego quién lo está preparando.
 
 ## Libros
 
-Abra **Configuración › Libros** (el paso **Elegir libros** también la abre).
+Abra **Configuración del proyecto › Libros** (el paso **Elegir libros** también la abre).
 
 1. Escoja un libro en **Agregar un libro**.
 2. Elija **Libro completo**, o **Capítulos** y escríbalos, por ejemplo 1-4, 6, 9-12. Los capítulos no necesitan ser seguidos.
@@ -62,7 +62,7 @@ Con dos o más libros, cada libro necesita un **Nombre corto del libro**: hasta 
 
 ## Lista de citas
 
-**Lista de citas** indica de dónde vienen las preguntas de cita. Se elige en el formulario y puede cambiarse después en **Configuración › General**:
+**Lista de citas** indica de dónde vienen las preguntas de cita. Se elige en el formulario y puede cambiarse después en **Configuración del proyecto › General**:
 
 - **Sí: las preguntas de cita se generan de ella**: las listas de citas del proyecto producen sus preguntas de cita.
 - **Sugerida: una guía para preguntas de cita escritas a mano**: los editores escriben las preguntas de cita, y la lista los orienta.
@@ -72,5 +72,5 @@ Más sobre las listas: [Listas de citas](quote-lists.md).
 
 ## Qué debe saber
 
-- **Configuración › General** guarda el nombre, las fechas, **Lista de citas** y los demás ajustes del proyecto (vea [Ajustes generales](general-settings.md)). La traducción no se cambia ahí; mientras el proyecto no tenga preguntas, puede cambiarla en [Comenzar](build-start.md).
+- **Configuración del proyecto › General** guarda el nombre, las fechas, **Lista de citas** y los demás ajustes del proyecto (vea [Ajustes generales](general-settings.md)). La traducción no se cambia ahí; mientras el proyecto no tenga preguntas, puede cambiarla en [Comenzar](build-start.md).
 - Para mover la fecha de **Archivar el** más adelante, vea [Fin de temporada](end-of-season.md).

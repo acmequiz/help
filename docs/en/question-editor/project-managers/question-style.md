@@ -6,7 +6,7 @@ Your organization keeps a template of all this. Each new project gets its own co
 
 ## Where it is
 
-Open **Settings › Question style**. Organization admins and project managers can change it. Editors read the same page, without changing it, under **Style and lists › Question style** (their menu calls it **Style guide**).
+Open **Project settings › Question style**. Organization admins and project managers can change it. Editors read the same page, without changing it, in the sidebar, where it is called **Style guide**.
 
 ## Change a question type
 

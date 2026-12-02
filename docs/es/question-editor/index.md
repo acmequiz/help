@@ -54,7 +54,7 @@ Más: [La IA en el editor](editors/ai.md) · [Claves de IA y costos](project-man
 
 Traiga las preguntas de la temporada pasada desde otro proyecto, o importe una hoja de cálculo, un archivo de texto, un documento de Word o un PDF. Usted relaciona las columnas y los valores del archivo con el proyecto y revisa cada fila antes de que entre algo.
 
-Después, los pasos de la pestaña **Construir** dan forma a las preguntas: la IA depura su redacción y las duplicadas, usted quita los tipos de pregunta que no quiere, recorta los versículos que tienen demasiadas y completa los que tienen pocas. Cada paso muestra lo que encontró antes de cambiar algo, y las herramientas para cualquier momento cambian muchas preguntas a la vez según una regla.
+Después, los pasos de la página **Construir** dan forma a las preguntas: la IA depura su redacción y las duplicadas, usted quita los tipos de pregunta que no quiere, recorta los versículos que tienen demasiadas y completa los que tienen pocas. Cada paso muestra lo que encontró antes de cambiar algo, y las herramientas para cualquier momento cambian muchas preguntas a la vez según una regla.
 
 Más: [Construir y Comenzar](project-managers/build-start.md) · [Importar preguntas](project-managers/import.md) · [Depurar, quitar, recortar y completar](project-managers/clean-up-and-fill.md) · [Cambiar muchas preguntas a la vez](project-managers/change-many.md)
 
@@ -78,7 +78,7 @@ El Resumen de cada persona empieza con **Le esperan**: las ediciones que esperan
 Más: [Equipo](project-managers/team.md) · [Avance](project-managers/progress.md) · [Su configuración](start/your-settings.md)
 
 !!! screenshot "overview-needs-you"
-    Escribir y revisar › Resumen: Le esperan con Sus capítulos, Aprobar 4 y Aceptar 3 preguntas, y debajo los mosaicos del proyecto.
+    Resumen: Le esperan con Sus capítulos, Aprobar 4 y Aceptar 3 preguntas, y debajo los mosaicos del proyecto.
 
 ### Publicar en sus fechas
 
@@ -131,7 +131,7 @@ Lo que ve depende de su función en cada proyecto y organización.
 |---|---|---|
 | Editor | escribe preguntas de sus capítulos y aprueba las de otros | [Escribir una pregunta](editors/write-a-question.md) |
 | Administrador del proyecto | prepara el proyecto, construye sus preguntas, dirige al equipo y publica | [Crear un proyecto](project-managers/create-a-project.md) |
-| Administrador de la organización | cuida la organización: sus administradores, el estilo de las preguntas y la clave de IA | [La página de la organización](org-admins/organization-page.md) |
+| Administrador de la organización | cuida la organización: sus administradores, el estilo de las preguntas, los formatos de quiz y la clave de IA | [La página de la organización](org-admins/organization-page.md) |
 | Director de torneo | descarga los conjuntos de preguntas que se le dieron | [Conjuntos para torneos](tournament-directors/tournament-sets.md) |
 
 Los administradores del proyecto y de la organización pueden hacer todo lo que hace un editor, así que las páginas para editores también son para ellos.

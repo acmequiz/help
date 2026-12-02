@@ -1,6 +1,6 @@
 # Releases
 
-The **Release** tab is where you plan what quizzers get and when, publish, and tell people. Project managers and organization admins use it; editors see the next release on their Overview.
+The **Release** page is where you plan what quizzers get and when, publish, and tell people. Project managers and organization admins use it; editors see the next release on their Overview.
 
 ## Plan milestones
 
@@ -77,4 +77,4 @@ After each release, the project's managers get an email saying that release went
 
 ## The morning email's time
 
-When chapters are left without an editor (an invitation withdrawn or expired before anyone accepted it), the project's managers get one email about them in the morning. To choose when it comes, open **Settings › General**, set the **Morning email**'s **Time** and **Time zone** (7:00 Eastern Time to start), and choose **Save**.
+When chapters are left without an editor (an invitation withdrawn or expired before anyone accepted it), the project's managers get one email about them in the morning. To choose when it comes, open **Project settings › General**, set the **Morning email**'s **Time** and **Time zone** (7:00 Eastern Time to start), and choose **Save**.

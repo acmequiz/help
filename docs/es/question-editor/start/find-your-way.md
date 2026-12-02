@@ -1,65 +1,66 @@
 # Ubíquese en el editor
 
-Todas las páginas del editor tienen el mismo marco: una barra lateral angosta a la izquierda, el encabezado del proyecto arriba, una línea de avisos debajo cuando hay algo que saber y la ruta de navegación sobre la página. Al iniciar sesión, el editor abre el proyecto en el que trabajó por última vez, en su página de inicio.
+Todas las páginas del editor tienen el mismo marco: la barra lateral a la izquierda, que es el único menú, una fila de ruta de navegación en lo alto de la página con un botón **Ayuda** en su extremo derecho, y una línea de avisos debajo cuando hay algo que saber. Al iniciar sesión, el editor abre donde está su próximo paso. Un editor llega al editor de preguntas, en el próximo capítulo que le dieron o donde se quedó (al Resumen mientras el proyecto aún se está preparando). Un administrador del proyecto llega a la página de inicio del proyecto en el que trabajó por última vez: **Preparar** mientras se prepara, y si no, **Resumen**. Un administrador de la organización llega a la página de su organización.
 
 !!! screenshot "find-your-way-shell"
-    Un proyecto abierto en Escribir y revisar: la barra lateral, el selector de proyectos, las pestañas de etapas con Ahora y un número, la línea de avisos y la ruta de navegación.
+    Un proyecto abierto en Resumen: la barra lateral con Escribir preguntas arriba y las etapas debajo, la ruta de navegación, el botón Ayuda y la línea de avisos.
 
 ## Sus proyectos
 
-**Proyectos**, arriba en la barra lateral, muestra todos los proyectos en que trabaja en **Sus proyectos**, en dos pestañas que muestran cuántos hay, como **Activos (4)** y **Archivados (1)**. Cada tarjeta tiene un solo botón, **Abrir**. Si usted administra una organización, primero aparece **Organizaciones que administra**, con una tarjeta por organización que muestra su código, su nombre, cuántos proyectos tiene y, cuando los hay, cuántos cambios de estilo esperan revisión. Para empezar un proyecto, use **Nuevo proyecto**, a la derecha de **Sus proyectos** (vea [Crear un proyecto](../project-managers/create-a-project.md)).
+**Proyectos**, en la barra lateral, muestra todos los proyectos en que trabaja en **Sus proyectos**, en dos pestañas que muestran cuántos hay, como **Activos (4)** y **Archivados (1)**. Cada tarjeta tiene un solo botón, **Abrir**. Si usted administra una organización, primero aparece **Organizaciones que administra**, con una tarjeta por organización que muestra su código, su nombre, cuántos proyectos tiene y, cuando los hay, cuántos cambios de estilo esperan revisión. Para empezar un proyecto, use **Nuevo proyecto**, a la derecha de **Sus proyectos** (vea [Crear un proyecto](../project-managers/create-a-project.md)).
 
 ## La barra lateral
 
-La barra lateral tiene los lugares que están fuera de un proyecto, cada uno con un ícono sobre su nombre:
+La barra lateral junta todo en un solo lugar, de arriba abajo:
 
-- El cuadro E del editor, arriba, vuelve al proyecto en el que trabajó por última vez.
-- **Proyectos**: la lista de arriba.
-- **Organización**, si administra una (con varias, un elemento por organización, con su código).
-- **Torneos**, si una organización le dio preguntas para sus torneos.
+- El nombre del proyecto, con su organización debajo. Elíjalo para cambiar de proyecto (vea abajo).
+- **Escribir preguntas**, un botón de color. Abre el editor en su próximo capítulo asignado o, si no hay, donde usted se quedó, y su segunda línea dice el lugar, por ejemplo "Juan 4". Está en todas las páginas de un proyecto, para quien puede escribir.
+- **Buscar**, para páginas, acciones y versículos (vea Buscar con Ctrl+K, abajo).
+- Las páginas del proyecto, por etapa (vea abajo).
+- Los lugares fuera de un proyecto: **Proyectos**, **Organización**, si administra una (con varias, un elemento por organización, con su código), y **Torneos**, si una organización le dio preguntas para sus torneos.
+- Al pie: **Comentarios** (vea [Enviar comentarios](feedback.md)), **Configuración** (vea [Su configuración](your-settings.md)) y su foto o sus iniciales. Esta última abre el menú de la cuenta: su rol, un interruptor **Modo oscuro** y **Cerrar sesión**.
 
-Al pie están el interruptor de claro y oscuro, **Comentarios** (vea [Enviar comentarios](feedback.md)), **Ayuda**, que abre esta ayuda en una pestaña nueva, **Configuración** (vea [Su configuración](your-settings.md)) y su foto o sus iniciales. Esta última abre el menú de la cuenta: su rol y **Cerrar sesión**.
+Cuando abre el editor de preguntas, la barra lateral se pliega a una columna de íconos para que las preguntas tengan el espacio. Elija **Mostrar el menú** para abrirla otra vez y **Ocultar el menú** para plegarla de nuevo. El editor recuerda su elección en este navegador. El menú de la cuenta, con **Modo oscuro**, queda a un clic también con la barra plegada.
 
-En un teléfono, la barra lateral es el menú ☰, con una fila para cada lugar.
+En un teléfono, la barra lateral es el menú ☰ de la barra de arriba, con la misma lista. El botón **Ayuda** queda en el extremo derecho de la barra de arriba.
 
 ## El selector de proyectos
 
-El nombre del proyecto, a la izquierda del encabezado, es el selector de proyectos. Elíjalo para ver:
+El nombre del proyecto, arriba en la barra lateral, es el selector de proyectos. Elíjalo para ver:
 
 - sus proyectos (con **Buscar un proyecto** cuando son muchos). Al elegir otro proyecto, usted sigue en la misma página allí, así que puede pasar de las Listas de citas de un proyecto directo a las de otro.
 - **Nuevo proyecto**, si puede crear uno (con varias organizaciones, le pregunta en cuál), y **Todos los proyectos**, que abre su página Proyectos.
-- debajo, todo lo del proyecto abierto, por etapa, con lo que espera en cada página.
 
-## Las pestañas de etapas
+## Las etapas
 
-En el encabezado, las pestañas son las etapas del proyecto. Los administradores del proyecto ven seis:
+Bajo **Buscar**, la barra lateral lista las páginas del proyecto. Los administradores del proyecto ven:
 
 - **Preparar**: los pasos antes de que los editores escriban.
-- **Construir**: empezar o importar las preguntas, depurar, recortar, completar con IA y entregar. Un proyecto archivado no tiene la pestaña Construir.
-- **Escribir y revisar**: el resumen del proyecto, el editor y la aprobación.
+- **Construir**: empezar o importar las preguntas, depurar, recortar, completar con IA y entregar. Un proyecto archivado no tiene Construir.
+- **Resumen**: lo que le espera y cómo va el proyecto.
 - **Publicar**: los hitos, qué sale y cuándo, y la exportación.
 - **Equipo**: las personas, sus roles y sus capítulos.
-- **Configuración**: la configuración del proyecto.
+- **Configuración del proyecto**: la configuración del proyecto.
 
-Las cuatro primeras muestran dónde está el proyecto: una marca cuando una etapa está hecha, **Ahora** en la etapa en que está y un círculo en las que faltan.
+Una etapa con páginas debajo tiene una flecha. Ábrala para verlas; la etapa en que está queda abierta.
 
-Los editores ven dos pestañas: **Escribir y revisar** y **Estilo y listas** (la guía de estilo, las colecciones y metas, y las Listas de citas).
+**Preparar**, **Construir**, **Resumen** y **Publicar** muestran dónde está el proyecto: una marca cuando una etapa está hecha, **Ahora** en la etapa en que está y el nombre atenuado en las que faltan.
 
-En una pantalla angosta, las pestañas se vuelven una lista bajo el selector, cada una con las mismas marcas.
+Los editores ven **Resumen** y las páginas de estilo, cada una con su nombre: **Guía de estilo**, **Colecciones y metas** y **Listas de citas**.
 
 ### Números y marcas
 
-Una pestaña con algo que lo espera lo muestra. **Preparar** cuenta los pasos que faltan. **Escribir y revisar** cuenta los cambios que esperan su aprobación, sus cambios devueltos y las sugerencias externas. Un punto en **Construir** quiere decir que hay algo nuevo: **Nuevo: hay una actualización del texto**. Los mismos números aparecen en las páginas del menú del selector y en los lugares de la barra lateral (los cambios de estilo que una organización debe revisar, las novedades de sus comentarios), así que puede seguirlos hasta la página que los tiene.
+Una página con algo que lo espera lo muestra. **Preparar** cuenta los pasos que faltan. **Resumen** cuenta los cambios que esperan su aprobación, sus cambios devueltos y las sugerencias externas. Un punto en **Construir** quiere decir que hay algo nuevo: **Nuevo: hay una actualización del texto**. Los mismos números aparecen en las páginas bajo una etapa y en los lugares de abajo (los cambios de estilo que una organización debe revisar, las novedades de sus comentarios), así que puede seguirlos hasta la página que los tiene.
 
 ## Las pestañas de Configuración
 
-La **Configuración** del proyecto tiene pestañas: **General**, **Libros**, **Estilo de preguntas**, **Colecciones y metas**, **Listas de citas** e **IA**. Cada pestaña tiene su propia dirección (por ejemplo, …/settings/general), así que puede guardarla como favorito o enviarla a alguien del equipo.
+La **Configuración del proyecto** tiene pestañas: **General**, **Libros**, **Estilo de preguntas**, **Colecciones y metas**, **Listas de citas** e **IA**. Cada pestaña tiene su propia dirección (por ejemplo, …/settings/general), así que puede guardarla como favorito o enviarla a alguien del equipo.
 
-Los editores ven **Estilo de preguntas**, **Colecciones y metas** y **Listas de citas**, en **Estilo y listas**.
+Los editores ven las pestañas **Estilo de preguntas**, **Colecciones y metas** y **Listas de citas**, cada una en la barra lateral con su propio nombre (la primera como **Guía de estilo**).
 
 ## La línea de avisos
 
-Cuando el proyecto tiene algo que usted debe saber (una publicación cercana que no está lista, una actualización del texto lista, capítulos sin editor, el proyecto a punto de archivarse), una línea bajo el encabezado lo dice, lo más urgente primero, con su acción. **Cerrar este aviso** lo oculta hasta que vuelva a iniciar sesión; vuelve antes si la advertencia cambia. "+2" y similares al final abren los demás.
+Cuando el proyecto tiene algo que usted debe saber (una publicación cercana que no está lista, una actualización del texto lista, capítulos sin editor, el proyecto a punto de archivarse), una línea bajo la ruta de navegación lo dice, lo más urgente primero, con su acción. **Cerrar este aviso** lo oculta hasta que vuelva a iniciar sesión; vuelve antes si la advertencia cambia. "+2" y similares al final abren los demás.
 
 Si dejó una pregunta a medio escribir, la línea lo dice primero, por ejemplo **Borrador en Juan 3:16**, con **Abrir** para volver a ella. Vea [Escribir una pregunta](../editors/write-a-question.md).
 
@@ -67,16 +68,22 @@ Si dejó una pregunta a medio escribir, la línea lo dice primero, por ejemplo *
 
 La ruta de navegación sobre la página guarda el camino que usted siguió, no el lugar de la página en los menús. El ícono de la casa va al inicio del proyecto.
 
-- Elegir en un menú (la barra lateral, el selector, una pestaña, la búsqueda) empieza una ruta nueva.
+- Elegir en un menú (la barra lateral, el selector de proyectos, la búsqueda) empieza una ruta nueva.
 - Cualquier otro clic agrega un paso. Volver a una página que ya está en la ruta corta la ruta hasta ella.
 - Cambiar de pestaña en una página cambia su último paso.
 - Una ruta larga conserva su primer paso y los dos últimos.
 
 En el editor, el paso del editor queda primero aunque elija en un menú, por ejemplo "Editor · Juan 3:6 › Configuración › General". Elíjalo para volver a ese versículo, con la pregunta a medio escribir todavía en el formulario.
 
+## Ayuda
+
+Elija **Ayuda**, en el extremo derecho de la ruta de navegación, para leer la ayuda de la página en que está junto a su trabajo. En un teléfono el botón queda a la derecha de la barra de arriba. En el editor de preguntas, en una pantalla ancha, la ayuda se abre como la pestaña **Ayuda** junto a **Agente de IA** y **Chat del equipo** en el panel de la derecha. Mientras la ayuda está abierta, el botón **Ayuda** se quita del camino: cierre la ayuda con su botón de cerrar, o pulse ++esc++ o ++f1++. ++f1++ la abre otra vez, y también lo hace **Ayuda para esta página** en la búsqueda (vea abajo).
+
+En la ayuda, **Toda la ayuda** lista todas las páginas, y **Abrir la ayuda completa** abre este sitio de ayuda en una pestaña nueva.
+
 ## Buscar con Ctrl+K
 
-Pulse ++ctrl+k++ (++cmd+k++ en un Mac) en cualquier página, o elija **Buscar** en el encabezado.
+Pulse ++ctrl+k++ (++cmd+k++ en un Mac) en cualquier página, o elija **Buscar** en la barra lateral.
 
 1. Escriba parte del nombre de una página o una acción: aparecen las páginas y acciones que le dan sus menús, sus otros proyectos en **Cambiar de proyecto**, y **Comentarios**, **Ayuda** y **Cerrar sesión**.
 2. O escriba un versículo: "Juan 3:16", "3:16" o "Juan 3". El editor se abre en ese versículo o capítulo, en el proyecto en que está.

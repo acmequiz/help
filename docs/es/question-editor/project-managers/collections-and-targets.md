@@ -1,8 +1,8 @@
 # Colecciones y metas
 
-Las colecciones agrupan las preguntas de un proyecto según su uso. Las metas indican cuántas preguntas son suficientes. Ambas están en **Configuración › Colecciones y metas**.
+Las colecciones agrupan las preguntas de un proyecto según su uso. Las metas indican cuántas preguntas son suficientes. Ambas están en **Configuración del proyecto › Colecciones y metas**.
 
-Los administradores del proyecto y los administradores de la organización cambian esta pestaña. Los editores ven la misma pestaña, solo para lectura, en **Estilo y listas › Colecciones y metas**. Cambie lo que necesite y elija **Guardar** al pie de la página. Mientras el proyecto está bloqueado después de su última publicación, la pestaña espera hasta que se planifique otra publicación (vea [Publicaciones](releases.md)).
+Los administradores del proyecto y los administradores de la organización cambian esta pestaña. Los editores ven la misma pestaña, solo para lectura, en la barra lateral, como **Colecciones y metas**. Cambie lo que necesite y elija **Guardar** al pie de la página. Mientras el proyecto está bloqueado después de su última publicación, la pestaña espera hasta que se planifique otra publicación (vea [Publicaciones](releases.md)).
 
 ## Fijar la meta del proyecto
 

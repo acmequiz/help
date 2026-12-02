@@ -6,9 +6,9 @@ Un proyecto dura una temporada. En su fecha **Archivar el** se archiva solo y pa
 
 Catorce días antes de la fecha **Archivar el**, se avisa a los administradores del proyecto: un aviso en las páginas del proyecto dice cuándo se archiva solo, y el correo de la mañana también lo dice.
 
-Para mantener el proyecto abierto más tiempo, elija **Cambiar la fecha** en el aviso, o abra **Configuración › General**, ponga una fecha **Archivar el** posterior y elija **Guardar**. La fecha no puede ser anterior a un hito que aún está pendiente.
+Para mantener el proyecto abierto más tiempo, elija **Cambiar la fecha** en el aviso, o abra **Configuración del proyecto › General**, ponga una fecha **Archivar el** posterior y elija **Guardar**. La fecha no puede ser anterior a un hito que aún está pendiente.
 
-Para archivar un proyecto antes, elija **Archivado** en **Estado** en **Configuración › General** y elija **Guardar**.
+Para archivar un proyecto antes, elija **Archivado** en **Estado** en **Configuración del proyecto › General** y elija **Guardar**.
 
 !!! screenshot "end-of-season-notice"
     El aviso de que el proyecto se archiva solo pronto, con Cambiar la fecha.

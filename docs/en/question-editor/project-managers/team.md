@@ -1,6 +1,6 @@
 # Team
 
-The **Team** tab is where you manage who works on the project, which chapters each person writes, and handing off the chapters no one has yet. Organization admins and project managers use it.
+The **Team** page is where you manage who works on the project, which chapters each person writes, and handing off the chapters no one has yet. Organization admins and project managers use it.
 
 The page has three parts: **People**, **Assignments** and **Hand off**. On a wide screen **Hand off** sits at the right; on a narrow one the three stack in that order.
 

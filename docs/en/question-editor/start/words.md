@@ -8,7 +8,7 @@ The editor uses a few words again and again. Here is each one in a line, in the 
 |---|---|
 | Project | One season's question set: its books, its translation, its dates and its team. See [Create a project](../project-managers/create-a-project.md). |
 | Organization | The group your projects belong to. It keeps one question style that every new project copies. See [The organization page](../org-admins/organization-page.md). |
-| Stage | A step of a project, shown as a tab across its header: Set up, Build, Write and review and Release (and Team and Settings beside them). A check marks a stage that is done, and Now marks where the project is. See [Find your way](find-your-way.md). |
+| Stage | A step of a project, listed in the sidebar: Set up, Build, Overview and Release (and Team and Project settings after them). A check marks a stage that is done, and Now marks where the project is. See [Find your way](find-your-way.md). |
 | Role | What you may do: editor, project manager or organization admin. See [Who can do what](who-can-do-what.md). |
 | Assignment | The chapters, and optionally the question types, given to one editor, with a due date. See [Team](../project-managers/team.md). |
 | Hand off | Splitting the chapters no one has yet evenly among the editors you choose. See [Team](../project-managers/team.md). |

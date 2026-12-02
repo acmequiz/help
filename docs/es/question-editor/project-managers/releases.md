@@ -1,6 +1,6 @@
 # Publicaciones
 
-La pestaña **Publicar** es donde planifica qué reciben los concursantes y cuándo, publica y avisa a la gente. La usan los administradores del proyecto y de la organización; los editores ven la próxima publicación en su Resumen.
+La página **Publicar** es donde planifica qué reciben los concursantes y cuándo, publica y avisa a la gente. La usan los administradores del proyecto y de la organización; los editores ven la próxima publicación en su Resumen.
 
 ## Planificar hitos
 
@@ -79,4 +79,4 @@ Después de cada publicación, los administradores del proyecto reciben un corre
 
 ## La hora del correo de la mañana
 
-Cuando quedan capítulos sin editor (una invitación retirada o vencida antes de que alguien la aceptara), los administradores del proyecto reciben un correo sobre ellos por la mañana. Para elegir cuándo llega, abra **Configuración › General**, fije la **Hora** y la **Zona horaria** del **Correo de la mañana** (7:00 hora del Este al principio) y elija **Guardar**.
+Cuando quedan capítulos sin editor (una invitación retirada o vencida antes de que alguien la aceptara), los administradores del proyecto reciben un correo sobre ellos por la mañana. Para elegir cuándo llega, abra **Configuración del proyecto › General**, fije la **Hora** y la **Zona horaria** del **Correo de la mañana** (7:00 hora del Este al principio) y elija **Guardar**.

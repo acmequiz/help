@@ -10,7 +10,7 @@ Open **Build › 1 Start › Import from a file**, or choose **Go to Import** on
 
 **Download template** gives you an Excel file made for this project. Its **Questions** sheet has a column for each part of a question, with drop-downs for the book, the type and the collection, and sample rows of each question type. Its **Instructions** sheet explains each column and lists the project's question types.
 
-The template is the surest way: paste your questions into it and import that. The project needs its books first (**Settings › Books**): the template lists none until then.
+The template is the surest way: paste your questions into it and import that. The project needs its books first (**Project settings › Books**): the template lists none until then.
 
 ## Import a file
 
@@ -35,7 +35,7 @@ Fixed the file in another program? **Reload file** reads it again and keeps your
 
 ## Types, collections and book letters
 
-- A type code the project doesn't have can be made with **Create all N as stubs**: each stub type has only its code. Give it a name and its rule in **Settings › Question style**.
+- A type code the project doesn't have can be made with **Create all N as stubs**: each stub type has only its code. Give it a name and its rule in **Project settings › Question style**.
 - A collection the file names that the project doesn't have can be made with **Create all N**.
 - When questions end with references such as "J 3:16", the importer asks which book each letter means, since letters differ from file to file. Choose a book for each, or **Not a reference (leave the text)**. The references are taken out of the text and become the question's references.
 

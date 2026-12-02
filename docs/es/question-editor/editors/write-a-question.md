@@ -2,7 +2,7 @@
 
 Usted escribe las preguntas en el editor, versículo por versículo: elige un versículo en el panel de las Escrituras, escoge un tipo y el formulario completa lo que puede a partir del tipo y del texto. Los editores y los administradores del proyecto pueden escribir. Los editores pueden empezar cuando el proyecto sale de la preparación; en un proyecto bloqueado o archivado, todavía puede leer, comentar y usar el chat.
 
-Abra el editor desde **Escribir y revisar** (o pulse ++ctrl+k++ y escriba un versículo, como "Juan 3:16").
+Abra el editor con **Escribir preguntas**, el botón de arriba en la barra lateral (o pulse ++ctrl+k++ y escriba un versículo, como "Juan 3:16").
 
 !!! screenshot "write-a-question-form"
     Una pregunta nueva en Juan 3:16: la referencia, los botones de tipo con uno marcado como sugerido, Colección, Pregunta y Respuesta, y Guardar.

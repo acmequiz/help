@@ -1,6 +1,6 @@
 # Avance
 
-**Escribir y revisar › Resumen** es donde ve lo que le espera y cómo va el proyecto. Todos en el proyecto tienen uno; como administrador del proyecto, usted ve el proyecto entero.
+**Resumen**, en la barra lateral, es donde ve lo que le espera y cómo va el proyecto. Todos en el proyecto tienen uno; como administrador del proyecto, usted ve el proyecto entero.
 
 ## Lo que le espera
 

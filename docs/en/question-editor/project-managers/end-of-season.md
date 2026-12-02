@@ -6,9 +6,9 @@ A project lasts one season. On its **Archive on** date it archives itself and be
 
 Fourteen days before the **Archive on** date, the project's managers are reminded: a notice on the project's pages says when it archives itself, and the morning email says so too.
 
-To keep the project open longer, choose **Change the date** in the notice, or open **Settings › General**, set a later **Archive on** date and choose **Save**. The date can't come before a milestone that is still due.
+To keep the project open longer, choose **Change the date** in the notice, or open **Project settings › General**, set a later **Archive on** date and choose **Save**. The date can't come before a milestone that is still due.
 
-To archive a project sooner, choose **Archived** under **Status** on **Settings › General** and choose **Save**.
+To archive a project sooner, choose **Archived** under **Status** on **Project settings › General** and choose **Save**.
 
 ![The notice that the project archives itself soon, with Change the date.](../../assets/en/end-of-season-notice.png)
 

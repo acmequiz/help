@@ -1,6 +1,6 @@
 # Ajustes generales
 
-**Configuración › General** es la primera pestaña de la **Configuración** de un proyecto. Contiene los ajustes propios del proyecto: su nombre, sus fechas, de dónde salen sus preguntas de cita, y los cuatro de abajo. Los administradores del proyecto, los administradores de la organización y ACME pueden cambiarlos. Las demás personas del proyecto no ven esta pestaña.
+**Configuración del proyecto › General** es la primera pestaña de la **Configuración del proyecto**. Contiene los ajustes propios del proyecto: su nombre, sus fechas, de dónde salen sus preguntas de cita, y los cuatro de abajo. Los administradores del proyecto, los administradores de la organización y ACME pueden cambiarlos. Las demás personas del proyecto no ven esta pestaña.
 
 Cambie lo que necesite y elija **Guardar**. No se puede cambiar nada cuando el proyecto está archivado.
 
@@ -17,7 +17,7 @@ El nombre, **Disponible desde**, **Archivar el** y **Lista de citas** se explica
 
 Casi ninguno de estos se elige aquí:
 
-1. Un proyecto pasa de **En preparación** a **En edición** con **Empezar a editar** en su pestaña **Preparar** (vea [Crear un proyecto](create-a-project.md)), no desde este cuadro.
+1. Un proyecto pasa de **En preparación** a **En edición** con **Empezar a editar** en su página **Preparar** (vea [Crear un proyecto](create-a-project.md)), no desde este cuadro.
 2. Un proyecto pasa a **Publicado** cuando usted publica una versión (vea [Publicaciones](releases.md)).
 3. El único cambio que hace aquí es archivar un proyecto antes de tiempo: abra **Estado**, elija **Archivado** y elija **Guardar**.
 

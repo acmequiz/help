@@ -1,10 +1,10 @@
 # Quote Lists
 
-Quote Lists are the passages quote questions are made from. They are on **Settings › Quote Lists**.
+Quote Lists are the passages quote questions are made from. They are on **Project settings › Quote Lists**.
 
-Project managers and organization admins change the lists. Editors see them, read only, under **Style and lists › Quote Lists**. Nothing can be changed while the project is archived, or locked after its last release.
+Project managers and organization admins change the lists. Editors see them, read only, in the sidebar, as **Quote Lists**. Nothing can be changed while the project is archived, or locked after its last release.
 
-How the project uses its lists is its **Quote list** setting: Yes (quote questions are generated from the lists), Suggested (the lists guide hand-written quote questions) or No. You choose it when you create the project, and can change it later in **Settings › General**; see [Create a project](create-a-project.md).
+How the project uses its lists is its **Quote list** setting: Yes (quote questions are generated from the lists), Suggested (the lists guide hand-written quote questions) or No. You choose it when you create the project, and can change it later in **Project settings › General**; see [Create a project](create-a-project.md).
 
 ## Lists quote questions come from, and study lists
 
@@ -53,7 +53,7 @@ Each passage's row shows how many quote questions come from it, or **None yet**.
 In a project set to Yes, quote questions are generated from the lists and kept in step with them.
 
 1. Open a list that quote questions come from and choose **Generate quote questions…**.
-2. Under **Forms**, check the forms to make: **Quote**, **Finish**, **Finish and give the reference**. Uncheck a form to leave it for now, for example to put Finish questions in one collection and Quote questions in another. Each form's type and wording are on **Settings › Question style** (see [Question style](question-style.md)).
+2. Under **Forms**, check the forms to make: **Quote**, **Finish**, **Finish and give the reference**. Uncheck a form to leave it for now, for example to put Finish questions in one collection and Quote questions in another. Each form's type and wording are on **Project settings › Question style** (see [Question style](question-style.md)).
 3. Under **Put new generated questions in**, choose no collection (they stay Unassigned until someone puts them in one), one collection (all go there), or several (the same number in each, each form spread too).
 4. To bring older generated questions up to the current wording and type, check **Also update existing generated questions**. To include questions edited by hand, also check **Also reset questions edited by hand to the recipe's wording**: their edits are lost.
 5. Choose **Preview changes**. **Resync quote questions** lists what would be added, removed and updated. Nothing changes until you choose **Apply**; **Back** takes you to your choices.

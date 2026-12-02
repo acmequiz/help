@@ -17,7 +17,7 @@ Un cambio aprobado en un proyecto vinculado (una **Adición**, una **Edición** 
 
 Se entera de ellas en varios lugares:
 
-- La pestaña **Escribir y revisar** las cuenta, y **Sugerencias externas** en la parte de arriba del Resumen muestra cuántas esperan.
+- **Resumen**, en la barra lateral, las cuenta, y **Sugerencias externas** en la parte de arriba del Resumen muestra cuántas esperan.
 - La franja **Le esperan** del Resumen ofrece **Revisar N sugerencias externas**.
 - El resumen por correo enumera las sugerencias externas en espera, y cuántas son nuevas.
 - En el editor, una pregunta que tiene una dice **Un proyecto vinculado sugiere un cambio aquí (edición).** **Verla** la abre.

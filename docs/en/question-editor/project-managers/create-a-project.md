@@ -1,6 +1,6 @@
 # Create a project
 
-A project is one season's question set: its books, its translation, its dates and its team. You create it with a short form, then finish it on the **Set up** tab, step by step, until editors can start writing.
+A project is one season's question set: its books, its translation, its dates and its team. You create it with a short form, then finish it on the **Set up** page, step by step, until editors can start writing.
 
 ## Who can create a project
 
@@ -17,7 +17,7 @@ Organization admins can create a project in their organization, and so can proje
     - **Project manager (email)**: optional. Give it when someone else will set the project up: they get an invitation at once and finish the setup.
     - **First milestone**: optional. The date of the first release of questions, due no later than **Available from**. Leave it blank and you plan it during setup.
     - **Quote list**: see Quote list below.
-3. Choose **Create project**. It is ready once the required boxes are filled in. The project opens on its **Set up** tab.
+3. Choose **Create project**. It is ready once the required boxes are filled in. The project opens on its **Set up** page.
 
 ![The New project form filled in: name, translation, Available from and Archive on dates, with the season label 2026-27 under Archive on, and the Create project button.](../../assets/en/create-a-project-form.png)
 
@@ -27,7 +27,7 @@ A new project starts with a target of 5,000 questions. You change it on [Collect
 
 ## Set up the project
 
-While a project is in Setup, the **Set up** tab is its home. Editors can open the project and read the text, but they can't write questions until you start editing.
+While a project is in Setup, the **Set up** page is its home. Editors can open the project and read the text, but they can't write questions until you start editing.
 
 At the top, **Next step** names the next thing to do and has one button that opens it. Below, one row per step shows whether it is done, its value, the tab where it lives and a button to open it:
 
@@ -41,15 +41,15 @@ At the top, **Next step** names the next thing to do and has one button that ope
 - **Chapters assigned**: which chapters each editor writes. Once the project has editors, every chapter needs one.
 - **First milestone**: the date of the project's first release.
 
-![The Set up tab: the Next step card, Start editing waiting, and the step rows.](../../assets/en/create-a-project-setup.png)
+![The Set up page: the Next step card, Start editing waiting, and the step rows.](../../assets/en/create-a-project-setup.png)
 
-**Start editing** stays off while a required step is missing, and the line under it says what is still needed. When nothing is missing, choose **Start editing**: editors can now write questions, and the project opens on its Overview. The **Set up** tab stays, with a button on each row to change that step.
+**Start editing** stays off while a required step is missing, and the line under it says what is still needed. When nothing is missing, choose **Start editing**: editors can now write questions, and the project opens on its Overview. The **Set up** page stays, with a button on each row to change that step.
 
-If you named another project manager, the **Set up** tab says that it is waiting for them to accept the invitation, and then who is setting it up.
+If you named another project manager, the **Set up** page says that it is waiting for them to accept the invitation, and then who is setting it up.
 
 ## Books
 
-Open **Settings › Books** (the **Choose books** step opens it too).
+Open **Project settings › Books** (the **Choose books** step opens it too).
 
 1. Pick a book from **Add a book**.
 2. Choose **Whole book**, or **Chapters** and type them, for example 1-4, 6, 9-12. The chapters don't need to be next to each other.
@@ -60,7 +60,7 @@ With two or more books, each book needs a **Book short name**: up to 3 letters o
 
 ## Quote list
 
-**Quote list** says where quote questions come from. You choose it on the form, and can change it later on **Settings › General**:
+**Quote list** says where quote questions come from. You choose it on the form, and can change it later on **Project settings › General**:
 
 - **Yes: quote questions are generated from it**: the project's Quote Lists produce its quote questions.
 - **Suggested: a guide for hand-written quote questions**: editors write quote questions, and the list guides them.
@@ -70,5 +70,5 @@ More about the lists themselves: [Quote Lists](quote-lists.md).
 
 ## What to know
 
-- **Settings › General** holds the name, the dates, **Quote list** and the project's other settings (see [General settings](general-settings.md)). The translation can't change there; while the project has no questions, you can change it on [Start](build-start.md).
+- **Project settings › General** holds the name, the dates, **Quote list** and the project's other settings (see [General settings](general-settings.md)). The translation can't change there; while the project has no questions, you can change it on [Start](build-start.md).
 - To move the **Archive on** date later, see [End of season](end-of-season.md).

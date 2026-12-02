@@ -1,6 +1,6 @@
 # Equipo
 
-En la pestaña **Equipo** usted administra quién trabaja en el proyecto, qué capítulos escribe cada persona y la entrega de los capítulos que nadie tiene aún. La usan los administradores de la organización y los administradores del proyecto.
+En la página **Equipo** usted administra quién trabaja en el proyecto, qué capítulos escribe cada persona y la entrega de los capítulos que nadie tiene aún. La usan los administradores de la organización y los administradores del proyecto.
 
 La página tiene tres partes: **Personas**, **Asignaciones** y **Entregar**. En una pantalla ancha **Entregar** queda a la derecha; en una estrecha las tres se apilan en ese orden.
 

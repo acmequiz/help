@@ -1,6 +1,6 @@
 # Progress
 
-**Write and review › Overview** is where you see what is waiting for you and how the project is doing. Everyone on the project has one; as a project manager you see the whole project.
+**Overview**, in the sidebar, is where you see what is waiting for you and how the project is doing. Everyone on the project has one; as a project manager you see the whole project.
 
 ## What is waiting for you
 

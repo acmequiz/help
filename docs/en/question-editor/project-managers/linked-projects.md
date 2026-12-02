@@ -17,7 +17,7 @@ An approved change in a linked project (an **Addition**, an **Edit** or a **Remo
 
 You hear about them in several places:
 
-- The **Write and review** tab counts them, and **Outside suggestions** at the top of the Overview shows how many wait.
+- **Overview** in the sidebar counts them, and **Outside suggestions** at the top of the Overview shows how many wait.
 - The strip at the top of the Overview, under **Waiting for you**, offers **Review N outside suggestions**.
 - The email digest lists the outside suggestions waiting, and how many are new.
 - In the editor, a question with one says **A linked project suggests a change here (edit).** **See it** opens it.

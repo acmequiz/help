@@ -8,7 +8,7 @@ Text updates are for project managers, organization admins and ACME.
 
 When a newer text is ready, a notice says **A Scripture text update is available for this project (2026-08-01 → 2026-10-15).**, with the dates of both revisions, and **Review it** opens the update. **Text updates** in Build's tools shows a dot while it waits.
 
-By default nothing changes until you apply it: mid-season the text shouldn't change under people who already have their study material. To have updates applied as they come, check **Apply text updates automatically** in **Settings › General**. It is off by default.
+By default nothing changes until you apply it: mid-season the text shouldn't change under people who already have their study material. To have updates applied as they come, check **Apply text updates automatically** in **Project settings › General**. It is off by default.
 
 ## Review and apply an update
 

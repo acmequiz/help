@@ -17,7 +17,7 @@ Under **Language**, choose English or Español. Each language is named in its ow
 
 ## Light or dark, and your color
 
-- **Theme**: **Match my device** follows your computer or phone; **Light** and **Dark** stay put. The light/dark switch near the foot of the sidebar changes it too (on a phone, the **Dark mode** row in the ☰ menu).
+- **Theme**: **Match my device** follows your computer or phone; **Light** and **Dark** stay put. The **Dark mode** switch in the account menu changes it too: choose your picture or initials at the foot of the sidebar (on a phone, in the ☰ menu).
 - **Color**: **Blue**, **Green**, **Violet**, **Pink** or **Orange**. It colors what you have selected, links and highlights, in both modes. Buttons stay neutral.
 
 ## The question form

@@ -14,7 +14,7 @@ The key in use is the one whose **Questions** switch is on. Every job that is no
 
 Keys are stored encrypted. Once saved, only a key's last 4 characters are ever shown, to anyone.
 
-To see which keys your project uses, open **Settings › AI**. **Whose key is used** shows your own key and, for org admins, the organization's, each with the key in use and, in a dimmed line under it, every job given to another key, such as "Checks as you write: Cheap checks (OpenRouter)". **Your Settings** and **Organization page** take you to where each is kept.
+To see which keys your project uses, open **Project settings › AI**. **Whose key is used** shows your own key and, for org admins, the organization's, each with the key in use and, in a dimmed line under it, every job given to another key, such as "Checks as you write: Cheap checks (OpenRouter)". **Your Settings** and **Organization page** take you to where each is kept.
 
 ## This month's spend
 
