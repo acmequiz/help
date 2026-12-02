@@ -2,7 +2,7 @@
 
 En la página de su organización usted ve todos sus proyectos, mantiene su estilo de preguntas y administra a sus administradores. Ábrala con **Organización** en la barra lateral. Si administra más de una organización, cada una tiene su página.
 
-La página tiene cuatro pestañas: **Proyectos**, **Estilo de preguntas**, **Administradores** e **IA**. Un administrador del proyecto que sigue el enlace de la organización desde un proyecto solo ve **Proyectos** y **Estilo de preguntas**, sin poder cambiar nada.
+La página tiene cinco pestañas: **Proyectos**, **Estilo de preguntas**, **Formatos de quiz**, **Administradores** e **IA**. Un administrador del proyecto que sigue el enlace de la organización desde un proyecto solo ve **Proyectos**, **Estilo de preguntas** y **Formatos de quiz**, sin poder cambiar nada.
 
 Los administradores de la organización inician sesión en dos pasos (vea [Iniciar sesión](../start/sign-in.md)).
 
@@ -23,6 +23,10 @@ Debajo, cada proyecto es una fila: su nombre (que abre el proyecto), su estado, 
 ## Estilo de preguntas
 
 La plantilla de su organización: tipos de pregunta, recetas para generar citas, categorías, rangos de versículos, reglas de la competencia y la guía de estilo. Los proyectos nuevos la copian. Cuando hay cambios de estilo de los proyectos esperando su revisión, la pestaña muestra cuántos, y la revisión aparece primero en la pestaña. Vea [Revisión de estilo](style-review.md).
+
+## Formatos de quiz
+
+De qué se compone un quiz: las secciones, cuántas preguntas de cada tipo van en ellas y dónde van algunos tipos. Los entrenadores eligen uno de sus formatos al preparar los sets, y el predeterminado se elige primero. Aquí usted los añade, cambia, ordena y elimina; los demás los ven solo para leer. Vea [Formatos de quiz](quiz-formats.md).
 
 ## Administradores
 

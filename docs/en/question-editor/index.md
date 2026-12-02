@@ -128,7 +128,7 @@ What you see depends on your role in each project and organization.
 |---|---|---|
 | An editor | write questions on your chapters and sign off others' | [Write a question](editors/write-a-question.md) |
 | A project manager | set up the project, build its questions, run the team and publish | [Create a project](project-managers/create-a-project.md) |
-| An organization admin | look after the organization: its admins, question style and AI key | [The organization page](org-admins/organization-page.md) |
+| An organization admin | look after the organization: its admins, question style, quiz formats and AI key | [The organization page](org-admins/organization-page.md) |
 | A tournament director | download the question sets you were given | [Tournament sets](tournament-directors/tournament-sets.md) |
 
 Project managers and admins can do everything editors can, so the editors' pages are for them too.

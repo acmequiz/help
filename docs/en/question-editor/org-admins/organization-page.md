@@ -2,7 +2,7 @@
 
 Your organization's page is where you see all its projects, keep its question style and manage its admins. Open it with **Organization** in the sidebar. If you administer more than one organization, each has its own page.
 
-The page has four tabs: **Projects**, **Question style**, **Admins** and **AI**. A project manager who follows the organization's link from a project sees **Projects** and **Question style** only, without changing anything.
+The page has five tabs: **Projects**, **Question style**, **Quiz formats**, **Admins** and **AI**. A project manager who follows the organization's link from a project sees **Projects**, **Question style** and **Quiz formats** only, without changing anything.
 
 Organization admins sign in in two steps (see [Sign in](../start/sign-in.md)).
 
@@ -22,6 +22,10 @@ Below, every project is one row: its name (which opens the project), its status,
 ## Question style
 
 Your organization's template: question types (each with its rule and **What counts as a complete answer**), quote generation recipes, categories, verse ranges, match rules and the style guide. New projects copy it. When projects' style changes wait for your review, the tab shows how many, and the review comes first on the tab. See [Style review](style-review.md).
+
+## Quiz formats
+
+What one quiz is made of: the sections, how many questions of each type go in them, and where some types go. Coaches pick one of your formats when they make sets, and the default is picked first. You add, change, order and delete them here; everyone else sees them read only. See [Quiz formats](quiz-formats.md).
 
 ## Admins
 

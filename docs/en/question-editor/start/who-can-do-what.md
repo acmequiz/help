@@ -44,8 +44,9 @@ An editor never sees **Build**, **Release** or **Team** in the sidebar. The edit
 |---|---|---|
 | Create a project | In an organization where you already manage a project | Yes, in your organization |
 | Delete a project | No | Yes, while it was never published |
-| See the organization's page: its projects and question style | Read only | Yes |
+| See the organization's page: its projects, question style and quiz formats | Read only | Yes |
 | Change the organization's question style | No | Yes |
+| Add, change, order or delete the organization's quiz formats | No | Yes |
 | Decide whether a project's style change becomes the organization's | No | Yes |
 | Add or remove admins, rename the organization | No | Yes |
 | Keep the organization's AI keys | No | Yes |
