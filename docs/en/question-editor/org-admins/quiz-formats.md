@@ -53,7 +53,9 @@ A section after the first has **Delete** at its top right.
 
 Choose **Add rule** for another one, **Delete** to remove one, and the arrows at its left to move it.
 
-Under the table, a line adds the rules up: for example, "The rules ask for at least 13; “The rest” takes what’s left of the 20." A rule that names a type the organization no longer has shows a note in its row; delete the rule or pick another type.
+Under the table, a line adds the rules up: for example, "The rules ask for at least 13; “The rest” takes what’s left of the 20." In a section whose only rule is **The rest**, the line reads "“The rest” takes what’s left of the section’s 20 questions."
+
+A rule that names a type the organization no longer has shows a note in its row. It says the type is no longer one of the organization's types and what coaches will see: "This edition has no P questions." Delete the rule or pick another type.
 
 ### Placement
 

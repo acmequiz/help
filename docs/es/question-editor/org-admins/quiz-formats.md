@@ -55,7 +55,9 @@ Una sección después de la primera tiene **Eliminar** arriba a la derecha.
 
 Elija **Añadir regla** para otra, **Eliminar** para quitar una, y las flechas a su izquierda para moverla.
 
-Debajo de la tabla, una línea suma las reglas: por ejemplo, "Las reglas piden al menos 13; «El resto» toma lo que queda de las 20." Una regla que nombra un tipo que la organización ya no tiene muestra una nota en su fila; elimine la regla o elija otro tipo.
+Debajo de la tabla, una línea suma las reglas: por ejemplo, "Las reglas piden al menos 13; «El resto» toma lo que queda de las 20." En una sección cuya única regla es **El resto**, la línea dice "«El resto» toma lo que queda de las 20 preguntas de la sección."
+
+Una regla que nombra un tipo que la organización ya no tiene muestra una nota en su fila. La nota dice que el tipo ya no es uno de los tipos de la organización y lo que verán los entrenadores: "Esta edición no tiene preguntas P." Elimine la regla o elija otro tipo.
 
 ### Colocación
 
