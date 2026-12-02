@@ -10,7 +10,7 @@ The board is the screen you run the match from. It shows both teams, the questio
 - Give a foul, change a captain, or fix a mistake with **Undo**.
 - Switch between the NextGEN board and the Classic board.
 
-![The match screen, NextGEN look](../assets/en/board-nextgen.png)
+![The match screen, NextGEN look, with one quizzer jumped and the ruling panel waiting for Correct or Incorrect.](../assets/en/board-nextgen.png)
 
 ## What is on the board {#parts}
 
@@ -57,7 +57,7 @@ Press **Tally** for a table of the match so far: each team and quizzer, with **S
 
 ## Classic board {#classic}
 
-Classic is the older board, in black with large figures. It runs the same match, and a change in one shows in the other at once. Choose the look of each display in [Displays and room windows](displays.md). The Classic board has the same buttons in a bar at the bottom: **Settings**, **New match**, **Quizzers** and **Tally**. **Tap for Clock** and **Toss Up** are on the left and right of the ruling; the Interface shows as **USB Attached** or **USB Unattached**.
+Classic is the older board, in black with large figures. It runs the same match, and a change in one shows in the other at once. Choose the look of each display in [Displays and room windows](displays.md). The Classic board has the same buttons in a bar at the bottom: **Settings**, **New match**, **Quizzers** and **Tally**. The question number (**Toss Up**) is on the left of the ruling and the Clock on the right; press the Clock to start it; the Interface shows as **USB Attached** or **USB Unattached**.
 
 ![The match screen, Classic look](../assets/en/board-classic.png)
 

@@ -10,7 +10,7 @@ NextGEN can show the match on more than one screen: the quizmaster's screen on t
 - Set the color of the Settings window: **Navy** or **Light**.
 - Choose which animations play.
 
-![The Displays tab in Settings](../assets/en/displays-tab.png)
+![The Displays tab in Settings, with the Quizmaster, Audience and Quizzers screens, the Audience display set on screen 2 and the Quizzer display on screen 3.](../assets/en/displays-tab.png)
 
 ## Open it {#open}
 

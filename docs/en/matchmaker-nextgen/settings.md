@@ -27,7 +27,7 @@ The rest of this page has one section for each tab. A tab whose help is not writ
 
 The **Rules** tab lists the rules on this laptop: the official rules first, then the rules of the organizations, then the ones you made. Each row shows the name, where the rules are **From**, and their **Version**. The row of the rules of the match that is running says **In this match**.
 
-![The Rules tab with the three buttons above the list and the list of rules, one row picked.](../assets/en/settings-rules.png)
+![The Rules tab with the three buttons above the list, the list of rules ending with Church League picked, and Edit, Copy, Export and Delete under the list.](../assets/en/settings-rules.png)
 
 Rules are chosen when you start a match with New match, and they stay pinned to that match: a match keeps its rules, even if you change them later. Settings only keeps the list.
 
@@ -88,7 +88,7 @@ Participants has three lists side by side: **Churches**, **Teams** and **Quizzer
 ![The Participants page with the three lists, each with its Add row under it.](../assets/en/adhoc-participants.png)
 
 - Each list has its own add row. Type a name, pick the church or the team it belongs to, and press **Add**. A quizzer is a first name and a last initial.
-- Press **Remove** on a row to remove it. The row asks first, in place, and says what else goes with it.
+- Press **Delete** on a row to delete it from the tournament. The row asks first, in place, and says what else goes with it.
 - For the quizzers, **Filter by church**, **Filter by team** and **Search** narrow the list. A line says how many show.
 - The round figure on a quizzer opens the avatar picker, the same gallery the practice team uses. **No avatar** clears it.
 - **Bring in from the practice list** brings in the practice quizzers who are Active. Tick one or several, pick **Onto team**, and press the button that says Bring in and how many you chose. They keep their avatars, and the practice list stays as it is. Quizzers who are already in are marked **Already in**.

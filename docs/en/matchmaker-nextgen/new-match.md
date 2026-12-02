@@ -10,7 +10,7 @@
 - Start from a practice your coach made in Swordful.
 - Open **Equipment** to check the Interface first.
 
-![The New match window over the board](../assets/en/new-match-window.png)
+![The New match window with the Rules box, the number of teams, the practice matches to pull from, and the Equipment and START buttons.](../assets/en/new-match-window.png)
 
 ## Pick the rules and the teams {#rules}
 

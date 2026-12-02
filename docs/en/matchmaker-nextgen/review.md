@@ -15,7 +15,7 @@ Match Review shows everything that happened in a match, in order, and lets you t
 
 Right-click the question number on the board, or press ++tab++ to it and then ++shift+f10++, and pick **Match Review...**. The window takes the focus. Press ++tab++ to move between its tabs and buttons, and ++esc++ to close it.
 
-![Match Review on the Events tab, with the team tiles at the top, the event list on the left and the picked event on the right.](../assets/en/review-events.png)
+![Match Review on the Events tab, with the team tiles at the top, the event list on the left and the right side waiting for a pick.](../assets/en/review-events.png)
 
 At the top you see the match, whether it is in progress, with the question number, or **Match over**, and the buttons **Undo last event** and **Export summary...**. Under them, one tile for each team shows its score and how many errors (E), fouls (F) and time-outs (TO) it has. The rules of the match and the time it started are on the right of the tiles.
 
@@ -47,7 +47,7 @@ To go back further, pick an event and press **Undo everything after this event**
 
 ## Scoresheet {#scoresheet}
 
-The **Scoresheet** tab shows the match as it prints: one page for each two teams, with each quizzer's answers and the running totals, then the protests. Question text, answers, verses and flags are never printed.
+The **Scoresheet** tab shows the match as it prints: one page for a match of one to three teams, and two teams on each page for a match of four, with each quizzer's answers and the running totals, then the protests. Question text, answers, verses and flags are never printed.
 
 ![The Scoresheet tab with the Layout box, Save as PDF and Print buttons, and the first page of the match as it prints.](../assets/en/review-scoresheet.png)
 
@@ -60,7 +60,7 @@ The **Scoresheet** tab shows the match as it prints: one page for each two teams
 
 A protest is an objection to a call. It is part of the match record and goes with the result. The **Protests** tab lists them in order, with the time, the team, the question, the reason, the ruling and the notes.
 
-![The Protests tab with no protest yet and the form Log a protest on the right.](../assets/en/review-protests.png)
+![The Protests tab with two protests, one Denied with Change ruling and one Pending with Record ruling, and the form Log a protest on the right.](../assets/en/review-protests.png)
 
 ### Log a protest {#log}
 

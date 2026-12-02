@@ -47,7 +47,7 @@ An area that is not ready yet is marked **Later**.
 
 A point cell shows a number, or the word equation when it holds one. Press the cell to open the equation editor.
 
-![The equation editor open on a point cell, with the Number or equation box, the Variables and Functions lists, and Try it.](../assets/en/rules-equation-editor.png)
+![The equation editor open on a point cell, with the Number or equation box, the Variables and Functions headings, and Try it.](../assets/en/rules-equation-editor.png)
 
 - Type a number, or an equation, in **Number or equation**. Under it the editor says whether the equation works. **In words** says what it does, and a problem is marked where it is.
 - **Variables** and **Functions** list what an equation may use. Press one to add it to what you typed.
@@ -92,7 +92,7 @@ Open it in either of these ways:
 
 The window takes the focus, so you can type at once.
 
-- Type in **Search the rules**. The window shows how many it found. Press **Clear** to start again.
+- Type in **Search the rules**. The window shows how many it found. Press the x at the right end of the box (**Clear search**) to start again.
 - Press an area in the **Areas** list to read one area, or **All** to read every area.
 - Under a topic that counts something, such as time-outs or fouls, a line says how many each team has had so far in this match.
 - Names inside a sentence, such as a question type or an equation, are the rules' own labels, as their author wrote them.
