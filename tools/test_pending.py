@@ -43,6 +43,9 @@ def neutralize_real_pending(dest: Path) -> None:
             shutil.copyfile(es, en)
         elif en.exists():
             en.unlink()
+            # the English start page links each product's first page: a link to a page that left the copy is plain text
+            home = dest / "docs" / "en" / "index.md"
+            home.write_text(re.sub(r"\[([^\]]+)\]\(" + re.escape(page) + r"\)", r"\1", home.read_text(encoding="utf-8")), encoding="utf-8")
             text = (dest / "mkdocs.yml").read_text(encoding="utf-8")
             keep = [ln for ln in text.splitlines() if not ln.strip().endswith(page)]
             # a nav section left with no page (a new product whose only page is pending) goes too
