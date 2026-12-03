@@ -16,7 +16,7 @@ Director's hub is what the rooms talk to. Rooms on Wi-Fi or Ethernet join it wit
 
 ## Start the hub {#hub}
 
-Until the hub runs, the screen says **The hub isn’t running**. Press **Start the hub** on the head-table computer on the morning of the event. Rooms on Wi-Fi or Ethernet need this computer on the same network. Each room gets the day’s package as it joins. A room on Sneaker Net gets its package on the courier’s first drive.
+Until the hub runs, the screen says “The hub isn’t running”. Press “Start the hub” on the head-table computer on the morning of the event. Rooms on Wi-Fi or Ethernet need this computer on the same network. Each room gets the day’s package as it joins. A room on Sneaker Net gets its package on the courier’s first drive.
 
 !!! screenshot "director-rooms-hub-off"
     The Rooms screen before the hub starts, with the Start the hub button.
