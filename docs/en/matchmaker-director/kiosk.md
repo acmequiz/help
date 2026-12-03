@@ -1,0 +1,56 @@
+# Kiosk
+
+Kiosk is the screen in the lobby: a computer or a TV box that shows standings, this round's rooms, live scores, approved photos and your announcements. This screen of Director is where you see which lobby screens have joined, choose what each one shows, preview it, and put announcements along the bottom.
+
+Kiosk gets everything from Director, nothing from the rooms or the cloud. Never on Kiosk: question sets, quizmaster names, and quizzers hidden by their coach. Walk-ins are named.
+
+## What you can do here {#what}
+
+- See the lobby screens that joined this hub, and when each was last heard.
+- Choose the pages each screen shows, for this event.
+- Preview a page as the screen shows it.
+- Remove a screen that is gone.
+- Send an announcement to every screen, and take it off.
+
+## Lobby screens {#screens}
+
+Start Kiosk on a computer or a TV box on the event's network. It joins this hub and shows up here. Until one does, the screen says so. The tile **Lobby screens** says how many joined, and lists them in a table with **Screen**, **Joined by**, **Showing now**, **Last heard** and a **Preview** and a **Remove** button for each. Under what a screen is showing, a line says how many of its pages are on, such as “4 of 6 pages on”. The word under **Last heard** says whether the screen answers now, or when it was last heard.
+
+**Remove** takes a screen off the list. It would list itself again at its next report. A screen that is not on the list yet cannot be removed.
+
+!!! screenshot "director-kiosk-screens"
+    The Lobby screens tile with a screen that joined, its status, and the Preview and Remove buttons.
+
+If another computer has taken over as hub for this event, no lobby screen is listed here. Look on that computer.
+
+## What a screen shows {#pages}
+
+Press **Preview** on a screen to see it. The tile with the screen's name shows a page as the Kiosks are sent it, made from the same feed and standings, so it holds nothing a Kiosk is not given. Under **Preview a page**, press the name of a page to see it. Kiosk keeps its own look; the preview shows the words and the order.
+
+The tile named “What” and the screen’s name and “shows” has a checklist of the pages the screen shows, in turn: **Standings**, **This round’s rooms**, **Live scores**, **Next match**, **Bracket** and **Photos**. Check a page to put it on, and uncheck it to take it off. A screen shows at least one page, so the last one cannot be turned off. A change reaches the screen within a few seconds. Pages are picked for this event only. The page of photos is skipped until a photo is approved.
+
+!!! screenshot "director-kiosk-pages"
+    The preview of a page and the checklist of pages a screen shows.
+
+## Announcements {#announcements}
+
+The tile **Announcements** sends a line along the bottom of every page on every screen, within a few seconds. Type it in **Announcement**, pick **Until** when it comes off, or **Until I remove it**, and press **Send to Kiosk**. A line from Schedule’s “Announce the room changes on Kiosk” lands here too.
+
+If the words read like a quizzer’s name, Director warns you, because every lobby screen will show it. Change the words, or press **Send anyway** to send it as it is.
+
+Under **On Kiosk now**, each announcement says who sent it and when, and when it comes off. Press **Remove** to take it off at once. Under **Earlier today**, the announcements that came off stay on the list, with who took them off or that they came off at their time.
+
+!!! screenshot "director-kiosk-announcements"
+    The Announcements tile with a line typed, the Until choice, and one announcement on Kiosk now.
+
+## Keys {#keys}
+
+- ++tab++ moves between the buttons, the checklist and the announcement box.
+- ++space++ checks or unchecks a page.
+- ++ctrl+k++ finds any command by name.
+
+## See also {#see-also}
+
+- [Schedule](schedule.md)
+- [Rooms](rooms.md)
+- [Messages and help](messages.md)

@@ -1,0 +1,97 @@
+# Rooms
+
+Rooms is where you watch the rooms of the event while the day runs. It shows which rooms are connected, which match each one has open, whether it holds the latest schedule, and what has gone to it. You also send a room its package from here, give a room an unlock code, and decide whether a room works only by drive.
+
+Director's hub is what the rooms talk to. Rooms on Wi-Fi or Ethernet join it with the join code on their room sheets. A room on Sneaker Net does not join; the courier carries its package and its results on a drive.
+
+## What you can do here {#what}
+
+- Start the hub on the morning of the event.
+- See every room in a row: how it is connected, its match, its schedule and its package.
+- Send the package to all connected rooms, or send it again to one room.
+- Give a room an unlock code for one match.
+- Allow or refuse a room that asks to move to another computer.
+- Set a room to work only by drive, or turn Director's network off.
+- Read what the courier's drives carried.
+
+## Start the hub {#hub}
+
+Until the hub runs, the screen says **The hub isn’t running**. Press **Start the hub** on the head-table computer on the morning of the event. Rooms on Wi-Fi or Ethernet need this computer on the same network. Each room gets the day’s package as it joins. A room on Sneaker Net gets its package on the courier’s first drive.
+
+!!! screenshot "director-rooms-hub-off"
+    The Rooms screen before the hub starts, with the Start the hub button.
+
+If Director cannot start the hub, it says why under the button, and the same reason shows in the status bar.
+
+## The room board {#board}
+
+Once the hub runs, the tile **Room board** lists the rooms of the event. Its heading line says whether the hub is on, and gives the join code and the hub check. Read the join code to a room that is joining. The hub check is a short number each room can compare with its own screen to be sure it has found this hub and not another.
+
+Each row is one room, with these columns: **Room**, **Works only by drive**, **Transport**, **Match**, **Schedule**, **Package**, **Last message** and **Last drive**.
+
+- **Transport** says how the room is connected: Wi-Fi, Ethernet, QuizNet, Sneaker Net, or “Not connected”.
+- **Match** says whether a match is open in the room, or in progress.
+- **Schedule** says whether the room has the latest schedule, an older one, or none yet.
+- **Last message** and **Last drive** say how long ago the room was heard, and when the courier’s drive last carried something for it.
+
+A room that has not sent a message for a minute is shown as not connected. A room on Sneaker Net is read from the courier’s drive. Press a room’s name to pick it. If the event has no rooms yet, the screen says so, and points to Setup.
+
+!!! screenshot "director-rooms-board"
+    The Room board with its rooms, the join code, and the hub check.
+
+Press **Send the package to all connected rooms** to send every connected room what it should have now.
+
+## The picked room {#room}
+
+The tile under the board is named for the room you picked. It repeats the room’s match, schedule, package, last message and last drive, and adds **Computer**, the computer that joined as this room and the key it uses.
+
+Three buttons are here:
+
+- **Unlock code** opens the window of the same name; see below.
+- **Send the package again** sends the package to a room that is connected. Later changes go out as revisions, not a new package, so send it again only to a room whose computer was replaced. For a room that is not connected, the tile says that its package goes on the courier’s drive.
+- **Release the room** and **Forget this computer** appear when a computer has joined as this room. Release stops Director taking that computer’s messages and drive files for the room. Forget also clears what Director knows about the computer, and the room’s computer joins again as a new one. Each asks you to confirm first.
+
+!!! screenshot "director-rooms-room"
+    The tile of a picked room with its details and its buttons.
+
+### The package {#package}
+
+The tile **The package** says what a room gets: its **Schedule**, **Rosters**, **Rules** and **Director’s time**. Rooms run on Director’s time, so it is the clock to set right. If a room has no matches yet, the tile says there is nothing to send.
+
+## Unlock code {#unlock}
+
+**Unlock code** opens one match in one room, for one day. Pick the **Room** and the **Match**, say **Who asked** and **Why**, and press **Show the code**. If the room is connected, pressing the button that begins “Push to” and the room name sends it and opens the match there; otherwise show it to read aloud or write on paper for a runner, or press **Put it on the next drive**. Every code is logged under **Unlock codes today**, with who asked, the match and the time. Press **Cancel** to change nothing, or **Done** when the code has gone.
+
+## Rooms that ask to move {#moves}
+
+When a room is started on a different computer, it asks to move. The tile **Rooms asking to move to another computer** shows the request with a number to compare. Read the number on the new computer’s screen; if the two match, press **Allow**, and if you do not know the computer, press **Refuse**. The old computer then stops being the room.
+
+## Works only by drive, and Director’s network {#drive}
+
+The switch **Director’s network** turns the network side of the hub on or off. While it is off, rooms on Wi-Fi or Ethernet cannot reach the hub, and the courier’s drive carries everything both ways. Director asks you to confirm each change and says which rooms it affects.
+
+A room’s own switch, in the column **Works only by drive**, makes just that room use the courier’s drive. Its drive key ends when you turn it off. A room whose computer already has a key of its own cannot be set this way; its switch is gray and says why. When the network is turned back on, a blue note lists the rooms that still work only by drive.
+
+!!! screenshot "director-rooms-drive"
+    The Director's network switch and the Works only by drive switch of a room.
+
+## Courier’s drives {#drives}
+
+The tile **Courier’s drives** lists the rooms on Sneaker Net. Put a drive in at any time. Director reads it, writes what the rooms need, ejects it and says “Synchronization complete”. There is nothing to press. Press **Show** beside a drive to see what it carried: **Read from the drive**, **Written to the drive** and **Checks**. Reading the same drive again changes nothing, and an older result never replaces a newer one.
+
+## After the event is closed {#closed}
+
+When the event is closed, the board stays, with the hub off. A column **Clear-out** says, for each room, whether it has cleared out what Director sent it. The buttons that change a room are gone.
+
+## Keys {#keys}
+
+- ++ctrl+k++ finds any command by name, such as sending the package or starting the hub.
+- ++tab++ moves between the rows and buttons, and ++enter++ picks a room.
+- ++esc++ closes a confirm or a window and changes nothing.
+
+## See also {#see-also}
+
+- [Schedule](schedule.md)
+- [Event setup](setup.md)
+- [Messages and help](messages.md)
+- [Kiosk](kiosk.md)
