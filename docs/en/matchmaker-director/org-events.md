@@ -24,7 +24,7 @@ The screen **Org events** lists the events of your org: each **Event**, when it 
 
 Events without an org show only to their director. Each Open checks again that you are an admin of the org.
 
-When your org has read a lot from the cloud copies this hour, the screen says the read limit is reached, and when Org events opens again. Press **Try again** after that time. Directors' events and the event day are not affected.
+When your org has read a lot from the cloud copies this hour, the screen says the read limit is reached, and when Org events opens again. Open is off until that time; press Open again after it. Directors' events and the event day are not affected.
 
 ## One event {#one-event}
 

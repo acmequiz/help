@@ -136,7 +136,7 @@ Choose **Take over as hub** in the menu. It works with no event open.
 2. “Takeover code”. Type the 9-character code from the director's sheet, the third code on it. A wrong code opens nothing.
 3. “Take over”. The window says what taking over does: this computer becomes the hub from the copy on the drive, a new hub term starts, rooms and helpers reconnect by themselves, and Director's time becomes this computer's clock. If the old hub still answers on the network, the window warns you, because two hubs would both act. Close Director on the old computer first. Press “Become the hub” to go ahead.
 
-When it is done, the window says “You are the hub”, and the event is open on this computer. Press **Back** to go to the step before, or **Cancel** to stop.
+When it is done, the window says “You are the hub”, and the event is open on this computer. Press “Back” to go to the step before, or **Cancel** to stop.
 
 ## Restore from the cloud {#restore}
 
