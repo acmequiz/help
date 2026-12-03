@@ -1,3 +1,21 @@
 # lang|text|reason  (one label per line; the text is a word on a screen that is not in the app's locale file)
 en|Edit|Button on the Rules tab: the app keeps it in code, not in its locale file
 en|View|Button on the Rules tab: the app keeps it in code, not in its locale file
+en|Before your first event|Card on the Events screen: the app keeps it in code, not in its locale file
+en|How to do this|Button on the Events screen card: the app keeps it in code, not in its locale file
+en|Got it|Button on the Events screen card: the app keeps it in code, not in its locale file
+en|Messages and help|Menu entry: the app keeps it in code, not in its locale file
+en|Print and export|Menu entry: the app keeps it in code, not in its locale file
+en|Backup and takeover|Menu entry: the app keeps it in code, not in its locale file
+en|After the event|Menu group name: the app keeps it in code, not in its locale file
+en|Tournament summary|Menu entry: the app keeps it in code, not in its locale file
+en|Event article|Menu entry: the app keeps it in code, not in its locale file
+en|What do you want to do?|Label of the search box in the Search commands window: the app keeps it in code, not in its locale file
+en|Language|Heading on the Settings screen: the app keeps it in code, not in its locale file
+en|English|Button on the Settings screen: the app keeps it in code, not in its locale file
+en|Español|Button on the Settings screen: the app keeps it in code, not in its locale file
+en|Menus, buttons, messages and prints in|Label on the Settings screen: the app keeps it in code, not in its locale file
+en|App look|Heading on the Settings screen: the app keeps it in code, not in its locale file
+en|Look|Label on the Settings screen: the app keeps it in code, not in its locale file
+en|Dark|Button on the Settings screen: the app keeps it in code, not in its locale file
+en|Light|Button on the Settings screen: the app keeps it in code, not in its locale file
