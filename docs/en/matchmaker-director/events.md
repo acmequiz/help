@@ -148,10 +148,10 @@ Choose **Restore from the cloud** in the menu. It works only with no event open 
     The Restore from the cloud window on its first step, with the table of events in the cloud copy.
 
 1. **Pick the event**. The table lists your events in the cloud copy that are not on this computer. The next event that is still to come is picked first. Deleted events are not listed, and an event that was never uploaded can't be restored. Press **Next: what comes back**.
-2. **What comes back**. Three boxes. **Comes back** lists the setup, the teams and quizzers, the schedule and scores so far, the question sets as question ids, and the article draft. **Doesn't come back** lists photos, lobby screen picks, helpers and notes to rooms, and full last names and quizmasters' names. **Changes** says that there is a new takeover code (print the new sheet), a new package for the rooms, a new backup drive, and that the lost computer is shut out. Press **Next**.
-3. **Restore**. Press the button, which reads Restore with the event's name. Keep Director open until it finishes. It lists each part as it is done.
+2. **What comes back**. Three boxes. **Comes back** lists the setup, the teams and quizzers, the schedule and scores so far, the question sets as question ids, and the article draft. **Doesn't come back** lists photos, lobby screen picks, helpers and notes to rooms, and full last names and quizmasters' names. **Changes** says that there is a new takeover code (print the new sheet), a new package for the rooms, a new backup drive, and that the lost computer is shut out. Press the button that reads Restore with the event's name, or **Back** to change the pick.
+3. **Restore**. Keep Director open until it finishes. It lists each part as it is done.
 
-When it is done, the window says what to do next: print the new director's sheet, check the rooms, sync the question sets before the day, and so on. Press **Open the event**, or **Restore another event**. **Cancel** and **Back** work on every step before the last.
+When it is done, the window says what to do next: print the new director's sheet, check the rooms, sync the question sets before the day, and so on. Press “Open the event”, or “Restore another event”. **Cancel** works on every step before the last.
 
 ## Close the event {#close}
 
