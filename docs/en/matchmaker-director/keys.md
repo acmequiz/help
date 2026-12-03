@@ -10,11 +10,9 @@ These keys work on every screen of MatchMaker Director. A screen with keys of it
 
 ## The help {#help}
 
-| Key | What it does |
-|---|---|
-| ++f1++ | Opens the help for the screen you are on, even while you type in a field. |
-| ++question++ | Opens the help when you are not typing in a field. In a field, the key types the character. |
-| ++esc++ | Closes the help, when the help has the focus. |
+- ++f1++ opens the help for the screen you are on, even while you type in a field.
+- ++question++ opens the help when you are not typing in a field. In a field, the key types the character.
+- ++esc++ closes the help, when the help has the focus.
 
 The **? Help** button in the status bar does the same as ++f1++. The help opens at the right of the window, and what you were doing stays as it was.
 
