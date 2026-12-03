@@ -73,9 +73,9 @@ matchmaker-director/home.md
 matchmaker-director/checkin.md
 matchmaker-director/teams.md
 matchmaker-director/rules.md
-# matchmaker-director/setup.md
-# matchmaker-director/stages.md
-# matchmaker-director/schedule.md
+matchmaker-director/setup.md
+matchmaker-director/stages.md
+matchmaker-director/schedule.md
 # matchmaker-director/standings.md
 # matchmaker-director/summary.md
 # matchmaker-director/match-record.md
