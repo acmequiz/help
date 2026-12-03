@@ -46,7 +46,7 @@ The buttons under the tile:
 
 - **Add a quizzer** opens the quizzer box. It is off when the team already has seven quizzers.
 - **Edit team** changes the **Team name**, **Church** and **Division**. Press **Save the team** to keep the change.
-- **Coming late** is the same question as on Check-in: the time the team arrives, described in [Check-in](checkin.md#late).
+- **Coming late** is the same question as on Check-in: the time the team arrives, described in [Check-in](checkin.md#mark).
 - “Withdraw” the team's name takes the team out of the event. It asks first. Matches already played stay, and the unplayed ones leave the schedule when you re-plan. It cannot be undone.
 - “Remove” the team's name deletes the team and its quizzers. It asks first, and it cannot be undone. Remove is off for a team that has played matches, is in the schedule, or was sent to the community site; the line under the buttons says why. Withdraw such a team instead.
 
