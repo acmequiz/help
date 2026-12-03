@@ -37,7 +37,7 @@ While the hub runs, Home also shows these tiles above Getting ready. They go awa
 
 - **Today** shows the date and the day's rounds. Each round says its start and end and how many matches it holds, and is marked “Now”, “Next”, “Done” or “Later”. With no rounds set for the day, it says “No rounds”.
 - **Rooms** shows a card for each room with how it is connected, its match, and what package it holds. Press **Open Rooms** to go to the Rooms screen.
-- **Needs you** lists what only you can decide, and says **Nothing needs you** when the list is empty. It is explained below.
+- **Needs you** lists what only you can decide, and says “Nothing needs you” when the list is empty. It is explained below.
 - **Waiting for the rooms** says how many messages wait to go to the rooms.
 
 ### Needs you {#needs-you}
