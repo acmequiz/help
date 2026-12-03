@@ -62,11 +62,11 @@ matchmaker-nextgen/tournament-room.md
 matchmaker-nextgen/recordings.md
 # MatchMaker Director (D7 plan, job H0): English pages first, Spanish by Content later. The 30 slugs of the plan are here; a slug stays commented until its English page exists (an entry that is not an English page fails), and the P job that writes the page removes the "# ".
 matchmaker-director/index.md
-# matchmaker-director/getting-started.md
-# matchmaker-director/came-to-front.md
-# matchmaker-director/keys.md
-# matchmaker-director/account.md
-# matchmaker-director/settings.md
+matchmaker-director/getting-started.md
+matchmaker-director/came-to-front.md
+matchmaker-director/keys.md
+matchmaker-director/account.md
+matchmaker-director/settings.md
 # matchmaker-director/events.md
 # matchmaker-director/org-events.md
 # matchmaker-director/home.md

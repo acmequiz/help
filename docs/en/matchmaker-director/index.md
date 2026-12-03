@@ -4,8 +4,17 @@ MatchMaker Director runs a quiz event: the events list, the setup, the teams, th
 
 ## Pages {#pages}
 
-The page for each screen is being written, and each one will be listed here as it is added.
+These pages are written. The page for each other screen is being written, and each one will be listed here as it is added.
+
+- [Getting started](getting-started.md): the first steps, from the card on the Events screen to your first event.
+- [Why did Director come to the front?](came-to-front.md): what it means when Director appears by itself, and what the crash report is.
+- [Keys](keys.md): the keys that work on every screen.
+- [Your account](account.md): signing in, your license, and deleting your ACME account.
+- [Settings](settings.md): the language, the look of the app, and updates.
 
 ## Help inside the app {#in-app}
 
-In the app, choose "? Help" in the status bar, or press ++f1++, to open the help for the screen you are on. You do not need a connection to read it, and your work stays usable while the help is open.
+In the app, choose **? Help** in the status bar, or press ++f1++, to open the help for the screen you are on. You do not need a connection to read it, and your work stays usable while the help is open.
+
+!!! screenshot "director-index-in-app"
+    The Home screen with the help panel open at the right, on its This screen tab.

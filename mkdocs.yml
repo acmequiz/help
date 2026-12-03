@@ -159,3 +159,8 @@ nav:
     - matchmaker-nextgen/recordings.md
   - MatchMaker Director:
     - matchmaker-director/index.md
+    - matchmaker-director/getting-started.md
+    - matchmaker-director/came-to-front.md
+    - matchmaker-director/keys.md
+    - matchmaker-director/account.md
+    - matchmaker-director/settings.md
