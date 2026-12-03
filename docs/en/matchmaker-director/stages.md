@@ -70,7 +70,7 @@ Pick a stage to see it. Its tile has the buttons **Scatter quizzers** (for a rou
 !!! screenshot "director-stages-stage"
     The tile of one stage with its buttons and the list of its parts, and the Matches tile beside it.
 
-Under it, the tile **Matches** says how many matches the stage has, and its **Starting score**. Under **Starts at**, a table gives each team's starting score and where it comes from: carried over, from a formula or from the average.
+Under it, the tile **Matches** says how many matches the stage has, and its **Starting score**. Under “Starts at”, a table gives each team's starting score and where it comes from: carried over, from a formula or from the average.
 
 When the stage has matches that have started or been played, a gold line says so, and its groups, its quizzers and its scores can no longer change.
 
@@ -87,7 +87,7 @@ The tile **Groups** shows how the teams of the stage are divided: a count of gro
 
 ## Afternoon tiers {#tiers}
 
-For a round robin of one pool or three groups by seed, the tile **Afternoon tiers** can split the teams into tiers by seed. Choose **Tiers** next to **Grouping**, and Director proposes the fewest tiers, 2 or more, that end by the finish time. **Use the proposal** takes it; **How many tiers** and **Sizes, top first** change it by hand, with “One tier fewer” and “One tier more”. A line says whether the day ends in time. Press **Save the tiers** to keep them, or **Discard changes**.
+For a round robin of one pool or three groups by seed, the tile **Afternoon tiers** can split the teams into tiers by seed. Choose **Tiers** next to **Grouping**, and Director proposes the fewest tiers, 2 or more, that end by the finish time. “Use the proposal” takes it; **How many tiers** and the sizes, top first, change it by hand, with “One tier fewer” and “One tier more”. A line says whether the day ends in time. Press **Save the tiers** to keep them, or **Discard changes**.
 
 The tile **Seeds and cut lines** lists the teams by seed with a cut line between tiers. Drag a cut line, or press its arrows, to move the cut by one seed.
 
@@ -100,16 +100,16 @@ The tile **Ranking** lists the criteria that put the teams in order, the first o
 
 ## Scatter quizzers {#scatter}
 
-Scatter quizzers makes new teams for one stage only, from the quizzers of the stage's teams; each quizzer's own team stays the same for every other stage. Press **Scatter quizzers** on a stage. The window asks **How to place them**: **Balanced**, **Brackets**, **Random**, **First letter of first name** or **Last initial**. **Team size** and **Matches a team** change the shape, and **Counts toward the event average** says whether the stage counts. Under **New teams**, a table shows each team with its quizzers and their averages; teammates on one new team are marked in gold. Press **Move** to move a quizzer by hand. Nothing changes until you press an **Apply** button; **Cancel** drops it.
+Scatter quizzers makes new teams for one stage only, from the quizzers of the stage's teams; each quizzer's own team stays the same for every other stage. Press **Scatter quizzers** on a stage. The window asks **How to place them**: **Balanced**, **Brackets**, **Random**, **First letter of first name** or **Last initial**. **Team size** and **Matches a team** change the shape, and **Counts toward the event average** says whether the stage counts. Under **New teams**, a table shows each team with its quizzers and their averages; teammates on one new team are marked in gold. Press **Move** to move a quizzer by hand. Nothing changes until you press an apply button; **Cancel** drops it.
 
-For a top-N stage, the button reads “Place the top” and a number: it places the best quizzers by average, **Even** or **Random**.
+For a top-N stage, the button reads “Place the top” and a number: it places the best quizzers by average, evenly or at random.
 
 !!! screenshot "director-stages-scatter"
     The Scatter quizzers window with the balanced teams and a quizzer being moved.
 
 ## When the seeds change {#drift}
 
-When an earlier stage's standings change after a later stage was seeded, a line on the later stage says the seeds are out of date. Press **Re-plan the unplayed matches** to see what would change, then **Apply the re-plan**, or **Back**. Press **Keep the seeds** to leave them as they are. Matches already played or running stay as they are.
+When an earlier stage's standings change after a later stage was seeded, a line on the later stage says the seeds are out of date. Press “Re-plan the unplayed matches” to see what would change, then “Apply the re-plan”, or “Back”. Press “Keep the seeds” to leave them as they are. Matches already played or running stay as they are.
 
 ## Keys {#keys}
 

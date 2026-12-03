@@ -72,6 +72,13 @@ When the event has more than one day and some stages, the tile **Plan by day and
 !!! screenshot "director-setup-pins"
     The Plan by day and division tile, with a stage pinned to the second day.
 
+### Plan by division {#plan}
+
+With two or more divisions and a day planned by time, the tile **Plan by division** shows under that day and says how the rooms are shared. It lists each **Division** with its **Teams**, **Matches a team**, **Rooms**, **Rounds** and when it **Ends**. Choose “Split by division” to give each division its own rooms, or “Every division shares every room”. “Use the proposal” takes the split Director suggests. Saving makes one room group per division, marked “Made by Director”; room groups you made stay as they are.
+
+!!! screenshot "director-setup-plan"
+    The Plan by division tile with the split proposed for two divisions.
+
 ## Rooms {#rooms}
 
 The tile **Rooms** lists each **Room** with the **Teams it seats** and its **Quizmaster**, and the **In room groups** it belongs to. Press **Add a room** to add one: it takes a **Room name** and how many teams it seats. Teams it seats is the most teams a match in the room can have, and stages fill rooms up to it. “Delete” removes a room; Director says which groups it leaves and which matches it holds first.
@@ -80,13 +87,6 @@ The tile **Quizmasters** is a name only, for the head table: who runs which room
 
 !!! screenshot "director-setup-rooms"
     The Rooms tab with the Rooms tile and the Quizmasters tile.
-
-### Plan by division {#plan}
-
-With two or more divisions, the tile **Plan by division** says how the rooms are shared. It lists each **Division** with its **Teams**, **Matches a team**, **Rooms**, **Rounds** and when it **Ends**. Choose “Split by division” to give each division its own rooms, or “Every division shares every room”. “Use the proposal” takes the split Director suggests. Saving makes one room group per division, marked “Made by Director”; room groups you made stay as they are.
-
-!!! screenshot "director-setup-plan"
-    The Plan by division tile with the split proposed for two divisions.
 
 ## Room groups {#groups}
 
@@ -101,7 +101,7 @@ A division with no group uses all the rooms. Add rooms on the Rooms tab first.
 
 A division is a set of teams that quiz against each other, such as Experienced and Novice. Each has its own teams and stages, and shares the event's rooms and rounds. The tile **Divisions** lists each **Division** with its **Rooms**, its **Rules** and its **Teams**. Press **Add a division** to add one. It takes a **Division name**, a room group (or all rooms) and the rules it plays by. A team belongs to one division. “Delete” removes a division only when it holds no team.
 
-The tile **Quiz format** says which questions follow, for example “Questions follow the default format”.
+When the event has quiz formats, a column “Quiz format” says which questions follow, for example “Questions follow the default format”.
 
 !!! screenshot "director-setup-divisions"
     The Divisions tab with the Divisions tile and the tile that shows the rooms a division plays in.

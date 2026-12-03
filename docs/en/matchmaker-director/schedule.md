@@ -23,7 +23,7 @@ With no matches yet, the screen says so, and points to Generate on a stage, or B
 
 ## Generate the matches {#generate}
 
-Press **Generate**. The window **Generate matches** makes the matches of one stage and places them in its rooms and the event's rounds. Pick the **Stage**. Under **What Generate makes**, Director says how many matches and teams it makes, and which rounds they use. If the day does not have room, **Fixes for the day** lists what would make it fit. When the stage already has matches, the window says what it replaces and how many of them were edited by hand. A line lists any teams that meet again, and **Matches for each team** says how many matches each team plays, how many seats it has, and whom it meets.
+Press **Generate**. The window **Generate matches** makes the matches of one stage and places them in its rooms and the event's rounds. Pick the **Stage**. Under **What Generate makes**, Director says how many matches and teams it makes, and which rounds they use. If the day does not have room, a list of fixes for the day says what would make it fit. When the stage already has matches, the window says what it replaces and how many of them were edited by hand. A line lists any teams that meet again, and **Matches for each team** says how many matches each team plays, how many seats it has, and whom it meets.
 
 Press **Make the matches** to make them, or **Cancel** to change nothing. Match numbers start again after the event's last number. If the stage's teams are not all known yet, Generate waits; the stage says why on [Stages](stages.md).
 
@@ -48,18 +48,18 @@ A match opens its record when you press its number. The status words come from t
 
 ### Change a time {#time}
 
-Press **Change time** beside a round or a break to change when it starts and how long it is. Pick when it starts and its **Length** in minutes, and press **Save time**. Later rounds follow.
+Press **Change time** beside a round or a break to change when it starts and how long it is. Pick when it starts and how long it is, in minutes, and press **Save time**. Later rounds follow.
 
 ## Move a team or a match {#move}
 
-Pick up a match, or a team, and put it down in another place: press the card to pick it up, then press another match to swap with it or a free place to move it to. ++esc++ puts it down. A team in the **Teams** list on the side is placed the same way: drag it onto a seat, or press it and then a seat. Drag a placed team back to the list to clear its seat. Each seat has a button to take the team out.
+Pick up a match, or a team, and put it down in another place: press the card to pick it up, then press another match to swap with it or a free place to move it to. ++esc++ puts it down. A team in the list of teams on the side is placed the same way: drag it onto a seat, or press it and then a seat. Drag a placed team back to the list to clear its seat. Each seat has a button to take the team out.
 
-Nothing is kept at once. Director shows the change as **Proposed** on the cards, and the box **Check this change** says what Keeping it makes: “Proposed:” and a summary, and “Keeping it makes revision” and a number. **Why it cannot be kept** lists clashes, such as a team in two rooms at once. **Warnings** lists things to look at that do not stop you. Press **Keep** to keep the change, or **Discard** to drop it.
+Nothing is kept at once. Director shows the change as **Proposed** on the cards, and the box **Check this change** says what Keeping it makes: “Proposed:” and a summary, and “Keeping it makes revision” and a number. **Why it cannot be kept** lists clashes, such as a team in two rooms at once. A list called “Warnings” shows things to look at that do not stop you. Press **Keep** to keep the change, or **Discard** to drop it.
 
 !!! screenshot "director-schedule-check"
     The box Check this change, with a proposed move, a warning and the Keep and Discard buttons.
 
-When you place several teams, the box **Check these placements** lists them under **Placements**. Press **Keep this change** (or “Keep these” and a number of changes), or **Cancel**. A match with an empty seat plays with one team fewer.
+When you place several teams, the box “Check these placements” lists them under “Placements”. Press “Keep this change” (or “Keep these” and a number of changes), or “Cancel”. A match with an empty seat plays with one team fewer.
 
 ## Forfeits {#forfeit}
 
@@ -77,18 +77,18 @@ Press **Re-plan** when something changes after matches were made: a room is lost
 - **Fresh** makes the unplayed matches again from the stages.
 - **Patch** keeps what you placed and moves only what no longer fits.
 
-Each plan has counts of **Matches**, **Rooms** and **Rounds** it changes. Under **Why** is the reason for the plan. **Matches that change** lists them, **Teams affected** the teams, and **Rooms to tell** the rooms that need to be told. **Question sets** says whether any team gets a set it has already played. **Later stages** lists the lines of later stages the plan would make out of date; none stops you from applying it. Press the plan's apply button to apply it, or **Keep the schedule as it is** to change nothing. The plan becomes a new revision.
+Each plan has counts of **Matches**, **Rooms** and **Rounds** it changes. Under “Why” is the reason for the plan. “Matches that change” lists them, “Teams affected” the teams, and “Rooms to tell” the rooms that need to be told. “Question sets” says whether any team gets a set it has already played. **Later stages** lists the lines of later stages the plan would make out of date; none stops you from applying it. Press the plan's apply button to apply it, or **Keep the schedule as it is** to change nothing. The plan becomes a new revision.
 
 !!! screenshot "director-schedule-replan"
     The Re-plan window with the Fresh and Patch plans side by side and the matches that change.
 
-After a re-plan, the band **Waiting for a re-plan** says what is left to do: some matches may have no place yet. **Preview the re-plan** opens the window again, and **Print the changed sheets** prints the room and team sheets that changed. The tile **Needs you** lists the later stages that still need a fix, and says whether it stops the morning.
+After a re-plan, the band “Waiting for a re-plan” says what is left to do: some matches may have no place yet. “Preview the re-plan” opens the window again, and “Print the changed sheets” prints the room and team sheets that changed. The tile “Needs you” lists the later stages that still need a fix, and says whether it stops the morning.
 
 ## Print and export, and Kiosk {#print}
 
 **Print and export** opens the print window for the schedule, starting with the room sheets.
 
-When a re-plan moves a match to another room, **Announce the room changes on Kiosk** puts the changes on the Kiosk screens. The band says until when it is offered. Once it is on, the band says since when, and **Take it off Kiosk** removes it. It also comes off by itself at the time the band shows.
+When a re-plan moves a match to another room, “Announce the room changes on Kiosk” puts the changes on the Kiosk screens. The band says until when it is offered. Once it is on, the band says since when, and “Take it off Kiosk” removes it. It also comes off by itself at the time the band shows.
 
 ## Keys {#keys}
 
