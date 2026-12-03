@@ -13,6 +13,10 @@ These pages are written. The page for each other screen is being written, and ea
 - [Settings](settings.md): the language, the look of the app, and updates.
 - [Events](events.md): the events list, a new event, copies, export for support, your events in the cloud, removing events, taking over as hub, restoring, closing, and joining as a helper.
 - [Org events](org-events.md): reading every event of your organization, for org admins.
+- [Home](home.md): getting ready, the day, what needs you, closing the event, the outbox and the update band.
+- [Check-in](checkin.md): marking teams and quizzers here or absent, coming late, and adding a walk-in.
+- [Teams and quizzers](teams.md): the teams and their quizzers, pulling them from the site, adding by hand, moving, withdrawing and removing.
+- [Rules](rules.md): the rules each division plays by, downloading official rules, importing from a file, and reading them in plain words.
 
 ## Help inside the app {#in-app}
 

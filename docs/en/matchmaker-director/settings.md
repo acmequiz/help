@@ -28,8 +28,8 @@ Under **App look**, **Look** is **Dark** or **Light**. Dark is the default. Prin
 The **Updates** tile says where the update stands: which version this computer has (**This computer**), the **Newest** version, and when it was **Last checked**.
 
 - Press **Check for updates** to ask now. It needs internet.
-- When a newer version is ready, an Install and restart button appears. Director asks first; nothing installs by itself. Installing restarts Director, and the event and your look stay as they are.
-- An update never installs while the hub is running, because rooms and helpers rely on this computer. The tile says so, and the update installs after the event closes or you stop the hub. When the hub stops with an update waiting, a band says that Director can install now, with a button that opens Settings.
+- When a newer version is ready, the button **Install and restart** appears. Director asks first; nothing installs by itself. Installing restarts Director, and the event and your look stay as they are.
+- An update never installs while the hub is running, because rooms and helpers rely on this computer. The tile says so, and the update installs after the event closes or you stop the hub. When the hub stops with an update waiting, a band says that Director can install now. It has a **Dismiss** button; Install and restart stays in Settings. See [Home](home.md#update-band).
 
 When an update is ready, the line at the foot of the menu says so, and pressing it opens Settings.
 
