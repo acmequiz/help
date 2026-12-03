@@ -367,5 +367,20 @@ class TheNextGenSection(unittest.TestCase):
         self.assertEqual(es["pages"], [])  # the Spanish page waits for its pass (tools/spanish-pending.txt)
 
 
+class TheDirectorSection(unittest.TestCase):
+    """MatchMaker Director's help section (D7 H0): an English start page, Spanish pending, the plan's 30 slugs listed."""
+
+    def test_the_section_is_listed_with_its_checkout(self):
+        app = siteshape.apps()["matchmaker-director"]
+        self.assertEqual(app["name"], {"en": "MatchMaker Director", "es": "MatchMaker Director"})
+        self.assertEqual((app["repo"], app["ref"]), ("../MatchMaker", "origin/dev"))
+        self.assertIn("matchmaker-director/index.md", siteshape.pending())
+
+    def test_the_plans_30_slugs_are_on_the_pending_list(self):
+        text = (siteshape.ROOT / "tools" / "spanish-pending.txt").read_text(encoding="utf-8")
+        slugs = {l.lstrip("# ").strip() for l in text.splitlines() if l.lstrip("# ").startswith("matchmaker-director/")}
+        self.assertEqual(len(slugs), 30)
+
+
 if __name__ == "__main__":
     unittest.main()

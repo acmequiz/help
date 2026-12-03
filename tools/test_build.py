@@ -939,7 +939,7 @@ class ProductChooser(unittest.TestCase):
     browser; these tests hold the list, the markup, the tree and the stylesheet."""
 
     css = (ROOT / "docs" / "assets" / "extra.css").read_text(encoding="utf-8")
-    NAMES = {"en": {"question-editor": "Question Editor", "swordful": "Swordful", "matchmaker-nextgen": "MatchMaker NextGEN"},
+    NAMES = {"en": {"question-editor": "Question Editor", "swordful": "Swordful", "matchmaker-nextgen": "MatchMaker NextGEN", "matchmaker-director": "MatchMaker Director"},
              "es": {"question-editor": "Editor de Preguntas", "swordful": "Swordful"}}
 
     @classmethod
@@ -966,8 +966,8 @@ class ProductChooser(unittest.TestCase):
 
     def test_the_list_is_the_apps_with_a_first_page_in_apps_json_order(self):
         cfgs = build.configs(ROOT)
-        self.assertEqual([p["name"] for p in cfgs["en"]["config"]["extra"]["products"]], ["Question Editor", "Swordful", "MatchMaker NextGEN"])
-        # MatchMaker NextGEN has no Spanish start page yet (tools/spanish-pending.txt), so Spanish does not list it
+        self.assertEqual([p["name"] for p in cfgs["en"]["config"]["extra"]["products"]], ["Question Editor", "Swordful", "MatchMaker NextGEN", "MatchMaker Director"])
+        # MatchMaker NextGEN and Director have no Spanish start page yet (tools/spanish-pending.txt), so Spanish does not list it
         self.assertEqual([p["name"] for p in cfgs["es"]["config"]["extra"]["products"]], ["Editor de Preguntas", "Swordful"])
         self.assertEqual([p["section"] for p in cfgs["en"]["config"]["extra"]["products"]], list(siteshape.apps(ROOT)))
         self.assertEqual([p["section"] for p in cfgs["es"]["config"]["extra"]["products"]], ["question-editor", "swordful"])
@@ -993,7 +993,7 @@ class ProductChooser(unittest.TestCase):
             for lang, first in (("en", "Question Editor"), ("es", "Editor de Preguntas")):
                 root = Path(tmp) / "site" / ("es" if lang == "es" else "")
                 got = self.options((root / "nextgen" / "index.html").read_text(encoding="utf-8"))
-                self.assertEqual([o[1] for o in got if not o[3]], [first, "Swordful", *(["MatchMaker NextGEN"] if lang == "en" else []), "NextGEN"], lang)  # apps.json order
+                self.assertEqual([o[1] for o in got if not o[3]], [first, "Swordful", *(["MatchMaker NextGEN", "MatchMaker Director"] if lang == "en" else []), "NextGEN"], lang)  # apps.json order
                 self.assertEqual([o[1] for o in got if o[2]], ["NextGEN"], lang)
                 other = (root / "swordful" / "index.html").read_text(encoding="utf-8")
                 self.assertNotIn("nextgen", " ".join(page_links(other)), lang)  # its pages are only in its own tree
