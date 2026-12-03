@@ -11,6 +11,8 @@ These pages are written. The page for each other screen is being written, and ea
 - [Keys](keys.md): the keys that work on every screen.
 - [Your account](account.md): signing in, your license, and deleting your ACME account.
 - [Settings](settings.md): the language, the look of the app, and updates.
+- [Events](events.md): the events list, a new event, copies, export for support, your events in the cloud, removing events, taking over as hub, restoring, closing, and joining as a helper.
+- [Org events](org-events.md): reading every event of your organization, for org admins.
 
 ## Help inside the app {#in-app}
 

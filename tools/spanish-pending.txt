@@ -67,8 +67,8 @@ matchmaker-director/came-to-front.md
 matchmaker-director/keys.md
 matchmaker-director/account.md
 matchmaker-director/settings.md
-# matchmaker-director/events.md
-# matchmaker-director/org-events.md
+matchmaker-director/events.md
+matchmaker-director/org-events.md
 # matchmaker-director/home.md
 # matchmaker-director/checkin.md
 # matchmaker-director/teams.md
