@@ -48,8 +48,8 @@ The tile under the board is named for the room you picked. It repeats the room�
 Three buttons are here:
 
 - **Unlock code** opens the window of the same name; see below.
-- **Send the package again** sends the package to a room that is connected. Later changes go out as revisions, not a new package, so send it again only to a room whose computer was replaced. For a room that is not connected, the tile says that its package goes on the courier’s drive.
-- **Release the room** and **Forget this computer** appear when a computer has joined as this room. Release stops Director taking that computer’s messages and drive files for the room. Forget also clears what Director knows about the computer, and the room’s computer joins again as a new one. Each asks you to confirm first.
+- “Send the package again” sends the package to a room that is connected. Later changes go out as revisions, not a new package, so send it again only to a room whose computer was replaced. For a room that is not connected, the tile says that its package goes on the courier’s drive.
+- “Release the room” and “Forget this computer” appear when a computer has joined as this room. Release stops Director taking that computer’s messages and drive files for the room. Forget also clears what Director knows about the computer, and the room’s computer joins again as a new one. Each asks you to confirm first.
 
 !!! screenshot "director-rooms-room"
     The tile of a picked room with its details and its buttons.
@@ -64,7 +64,7 @@ The tile **The package** says what a room gets: its **Schedule**, **Rosters**, *
 
 ## Rooms that ask to move {#moves}
 
-When a room is started on a different computer, it asks to move. The tile **Rooms asking to move to another computer** shows the request with a number to compare. Read the number on the new computer’s screen; if the two match, press **Allow**, and if you do not know the computer, press **Refuse**. The old computer then stops being the room.
+When a room is started on a different computer, it asks to move. The tile “Rooms asking to move to another computer” shows the request with a number to compare. Read the number on the new computer’s screen; if the two match, press “Allow”, and if you do not know the computer, press “Refuse”. The old computer then stops being the room.
 
 ## Works only by drive, and Director’s network {#drive}
 
@@ -77,11 +77,11 @@ A room’s own switch, in the column **Works only by drive**, makes just that ro
 
 ## Courier’s drives {#drives}
 
-The tile **Courier’s drives** lists the rooms on Sneaker Net. Put a drive in at any time. Director reads it, writes what the rooms need, ejects it and says “Synchronization complete”. There is nothing to press. Press **Show** beside a drive to see what it carried: **Read from the drive**, **Written to the drive** and **Checks**. Reading the same drive again changes nothing, and an older result never replaces a newer one.
+The tile **Courier’s drives** lists the rooms on Sneaker Net. Put a drive in at any time. Director reads it, writes what the rooms need, ejects it and says “Synchronization complete”. There is nothing to press. Press “Show” beside a drive to see what it carried: “Read from the drive”, “Written to the drive” and “Checks”. Reading the same drive again changes nothing, and an older result never replaces a newer one.
 
 ## After the event is closed {#closed}
 
-When the event is closed, the board stays, with the hub off. A column **Clear-out** says, for each room, whether it has cleared out what Director sent it. The buttons that change a room are gone.
+When the event is closed, the board stays, with the hub off. A column “Clear-out” says, for each room, whether it has cleared out what Director sent it. The buttons that change a room are gone.
 
 ## Keys {#keys}
 

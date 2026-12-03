@@ -36,7 +36,7 @@ The tile named “What” and the screen’s name and “shows” has a checklis
 
 The tile **Announcements** sends a line along the bottom of every page on every screen, within a few seconds. Type it in **Announcement**, pick **Until** when it comes off, or **Until I remove it**, and press **Send to Kiosk**. A line from Schedule’s “Announce the room changes on Kiosk” lands here too.
 
-If the words read like a quizzer’s name, Director warns you, because every lobby screen will show it. Change the words, or press **Send anyway** to send it as it is.
+If the words read like a quizzer’s name, Director warns you, because every lobby screen will show it. Change the words, or press “Send anyway” to send it as it is.
 
 Under **On Kiosk now**, each announcement says who sent it and when, and when it comes off. Press **Remove** to take it off at once. Under **Earlier today**, the announcements that came off stay on the list, with who took them off or that they came off at their time.
 
