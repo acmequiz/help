@@ -25,7 +25,7 @@
     "name": {"en": "MatchMaker Director", "es": "MatchMaker Director"},
     "repo": "../MatchMaker",
     "ref": "origin/dev",
-    "locales": [],
+    "locales": ["apps/director/locales/{lang}.json"],
     "locale_pattern": "apps/director/src/renderer/commands/strings\\..+\\.{lang}\\.json$"
   }
 }
