@@ -28,10 +28,9 @@ If Director closed unexpectedly, the next time you open it a **Crash report** ba
 !!! screenshot "director-came-to-front-crash"
     The Crash report band after a restart, with its three buttons and the lists of what the report holds and never holds.
 
-- **See what it holds** shows the report, so you can read it first. The report never holds the names of quizzers, coaches or quizmasters, photos, questions or Bible text, or the folder or user name of this computer.
-- **Send report** sends it. The band then says **Crash report sent**. When the computer is offline, the band says **Crash report saved**, and the report goes by itself when the computer is online again.
+- **See what it holds** shows the text of the report, with names cut out, so you can read it before you send. The report never holds the names of quizzers, coaches or quizmasters, photos, questions or Bible text, or the folder or user name of this computer.
+- **Send report** sends it. The band then says “Crash report sent”, with a Dismiss button. When the computer is offline, the band says “Crash report saved” instead, and the report goes by itself when the computer is online again.
 - **Don't send** puts the band away without sending anything.
-- **Dismiss** closes the band once it has told you what happened.
 
 Open your event from the Events screen as usual.
 
