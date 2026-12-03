@@ -100,7 +100,7 @@ The tile **Ranking** lists the criteria that put the teams in order, the first o
 
 ## Scatter quizzers {#scatter}
 
-Scatter quizzers makes new teams for one stage only, from the quizzers of the stage's teams; each quizzer's own team stays the same for every other stage. Press **Scatter quizzers** on a stage. The window asks **How to place them**: **Balanced**, **Brackets**, **Random**, **First letter of first name** or **Last initial**. **Team size** and **Matches a team** change the shape, and **Counts toward the event average** says whether the stage counts. Under **New teams**, a table shows each team with its quizzers and their averages; teammates on one new team are marked in gold. Press **Move** to move a quizzer by hand. Nothing changes until you press an apply button; **Cancel** drops it.
+Scatter quizzers makes new teams for one stage only, from the quizzers of the stage's teams; each quizzer's own team stays the same for every other stage. Press **Scatter quizzers** on a stage. The window asks **How to place them**: **Balanced**, **Brackets**, **Random**, **First letter of first name** or **Last initial**. **Team size** and **Matches a team** change the shape, and **Counts toward the event average** says whether the stage counts. Under “New teams”, a table shows each team with its quizzers and their averages; teammates on one new team are marked in gold. Press “Move” to move a quizzer by hand. Nothing changes until you press an apply button; **Cancel** drops it.
 
 For a top-N stage, the button reads “Place the top” and a number: it places the best quizzers by average, evenly or at random.
 
