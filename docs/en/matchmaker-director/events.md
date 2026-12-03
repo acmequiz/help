@@ -1,0 +1,189 @@
+# Events
+
+The Events screen lists the events on this computer. From here you make a new event, open one, copy one, save one for support, and take events off this computer. The cloud copy of your events, taking over from a failed hub, restoring after a lost computer, joining as a helper and closing an event start from here or from the menu.
+
+## What you can do here {#what}
+
+- Make a new event: blank, or copied from one on this computer.
+- Open an event you made before.
+- Save an event as one file for ACME support.
+- See and delete your events in the cloud copy.
+- Take finished events off this computer, and bring one back.
+- Take over as the hub when the hub computer fails, or join an event as a helper.
+- Close an event when the last result is in.
+
+## The events list {#events-list}
+
+The heading **Events on this computer** has a count under it, newest event first. Each row shows the event, its **Dates** and its **State**.
+
+!!! screenshot "director-events-list"
+    The Events screen with two events in the list, and the New event and Remove events buttons at the top.
+
+Each row has these buttons:
+
+- **Open** opens the event on its Home screen. It is off when the event's folder cannot be found; the row then says “Folder not found”.
+- **Export for support** saves the event as one file. See [Export for support](#export).
+- **Delete** deletes the event from this computer, and from the cloud copy when it has one. See [Delete an event](#delete-event).
+- **Save photos** saves the event's photos to a folder you choose.
+
+An event you restored from the cloud copy shows “Restored”, and one that was made just now shows “New”.
+
+An event that was deleted from the cloud reads “Deleted from the cloud; this event no longer syncs.” Its row then also has **Upload again**, which puts it back in the cloud copy as a new event. The window asks first, and says that it counts toward your 20 new events in 30 days.
+
+Before an event has ever been made, a card above the list, “Before your first event”, asks you to protect the names on this computer. See [Getting started](getting-started.md#first-event).
+
+## Start from {#start-from}
+
+Press **New event** to open the window. Its first part is **Start from**, with three cards:
+
+- **Its listing on the community site** fills in the name, days and venue once, and brings the registered teams. This card is off for now, and says so on the card.
+- **Copy an event on this computer** starts from an event you made before. It is off until an event on this computer can be copied.
+- **Blank** starts empty. You enter the teams by hand.
+
+Pick one card. The window keeps your choice while you fill in the details.
+
+## New event {#new-event}
+
+!!! screenshot "director-events-new"
+    The New event window, with the three Start from cards and the Details below them.
+
+Under **Details**, fill in:
+
+- **Event name**, for example Spring Tournament.
+- **Organization**. It says None for now.
+- **First day**.
+- **Days**: how many days the event runs. A copy takes its days from the event it copies, so this box is not there for a copy.
+- **Venue**.
+- **Time zone**. It starts as this computer's time zone.
+
+**Event folder** says where the event is kept. Director names the folder from the event's name and first day, and keeps it in your Documents folder. When a cloud drive copies Documents or the home folder, it says so and suggests a folder that no cloud drive copies, because the names of quizzers go in the folder. Press **Choose folder** to pick another one, or **Use the suggested folder** to go back. The folder must be empty.
+
+**Create event** stays off until the window has the event name, the first day and the venue. A line under the button says which of them is missing. Press **Cancel**, or ++esc++, to close the window and make nothing.
+
+The event is made on this computer, and opens on its Home screen. Rooms, days and teams can be changed later on the Event setup screen.
+
+## Copy {#copy}
+
+!!! screenshot "director-events-copy"
+    The New event window with the Copy card chosen, showing Copy from, and the Keeps and Drops lists.
+
+Choose **Copy an event on this computer**. Under it, **Copy from** lists the events on this computer. Pick the one to copy. The window shows what comes along and what does not:
+
+- **Keeps**: rooms and room groups, the rounds of each day, divisions and their stages, and the rules.
+- **Drops**: teams and quizzers, quizmaster names, check-ins, scores and standings, question sets, and photos and the article.
+
+Give the copy its own name, first day and venue under **Details**, then press **Create event**. Copying needs the Director license; see [Your account](account.md#license).
+
+## Export for support {#export}
+
+Press **Export for support** on an event's row. The window saves the event as one file you attach to a message to ACME support. Nothing is sent from here, and it works without internet.
+
+!!! screenshot "director-events-export"
+    The Export for support window, with the lists of what the file holds and leaves out, and the Quizzers' names switch.
+
+**This file holds** the setup, the teams and quizzers, the schedule, the check-ins and results, and what people typed in notes. **It leaves out** photos, question text, quizmaster names, the codes and the event key, and sign-in details.
+
+Under **Quizzers' names**, choose **Left out** or **Included**. Left out is the default: each quizzer is “Quizzer 1”, “Quizzer 2” and so on. Turn names on only when the problem is about one person. With names included, last names and the names of quizmasters and helpers are still swapped for “a person”.
+
+Press **Save file** and choose where to save it. When it is saved, the window says **Saved.** and where the file is. Press **Save again** for another copy, and **Done** when you are finished. **Cancel** closes the window and saves nothing.
+
+## Your events in the cloud {#cloud-events}
+
+A signed-in director's events are kept in a cloud copy as they change. To see them, choose **Your events in the cloud** in the Account menu. It needs internet. See [Your account](account.md#account-menu).
+
+!!! screenshot "director-events-cloud"
+    The Your events in the cloud window, with a table of events and a Delete button on each row.
+
+The table shows each event's **Event**, **Dates**, **State**, **Last synced**, **Size**, and whether it is **On this laptop**. Once a year, the window opens by itself with a line that asks you to delete what you no longer need. Press **Done** to put it away for a year.
+
+Press **Delete** on a row to delete the cloud copy of that event. The window asks first:
+
+- Only the cloud copy goes. A computer that holds the event keeps its own copy, which stops syncing and reads “Deleted from the cloud”.
+- What the community site published stays there until you withdraw it.
+- Restore will not find the event again if no computer of yours holds it.
+
+Press **Delete from the cloud** to go ahead, or **Keep it** to change nothing. Press **Close** when you are done.
+
+## Delete an event {#delete-event}
+
+Press **Delete** on an event's row. The window **Delete an event** says what goes: the event and everything in it leave this computer, photos go for good except those in a published article, and the cloud copy is deleted too when there is one. With no internet Director cannot check for a cloud copy, and says so. An event that is open cannot be deleted; close it first. Press **Delete** to go ahead, or **Cancel** to keep it.
+
+## Remove events from this computer {#remove-events}
+
+When an event is finished and complete in the cloud copy, you can take it off this computer to free space. The cloud copy stays, and Restore brings the event back.
+
+Press **Remove events…** at the top of the Events screen. When the season's last event is over, a band on the screen offers the same window.
+
+!!! screenshot "director-events-remove"
+    The Remove events from this computer window, with a row for each event and the What happens box.
+
+Check the events to take off. An event that is not complete in the cloud copy yet shows “Not offered”, and cannot be removed. The box **What happens** says: the checked events leave this computer, the cloud copies stay, and Restore from the cloud brings an event back, without photos. A backup drive that is not plugged in is cleared of these events the next time it is plugged in.
+
+Under **Photos**, choose a folder to save the photos in first, or choose to delete them without saving. Deleted photos can't be brought back. Photos in a published article stay with the article.
+
+Press the button at the bottom, which reads “Remove 2 events from this computer” with the number you checked. **Cancel** closes the window and removes nothing. The Account menu also has **Sign out and remove my events from this computer**, which removes every event and your question pools.
+
+## Take over as hub {#take-over}
+
+Use this when the hub computer fails during an event. This computer runs the event from the backup drive instead.
+
+Choose **Take over as hub** in the menu. It works with no event open.
+
+!!! screenshot "director-events-take-over"
+    The Take over as hub window on its first step, with the list of backup drives and the Next button.
+
+1. **Backup drive**. Plug in the drive with the event's backup. Director looks for it every few seconds, and lists each event it finds. Pick the drive, then press **Next**.
+2. “Takeover code”. Type the 9-character code from the director's sheet, the third code on it. A wrong code opens nothing.
+3. “Take over”. The window says what taking over does: this computer becomes the hub from the copy on the drive, a new hub term starts, rooms and helpers reconnect by themselves, and Director's time becomes this computer's clock. If the old hub still answers on the network, the window warns you, because two hubs would both act. Close Director on the old computer first. Press “Become the hub” to go ahead.
+
+When it is done, the window says “You are the hub”, and the event is open on this computer. Press **Back** to go to the step before, or **Cancel** to stop.
+
+## Restore from the cloud {#restore}
+
+Use this after a lost laptop. It brings an event back from the cloud copy. You must be the event's director, signed in, with internet. It works with an ended license. On the event day, the backup drive is faster: see [Take over as hub](#take-over).
+
+Choose **Restore from the cloud** in the menu. It works only with no event open on this computer. When you are signed out, the Sign in window comes first.
+
+!!! screenshot "director-events-restore"
+    The Restore from the cloud window on its first step, with the table of events in the cloud copy.
+
+1. **Pick the event**. The table lists your events in the cloud copy that are not on this computer. The next event that is still to come is picked first. Deleted events are not listed, and an event that was never uploaded can't be restored. Press **Next: what comes back**.
+2. **What comes back**. Three boxes. **Comes back** lists the setup, the teams and quizzers, the schedule and scores so far, the question sets as question ids, and the article draft. **Doesn't come back** lists photos, lobby screen picks, helpers and notes to rooms, and full last names and quizmasters' names. **Changes** says that there is a new takeover code (print the new sheet), a new package for the rooms, a new backup drive, and that the lost computer is shut out. Press **Next**.
+3. **Restore**. Press the button, which reads Restore with the event's name. Keep Director open until it finishes. It lists each part as it is done.
+
+When it is done, the window says what to do next: print the new director's sheet, check the rooms, sync the question sets before the day, and so on. Press **Open the event**, or **Restore another event**. **Cancel** and **Back** work on every step before the last.
+
+## Close the event {#close}
+
+Close the event when the last result is in. Open the Home screen, find the tile **Close of event**, and press **Close the event**. The tile shows only once the event is running on this computer.
+
+!!! screenshot "director-events-close"
+    The Close the event window, with What closing does on the left and Before you close on the right.
+
+**What closing does** says: rooms clear their questions and Bible text now, and the schedule, check-in, results and notes lock. Only corrections, each with a reason, and protest rulings can change the event after that. A result a room sends later waits in Needs you, and you can enter it as a correction. The event stays on this computer until you delete it.
+
+**Before you close** lists each check: protests that wait for a ruling, matches not played, results that wait for your decision, stages held back, and anything waiting in the outbox or not yet on the backup drive. A check that fails is a warning, and you can still close. Read them first.
+
+A closed event can't reopen. Corrections stay possible from each match record. Press **Close the event** to close, or **Cancel** to change nothing.
+
+## Join as a helper {#join-as-helper}
+
+Use this on a second computer at the event to help with check-in. No account is needed. Choose **Join as a helper** in the menu. It works only with no event open on that computer. This computer must be on the event's network, the one the rooms use.
+
+!!! screenshot "director-events-join"
+    The Join an event as a helper window, with the address, the two codes and the name box.
+
+Fill in:
+
+- **The hub's address**, from the director's sheet and the hub's Helpers screen, like 192.168.1.20.
+- **Join code**, the one the rooms use.
+- **Your name, for the log**: your first name and last initial.
+- **Helper code**, the 6-digit code from the director's sheet.
+
+Press **Join**. The window says what it is doing, and what is wrong if it cannot join. Press **Cancel** to stop.
+
+## See also {#see-also}
+
+- [Getting started](getting-started.md)
+- [Your account](account.md)
+- [Org events](org-events.md)

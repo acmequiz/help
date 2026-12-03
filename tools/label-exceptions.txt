@@ -19,3 +19,8 @@ en|App look|Heading on the Settings screen: the app keeps it in code, not in its
 en|Look|Label on the Settings screen: the app keeps it in code, not in its locale file
 en|Dark|Button on the Settings screen: the app keeps it in code, not in its locale file
 en|Light|Button on the Settings screen: the app keeps it in code, not in its locale file
+en|The hub's address|Field or button of the Join an event as a helper window: the app keeps it in code, not in its locale file
+en|Join code|Field or button of the Join an event as a helper window: the app keeps it in code, not in its locale file
+en|Your name, for the log|Field or button of the Join an event as a helper window: the app keeps it in code, not in its locale file
+en|Helper code|Field or button of the Join an event as a helper window: the app keeps it in code, not in its locale file
+en|Join|Field or button of the Join an event as a helper window: the app keeps it in code, not in its locale file
