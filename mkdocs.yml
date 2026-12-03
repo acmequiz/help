@@ -157,3 +157,5 @@ nav:
     - matchmaker-nextgen/settings.md
     - matchmaker-nextgen/tournament-room.md
     - matchmaker-nextgen/recordings.md
+  - MatchMaker Director:
+    - matchmaker-director/index.md
