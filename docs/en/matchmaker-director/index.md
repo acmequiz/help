@@ -20,6 +20,10 @@ These pages are written. The page for each other screen is being written, and ea
 - [Event setup](setup.md): the event's details, days and rounds, rooms, room groups and divisions.
 - [Stages](stages.md): the stages of each division, how teams are ranked into them, and scattering quizzers.
 - [Schedule](schedule.md): making matches, the three views, moving teams and matches, forfeits, and re-planning.
+- [Standings](standings.md): the teams and quizzers by place, live points, ties, the ranking and the matches counted.
+- [Summary](summary.md): the Tournament summary, with the final placings, stage winners, top quizzers and marks.
+- [Match record](match-record.md): one match in full, with corrections, protests and the room's rulings.
+- [Printing](printing.md): every document Director prints, its preview, saving, and the Director's sheet.
 - [Rooms](rooms.md): starting the hub, the room board, packages, unlock codes, and working only by drive.
 - [Question sets](sets.md): syncing your grants, making and remaking sets, and each room's spares.
 - [Messages and help](messages.md): notes to the rooms, help calls, and question flags.
