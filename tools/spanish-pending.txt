@@ -76,10 +76,10 @@ matchmaker-director/rules.md
 matchmaker-director/setup.md
 matchmaker-director/stages.md
 matchmaker-director/schedule.md
-# matchmaker-director/standings.md
-# matchmaker-director/summary.md
-# matchmaker-director/match-record.md
-# matchmaker-director/printing.md
+matchmaker-director/standings.md
+matchmaker-director/summary.md
+matchmaker-director/match-record.md
+matchmaker-director/printing.md
 matchmaker-director/rooms.md
 matchmaker-director/sets.md
 matchmaker-director/messages.md
