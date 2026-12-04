@@ -80,10 +80,10 @@ matchmaker-director/schedule.md
 # matchmaker-director/summary.md
 # matchmaker-director/match-record.md
 # matchmaker-director/printing.md
-# matchmaker-director/rooms.md
-# matchmaker-director/sets.md
-# matchmaker-director/messages.md
-# matchmaker-director/kiosk.md
+matchmaker-director/rooms.md
+matchmaker-director/sets.md
+matchmaker-director/messages.md
+matchmaker-director/kiosk.md
 # matchmaker-director/publish.md
 # matchmaker-director/article.md
 # matchmaker-director/backup.md

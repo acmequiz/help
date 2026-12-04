@@ -173,3 +173,7 @@ nav:
     - matchmaker-director/setup.md
     - matchmaker-director/stages.md
     - matchmaker-director/schedule.md
+    - matchmaker-director/rooms.md
+    - matchmaker-director/sets.md
+    - matchmaker-director/messages.md
+    - matchmaker-director/kiosk.md

@@ -17,6 +17,13 @@ These pages are written. The page for each other screen is being written, and ea
 - [Check-in](checkin.md): marking teams and quizzers here or absent, coming late, and adding a walk-in.
 - [Teams and quizzers](teams.md): the teams and their quizzers, pulling them from the site, adding by hand, moving, withdrawing and removing.
 - [Rules](rules.md): the rules each division plays by, downloading official rules, importing from a file, and reading them in plain words.
+- [Event setup](setup.md): the event's details, days and rounds, rooms, room groups and divisions.
+- [Stages](stages.md): the stages of each division, how teams are ranked into them, and scattering quizzers.
+- [Schedule](schedule.md): making matches, the three views, moving teams and matches, forfeits, and re-planning.
+- [Rooms](rooms.md): starting the hub, the room board, packages, unlock codes, and working only by drive.
+- [Question sets](sets.md): syncing your grants, making and remaking sets, and each room's spares.
+- [Messages and help](messages.md): notes to the rooms, help calls, and question flags.
+- [Kiosk](kiosk.md): the lobby screens, the pages each one shows, and announcements.
 
 ## Help inside the app {#in-app}
 
