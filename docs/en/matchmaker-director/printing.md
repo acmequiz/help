@@ -38,7 +38,7 @@ A line under the list says what the chosen document holds. Depending on the docu
 - **Stage** for the standings, with each stage of the event to choose from.
 - **Division** for a team schedule, a blank schedule or a bracket chart, with **All divisions** first.
 - **Part of the day** for a room sheet or a team schedule: **Whole day**, or **Still to play**, which leaves out matches that are over.
-- **Add the bracket chart** for a blank schedule, when the event has an elimination stage.
+- “Add the bracket chart” for a blank schedule, when the event has an elimination stage.
 
 ## Preview and format {#format}
 

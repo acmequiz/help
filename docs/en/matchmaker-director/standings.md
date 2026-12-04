@@ -39,7 +39,7 @@ The switch **Live** shows the running points of the matches that are being playe
 
 ## Ties {#ties}
 
-When the ranking cannot separate teams, a band over the table names the tie. At the last place into a next stage the band is gold, because the stage cannot start until you decide. The band has a button, **Break a tie**, that opens a window. When the rules settle a tie with a quiz-off, the button says so, and you enter the order the quiz-off ended in.
+When the ranking cannot separate teams, a band over the table names the tie. At the last place into a next stage the band is gold, because the stage cannot start until you decide. The band has a button, **Break the tie**, that opens a window headed “Break a tie” with the place and the stage. When the rules settle a tie with a quiz-off, the button says so, and you enter the order the quiz-off ended in.
 
 !!! screenshot "director-standings-tie"
     The window for breaking a tie: the tied teams side by side with the points, average, errors and wins, who places first, and how it was decided.
@@ -65,7 +65,7 @@ The tile “Ties you decided” lists each decision with who made it and when. A
 
 ## Read a result file {#read-file}
 
-The button **Read a result file** is for a room that is off the network. Its computer saves every result to a file as well. Choose the file the room saved and press **Count this result**. Counting a file is the same as receiving it from the room, and reading the same file again changes nothing. **Close** closes the window.
+The button **Read a result file** is for a room that is off the network. Its computer saves every result to a file as well. Choose the file the room saved and press “Count this result”. Counting a file is the same as receiving it from the room, and reading the same file again changes nothing. **Cancel** closes the window before a result is counted, and “Close” after it.
 
 !!! screenshot "director-standings-file"
     The window Read a result file with its Choose a file button.
