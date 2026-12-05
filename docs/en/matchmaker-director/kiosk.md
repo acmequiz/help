@@ -28,7 +28,7 @@ If another computer has taken over as hub for this event, no lobby screen is lis
 
 Press **Preview** on a screen to see it. The tile with the screen's name shows a page as the Kiosks are sent it, made from the same feed and standings, so it holds nothing a Kiosk is not given. Under **Preview a page**, press the name of a page to see it. Kiosk keeps its own look; the preview shows the words and the order.
 
-The tile named “What” and the screen’s name and “shows” has a checklist of the pages the screen shows, in turn: **Welcome**, **Now playing**, **Team standings**, **Individual standings**, **Next top match**, **Bracket** and **Photos**. Check a page to put it on, and uncheck it to take it off. A screen shows at least one page, so the last one cannot be turned off. A change reaches the screen within a few seconds. Pages are picked for this event only. The page of photos is skipped until a photo is approved.
+The tile named “What” and the screen’s name and “shows” has a checklist of the pages the screen shows, in turn: **Welcome**, **Now playing**, **Team standings**, **Individual standings**, **Next top match**, **Bracket** and **Photos**. Check a page to put it on, and uncheck it to take it off. Kiosk shows the pages in the order they are listed: drag a checked page to move it, or use its Move up and Move down buttons. A screen shows at least one page, so the last one cannot be turned off. A change reaches the screen within a few seconds. Pages are picked for this event only. The page of photos is skipped until a photo is approved.
 
 !!! screenshot "director-kiosk-pages"
     The preview of a page and the checklist of pages a screen shows.
