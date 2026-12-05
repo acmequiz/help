@@ -37,7 +37,7 @@ The tile named “What” and the screen’s name and “shows” has a checklis
 
 The tile **Kiosk look** sets what the lobby screens of this event show around every page. Your organization's logo and colors are set in [Settings](settings.md#kiosk-look); this tile adds the host's logo and the language.
 
-1. Press **Pick the host's logo** and choose a PNG or JPEG of 500 KB or less. Director keeps its own copy of the picture, never the file itself. Press **Remove** to take it off. The host's logo is kept with this event.
+1. Press **Pick the host's logo** and choose a PNG or JPEG. A file over 500 KB is refused, and so is a picture more than 4,096 pixels on its long side. A picture over 1,024 pixels on its long side is made smaller to 1,024, and Director keeps its own copy of 500 KB or less, never the file itself. Press **Remove** to take it off. The host's logo is kept with this event.
 2. Under **Language**, Director says which language the screens show. It takes it from the season modules of the event's divisions. If none has been read yet, it says so and uses English.
 3. When the divisions' season modules differ, choose the language yourself: **First division's**, **English** or **Español**. Your pick stays until you choose **First division's** again.
 

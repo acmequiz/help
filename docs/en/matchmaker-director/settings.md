@@ -28,7 +28,7 @@ Under **App look**, **Look** is **Dark** or **Light**. Dark is the default. Prin
 
 The tile **Kiosk look** sets what the lobby screens show around every page for all your events: your organization's logo and two colors.
 
-1. Press **Pick a logo** and choose a PNG or JPEG of 500 KB or less. Director keeps its own copy of the picture, never the file itself. Press **Remove** to take the logo off.
+1. Press **Pick a logo** and choose a PNG or JPEG. A file over 500 KB is refused, and so is a picture more than 4,096 pixels on its long side. A picture over 1,024 pixels on its long side is made smaller to 1,024, and Director keeps its own copy of 500 KB or less, never the file itself. Press **Remove** to take the logo off.
 2. Under **First color** and **Second color**, pick the two colors, then press **Save colors**. Until you do, the lobby screens use their own colors. Press **Remove colors** to go back to them.
 3. A line under the tile says that the lobby screens show the change within a few seconds. If the hub is not running, they show it when it starts.
 
