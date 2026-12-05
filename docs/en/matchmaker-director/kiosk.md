@@ -10,6 +10,7 @@ Kiosk gets everything from Director, nothing from the rooms or the cloud. Never 
 - Choose the pages each screen shows, for this event.
 - Preview a page as the screen shows it.
 - Remove a screen that is gone.
+- Set the host's logo and the language the screens show.
 - Send an announcement to every screen, and take it off.
 
 ## Lobby screens {#screens}
@@ -31,6 +32,16 @@ The tile named “What” and the screen’s name and “shows” has a checklis
 
 !!! screenshot "director-kiosk-pages"
     The preview of a page and the checklist of pages a screen shows.
+
+## Kiosk look {#look}
+
+The tile **Kiosk look** sets what the lobby screens of this event show around every page. Your organization's logo and colors are set in [Settings](settings.md#kiosk-look); this tile adds the host's logo and the language.
+
+1. Press **Pick the host's logo** and choose a PNG or JPEG of 500 KB or less. Director keeps its own copy of the picture, never the file itself. Press **Remove** to take it off. The host's logo is kept with this event.
+2. Under **Language**, Director says which language the screens show. It takes it from the season modules of the event's divisions. If none has been read yet, it says so and uses English.
+3. When the divisions' season modules differ, choose the language yourself: **First division's**, **English** or **Español**. Your pick stays until you choose **First division's** again.
+
+A change reaches the screens within a few seconds. If the hub is not running, they show it when it starts.
 
 ## Announcements {#announcements}
 
