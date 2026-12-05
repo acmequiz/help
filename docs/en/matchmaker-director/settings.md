@@ -6,6 +6,7 @@ Settings holds the choices for this computer: the language, the look of the app,
 
 - Choose the language of the menus, buttons, messages and prints.
 - Choose a dark or a light look for the app.
+- Set your organization's logo and two colors for the lobby screens.
 - Check for updates, and install one when it is ready.
 
 !!! screenshot "director-settings"
@@ -22,6 +23,16 @@ While the Spanish pages of the help are being written, Director says that Spanis
 ## App look {#look}
 
 Under **App look**, **Look** is **Dark** or **Light**. Dark is the default. Prints and PDFs stay dark on white in both looks.
+
+## Kiosk look {#kiosk-look}
+
+The tile **Kiosk look** sets what the lobby screens show around every page for all your events: your organization's logo and two colors.
+
+1. Press **Pick a logo** and choose a PNG or JPEG. A file over 500 KB is refused, and so is a picture more than 4,096 pixels on its long side. A picture over 1,024 pixels on its long side is made smaller to 1,024, and Director keeps its own copy of 500 KB or less, never the file itself. Press **Remove** to take the logo off.
+2. Under **First color** and **Second color**, pick the two colors, then press **Save colors**. Until you do, the lobby screens use their own colors. Press **Remove colors** to go back to them.
+3. A line under the tile says that the lobby screens show the change within a few seconds. If the hub is not running, they show it when it starts.
+
+The logo and colors are kept on this computer, and copied into each event when its lobby screens are sent the look. Your other computers keep their own. The host's logo and the language are set on [Kiosk](kiosk.md#look).
 
 ## Updates {#updates}
 
