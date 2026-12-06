@@ -20,8 +20,7 @@ Los administradores del proyecto que no son administradores de la organización 
 
 La misma pestaña muestra **Gasto en IA este mes**: el total y el número de llamadas, cuánto del límite de ACME se ha usado, el gasto **Por clave** (**Claves propias de las personas**, **La clave de la organización**, **La clave de ACME**) y, en **Por tarea**, lo que costó cada tarea. El administrador de cada proyecto ve lo mismo para un proyecto en su **Configuración del proyecto › IA**.
 
-!!! screenshot "ai-and-security-org-ai"
-    Organización › IA: el gasto de este mes y luego las claves de IA de la organización.
+![Organización › IA: el gasto de este mes y luego las claves de IA de la organización.](../../assets/es/ai-and-security-org-ai.png)
 
 ## Verificación en dos pasos
 

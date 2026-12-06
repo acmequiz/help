@@ -17,8 +17,7 @@ Depurar revisa las preguntas en busca de problemas. La IA corrige la redacción 
     - **Ahora**: un lote a la vez desde esta página; manténgala abierta hasta que termine.
 6. Elija **Empezar en segundo plano** o **Empezar ahora** (**Revisar preguntas** para una revisión más pequeña).
 
-!!! screenshot "clean-up-cost"
-    Depurar antes de empezar: En segundo plano y Ahora con sus precios, y la asignación de IA que queda este mes.
+![Depurar antes de empezar: En segundo plano y Ahora con sus precios, y la asignación de IA que queda este mes.](../../assets/es/clean-up-cost.png)
 
 Con la clave de IA de ACME, la página muestra la asignación de IA que queda este mes y lo que quedará después de esta revisión. Una revisión que no cabe se rechaza: depure menos capítulos, espere a que se renueve la asignación o pida a su administrador de la organización que agregue la clave de IA propia de la organización.
 
@@ -30,8 +29,7 @@ Mientras una revisión espera, Depurar muestra quién la empezó, cuándo y cuá
 
 **Lo que encontró la auditoría** tiene una tarjeta por cada tipo de hallazgo: **Gramática**, **Estilo**, **Texto del versículo**, **Palabras de salto**, **Duplicadas**, **Dos lugares** y **Sin tipo**, en ese orden, y solo las que tienen algo. Cada tarjeta dice cuántas encontró, cuántas traen una corrección lista y cuántas requieren la decisión de una persona: "4 encontradas · 2 con corrección · 2 requieren la decisión de una persona". Los botones de toda la tarjeta están bajo su nombre.
 
-!!! screenshot "clean-up-cards"
-    Lo que encontró la auditoría: una tarjeta por cada tipo de hallazgo, con sus cuentas y los botones de toda la tarjeta.
+![Lo que encontró la auditoría: una tarjeta por cada tipo de hallazgo, con sus cuentas y los botones de toda la tarjeta.](../../assets/es/clean-up-cards.png)
 
 **Mostrar**, sobre las tarjetas, oculta los tipos que no quiere mirar. Última auditoría dice cuándo se hizo y quién la empezó; la auditoría se guarda mientras trabaja, así que salir de la página no pierde nada.
 
@@ -39,8 +37,7 @@ Mientras una revisión espera, Depurar muestra quién la empezó, cuándo y cuá
 
 Elija el nombre de una tarjeta, o la flecha a su lado, para ver sus preguntas. Las tarjetas **Duplicadas**, **Dos lugares**, **Sin tipo** y **Sin revisar** se abren solas, porque una persona tiene que leer cada una.
 
-!!! screenshot "clean-up-card-open"
-    La tarjeta Gramática abierta: cada corrección con la redacción anterior sobre la nueva, y luego las preguntas que requieren la decisión de una persona.
+![La tarjeta Gramática abierta: cada corrección con la redacción anterior sobre la nueva, y luego las preguntas que requieren la decisión de una persona.](../../assets/es/clean-up-card-open.png)
 
 - Las correcciones van primero. Cada fila tiene una casilla (marcada quiere decir que se aplicará), el lugar y el tipo de la pregunta, la redacción anterior sobre la nueva y el motivo. Una eliminación está marcada **Quitar**, y una etiqueta como "También: Estilo" dice que otro tipo de hallazgo nombra la misma pregunta. **Elegir todos** y **Ninguno** marcan o desmarcan todas las filas de la tarjeta.
 - **Requieren la decisión de una persona (N)** viene después: las preguntas donde la IA no pudo elegir, cada una con una **Nota** que dice por qué. Edite la nota si quiere; va al editor.
@@ -52,8 +49,7 @@ Elija el nombre de una tarjeta, o la flecha a su lado, para ver sus preguntas. L
 2. Elija **Aplicar N correcciones** arriba en la tarjeta. En una tarjeta cerrada esto abre primero la tarjeta, para que vea cada antes y después; elija el botón otra vez para seguir.
 3. La tarjeta pregunta en el mismo lugar, sin ventana: "¿Aplicar N correcciones (Gramática)?" Dice cómo quedan las preguntas cambiadas (la opción **Las preguntas cambiadas quedan** de arriba de la página) y, si hay una eliminación entre ellas, que la pregunta va a Reservadas y eliminadas (**Reserva y quitadas** en el menú), de donde se puede recuperar. Elija **Aplicar N correcciones** otra vez para confirmar, o **Cancelar**.
 
-!!! screenshot "clean-up-apply"
-    La tarjeta Gramática preguntando en el mismo lugar: ¿Aplicar 2 correcciones (Gramática)?, con Aplicar 2 correcciones y Cancelar.
+![La tarjeta Gramática preguntando en el mismo lugar: ¿Aplicar 2 correcciones (Gramática)?, con Aplicar 2 correcciones y Cancelar.](../../assets/es/clean-up-apply.png)
 
 #### Corregir con IA
 
@@ -63,18 +59,15 @@ Algunas preguntas vuelven para una persona porque la IA no pudo elegir. **Correg
 2. Elija otra vez **Corregir 1 con IA** (muestra el precio) para confirmar, o **Cancelar**. Mientras corre, el botón muestra cuánto va.
 3. Las correcciones nuevas se suman a la tarjeta, marcadas, para que las aplique como arriba. No cambia nada hasta que las aplique. Una pregunta que la IA tampoco puede corregir queda para una persona, con el motivo de la IA como nota.
 
-!!! screenshot "clean-up-fix-ai"
-    La tarjeta Gramática preguntando en el mismo lugar: ¿Corregir 1 con IA por unos $0.02?, con de dónde sale el dinero.
+![La tarjeta Gramática preguntando en el mismo lugar: ¿Corregir 1 con IA por unos $0.02?, con de dónde sale el dinero.](../../assets/es/clean-up-fix-ai.png)
 
 #### Deshacer
 
 Después de aplicar, la tarjeta dice cuándo se aplicó y como qué ("Aplicadas 13:43 como Aprobadas"), y aparece el botón **Deshacer: N correcciones (Gramática)**. Cada tarjeta tiene su propio Deshacer, ya sea que los cambios hayan quedado **Aprobadas**, **Esperando aprobación** o **Retenidas para revisión**. Elíjalo y confirme: vuelve la redacción anterior, un cambio que aún espera aprobación se retira, y las correcciones y los problemas de esas preguntas regresan a la tarjeta, marcados como antes.
 
-!!! screenshot "clean-up-undo"
-    Después de aplicar: Aplicadas como Aprobadas, con el botón Deshacer.
+![Después de aplicar: Aplicadas como Aprobadas, con el botón Deshacer.](../../assets/es/clean-up-undo.png)
 
-!!! screenshot "clean-up-undo-confirm"
-    La confirmación de Deshacer en el mismo lugar: ¿Deshacer 2 correcciones (Gramática)?, con lo que vuelve.
+![La confirmación de Deshacer en el mismo lugar: ¿Deshacer 2 correcciones (Gramática)?, con lo que vuelve.](../../assets/es/clean-up-undo-confirm.png)
 
 - Una pregunta que alguien cambió después se deja como está y se muestra en la lista, con el motivo: cambió después de la auditoría, tiene un cambio que espera aprobación o tiene trabajo de otra persona.
 - Después de la primera publicación, Deshacer sigue funcionando. Devuelve la redacción anterior como un cambio nuevo, así que el historial conserva ambas. Una eliminación sigue eliminada, y la lista lo dice.
@@ -87,8 +80,7 @@ Una pregunta cuyas palabras encajan en dos lugares del texto no está mal. Cada 
 
 Para toda la tarjeta, elija **Convertirlas en «Según»**. La tarjeta pregunta en el mismo lugar: "¿Pasar 2 preguntas a «Según»?" Cada pregunta pasa a ser un cambio suyo: se aplica de inmediato si el proyecto no necesita aprobación y, si la necesita, espera a que otra persona la apruebe. Cada pregunta recibe el tipo «Según» y la redacción que se ve en su fila.
 
-!!! screenshot "clean-up-two-places"
-    La tarjeta Dos lugares: cada pregunta con su redacción nueva, y Convertirlas en «Según» preguntando en el mismo lugar.
+![La tarjeta Dos lugares: cada pregunta con su redacción nueva, y Convertirlas en «Según» preguntando en el mismo lugar.](../../assets/es/clean-up-two-places.png)
 
 Después, la tarjeta tiene **Deshacer: N cambios (Dos lugares)**. Devuelve a cada pregunta su redacción y su tipo anteriores, como un cambio nuevo. Un proyecto sin tipo «Según» no tiene esos botones: sus preguntas son para una persona.
 
@@ -96,8 +88,7 @@ Después, la tarjeta tiene **Deshacer: N cambios (Dos lugares)**. Devuelve a cad
 
 Cuando la IA no dio respuesta para un capítulo, **Sin revisar** lista ese capítulo. Nunca se envía a los editores. Elija **Revisar estos capítulos de nuevo** (el precio está en el botón, como en Corregir con IA). La tarjeta pregunta en el mismo lugar: "¿Revisar Juan 1 de nuevo por unos $0.02?" Dice cuántas preguntas se revisan, como en la auditoría, y de dónde sale el dinero. Elija **Revisar de nuevo** para confirmar. Los hallazgos del capítulo se unen a las tarjetas cuando termine. Un capítulo que la IA tampoco puede revisar queda aquí.
 
-!!! screenshot "clean-up-not-reviewed"
-    La tarjeta Sin revisar preguntando en el mismo lugar: ¿Revisar Juan 1 de nuevo por unos $0.02?
+![La tarjeta Sin revisar preguntando en el mismo lugar: ¿Revisar Juan 1 de nuevo por unos $0.02?](../../assets/es/clean-up-not-reviewed.png)
 
 #### Enviar el resto a los editores
 
@@ -107,8 +98,7 @@ Lo que debe decidir una persona va al editor asignado al capítulo (o al último
 2. Marque **Enviar también las correcciones que no aplicó, como sugerencias** para enviarlas también. Empieza sin marcar.
 3. Elija **Enviar N a los editores**, debajo de las tarjetas. N cuenta las notas marcadas que pueden salir ahora, más las correcciones que no aplicó cuando la casilla de arriba está marcada. Una nota que espera a que se cree su pregunta no está en N; una línea bajo el botón dice cuántas esperan.
 
-!!! screenshot "clean-up-send"
-    La última tarjeta y, debajo de las tarjetas, la casilla y el botón Enviar.
+![La última tarjeta y, debajo de las tarjetas, la casilla y el botón Enviar.](../../assets/es/clean-up-send.png)
 
 Cuando todas las tarjetas están atendidas, la página dice "No queda nada de esta auditoría", con cuántas correcciones aplicó y cuántas envió. Salir mientras una auditoría corre en la página pregunta primero, porque esa auditoría se detiene.
 
@@ -130,8 +120,7 @@ Recortar busca los versículos con más preguntas que su objetivo. Cada uno cons
 
 Todo el recorte es un lote: **Deshacer (N)** trae de vuelta las mismas preguntas. También puede recuperar cualquier pregunta después desde **Reserva y quitadas** (vea [Cambiar varias a la vez](change-many.md)).
 
-!!! screenshot "clean-up-trim"
-    La vista previa de Recortar por capítulo y versículo, con Conservar y A la Reserva, sobre el botón Pasar a la Reserva.
+![La vista previa de Recortar por capítulo y versículo, con Conservar y A la Reserva, sobre el botón Pasar a la Reserva.](../../assets/es/clean-up-trim.png)
 
 ## 5 Completar
 

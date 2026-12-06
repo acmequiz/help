@@ -23,8 +23,7 @@ Cada conjunto es una tarjeta con:
 
 Solo ve preguntas publicadas, nunca ediciones que esperan una publicación, y solo los conjuntos que le dieron.
 
-!!! screenshot "tournament-sets-page"
-    Conjuntos de torneo con dos tarjetas, una con Actualizado desde su última descarga.
+![Conjuntos de torneo con dos tarjetas, una con Actualizado desde su última descarga.](../../assets/es/tournament-sets-page.png)
 
 ## Descargar un conjunto
 

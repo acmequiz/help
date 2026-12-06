@@ -20,8 +20,7 @@ La plantilla es la forma más segura: pegue sus preguntas en ella e importe eso.
 4. **4. Elegir cómo importar**: fije las opciones (vea más abajo).
 5. **5. Revisar e importar**: mire **Primeras preguntas, tal como se importarán**, elija **Revisar**, lea el informe y luego elija **Importar N preguntas**.
 
-!!! screenshot "import-check"
-    Importar después de Revisar: la vista previa de las primeras preguntas, la línea de resumen y las filas señaladas.
+![Importar después de Revisar: la vista previa de las primeras preguntas, la línea de resumen y las filas señaladas.](../../assets/es/import-check.png)
 
 Sus elecciones de tipos y colecciones se recuerdan para su organización, así que el siguiente archivo con los mismos valores empieza con ellas.
 

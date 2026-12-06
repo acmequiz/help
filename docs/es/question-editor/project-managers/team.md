@@ -16,8 +16,7 @@ La página tiene tres partes: **Personas**, **Asignaciones** y **Entregar**. En 
 2. Para agregar a alguien que ya está en su organización, escójalo en **Agregar a alguien de la organización**, elija su **Función** y elija **Agregar**. Recibe un correo de inmediato.
 3. Para invitar a alguien nuevo, vaya a **O invite por correo**: escriba su **Correo electrónico**, elija su **Función** y elija **Enviar invitación**.
 
-!!! screenshot "team-invite"
-    La ventana Invitar personas: alguien de la organización arriba, una invitación por correo abajo.
+![La ventana Invitar personas: alguien de la organización arriba, una invitación por correo abajo.](../../assets/es/team-invite.png)
 
 El enlace de una invitación es válido por 14 días. Alguien invitado por correo que no está en su organización se une solo a este proyecto: no ve los demás proyectos de la organización.
 
@@ -57,7 +56,6 @@ Puede asignar capítulos a alguien que invitó antes de que acepte; los capítul
 3. Revise la parte de cada editor en la lista y escoja una **Fecha límite**.
 4. Elija **Asignar y avisar a 3 editores** (el botón indica cuántos editores marcó).
 
-!!! screenshot "team-hand-off"
-    Entregar repartido por capítulos, con la parte de cada editor y la Fecha límite.
+![Entregar repartido por capítulos, con la parte de cada editor y la Fecha límite.](../../assets/es/team-hand-off.png)
 
 Cada editor recibe un correo con su parte, y la ve en su Resumen. Sus asignaciones aparecen luego en **Asignaciones**, donde puede cambiarlas como cualquier otra.

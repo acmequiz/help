@@ -17,8 +17,7 @@ Cuando no hay nada, lo dice.
 
 Debajo, cada proyecto es una fila: su nombre (que abre el proyecto), su estado, su etapa, su avance, su próximo hito y su administrador del proyecto. Los proyectos archivados van al final. **Nuevo proyecto** crea uno (vea [Crear un proyecto](../project-managers/create-a-project.md)).
 
-!!! screenshot "organization-page-projects"
-    La pestaña Proyectos: Le esperan con un cambio de estilo por revisar, y la tabla de proyectos.
+![La pestaña Proyectos: Le esperan con un cambio de estilo por revisar, y la tabla de proyectos.](../../assets/es/organization-page-projects.png)
 
 ## Estilo de preguntas
 

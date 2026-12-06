@@ -30,8 +30,7 @@ Para decidir sobre ellas:
 
 Cualquier persona del proyecto puede aceptar o rechazar sugerencias.
 
-!!! screenshot "linked-projects-suggestions"
-    Sugerencias externas: la pestaña En espera con una edición de un proyecto vinculado, y Aceptar y Rechazar.
+![Sugerencias externas: la pestaña En espera con una edición de un proyecto vinculado, y Aceptar y Rechazar.](../../assets/es/linked-projects-suggestions.png)
 
 ### Cambios en proyectos que lo siguen
 

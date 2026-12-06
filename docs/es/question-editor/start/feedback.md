@@ -12,8 +12,7 @@ Cuéntele a ACME qué le gustaría que hiciera el editor, qué salió mal o cual
 6. Deje marcada **Avisarme por correo cuando esté corregido** para saber cuando esté listo, o desmárquela.
 7. Elija **Enviar**.
 
-!!! screenshot "feedback-form"
-    Ayúdenos a mejorar el editor con Informar un error elegido: los tres cuadros, Captura de pantalla (opcional) y Avisarme por correo cuando esté corregido.
+![Ayúdenos a mejorar el editor con Informar un error elegido: los tres cuadros, Captura de pantalla (opcional) y Avisarme por correo cuando esté corregido.](../../assets/es/feedback-form.png)
 
 Con lo que escribe, ACME recibe la página en la que estaba, la versión del editor y su navegador. Su nombre y su correo quedan con ACME y no se comparten.
 
@@ -29,5 +28,4 @@ Si ACME necesita saber más, su pregunta aparece bajo su comentario y también l
 
 Los que se cerraron hace más de 90 días quedan guardados aparte; ábralos con el enlace "Mostrar … más antiguas" bajo la lista. La misma lista está en su página **Configuración** (vea [Su configuración](your-settings.md)).
 
-!!! screenshot "feedback-mine"
-    La pestaña Mis comentarios: tres comentarios, uno Corregido con Nuevo y otro con una pregunta de ACME debajo.
+![La pestaña Mis comentarios: tres comentarios, uno Corregido con Nuevo y otro con una pregunta de ACME debajo.](../../assets/es/feedback-mine.png)

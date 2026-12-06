@@ -12,8 +12,7 @@ Para contestar un comentario, elija **Responder** debajo de él, escriba y vuelv
 
 Los comentarios son parte de la pregunta. En los detalles de una pregunta, el título **Comentarios** siempre añade **visibles para todas las organizaciones vinculadas**, incluso en un proyecto sin libros vinculados. Importa en un libro vinculado entre proyectos, donde todos en las organizaciones vinculadas ven los comentarios, así que escríbalos para ese equipo más amplio. Vea [Proyectos vinculados](../project-managers/linked-projects.md).
 
-!!! screenshot "comments-thread"
-    Los Comentarios de una pregunta con un hilo de respuestas y una @mención.
+![Los Comentarios de una pregunta con un hilo de respuestas y una @mención.](../../assets/es/comments-thread.png)
 
 ## Mencionar a alguien
 
@@ -33,8 +32,7 @@ La pestaña **Chat del equipo** está junto a **Agente de IA** en el panel derec
 - Para señalar un versículo al equipo, elija el botón del versículo después de **Enlazar:**, bajo el cuadro, antes de enviar. Para señalar una pregunta, elija **Enlazar en el chat del equipo** en sus detalles. El enlace aparece en el mensaje; haga clic en él para ir allí.
 - Los mensajes que llegaron mientras usted estaba en otra pestaña se cuentan en la pestaña **Chat del equipo**.
 
-!!! screenshot "comments-team-chat"
-    La pestaña Chat del equipo con las personas en línea, un mensaje que enlaza una pregunta y el cuadro de mensaje.
+![La pestaña Chat del equipo con las personas en línea, un mensaje que enlaza una pregunta y el cuadro de mensaje.](../../assets/es/comments-team-chat.png)
 
 ## Qué usar y cuándo
 

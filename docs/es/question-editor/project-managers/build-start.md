@@ -17,8 +17,7 @@ La página misma, **Construir las preguntas**, muestra cada paso como una tarjet
 
 En un teléfono, las dos listas son un menú desplegable encima de la página. Al pasar a otro elemento, primero se guarda su trabajo sin guardar, o se le pregunta.
 
-!!! screenshot "build-start-steps"
-    La página Construir: la lista de pasos y las herramientas a la izquierda, las tarjetas de los pasos al lado.
+![La página Construir: la lista de pasos y las herramientas a la izquierda, las tarjetas de los pasos al lado.](../../assets/es/build-start-steps.png)
 
 ## Elegir cómo empieza el proyecto
 
@@ -42,8 +41,7 @@ Para copiar o vincular un proyecto entero:
 5. Lea **Qué pasará**: cuántas preguntas se traen, los libros (reemplazan los libros de este proyecto) y qué pasa con los tipos, la guía de estilo y las colecciones.
 6. Elija **Copiar N preguntas** o **Vincular N preguntas**.
 
-!!! screenshot "build-start-summary"
-    1 Comenzar con Copiar elegido: el proyecto de origen, las opciones y el resumen Qué pasará sobre el botón Copiar.
+![1 Comenzar con Copiar elegido: el proyecto de origen, las opciones y el resumen Qué pasará sobre el botón Copiar.](../../assets/es/build-start-summary.png)
 
 Una copia no se puede deshacer como tal: solo ACME puede vaciar un proyecto (vea [Quitar todas las preguntas](import.md#remove-all-questions)). Una pregunta cuyo tipo no usa esta organización pasa a la Reserva, marcada **Sin tipo equivalente**: recupérela y cambie su tipo, o quítela de la Reserva (vea [Cambiar varias a la vez](change-many.md)).
 

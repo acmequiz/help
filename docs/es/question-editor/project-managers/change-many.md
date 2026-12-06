@@ -36,8 +36,7 @@ Una pregunta marcada **Sin tipo equivalente** vino del proyecto de otra organiza
 
 Para quitar las coincidencias en su lugar, deje todo en **Dejar como está** y elija **Quitar N preguntas**. Una pregunta con un cambio en espera de aprobación se deja tal cual.
 
-!!! screenshot "change-many-rule"
-    Cambiar varias a la vez: una regla con En una lista de citas elegida, las preguntas que coinciden y Cambiar la colección a.
+![Cambiar varias a la vez: una regla con En una lista de citas elegida, las preguntas que coinciden y Cambiar la colección a.](../../assets/es/change-many-rule.png)
 
 Ponga un nombre a una regla en **Nombre de la regla** y elija **Guardar regla** para usarla otra vez; **Cargar una regla guardada** la trae de vuelta. **Borrar** borra todas las opciones, para que coincidan todas las preguntas.
 
