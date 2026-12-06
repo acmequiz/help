@@ -1095,7 +1095,9 @@ class ProductChooser(unittest.TestCase):
         for p in missing[:3]:
             page = self.site / site_file(p)
             es = next(o for o in self.menu(page.read_text(encoding="utf-8"))[1] if o[1] == "es")
-            self.assertEqual(es[0], "/es/" + p.split("/")[0] + "/", p)
+            # a product with no Spanish start page yet (a new product) opens the Spanish home page
+            start = "/es/" + p.split("/")[0] + "/" if p.split("/")[0] + "/index.md" in spanish else "/es/"
+            self.assertEqual(es[0], start, p)
 
     def test_the_language_menu_is_a_select_not_a_row_of_links(self):
         html = (self.site / site_file(inner_page("question-editor"))).read_text(encoding="utf-8")
