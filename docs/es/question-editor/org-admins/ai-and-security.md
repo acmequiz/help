@@ -14,6 +14,12 @@ Sin clave propia, el trabajo con IA de la organización usa la clave de ACME, ha
 
 Las claves se guardan cifradas, y solo se muestran sus últimos 4 caracteres. Modelos, Probar, Copiar, Cambiar nombre y Eliminar funcionan como en su propia clave: vea [Claves de IA y costos](../project-managers/ai-keys-and-costs.md).
 
+### Una tarea con su propia clave
+
+Con dos o más claves de la organización guardadas, la tarjeta también muestra **La clave de cada tarea**: una fila para cada tarea de IA (**Revisión al escribir**, **Borradores**, **Chat**, **Revisión por lotes** e **Importaciones**), cada una con **La clave en uso** hasta que usted elige para ella una de las claves de la organización. Una tarea dada a una clave usa el modelo de esa clave para ella; las demás tareas usan la clave cuyo interruptor **Preguntas** está activado. Bajo las filas, una línea atenuada nombra cada tarea que ha dado a otra clave. Cómo funciona, paso a paso: [Dar una tarea a otra clave](../project-managers/ai-keys-and-costs.md#dar-una-tarea-a-otra-clave).
+
+![Organización › IA: las claves de la organización con La clave de cada tarea debajo.](../../assets/es/ai-and-security-org-job-keys.png)
+
 Los administradores del proyecto que no son administradores de la organización no ven la clave de la organización. En **Configuración del proyecto › IA** de su proyecto ven su propia clave y lo que gasta el proyecto.
 
 ## Lo que gasta la organización

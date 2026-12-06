@@ -4,7 +4,7 @@ Su página **Configuración** guarda lo que es solo suyo: su nombre y su foto, e
 
 Ábrala con **Configuración** al pie de la barra lateral (en un teléfono, en el menú ☰).
 
-![La parte de arriba de Configuración: Su nombre, Foto, Idioma, Tema y Color.](../../assets/es/your-settings-page.png)
+![La parte de arriba de Configuración: Su nombre, Foto, Idioma y Tema.](../../assets/es/your-settings-page.png)
 
 ## Su nombre y su foto
 
@@ -15,10 +15,9 @@ Su página **Configuración** guarda lo que es solo suyo: su nombre y su foto, e
 
 En **Idioma**, elija English o Español. Todo el editor cambia de una vez, también los menús y la ruta de navegación, y queda en ese idioma cada vez que inicia sesión.
 
-## Claro u oscuro, y su color
+## Claro u oscuro
 
-- **Tema**: **Igual que mi dispositivo** sigue a su computadora o su teléfono; **Claro** y **Oscuro** no cambian. El interruptor **Modo oscuro** del menú de la cuenta también lo cambia: elija su foto o sus iniciales al pie de la barra lateral (en un teléfono, en el menú ☰).
-- **Color**: **Azul**, **Verde**, **Violeta**, **Rosa** o **Naranja**. Colorea lo que tiene seleccionado, los enlaces y los resaltados, en los dos modos. Los botones quedan neutros.
+En **Tema**, **Igual que mi dispositivo** sigue a su computadora o su teléfono; **Claro** y **Oscuro** no cambian. El interruptor **Modo oscuro** del menú de la cuenta también lo cambia: elija su foto o sus iniciales al pie de la barra lateral (en un teléfono, en el menú ☰).
 
 ## El formulario de la pregunta
 
@@ -37,6 +36,10 @@ Las cuatro primeras también están en el engranaje del propio formulario, **Aju
 En la tarjeta **IA**, **Revisar las preguntas mientras escribo** activa o desactiva, solo para usted, la revisión de IA de cada pregunta que guarda. Lo que anota se ve en la pestaña IA del editor: vea [La IA en el editor](../editors/ai.md).
 
 **Mis claves de IA**, debajo, es para quien paga la IA con una clave propia: vea [Claves de IA y costos](../project-managers/ai-keys-and-costs.md).
+
+Con dos o más claves guardadas, la tarjeta también muestra **La clave de cada tarea**: una fila para cada una de las cinco tareas de IA (**Revisión al escribir**, **Borradores**, **Chat**, **Revisión por lotes** e **Importaciones**). Cada una dice **La clave en uso** hasta que usted elige una de sus claves para ella; la opción nombra la clave, su proveedor y el modelo que usa para esa tarea. Toda tarea que deja en **La clave en uso** usa la clave cuyo interruptor **Preguntas** está activado. Bajo las filas, una línea atenuada nombra cada tarea que ha dado a otra clave, por ejemplo «Revisión al escribir: Cheap checks (OpenRouter)».
+
+![La tarjeta IA: Mis claves de IA con dos claves guardadas y luego La clave de cada tarea, con una tarea dada a la segunda clave.](../../assets/es/your-settings-job-keys.png)
 
 ## Su resumen por correo
 

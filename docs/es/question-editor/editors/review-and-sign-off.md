@@ -31,7 +31,7 @@ Una edición rechazada muestra su motivo en rojo bajo la pregunta. Elija **Corre
 
 ## Las etapas de una pregunta
 
-Los mosaicos del Resumen muestran cada etapa con su color y su cifra:
+Los mosaicos del Resumen muestran cada etapa con su cifra:
 
 - **Por escribir**: un versículo tiene menos preguntas que su meta.
 - **Por aceptar**: la IA o el texto del versículo hizo la pregunta. Acéptela (o edítela) para enviarla a aprobación; si la rechaza, se elimina.
