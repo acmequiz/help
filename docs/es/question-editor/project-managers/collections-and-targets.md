@@ -33,8 +33,7 @@ Cada pregunta está en exactamente una colección, con un nombre según el uso d
 4. Para dar un mínimo a las colecciones, elija **Mínimos de colección en**: **Número de preguntas** o **Porcentaje del objetivo del proyecto**. Luego complete **Cantidad mínima** o **Mínimo (% del objetivo)** para cada una.
 5. En **Colección para preguntas nuevas**, elija adónde van las preguntas nuevas. Los editores pueden cambiarla en cada pregunta.
 
-!!! screenshot "collections-and-targets-collections"
-    La tarjeta Colecciones con tres colecciones, su disponibilidad y sus mínimos, y Colección para preguntas nuevas.
+![La tarjeta Colecciones con tres colecciones, su disponibilidad y sus mínimos, y Colección para preguntas nuevas.](../../assets/es/collections-and-targets-collections.png)
 
 Si no hay colección para preguntas nuevas, las preguntas nuevas quedan **Sin asignar**. Las preguntas sin asignar nunca se sirven a las aplicaciones, y las preguntas aprobadas sin colección impiden publicar el proyecto.
 
@@ -63,8 +62,7 @@ La tarjeta **Acceso de torneo** da a los directores de torneo las preguntas publ
 
 Una dirección tiene un solo acceso por proyecto: para darle más, cambie su fecha o revóquelo primero.
 
-!!! screenshot "collections-and-targets-access"
-    La tarjeta Acceso de torneo con dos directores, su estado y sus descargas, y un código de acceso.
+![La tarjeta Acceso de torneo con dos directores, su estado y sus descargas, y un código de acceso.](../../assets/es/collections-and-targets-access.png)
 
 ### Estados
 

@@ -16,8 +16,7 @@ Cada tarjeta tiene tres partes:
 - **Quién lo recibe**: cada uno de sus proyectos activos, su opción ahora y cuándo cambiaría: **Ya lo usa**, **En su próxima actualización**, **Tiene la suya; actualizar la reemplaza**, **Solo con Sincronizar todo** o **No lo usa**. La última fila es **Proyectos nuevos**, que empiezan con él salvo que se creen desde otro proyecto.
 - **Preguntas ya escritas**: qué significa el cambio para ellas. Aceptar no cambia ninguna pregunta.
 
-!!! screenshot "style-review-card"
-    Un cambio de estilo que espera revisión: Qué cambia, Quién lo recibe y los dos botones.
+![Un cambio de estilo que espera revisión: Qué cambia, Quién lo recibe y los dos botones.](../../assets/es/style-review-card.png)
 
 Luego elija una opción:
 

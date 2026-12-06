@@ -16,8 +16,7 @@ Abra **Configuración del proyecto › Estilo de preguntas**. Los administradore
 
 Para crear un tipo nuevo, elija **Agregar un tipo**. Para quitar uno del proyecto, elija **Eliminar** en su fila y luego **Guardar**. Las flechas mueven un tipo hacia arriba o hacia abajo en la lista.
 
-!!! screenshot "question-style-type"
-    Configuración › Estilo de preguntas con un tipo abierto en su editor.
+![Configuración › Estilo de preguntas con un tipo abierto en su editor.](../../assets/es/question-style-type.png)
 
 ### Qué tiene un tipo
 

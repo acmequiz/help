@@ -16,8 +16,7 @@ Exportan los administradores del proyecto y los administradores de la organizaci
 4. Para imprimir un » donde cada pregunta se identifica, marque **Marcar puntos de salto (»)**. El editor lo recuerda en su computadora.
 5. Elija **Abrir para imprimir** o **Descargar Excel**. Se abre la ventana de impresión; imprímala, o elija Guardar como PDF en el cuadro de impresión. Si el navegador bloquea la ventana, permita ventanas emergentes para el sitio e inténtelo de nuevo.
 
-!!! screenshot "export-form"
-    La página Exportar con Lista de preguntas elegida, dos colecciones y un rango de capítulos.
+![La página Exportar con Lista de preguntas elegida, dos colecciones y un rango de capítulos.](../../assets/es/export-form.png)
 
 ## Colecciones restringidas
 

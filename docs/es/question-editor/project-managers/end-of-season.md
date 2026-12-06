@@ -10,8 +10,7 @@ Para mantener el proyecto abierto más tiempo, elija **Cambiar la fecha** en el 
 
 Para archivar un proyecto antes, elija **Archivado** en **Estado** en **Configuración del proyecto › General** y elija **Guardar**.
 
-!!! screenshot "end-of-season-notice"
-    El aviso de que el proyecto se archiva solo pronto, con Cambiar la fecha.
+![El aviso de que el proyecto se archiva solo pronto, con Cambiar la fecha.](../../assets/es/end-of-season-notice.png)
 
 ## Un proyecto archivado
 

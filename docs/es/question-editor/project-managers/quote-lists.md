@@ -46,8 +46,7 @@ Un pasaje tiene de 1 a 3 versículos. Abra una lista; en **Agregar citas** hay t
 
 La fila de cada pasaje muestra cuántas preguntas de cita salen de él, o **Ninguna aún**. **Eliminar** quita un pasaje. Para ver solo los pasajes que todavía no tienen preguntas, marque **Solo citas sin preguntas de cita (12)**.
 
-!!! screenshot "quote-lists-list"
-    Una lista de la que salen las preguntas de cita, con Agregar citas, Generar preguntas de cita y sus pasajes.
+![Una lista de la que salen las preguntas de cita, con Agregar citas, Generar preguntas de cita y sus pasajes.](../../assets/es/quote-lists-list.png)
 
 ## Generar preguntas de cita {#generate-quote-questions}
 
@@ -96,5 +95,4 @@ Puede cambiar las listas sin salir del editor de preguntas:
 
 Las listas enlazadas son solo de lectura aquí. Cuando otros proyectos enlazan una lista, el panel dice cuántos cambian con ella. Si las preguntas de cita están desactualizadas, una línea arriba del texto ofrece **Generar…**. **Abrir listas de citas** lleva a la página completa.
 
-!!! screenshot "quote-lists-editor-panel"
-    El panel Listas de citas en el editor de preguntas, para un versículo que está en dos listas.
+![El panel Listas de citas en el editor de preguntas, para un versículo que está en dos listas.](../../assets/es/quote-lists-editor-panel.png)

@@ -14,8 +14,7 @@ Cada formato es una fila: su nombre, **Predeterminado** en el que los entrenador
 
 Una organización puede tener hasta 10 formatos. Abajo, "3 de 10 formatos" los cuenta, y **Añadir formato** se desactiva al llegar a 10. Sin ninguno, la pestaña dice **Aún no hay formatos de quiz**. Los entrenadores necesitan al menos uno para preparar sets.
 
-!!! screenshot "quiz-formats-list"
-    La pestaña Formatos de quiz con tres formatos: el predeterminado primero, y los botones de cada fila.
+![La pestaña Formatos de quiz con tres formatos: el predeterminado primero, y los botones de cada fila.](../../assets/es/quiz-formats-list.png)
 
 ## Añadir un formato
 
@@ -32,8 +31,7 @@ Elija su fila para abrirlo en su lugar. Cambie lo que necesite y elija **Guardar
 
 Solo hay un formato abierto a la vez. Si otra persona guardó un formato mientras usted lo tenía abierto, **Guardar** lo dice; ciérrelo y ábralo de nuevo.
 
-!!! screenshot "quiz-formats-open"
-    Un formato abierto en su lugar: su nombre, la sección con sus reglas, la colocación y los números como se imprimen.
+![Un formato abierto en su lugar: su nombre, la sección con sus reglas, la colocación y los números como se imprimen.](../../assets/es/quiz-formats-open.png)
 
 ## Una sección {#una-seccion}
 
@@ -85,15 +83,13 @@ Al final de la sección, **Se imprime como** muestra los números de las pregunt
 
 Un formato con un problema no se puede guardar. El problema se dice con palabras bajo la sección a la que pertenece, y la barra al pie nombra el primero junto a **Guardar**: una regla necesita un tipo, los mínimos suman más que las preguntas de la sección, una posición está después de la última pregunta, el nombre ya está en uso, y así. Corríjalo y **Guardar** se activa.
 
-!!! screenshot "quiz-formats-problem"
-    Un formato con un problema: la sección dice que los mínimos suman más que sus preguntas, y la barra al pie lo nombra.
+![Un formato con un problema: la sección dice que los mínimos suman más que sus preguntas, y la barra al pie lo nombra.](../../assets/es/quiz-formats-problem.png)
 
 ## Si no puede cambiar los formatos {#si-no-puede-cambiar-los-formatos}
 
 Si puede abrir la página de la organización pero no la administra, ve los formatos y sus secciones, y puede abrir un formato para leerlo, pero nada cambia: no hay **Añadir formato**, ni flechas, ni **Eliminar**. La pestaña dice que los formatos los definen los administradores de la organización.
 
-!!! screenshot "quiz-formats-read-only"
-    La pestaña Formatos de quiz como la ve un administrador del proyecto: los formatos, sin botones.
+![La pestaña Formatos de quiz como la ve un administrador del proyecto: los formatos, sin botones.](../../assets/es/quiz-formats-read-only.png)
 
 ## En el teléfono
 

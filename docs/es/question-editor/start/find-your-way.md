@@ -2,8 +2,7 @@
 
 Todas las páginas del editor tienen el mismo marco: la barra lateral a la izquierda, que es el único menú, una fila de ruta de navegación en lo alto de la página con un botón **Ayuda** en su extremo derecho, y una línea de avisos debajo cuando hay algo que saber. Al iniciar sesión, el editor abre donde está su próximo paso. Un editor llega al editor de preguntas, en el próximo capítulo que le dieron o donde se quedó (al Resumen mientras el proyecto aún se está preparando). Un administrador del proyecto llega a la página de inicio del proyecto en el que trabajó por última vez: **Preparar** mientras se prepara, y si no, **Resumen**. Un administrador de la organización llega a la página de su organización.
 
-!!! screenshot "find-your-way-shell"
-    Un proyecto abierto en Resumen: la barra lateral con Escribir preguntas arriba y las etapas debajo, la ruta de navegación, el botón Ayuda y la línea de avisos.
+![Un proyecto abierto en Resumen: la barra lateral con Escribir preguntas arriba y las etapas debajo, la ruta de navegación, el botón Ayuda y la línea de avisos.](../../assets/es/find-your-way-shell.png)
 
 ## Sus proyectos
 
@@ -89,7 +88,6 @@ Pulse ++ctrl+k++ (++cmd+k++ en un Mac) en cualquier página, o elija **Buscar** 
 2. O escriba un versículo: "Juan 3:16", "3:16" o "Juan 3". El editor se abre en ese versículo o capítulo, en el proyecto en que está.
 3. Use ++arrow-up++ y ++arrow-down++ para moverse, ++enter++ para abrir y ++esc++ para cerrar.
 
-!!! screenshot "find-your-way-search"
-    El cuadro de búsqueda con "Juan 3:16" escrito: Versículo, Abrir el editor en este versículo.
+![El cuadro de búsqueda con "Juan 3:16" escrito: Versículo, Abrir el editor en este versículo.](../../assets/es/find-your-way-search.png)
 
 La búsqueda encuentra páginas, acciones y versículos, no las palabras de las preguntas. Para buscar preguntas, vea [Buscar preguntas](../editors/find-questions.md).

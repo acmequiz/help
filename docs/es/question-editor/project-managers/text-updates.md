@@ -19,8 +19,7 @@ De forma predeterminada nada cambia hasta que usted la aplica: a mitad de tempor
     - **Nota**: otra pregunta del versículo; recibe una nota.
 3. Elija **Aplicar actualización**, lea la confirmación y confirme. Los editores ven el texto nuevo de inmediato, y las aplicaciones lo reciben con la próxima publicación. No se puede deshacer.
 
-!!! screenshot "text-updates-review"
-    Una actualización del texto lista para aplicar: los versículos cambiados, el texto anterior y el nuevo, con sus preguntas.
+![Una actualización del texto lista para aplicar: los versículos cambiados, el texto anterior y el nuevo, con sus preguntas.](../../assets/es/text-updates-review.png)
 
 Cuando una revisión no cambia el texto de ningún versículo, solo el formato (títulos, notas o etiquetas), la página lo dice: aplicarla no cambia ninguna pregunta.
 

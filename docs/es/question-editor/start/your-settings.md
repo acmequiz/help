@@ -4,8 +4,7 @@ Su página **Configuración** guarda lo que es solo suyo: su nombre y su foto, e
 
 Ábrala con **Configuración** al pie de la barra lateral (en un teléfono, en el menú ☰).
 
-!!! screenshot "your-settings-page"
-    La parte de arriba de Configuración: Su nombre, Foto, Idioma, Tema y Color.
+![La parte de arriba de Configuración: Su nombre, Foto, Idioma, Tema y Color.](../../assets/es/your-settings-page.png)
 
 ## Su nombre y su foto
 
@@ -61,8 +60,7 @@ La tarjeta **Eliminar mi cuenta** es la última de la página. Elimina su cuenta
 2. Si usted es el único administrador de un proyecto o de una organización, la tarjeta lo dice y lleva a la página donde se lo entrega a otra persona. Hágalo primero y luego empiece de nuevo.
 3. Escriba su correo en **Escriba su correo electrónico para confirmar** y elija **Eliminar mi cuenta**.
 
-!!! screenshot "your-settings-delete"
-    Eliminar mi cuenta después del primer clic: la pregunta con su correo y el cuadro para escribirlo.
+![Eliminar mi cuenta después del primer clic: la pregunta con su correo y el cuadro para escribirlo.](../../assets/es/your-settings-delete.png)
 
 El editor cierra su sesión en todas partes y muestra **Su cuenta está eliminada**. Recibe un correo para confirmar que se eliminó. Las copias de seguridad y los registros de inicio de sesión guardan sus datos hasta 30 días. No se puede deshacer: para volver a trabajar en el editor, pida una nueva invitación a un administrador del proyecto.
 

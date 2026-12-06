@@ -31,8 +31,7 @@ Los borradores aparecen en **Agente de IA › Borradores**. Todavía no se guard
 
 Con **Completar con IA** en lugar de **Elegir tipos**, la IA completa los versículos hasta sus metas: las preguntas nuevas van directo a la lista, marcadas como preguntas de IA pendientes de aceptación. Abra una, edítela si quiere y elija **Aceptar** para enviarla a aprobación, o **Rechazar** para eliminarla.
 
-!!! screenshot "ai-draft"
-    El diálogo Redactar preguntas con los versículos elegidos y una cantidad para cada tipo.
+![El diálogo Redactar preguntas con los versículos elegidos y una cantidad para cada tipo.](../../assets/es/ai-draft.png)
 
 ## Preguntar a la IA en el chat
 

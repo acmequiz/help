@@ -18,8 +18,7 @@ Debajo de la franja, los mosaicos de **Proyecto** son solo información: haga cl
 - **Posibles duplicadas** y **Huecos de la Lista de citas**, cuando los hay, y las **Menciones** de usted.
 - **Medidas de éxito**: el proyecto en las últimas 12 semanas, con **Días de la importación a la primera publicación**, **Ediciones por semana**, **Ediciones hechas con IA** y **Solicitudes de soporte**. Una medida dice **Aún no hay datos suficientes** hasta que haya datos.
 
-!!! screenshot "progress-overview"
-    El Resumen de un administrador del proyecto: la franja Le esperan y luego los mosaicos Cobertura, Capítulos y Equipo.
+![El Resumen de un administrador del proyecto: la franja Le esperan y luego los mosaicos Cobertura, Capítulos y Equipo.](../../assets/es/progress-overview.png)
 
 ## Cada etapa, con su chip
 

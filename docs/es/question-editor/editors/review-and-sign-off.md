@@ -53,8 +53,7 @@ Abra los detalles de una pregunta con el botón ⋯ al final de su fila (**Detal
 - **Enlazar en el chat del equipo** y los **Comentarios** de la pregunta: vea [Comentarios y chat del equipo](comments-and-chat.md).
 - **Historial**: cada versión y quién la escribió, y quién propuso, aceptó, aprobó, rechazó o retiró cada cambio.
 
-!!! screenshot "review-details"
-    Los detalles de una pregunta con Pendiente frente a aprobada, los botones de aprobación, Comentarios e Historial.
+![Los detalles de una pregunta con Pendiente frente a aprobada, los botones de aprobación, Comentarios e Historial.](../../assets/es/review-details.png)
 
 ## Cuando otra persona tiene abierta la pregunta
 
@@ -71,5 +70,4 @@ En un teléfono, **Aprobar 4** abre **En espera de su aprobación**: las edicion
 
 **Saltar** deja una edición para después, y **Lista** vuelve a la lista. Cuando no queda nada, la página dice **Todo listo** y ofrece **Volver al Resumen**.
 
-!!! screenshot "review-phone"
-    La revisión en el teléfono a 390 px: una edición, la barra de Deshacer, y Rechazar y Aprobar al pie.
+![La revisión en el teléfono a 390 px: una edición, la barra de Deshacer, y Rechazar y Aprobar al pie.](../../assets/es/review-phone.png)

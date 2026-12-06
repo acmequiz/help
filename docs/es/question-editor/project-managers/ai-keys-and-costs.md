@@ -18,8 +18,7 @@ Para ver qué claves usa su proyecto, abra **Configuración del proyecto › IA*
 
 Debajo de las claves, **Gasto en IA de este proyecto este mes** muestra el total y el número de llamadas, una barra con cuánto del límite de ACME se ha usado, el gasto **Por clave** y, en **Por tarea**, lo que costó cada tarea (como **Revisión al escribir**, **Borradores**, **Chat** y **Revisión por lotes**). Los administradores de la organización ven lo mismo para toda la organización en la página de la organización: vea [IA y seguridad](../org-admins/ai-and-security.md).
 
-!!! screenshot "ai-keys-spend"
-    Configuración › IA: Qué clave se usa y luego el gasto de este mes del proyecto.
+![Configuración › IA: Qué clave se usa y luego el gasto de este mes del proyecto.](../../assets/es/ai-keys-spend.png)
 
 ## Agregar su propia clave
 
