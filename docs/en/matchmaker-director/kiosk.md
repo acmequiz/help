@@ -17,6 +17,8 @@ Kiosk gets everything from Director, nothing from the rooms or the cloud. Never 
 
 Start Kiosk on a computer or a TV box on the event's network. It joins this hub and shows up here. Until one does, the screen says so. The tile **Lobby screens** says how many joined, and lists them in a table with **Screen**, **Joined by**, **Showing now**, **Last heard** and a **Preview** and a **Remove** button for each. Under what a screen is showing, a line says how many of its pages are on, such as “4 of 6 pages on”. The word under **Last heard** says whether the screen answers now, or when it was last heard.
 
+A screen whose Kiosk is an older version than Director shows **Needs an update** under its status, with the two versions. Kiosk does not update itself: install the new version on that computer. A Kiosk that does not report its version is not flagged.
+
 **Remove** takes a screen off the list. It would list itself again at its next report. A screen that is not on the list yet cannot be removed.
 
 !!! screenshot "director-kiosk-screens"
