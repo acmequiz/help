@@ -10,6 +10,7 @@ Los administradores de la organización pueden crear un proyecto en su organizac
 
 1. Elija **Nuevo proyecto** en la página **Proyectos**, en el selector de proyectos o en la pestaña **Proyectos** de su organización. Si puede crear proyectos en más de una organización, escoja la organización en **Nuevo proyecto en**.
 2. Llene el formulario:
+    - **Organización**: la organización a la que pertenece el proyecto. Se muestra para que la compruebe; usted no la escribe.
     - **Nombre del proyecto**: por ejemplo, 2026-27 Juan. Un nombre no puede incluir "ACME".
     - **Traducción**: solo aparecen las traducciones que ACME tiene permiso para usar. El idioma del proyecto viene de su traducción.
     - **Disponible desde**: el día en que el material del proyecto está disponible por primera vez.
@@ -19,7 +20,7 @@ Los administradores de la organización pueden crear un proyecto en su organizac
     - **Lista de citas**: vea Lista de citas más abajo.
 3. Elija **Crear proyecto**. Queda disponible cuando los campos obligatorios están llenos. El proyecto se abre en su página **Preparar**.
 
-![El formulario Nuevo proyecto lleno, con la temporada debajo de Archivar el.](../../assets/es/create-a-project-form.png)
+![El formulario Nuevo proyecto lleno, con la organización arriba y la temporada debajo de Archivar el.](../../assets/es/create-a-project-form.png)
 
 Usted nunca escribe la temporada. En cuanto están las dos fechas, el formulario la muestra debajo de **Archivar el**: "2026-27" cuando las fechas caen en dos años, o "2027" cuando ambas están en el mismo. La temporada aparece en los productos.
 

@@ -31,7 +31,7 @@ A rejected edit shows its reason in red under the question. Choose **Fix 2 rejec
 
 ## The stages of a question
 
-The Overview's tiles show each stage with its own color and count:
+The Overview's tiles show each stage and its count:
 
 - **To write**: a verse has fewer questions than its goal.
 - **To accept**: AI or the verse text made the question. Accept it (or edit it) to send it for sign-off; rejecting it removes it.
