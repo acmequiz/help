@@ -177,7 +177,14 @@ nav:
     - matchmaker-director/summary.md
     - matchmaker-director/match-record.md
     - matchmaker-director/printing.md
+    - matchmaker-director/publish.md
+    - matchmaker-director/outbox.md
     - matchmaker-director/rooms.md
+    - matchmaker-director/helpers.md
+    - matchmaker-director/helper.md
+    - matchmaker-director/backup.md
     - matchmaker-director/sets.md
     - matchmaker-director/messages.md
     - matchmaker-director/kiosk.md
+    - matchmaker-director/photos.md
+    - matchmaker-director/article.md

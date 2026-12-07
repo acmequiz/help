@@ -4,7 +4,7 @@ MatchMaker Director runs a quiz event: the events list, the setup, the teams, th
 
 ## Pages {#pages}
 
-These pages are written. The page for each other screen is being written, and each one will be listed here as it is added.
+Every screen of Director has its page.
 
 - [Getting started](getting-started.md): the first steps, from the card on the Events screen to your first event.
 - [Why did Director come to the front?](came-to-front.md): what it means when Director appears by itself, and what the crash report is.
@@ -24,10 +24,17 @@ These pages are written. The page for each other screen is being written, and ea
 - [Summary](summary.md): the Tournament summary, with the final placings, stage winners, top quizzers and marks.
 - [Match record](match-record.md): one match in full, with corrections, protests and the room's rulings.
 - [Printing](printing.md): every document Director prints, its preview, saving, and the Director's sheet.
+- [Publish](publish.md): sending stages and the summary to the website, live publishing, holding back, and previews.
+- [Outbox](outbox.md): what waits for internet, and Sync now.
 - [Rooms](rooms.md): starting the hub, the room board, packages, unlock codes, and working only by drive.
+- [Helpers](helpers.md): the codes a helper joins with, the helpers who joined, removing one, and the helper log.
+- [A helper's computer](helper.md): what a helper sees: check-in and photos.
+- [Backup and takeover](backup.md): the backup drive, the event folder, taking over if this computer fails, and the takeover code.
 - [Question sets](sets.md): syncing your grants, making and remaking sets, and each room's spares.
 - [Messages and help](messages.md): notes to the rooms, help calls, and question flags.
 - [Kiosk](kiosk.md): the lobby screens, the pages each one shows, and announcements.
+- [Photos](photos.md): adding photos, tagging quizzers, approving and taking down.
+- [Event article](article.md): writing the article, adding quizzers and photos, AI drafts, and publishing it.
 
 ## Help inside the app {#in-app}
 
