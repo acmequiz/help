@@ -2,8 +2,7 @@
 
 La lista de preguntas del editor muestra las preguntas del versículo que eligió. Sus filtros, su búsqueda y su orden, en el cuadro de arriba de la lista, encuentran cualquier pregunta del capítulo o de todo el proyecto. Todos los que abren el editor los tienen.
 
-!!! screenshot "find-questions-filters"
-    La parte de arriba de la lista de preguntas: Qué preguntas en Capítulo, los filtros de tipo, colección y estado, y el cuadro de búsqueda con una palabra escrita y marcada en las filas.
+![La parte de arriba de la lista de preguntas: Qué preguntas en Capítulo, los filtros de tipo, colección y estado, y el cuadro de búsqueda con una palabra escrita y marcada en las filas.](../../assets/es/find-questions-filters.png)
 
 ## Elegir qué preguntas
 
@@ -41,7 +40,6 @@ El botón de ordenar junto a la búsqueda abre **Ordenar por**:
 
 Elija **Ascendente** o **Descendente**. **Agrupar por referencia** mantiene la lista versículo por versículo, con su orden dentro de cada uno. **Volver al orden por referencia** lo deshace todo. El botón se ve relleno mientras la lista está ordenada de otra forma.
 
-!!! screenshot "find-questions-sort"
-    Ordenar por abierto con Tipo, de la A a la Z elegido y Agrupar por referencia marcado.
+![Ordenar por abierto con Tipo, de la A a la Z elegido y Agrupar por referencia marcado.](../../assets/es/find-questions-sort.png)
 
 El editor recuerda su orden en este dispositivo. Para aprobar muchas preguntas desde la lista, vea [Revisar y aprobar](review-and-sign-off.md).

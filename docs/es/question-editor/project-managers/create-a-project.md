@@ -10,6 +10,7 @@ Los administradores de la organización pueden crear un proyecto en su organizac
 
 1. Elija **Nuevo proyecto** en la página **Proyectos**, en el selector de proyectos o en la pestaña **Proyectos** de su organización. Si puede crear proyectos en más de una organización, escoja la organización en **Nuevo proyecto en**.
 2. Llene el formulario:
+    - **Organización**: la organización a la que pertenece el proyecto. Se muestra para que la compruebe; usted no la escribe.
     - **Nombre del proyecto**: por ejemplo, 2026-27 Juan. Un nombre no puede incluir "ACME".
     - **Traducción**: solo aparecen las traducciones que ACME tiene permiso para usar. El idioma del proyecto viene de su traducción.
     - **Disponible desde**: el día en que el material del proyecto está disponible por primera vez.
@@ -19,8 +20,7 @@ Los administradores de la organización pueden crear un proyecto en su organizac
     - **Lista de citas**: vea Lista de citas más abajo.
 3. Elija **Crear proyecto**. Queda disponible cuando los campos obligatorios están llenos. El proyecto se abre en su página **Preparar**.
 
-!!! screenshot "create-a-project-form"
-    El formulario Nuevo proyecto lleno, con la temporada debajo de Archivar el.
+![El formulario Nuevo proyecto lleno, con la organización arriba y la temporada debajo de Archivar el.](../../assets/es/create-a-project-form.png)
 
 Usted nunca escribe la temporada. En cuanto están las dos fechas, el formulario la muestra debajo de **Archivar el**: "2026-27" cuando las fechas caen en dos años, o "2027" cuando ambas están en el mismo. La temporada aparece en los productos.
 
@@ -42,8 +42,7 @@ Arriba, **Siguiente paso** indica lo siguiente que hay que hacer y tiene un bot�
 - **Capítulos asignados**: qué capítulos escribe cada editor. Cuando el proyecto tiene editores, cada capítulo necesita uno.
 - **Primer hito**: la fecha de la primera publicación del proyecto.
 
-!!! screenshot "create-a-project-setup"
-    La página Preparar: la tarjeta Siguiente paso, Empezar la edición en espera y las filas de los pasos.
+![La página Preparar: la tarjeta Siguiente paso, Empezar la edición en espera y las filas de los pasos.](../../assets/es/create-a-project-setup.png)
 
 **Empezar la edición** queda desactivado mientras falte un paso obligatorio, y la línea de abajo dice qué falta. Cuando no falta nada, elija **Empezar la edición**: los editores ya pueden escribir preguntas, y el proyecto se abre en su Resumen. La página **Preparar** sigue ahí, con un botón en cada fila para cambiar ese paso.
 

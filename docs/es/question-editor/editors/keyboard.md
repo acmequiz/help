@@ -2,8 +2,7 @@
 
 Puede escribir y revisar un capítulo entero sin el ratón. El editor muestra sus propias teclas: pulse ++ctrl+slash++ (++cmd+slash++ en un Mac) o ++question++, o elija **Atajos de teclado** en el engranaje del formulario de la pregunta, **Ajustes del formulario**.
 
-!!! screenshot "keyboard-sheet"
-    La lista Teclado abierta sobre el editor.
+![La lista Teclado abierta sobre el editor.](../../assets/es/keyboard-sheet.png)
 
 ## Las teclas del editor
 

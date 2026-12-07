@@ -40,7 +40,11 @@ def neutralize_real_pending(dest: Path) -> None:
                 if s.kind == "picture":
                     (dest / "docs" / "assets" / s.folder / f"{s.id}.png").unlink(missing_ok=True)
         if es.exists():
-            shutil.copyfile(es, en)
+            text = es.read_text(encoding="utf-8")
+            # A Spanish page that holds pictures: its English copy links the English folder, with the same files.
+            for pic in sorted(set(re.findall(r"assets/es/([a-z0-9-]+\.png)", text))):
+                shutil.copyfile(dest / "docs" / "assets" / "es" / pic, dest / "docs" / "assets" / "en" / pic)
+            en.write_text(text.replace("assets/es/", "assets/en/"), encoding="utf-8")
         elif en.exists():
             en.unlink()
             # the English start page links each product's first page: a link to a page that left the copy is plain text

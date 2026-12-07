@@ -31,7 +31,7 @@ Una edición rechazada muestra su motivo en rojo bajo la pregunta. Elija **Corre
 
 ## Las etapas de una pregunta
 
-Los mosaicos del Resumen muestran cada etapa con su color y su cifra:
+Los mosaicos del Resumen muestran cada etapa con su cifra:
 
 - **Por escribir**: un versículo tiene menos preguntas que su meta.
 - **Por aceptar**: la IA o el texto del versículo hizo la pregunta. Acéptela (o edítela) para enviarla a aprobación; si la rechaza, se elimina.
@@ -53,8 +53,7 @@ Abra los detalles de una pregunta con el botón ⋯ al final de su fila (**Detal
 - **Enlazar en el chat del equipo** y los **Comentarios** de la pregunta: vea [Comentarios y chat del equipo](comments-and-chat.md).
 - **Historial**: cada versión y quién la escribió, y quién propuso, aceptó, aprobó, rechazó o retiró cada cambio.
 
-!!! screenshot "review-details"
-    Los detalles de una pregunta con Pendiente frente a aprobada, los botones de aprobación, Comentarios e Historial.
+![Los detalles de una pregunta con Pendiente frente a aprobada, los botones de aprobación, Comentarios e Historial.](../../assets/es/review-details.png)
 
 ## Cuando otra persona tiene abierta la pregunta
 
@@ -71,5 +70,4 @@ En un teléfono, **Aprobar 4** abre **En espera de su aprobación**: las edicion
 
 **Saltar** deja una edición para después, y **Lista** vuelve a la lista. Cuando no queda nada, la página dice **Todo listo** y ofrece **Volver al Resumen**.
 
-!!! screenshot "review-phone"
-    La revisión en el teléfono a 390 px: una edición, la barra de Deshacer, y Rechazar y Aprobar al pie.
+![La revisión en el teléfono a 390 px: una edición, la barra de Deshacer, y Rechazar y Aprobar al pie.](../../assets/es/review-phone.png)

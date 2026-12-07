@@ -4,8 +4,7 @@ Usted escribe las preguntas en el editor, versículo por versículo: elige un ve
 
 Abra el editor con **Escribir preguntas**, el botón de arriba en la barra lateral (o pulse ++ctrl+k++ y escriba un versículo, como "Juan 3:16").
 
-!!! screenshot "write-a-question-form"
-    Una pregunta nueva en Juan 3:16: la referencia, los botones de tipo con uno marcado como sugerido, Colección, Pregunta y Respuesta, y Guardar.
+![Una pregunta nueva en Juan 3:16: la referencia, los botones de tipo con uno marcado como sugerido, Colección, Pregunta y Respuesta, y Guardar.](../../assets/es/write-a-question-form.png)
 
 ## Escribir una pregunta nueva
 

@@ -10,11 +10,14 @@ Kiosk gets everything from Director, nothing from the rooms or the cloud. Never 
 - Choose the pages each screen shows, for this event.
 - Preview a page as the screen shows it.
 - Remove a screen that is gone.
+- Set the host's logo and the language the screens show.
 - Send an announcement to every screen, and take it off.
 
 ## Lobby screens {#screens}
 
 Start Kiosk on a computer or a TV box on the event's network. It joins this hub and shows up here. Until one does, the screen says so. The tile **Lobby screens** says how many joined, and lists them in a table with **Screen**, **Joined by**, **Showing now**, **Last heard** and a **Preview** and a **Remove** button for each. Under what a screen is showing, a line says how many of its pages are on, such as “4 of 6 pages on”. The word under **Last heard** says whether the screen answers now, or when it was last heard.
+
+A screen whose Kiosk is an older version than Director shows **Needs an update** under its status, with the two versions. Kiosk does not update itself: install the new version on that computer. A Kiosk that does not report its version is not flagged.
 
 **Remove** takes a screen off the list. It would list itself again at its next report. A screen that is not on the list yet cannot be removed.
 
@@ -27,10 +30,20 @@ If another computer has taken over as hub for this event, no lobby screen is lis
 
 Press **Preview** on a screen to see it. The tile with the screen's name shows a page as the Kiosks are sent it, made from the same feed and standings, so it holds nothing a Kiosk is not given. Under **Preview a page**, press the name of a page to see it. Kiosk keeps its own look; the preview shows the words and the order.
 
-The tile named “What” and the screen’s name and “shows” has a checklist of the pages the screen shows, in turn: **Standings**, **This round**, **Live scores**, **Next match**, **Bracket** and **Photos**. Check a page to put it on, and uncheck it to take it off. A screen shows at least one page, so the last one cannot be turned off. A change reaches the screen within a few seconds. Pages are picked for this event only. The page of photos is skipped until a photo is approved.
+The tile named “What” and the screen’s name and “shows” has a checklist of the pages the screen shows, in turn: **Welcome**, **Now playing**, **Team standings**, **Individual standings**, **Next top match**, **Bracket** and **Photos**. Check a page to put it on, and uncheck it to take it off. Kiosk shows the pages in the order they are listed: drag a checked page to move it, or use its Move up and Move down buttons. A screen shows at least one page, so the last one cannot be turned off. A change reaches the screen within a few seconds. Pages are picked for this event only. The page of photos is skipped until a photo is approved.
 
 !!! screenshot "director-kiosk-pages"
     The preview of a page and the checklist of pages a screen shows.
+
+## Kiosk look {#look}
+
+The tile **Kiosk look** sets what the lobby screens of this event show around every page. Your organization's logo and colors are set in [Settings](settings.md#kiosk-look); this tile adds the host's logo and the language.
+
+1. Press **Pick the host's logo** and choose a PNG or JPEG. A file over 500 KB is refused, and so is a picture more than 4,096 pixels on its long side. A picture over 1,024 pixels on its long side is made smaller to 1,024, and Director keeps its own copy of 500 KB or less, never the file itself. Press **Remove** to take it off. The host's logo is kept with this event.
+2. Under **Language**, Director says which language the screens show. It takes it from the season modules of the event's divisions. If none has been read yet, it says so and uses English.
+3. When the divisions' season modules differ, choose the language yourself: **First division's**, **English** or **Español**. Your pick stays until you choose **First division's** again.
+
+A change reaches the screens within a few seconds. If the hub is not running, they show it when it starts.
 
 ## Announcements {#announcements}
 

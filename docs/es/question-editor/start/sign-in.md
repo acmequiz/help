@@ -10,8 +10,7 @@ Solo puede iniciar sesión con un correo que tenga una cuenta. La recibe cuando 
 2. Abra el correo. Escriba su código de 8 dígitos en **Código de acceso**, o haga clic en el enlace del correo.
 3. Si el código no llega o ya venció, elija **Enviar un código nuevo**. Para usar otro correo, elija **Usar otro correo**.
 
-!!! screenshot "sign-in-code"
-    La página de inicio de sesión después de enviar el código: el cuadro Código de acceso y Enviar un código nuevo.
+![La página de inicio de sesión después de enviar el código: el cuadro Código de acceso y Enviar un código nuevo.](../../assets/es/sign-in-code.png)
 
 Si la página dice que no hay una cuenta con ese correo, pida una invitación a su administrador del proyecto.
 
@@ -35,8 +34,7 @@ Los administradores de la organización y el equipo de ACME inician sesión en d
 2. Escriba el código de 6 dígitos que muestra la app en **Código de autenticación**.
 3. El editor muestra **Sus códigos de recuperación**: 10 códigos, cada uno válido una sola vez, que le permiten entrar si pierde su teléfono. Cópielos, descárguelos o imprímalos, guárdelos en un lugar seguro, marque **Guardé estos códigos** y elija **Continuar**.
 
-!!! screenshot "two-step-recovery-codes"
-    Sus códigos de recuperación, con Copiar, Descargar e Imprimir.
+![Sus códigos de recuperación, con Copiar, Descargar e Imprimir.](../../assets/es/two-step-recovery-codes.png)
 
 ### Cada vez después
 

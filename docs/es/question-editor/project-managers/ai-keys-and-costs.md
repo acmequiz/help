@@ -18,8 +18,7 @@ Para ver qué claves usa su proyecto, abra **Configuración del proyecto › IA*
 
 Debajo de las claves, **Gasto en IA de este proyecto este mes** muestra el total y el número de llamadas, una barra con cuánto del límite de ACME se ha usado, el gasto **Por clave** y, en **Por tarea**, lo que costó cada tarea (como **Revisión al escribir**, **Borradores**, **Chat** y **Revisión por lotes**). Los administradores de la organización ven lo mismo para toda la organización en la página de la organización: vea [IA y seguridad](../org-admins/ai-and-security.md).
 
-!!! screenshot "ai-keys-spend"
-    Configuración › IA: Qué clave se usa y luego el gasto de este mes del proyecto.
+![Configuración › IA: Qué clave se usa y luego el gasto de este mes del proyecto.](../../assets/es/ai-keys-spend.png)
 
 ## Agregar su propia clave
 
@@ -39,6 +38,22 @@ El menú ⋯ de cada clave tiene:
 - **Cambiar nombre** y **Eliminar**.
 
 **Verificado** está activado cuando ACME verificó todos los modelos que usa la clave.
+
+## Dar una tarea a otra clave
+
+Con dos o más claves guardadas, la tarjeta de claves también muestra **La clave de cada tarea**: una fila para cada tarea (**Revisión al escribir**, **Borradores**, **Chat**, **Revisión por lotes** e **Importaciones**), cada una con **La clave en uso**. Una tarea dada a una clave usa el modelo de esa clave para ella; las demás tareas usan la clave en uso. Úselo para poner una configuración barata en las revisiones que corren en cada guardado, o una más potente en los borradores.
+
+1. En **La clave de cada tarea**, abra la fila de la tarea.
+2. Elija una clave. Cada opción se lee como «Cheap checks (OpenRouter) · el nombre del modelo»: el nombre de la clave, su proveedor y el modelo que usa para esa tarea.
+3. El cambio se guarda de inmediato, y una línea atenuada bajo las filas lo dice, por ejemplo «Revisión al escribir: Cheap checks (OpenRouter)».
+
+Elija **La clave en uso** en la fila para devolver la tarea. Eliminar la clave a la que se dio una tarea hace lo mismo. Solo se mueve esa tarea.
+
+Con una sola clave guardada, la tarjeta no tiene filas de tareas.
+
+Las mismas filas están en la tarjeta de la clave de la organización, para los administradores de la organización: vea [IA y seguridad](../org-admins/ai-and-security.md). En su propia tarjeta, la nota bajo las filas añade que, cuando **Preguntas** está desactivado en todas las claves, las tareas no dadas a una clave usan la clave de la organización o la asignación de ACME.
+
+![Su Configuración, Mis claves de IA con dos claves guardadas: La clave de cada tarea, con Revisión al escribir dada a la segunda clave.](../../assets/es/ai-keys-job-keys.png)
 
 ## En segundo plano o ahora
 

@@ -4,7 +4,7 @@ Your **Settings** page holds what is yours alone: your name and picture, the edi
 
 Open it with **Settings** at the foot of the sidebar (on a phone, in the ☰ menu).
 
-![The top of Settings: Your name, Picture, Language, Theme and Color.](../../assets/en/your-settings-page.png)
+![The top of Settings: Your name, Picture, Language and Theme.](../../assets/en/your-settings-page.png)
 
 ## Your name and picture
 
@@ -15,10 +15,9 @@ Open it with **Settings** at the foot of the sidebar (on a phone, in the ☰ men
 
 Under **Language**, choose English or Español. Each language is named in its own language, so you can find yours whichever one the editor is in. The whole editor switches at once, the menus and breadcrumbs too, and stays in that language each time you sign in.
 
-## Light or dark, and your color
+## Light or dark
 
-- **Theme**: **Match my device** follows your computer or phone; **Light** and **Dark** stay put. The **Dark mode** switch in the account menu changes it too: choose your picture or initials at the foot of the sidebar (on a phone, in the ☰ menu).
-- **Color**: **Blue**, **Green**, **Violet**, **Pink** or **Orange**. It colors what you have selected, links and highlights, in both modes. Buttons stay neutral.
+Under **Theme**, **Match my device** follows your computer or phone; **Light** and **Dark** stay put. The **Dark mode** switch in the account menu changes it too: choose your picture or initials at the foot of the sidebar (on a phone, in the ☰ menu).
 
 ## The question form
 

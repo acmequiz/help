@@ -9,8 +9,7 @@ Funciona en el navegador, en una computadora o en un teléfono, sin nada que ins
 
 [Gratis para las organizaciones](terms.md), a cambio de permitir que ACME use sus preguntas abiertas en sus productos.
 
-!!! screenshot "overview-editor"
-    El editor en un capítulo: el panel de las Escrituras con sus números de colores, la lista de preguntas y una pregunta abierta en el formulario.
+![El editor en un capítulo: el panel de las Escrituras con sus números de colores, la lista de preguntas y una pregunta abierta en el formulario.](../assets/es/overview-editor.png)
 
 ## Lo que hace por su organización
 
@@ -34,8 +33,7 @@ Una pregunta nueva, un cambio a una pregunta o una solicitud para quitarla esper
 
 Más: [Revisar y aprobar](editors/review-and-sign-off.md) · [Comentarios y chat del equipo](editors/comments-and-chat.md)
 
-!!! screenshot "overview-sign-off"
-    Una pregunta que espera aprobación: el cambio marcado en el formulario, con sus Detalles mostrando los botones de aprobación y el Historial.
+![Una pregunta que espera aprobación: el cambio marcado en el formulario, con sus Detalles mostrando los botones de aprobación y el Historial.](../assets/es/overview-sign-off.png)
 
 ### Una IA que ayuda, y nunca decide
 
@@ -47,8 +45,7 @@ La IA se paga con una clave de IA: la de una persona, la de su organización o l
 
 Más: [La IA en el editor](editors/ai.md) · [Claves de IA y costos](project-managers/ai-keys-and-costs.md) · [IA y seguridad](org-admins/ai-and-security.md)
 
-!!! screenshot "overview-ai-checks"
-    La pestaña Agente de IA en Revisiones: dos revisiones de preguntas guardadas, cada una con Usar esto y Sugerir una corrección.
+![La pestaña Agente de IA en Revisiones: dos revisiones de preguntas guardadas, cada una con Usar esto y Sugerir una corrección.](../assets/es/overview-ai-checks.png)
 
 ### Empezar con las preguntas que ya tiene
 
@@ -58,8 +55,7 @@ Después, los pasos de la página **Construir** dan forma a las preguntas: la IA
 
 Más: [Construir y Comenzar](project-managers/build-start.md) · [Importar preguntas](project-managers/import.md) · [Depurar, quitar, recortar y completar](project-managers/clean-up-and-fill.md) · [Cambiar muchas preguntas a la vez](project-managers/change-many.md)
 
-!!! screenshot "overview-build"
-    La página Construir: los pasos de 1 Comenzar a Entregar, cada tarjeta con lo que encontró.
+![La página Construir: los pasos de 1 Comenzar a Entregar, cada tarjeta con lo que encontró.](../assets/es/overview-build.png)
 
 ### Un avance que se ve
 
@@ -77,8 +73,7 @@ El Resumen de cada persona empieza con **Le esperan**: las ediciones que esperan
 
 Más: [Equipo](project-managers/team.md) · [Avance](project-managers/progress.md) · [Su configuración](start/your-settings.md)
 
-!!! screenshot "overview-needs-you"
-    Resumen: Le esperan con Sus capítulos, Aprobar 4 y Aceptar 3 preguntas, y debajo los mosaicos del proyecto.
+![Resumen: Le esperan con Sus capítulos, Aprobar 4 y Aceptar 3 preguntas, y debajo los mosaicos del proyecto.](../assets/es/overview-needs-you.png)
 
 ### Publicar en sus fechas
 
@@ -90,8 +85,7 @@ Exporte cualquier parte del proyecto para imprimir, a PDF o a Excel: listas de p
 
 Más: [Publicaciones](project-managers/releases.md) · [Exportar](project-managers/export.md) · [Conjuntos de torneo](tournament-directors/tournament-sets.md)
 
-!!! screenshot "overview-release"
-    La página Publicar: la próxima publicación lista para publicar, y debajo el plan de hitos.
+![La página Publicar: la próxima publicación lista para publicar, y debajo el plan de hitos.](../assets/es/overview-release.png)
 
 ### Trabajar con otras organizaciones
 

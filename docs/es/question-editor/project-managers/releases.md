@@ -27,8 +27,7 @@ Cuando el proyecto está listo, la franja dice cuántas preguntas salen. Cuando 
 2. **¿Publicar ahora?** muestra el número de la publicación, sus capítulos y cuántas preguntas salen: las preguntas aprobadas estarán disponibles de inmediato en las aplicaciones, en lugar de en la fecha del hito.
 3. Elija **Publicar proyecto**.
 
-!!! screenshot "releases-publish"
-    La página Publicar: la próxima publicación lista para publicar, y el plan de hitos debajo.
+![La página Publicar: la próxima publicación lista para publicar, y el plan de hitos debajo.](../../assets/es/releases-publish.png)
 
 Si nada cambió desde la última publicación, el hito queda cumplido y no se crea una publicación nueva.
 
@@ -70,8 +69,7 @@ No se envía nada a la lista automáticamente. Para escribirle:
 
 Las respuestas le llegan a usted, y cada correo termina con una línea que explica por qué la persona lo recibe y un enlace para darse de baja. **Enviados** muestra los correos que envió.
 
-!!! screenshot "releases-notify"
-    La Lista de avisos con direcciones confirmadas y en espera, y Avisar a la lista.
+![La Lista de avisos con direcciones confirmadas y en espera, y Avisar a la lista.](../../assets/es/releases-notify.png)
 
 ## El correo de «salió la publicación»
 

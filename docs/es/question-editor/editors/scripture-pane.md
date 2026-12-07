@@ -2,8 +2,7 @@
 
 El panel de las Escrituras, a la izquierda del editor, muestra el capítulo en que trabaja, en la traducción del proyecto. Ahí elige un versículo para escribir y ve de un vistazo qué versículos todavía necesitan preguntas.
 
-!!! screenshot "scripture-pane-colors"
-    El panel de las Escrituras: un encabezado de sección, versículos con números en rojo, amarillo y verde, uno con ▲, un cuadro Q y la línea del capítulo arriba.
+![El panel de las Escrituras: un encabezado de sección, versículos con números en rojo, amarillo y verde, uno con ▲, un cuadro Q y la línea del capítulo arriba.](../../assets/es/scripture-pane-colors.png)
 
 ## Leer el capítulo
 
@@ -58,8 +57,7 @@ Quienes pueden cambiar las listas de citas pueden abrir las listas del versícul
 
 Para ver qué pasajes de las listas de citas todavía necesitan preguntas de cita, abra el panel **Huecos de la Lista de citas** en el **Resumen**. Aparece cuando el proyecto tiene una lista de citas oficial. En **Cobertura de las listas de citas**, active **Mostrar 7 versículos** para verlos, y haga clic en uno para abrir el editor allí.
 
-!!! screenshot "scripture-pane-quote-coverage"
-    El panel Huecos de la Lista de citas abierto: Cobertura de las listas de citas con su interruptor activado y una fila de botones de versículos.
+![El panel Huecos de la Lista de citas abierto: Cobertura de las listas de citas con su interruptor activado y una fila de botones de versículos.](../../assets/es/scripture-pane-quote-coverage.png)
 
 ## Versículos por debajo de su meta, con preguntas en la Reserva
 

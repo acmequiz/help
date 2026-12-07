@@ -10,6 +10,7 @@ Organization admins can create a project in their organization, and so can proje
 
 1. Choose **New project** on the **Projects** page, in the project switcher, or on your organization's **Projects** tab. If you can create projects in more than one organization, pick the organization from **New project in**.
 2. Fill in the form:
+    - **Organization**: the organization the project is for. It is shown for you to check; you don't type it.
     - **Project name**: for example 2026-27 John. A name can't include "ACME".
     - **Translation**: only translations ACME has permission to use are listed. The project's language comes from its translation.
     - **Available from**: the day the project's material is first available.
@@ -19,7 +20,7 @@ Organization admins can create a project in their organization, and so can proje
     - **Quote list**: see Quote list below.
 3. Choose **Create project**. It is ready once the required boxes are filled in. The project opens on its **Set up** page.
 
-![The New project form filled in: name, translation, Available from and Archive on dates, with the season label 2026-27 under Archive on, and the Create project button.](../../assets/en/create-a-project-form.png)
+![The New project form filled in: the organization, name, translation, Available from and Archive on dates, with the season label 2026-27 under Archive on, and the Create project button.](../../assets/en/create-a-project-form.png)
 
 You never type the season. As soon as both dates are in, the form shows it under **Archive on**: "2026-27" when the dates fall in two years, or "2027" when both are in one. The season label prints on products.
 
