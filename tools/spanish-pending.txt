@@ -84,10 +84,10 @@ matchmaker-director/rooms.md
 matchmaker-director/sets.md
 matchmaker-director/messages.md
 matchmaker-director/kiosk.md
-# matchmaker-director/publish.md
-# matchmaker-director/article.md
-# matchmaker-director/backup.md
-# matchmaker-director/outbox.md
-# matchmaker-director/helpers.md
-# matchmaker-director/photos.md
-# matchmaker-director/helper.md
+matchmaker-director/publish.md
+matchmaker-director/article.md
+matchmaker-director/backup.md
+matchmaker-director/outbox.md
+matchmaker-director/helpers.md
+matchmaker-director/photos.md
+matchmaker-director/helper.md
