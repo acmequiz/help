@@ -43,7 +43,7 @@ Press **Send the package to all connected rooms** to send every connected room w
 
 ## A new Event Code {#new-code}
 
-Make a new Event Code when someone is trying codes: the boxes in the status row turn gold, and a band says that someone is trying Event Codes. While the hub runs and the event is not closed, the board has the button **New Event Code**.
+Make a new Event Code when someone is trying codes: the boxes in the status row turn gold, and a band says that someone is trying Event Codes. While the hub runs and the event is not closed, the button **New Event Code** is next to the Rooms heading.
 
 Press it. Director asks “Make a new Event Code?” and says that the old code stops working at once. Rooms, Kiosk screens, NextGEN computers and helpers that are connected now stay connected. One that connects again later, after a restart or a dropped network, needs the new code typed in. Press **Make a new Event Code** to go ahead, or **Cancel** to change nothing.
 
