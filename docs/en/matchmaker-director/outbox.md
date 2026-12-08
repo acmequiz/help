@@ -1,6 +1,6 @@
 # Outbox
 
-The outbox is what Director keeps for the internet. The event runs on the hub's own network, so only a few things have to reach the cloud or the website: a walk-in quizzer, a publish, a flagged question, feedback, and the event's copy in the cloud. When the computer has no internet they wait here, and they go by themselves, in order, when it finds one. The Outbox screen shows what waits and why. It is in the Results group of the menu.
+The outbox is what Director keeps for the internet. The event runs on the hub's own network, so only a few things have to reach the cloud or the website: a walk-in quizzer, a publish, a flagged question, feedback, and the event's copy in the cloud. When the computer has no internet they wait here, and they go by themselves, in order, when it finds one. The Outbox screen shows what waits and why. It is in the **This event** group of the menu.
 
 Nothing the outbox holds stops a match, a result or a check-in.
 

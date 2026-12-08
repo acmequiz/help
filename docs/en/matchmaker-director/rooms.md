@@ -2,7 +2,7 @@
 
 Rooms is where you watch the rooms of the event while the day runs. It shows which rooms are connected, which match each one has open, whether it holds the latest schedule, and what has gone to it. You also send a room its package from here, give a room an unlock code, and decide whether a room works only by drive.
 
-Director's hub is what the rooms talk to. Rooms on Wi-Fi or Ethernet join it with the join code on their room sheets. A room on Sneaker Net does not join; the courier carries its package and its results on a drive.
+Director's hub is what the rooms talk to. Rooms on Wi-Fi or Ethernet join it with the Event Code on their room sheets. A room on Sneaker Net does not join; the courier carries its package and its results on a drive.
 
 ## What you can do here {#what}
 
@@ -25,7 +25,7 @@ If Director cannot start the hub, it says why under the button, and the same rea
 
 ## The room board {#board}
 
-Once the hub runs, the tile **Room board** lists the rooms of the event. Its heading line says whether the hub is on, and gives the join code and the hub check. Read the join code to a room that is joining. The hub check is a short number each room can compare with its own screen to be sure it has found this hub and not another.
+Once the hub runs, the tile **Room board** lists the rooms of the event. Its heading line says whether the hub is on, and gives the hub check. The Event Code is in the status row at the top of the window; read it to a room that is joining. The hub check is a short number each room can compare with its own screen to be sure it has found this hub and not another.
 
 Each row is one room, with these columns: **Room**, **Works only by drive**, **Transport**, **Match**, **Schedule**, **Package**, **Last message** and **Last drive**.
 
@@ -37,9 +37,17 @@ Each row is one room, with these columns: **Room**, **Works only by drive**, **T
 A room that has not sent a message for a minute is shown as not connected. A room on Sneaker Net is read from the courier’s drive. Press a room’s name to pick it. If the event has no rooms yet, the screen says so, and points to Setup.
 
 !!! screenshot "director-rooms-board"
-    The Room board with its rooms, the join code, and the hub check.
+    The Room board with its rooms and the hub check, and the Event Code in the status row above.
 
 Press **Send the package to all connected rooms** to send every connected room what it should have now.
+
+## A new Event Code {#new-code}
+
+Make a new Event Code when someone is trying codes: the boxes in the status row turn gold, and a band says that someone is trying Event Codes. While the hub runs and the event is not closed, the board has the button **New Event Code**.
+
+Press it. Director asks “Make a new Event Code?” and says that the old code stops working at once. Rooms, Kiosk screens, NextGEN computers and helpers that are connected now stay connected. One that connects again later, after a restart or a dropped network, needs the new code typed in. Press **Make a new Event Code** to go ahead, or **Cancel** to change nothing.
+
+When it is done, a line says “New Event Code made.” The new code shows in the status row at the top of the window. Give it to each room that connects from now on, and print the director's sheet again; see [Printing](printing.md#sheet).
 
 ## The picked room {#room}
 

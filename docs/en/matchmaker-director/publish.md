@@ -1,6 +1,6 @@
 # Publish
 
-Publish is where you send the event's results to the website. Nothing reaches the site until you publish it, and each publish waits for internet, so you can press it with no connection and it goes when the computer finds one. It is in the Results group of the menu.
+Publish is where you send the event's results to the website. Nothing reaches the site until you publish it, and each publish waits for internet, so you can press it with no connection and it goes when the computer finds one. It is in the **Results** group of the menu.
 
 What goes up is a stage's standings and its match scores, and the tournament summary once the event is closed. Hidden quizzers are never in what is sent.
 

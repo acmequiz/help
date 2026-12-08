@@ -127,7 +127,7 @@ Press the button at the bottom, which reads “Remove 2 events from this compute
 
 Use this when the hub computer fails during an event. This computer runs the event from the backup drive instead.
 
-Choose **Take over as hub** in the menu. It works with no event open.
+Choose **Take over as hub** in the menu of the Events screen, or find it with ++ctrl+k++. It works with no event open, and it is not in the menu once an event is open.
 
 !!! screenshot "director-events-take-over"
     The Take over as hub window on its first step, with the list of backup drives and the Next button.
@@ -142,7 +142,7 @@ When it is done, the window says “You are the hub”, and the event is open on
 
 Use this after a lost laptop. It brings an event back from the cloud copy. You must be the event's director, signed in, with internet. It works with an ended license. On the event day, the backup drive is faster: see [Take over as hub](#take-over).
 
-Choose **Restore from the cloud** in the menu. It works only with no event open on this computer. When you are signed out, the Sign in window comes first.
+Choose **Restore from the cloud** in the menu of the Events screen, or find it with ++ctrl+k++. It works only with no event open on this computer. When you are signed out, the Sign in window comes first.
 
 !!! screenshot "director-events-restore"
     The Restore from the cloud window on its first step, with the table of events in the cloud copy.
@@ -168,7 +168,7 @@ A closed event can't reopen. Corrections stay possible from each match record. P
 
 ## Join as a helper {#join-as-helper}
 
-Use this on a second computer at the event to help with check-in. No account is needed. Choose **Join as a helper** in the menu. It works only with no event open on that computer. This computer must be on the event's network, the one the rooms use.
+Use this on a second computer at the event to help with check-in. No account is needed. Choose **Join as a helper** in the menu of the Events screen, or find it with ++ctrl+k++. It works only with no event open on that computer. This computer must be on the event's network, the one the rooms use.
 
 !!! screenshot "director-events-join"
     The Join an event as a helper window, with the address, the two codes and the name box.
@@ -176,7 +176,7 @@ Use this on a second computer at the event to help with check-in. No account is 
 Fill in:
 
 - **The hub's address**, from the director's sheet and the hub's Helpers screen, like 192.168.1.20.
-- **Join code**, the one the rooms use.
+- **Event Code**, the one the rooms use.
 - **Your name, for the log**: your first name and last initial.
 - **Helper code**, the 6-digit code from the director's sheet.
 

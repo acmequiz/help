@@ -33,7 +33,7 @@ Only what you may run is listed. A row that is off says why, for example that it
 
 Every button on every screen can be reached with the keyboard. Press ++tab++ to move to the next one, ++shift+tab++ to move back, and ++enter++ or ++space++ to press it. Press ++esc++ to close a window or a menu that is open.
 
-- To leave an event, press ++tab++ to the **Events** item at the top of the menu, then ++enter++.
+- To leave an event, press ++tab++ to the **‹ All events** button at the top of the menu, then ++enter++.
 - When an update is ready, the line at the foot of the menu says so. Press ++tab++ to it, then ++enter++ to open **Settings**.
 
 ## See also {#see-also}
