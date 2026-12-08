@@ -12,7 +12,7 @@ Print and export makes the documents Director prints for the paper: a sheet for 
 
 ## Open the window {#open}
 
-Choose **Print and export** in the Screens menu, or press the same button on the Schedule or on Standings, which opens the window with that screen's document ready. ++ctrl+k++ finds Print by name. The window is a window over your screen, so you can close it and go on where you were.
+Choose **Print and export** in the **This event** group of the menu, or press the same button on the Schedule or on Standings, which opens the window with that screen's document ready. ++ctrl+k++ finds Print by name. The window is a window over your screen, so you can close it and go on where you were.
 
 !!! screenshot "director-printing-dialog"
     The Print and export window: the Document list at the left, the pickers under it, the Format choice, and the preview of the pages at the right.
@@ -60,12 +60,12 @@ When a build cannot save files, the line beside the buttons says so; print the p
 
 ## The Director's sheet {#sheet}
 
-The Director's sheet is one page for the head table. It holds the join code for rooms, the helper code and the takeover code, with the hub check, the rooms with their quizmasters and how each is connected, and the backup drive. It is for printing only: the codes stay out of files, so Save as PDF and Save as CSV are off, and the window says so.
+The Director's sheet is one page for the head table. It holds the Event Code for rooms, the helper code and the takeover code, with the hub check, the rooms with their quizmasters and how each is connected, and the backup drive. It is for printing only: the codes stay out of files, so Save as PDF and Save as CSV are off, and the window says so.
 
 !!! screenshot "director-printing-sheet"
     The preview of the Director's sheet with its three codes and the line that says to keep it at the head table.
 
-The sheet shows the **Join code for rooms**, **Helper code** and **Takeover code**. A room computer enters the join code once to join the hub. You change the helper code on Helpers, and the takeover code is printed here only: it is shown as dots on the screen, and the page fills it in while it prints. The sheet needs the hub running, because the hub makes the codes. When the hub is not running, the preview says “Start the hub first: it makes the codes the sheet holds.” When the event has no takeover code yet, it says to make one on Backup and takeover.
+The sheet shows the **Event Code for rooms**, **Helper code** and **Takeover code**. A room computer enters the Event Code once to join the hub. You change the helper code on Helpers, and the takeover code is printed here only: it is shown as dots on the screen, and the page fills it in while it prints. The sheet needs the hub running, because the hub makes the codes. When the hub is not running, the preview says “Start the hub first: it makes the codes the sheet holds.” When the event has no takeover code yet, it says to make one on Backup and takeover.
 
 Keep the printed sheet at the head table. Anyone with the takeover code and the backup drive can move the event. After you change the helper code or the takeover code, the preview warns that the printed sheet is out of date, and you print a new one.
 

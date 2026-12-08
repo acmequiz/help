@@ -2,7 +2,7 @@
 
 A helper's computer is a second computer with Director that has joined the event's hub as a helper. It shows one thing only: the event's check-in, and the event's photos. It keeps nothing of the event on the computer, and the hub refuses any other command from it. Use it to let someone mark teams in at the door while you work at the head table.
 
-To make a computer a helper, you give its owner the hub's address, the join code and the helper code from [Helpers](helpers.md) or the director's sheet. They choose **Join as a helper** on the Events screen; see [Events](events.md).
+To make a computer a helper, you give its owner the hub's address, the Event Code and the helper code from [Helpers](helpers.md) or the director's sheet. They choose **Join as a helper** on the Events screen; see [Events](events.md).
 
 ## What you can do here {#what}
 

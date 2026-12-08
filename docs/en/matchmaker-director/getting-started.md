@@ -35,15 +35,30 @@ Before an event is open, the menu shows one line: “Open or create an event fir
 
 ## Find your way {#menu}
 
-The menu on the left is the same on every screen. It has these groups:
+The menu on the left groups the screens by what you work on. With an event open, **‹ All events** at the top takes you back to the Events screen, and the groups are:
 
-- **This computer**: **Events**, and the entries that work with no event open, such as **Take over as hub**, **Join as a helper** and **Restore from the cloud**.
-- **Today**: **Home**, **Check-in**, **Schedule**, **Rooms** and **Messages and help**.
-- **Results**: **Standings**, **Publish** and **Outbox**.
-- **Setup**: **Event setup**, **Teams and quizzers**, **Stages**, **Rules**, **Question sets**, **Print and export**, **Helpers** and **Backup and takeover**.
-- **After the event**: **Photos**, **Kiosk**, **Tournament summary** and **Event article**.
+- **Home**, on its own with no heading.
+- **Teams**: **Check-in** and **Teams and quizzers**.
+- **Matches**: **Schedule**, **Stages**, **Question sets** and **Rules**.
+- **Rooms and screens**: **Rooms**, **Messages and help**, **Kiosk** and **Helpers**.
+- **Results**: **Standings**, **Publish**, **Photos**, **Tournament summary** and **Event article**.
+- **This event**: **Event setup**, **Print and export**, **Backup and takeover** and **Outbox**.
+
+With no event open, the menu has one group, **This computer**: **Events**, then the entries that work with no event open, **Take over as hub**, **Join as a helper** and **Restore from the cloud**. The groups above it show, but stay off until you open an event. Inside an event those three entries are not in the menu; press ++ctrl+k++ to find them, or go back to the Events screen.
 
 At the foot of the menu, **Settings** holds the language, the look of the app, and updates. See [Settings](settings.md).
+
+On a phone or a narrow window, the menu is not a column. The **Screens** button, under the status bar, shows the screen you are on and opens the menu as a sheet over it. Pick a screen, or press ++esc++, to close the sheet.
+
+## The Event Code {#event-code}
+
+The status row at the top of every screen of an open event stays in view. After its Hub item it shows the **Event Code**, the code a room types once to join the hub, in six boxes in two groups of three. It is only shown: you cannot press it. To make a new one, see [Rooms](rooms.md#new-code).
+
+- Before the hub has made the code, the row says “Starts with the hub”. Start the hub on [Rooms](rooms.md#hub).
+- Once the hub runs, the six boxes show the code. Read it to a room that is joining.
+- When someone is trying codes, the boxes turn gold and the row says so.
+
+On a narrow window the row takes a second line, with the code at the left.
 
 !!! screenshot "director-getting-started-menu"
     An open event on its Home screen, with the menu on the left in its groups and Settings at the foot.

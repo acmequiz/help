@@ -1,6 +1,6 @@
 # Photos
 
-Photos is where you add the event's photos, tag the quizzers in them, and decide which ones go to the Kiosk screens and into the article. A photo waits here until you approve it, and only an approved photo goes out. It is in the After the event group of the menu.
+Photos is where you add the event's photos, tag the quizzers in them, and decide which ones go to the Kiosk screens and into the article. A photo waits here until you approve it, and only an approved photo goes out. It is in the **Results** group of the menu.
 
 Director keeps a copy of each photo without the camera details and without the place it was taken. Helpers can add photos from their own computers too; see [A helper's computer](helper.md).
 

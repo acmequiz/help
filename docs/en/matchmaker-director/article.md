@@ -1,6 +1,6 @@
 # Event article
 
-The Event article screen is where you write the article about the event. It has a headline and blocks of text, you add quizzers by name from the roster, and you can put approved photos in it. Director checks the names you type, so a quizzer is never named by accident, and the article goes to the community site only when you publish it. It is in the After the event group of the menu.
+The Event article screen is where you write the article about the event. It has a headline and blocks of text, you add quizzers by name from the roster, and you can put approved photos in it. Director checks the names you type, so a quizzer is never named by accident, and the article goes to the community site only when you publish it. It is in the **Results** group of the menu.
 
 One article belongs to each event. What you save is one draft, and Publish sends the saved draft.
 

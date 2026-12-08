@@ -1,6 +1,6 @@
 # Backup and takeover
 
-Backup and takeover is where you make sure the event survives if this computer fails. You pick a backup drive, Director copies the event to it a few seconds after every change, and another computer with Director can take over from that drive with the takeover code. It is in the Setup group of the menu.
+Backup and takeover is where you make sure the event survives if this computer fails. You pick a backup drive, Director copies the event to it a few seconds after every change, and another computer with Director can take over from that drive with the takeover code. It is in the **This event** group of the menu.
 
 Do this before the event starts, and keep the director's sheet at the head table.
 
@@ -41,7 +41,7 @@ The tile **If this computer fails** lists the four steps. Take the backup drive 
 
 ## The takeover code {#code}
 
-The tile **Takeover code** holds the code that opens the backup on another computer. The hub's first start makes it, with the join and helper codes; until then the tile says so and offers **Open Rooms**, where you start the hub.
+The tile **Takeover code** holds the code that opens the backup on another computer. The hub's first start makes it, with the Event Code and the helper code; until then the tile says so and offers **Open Rooms**, where you start the hub.
 
 - **Show** reveals the code, and **Hide** covers it again. Anyone with the backup drive and this code can move the event, so keep the director's sheet at the head table.
 - **Print the director's sheet** prints the page with the codes. It prints only and never saves a file. Read more in [Printing](printing.md).
