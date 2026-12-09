@@ -108,6 +108,18 @@ When the event has quiz formats, a column “Quiz format” says which questions
 
 Pick a division to see the rooms it plays in, and the rules it plays by. Press **Read in plain words** to open the rules, the same window as on [Rules](rules.md).
 
+## Reporter pictures {#reporter}
+
+The Reporter tab lets people at the event send pictures from their phones. A picture waits on the Photos screen until you approve it, and nothing reaches a screen or the site before you do.
+
+- If a picture shows a child in a sexual way, do not forward it or save it, not even to report it. Remove it, block the phone, and contact the authorities.
+- When you close the event, Director deletes every Reporter picture you never approved, from the event folder and from the backup drives, and turns Reporter off. Approved pictures stay.
+- Save all on the Photos screen saves a Reporter picture as Reporter-1.jpg, Reporter-2.jpg and so on. The file name never holds the sender's name or caption, and no Reporter picture is saved one at a time. Such a file is covered only by its sender's note, the one they agreed to on the Reporter page, so use it only as that note allows.
+- The sender's first name and caption stay on this computer. They are never in the cloud copy, an export, feedback or a log.
+- The hosting keeps a few days of request logs: the time, the network address of each phone, and the city and postal code worked out from it. ACME never joins them to a picture.
+- A picture or name that is deleted in the cloud stays in the hosting's own backups for up to 7 days, then it is gone.
+- If Director says the Reporter record on this computer is damaged, turn Reporter on again. It starts with a new code, and the old code ends on the event's last day.
+
 ## Keys {#keys}
 
 - ++tab++ moves between the tabs, the fields and the buttons, and ++enter++ presses a button.
