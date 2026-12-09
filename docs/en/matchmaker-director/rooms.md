@@ -23,6 +23,19 @@ Until the hub runs, the screen says “The hub isn’t running”. Press “Star
 
 If Director cannot start the hub, it says why under the button, and the same reason shows in the status bar.
 
+### Kiosks and rooms find the hub {#find}
+
+While the hub runs, a Kiosk on the same network finds it by itself and shows the event's name, so nobody has to type the hub's address. The room board then says “Kiosks and rooms can find this hub”. The finding stops when the hub stops or the event closes.
+
+The first time you start the hub on a computer, Windows Firewall asks whether Director may use the network. Choose Allow, with Private networks checked. That one answer covers the rooms joining and the Kiosks finding the hub; no Kiosk or room computer is asked. If you choose Cancel, or Windows calls the event's network Public, other computers cannot reach the hub. Set the network to Private in Windows' network settings, or allow Director in Windows Security, under Firewall & network protection.
+
+Type the hub's address on the Kiosk instead when:
+
+- The room board says “Port in use: give them the address”. Another program on this computer holds the port Director answers on. The hub still runs, and Director tries the port again every few seconds.
+- The Kiosk says it found nothing. Some networks, such as guest Wi-Fi, keep computers from seeing each other.
+
+The hub's address is on the director's sheet and on the [Helpers](helpers.md) screen, like 192.168.1.20.
+
 ## The room board {#board}
 
 Once the hub runs, the tile **Room board** lists the rooms of the event. Its heading line says whether the hub is on, and gives the hub check. The Event Code is in the status row at the top of the window; read it to a room that is joining. The hub check is a short number each room can compare with its own screen to be sure it has found this hub and not another.
