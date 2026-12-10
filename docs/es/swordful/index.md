@@ -10,6 +10,10 @@ Swordful te ayuda a leer, memorizar y practicar las Escrituras, en tu teléfono 
 - [Leer con repetición](read-with-repetition.md): lee un capítulo por partes, una y otra vez.
 - [Resaltados y notas](notes.md): resalta un versículo y escribe una nota.
 - [Memorizar](memorize.md): aprende versículos de memoria y no los olvides.
+- [Tus lugares](seats.md): envía los lugares que compraste y mira quién los aceptó.
+- [Grupos de la iglesia](church.md): únete a un grupo, crea uno y mira lo que ve un administrador de la iglesia.
+- [Roles e invitaciones](church-roles.md): invita a un maestro, un pastor o un administrador, y acepta una invitación.
+- [Solicitud de un niño para unirse a un grupo](church-requests.md): para padres, aprueba o rechaza una solicitud.
 - [Bancos de preguntas](coach/question-pools.md): para entrenadores, crea las preguntas que practica tu equipo.
 
 Pronto habrá más páginas.

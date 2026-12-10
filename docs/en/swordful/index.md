@@ -10,6 +10,10 @@ Swordful helps you read, memorize and practice Scripture, on your phone and on a
 - [Read with repetition](read-with-repetition.md): read a chapter in parts, again and again.
 - [Highlights and notes](notes.md): highlight a verse and write a note.
 - [Memorize](memorize.md): learn verses by heart and keep them.
+- [Your seats](seats.md): send the seats you bought, and see who claimed them.
+- [Church groups](church.md): join a group, make one, and see what a church admin sees.
+- [Roles and invitations](church-roles.md): invite a teacher, a pastor or an admin, and accept an invitation.
+- [A child's request to join a group](church-requests.md): for parents, approve or decline a request.
 - [Question pools](coach/question-pools.md): for coaches, build the questions your team practices.
 
 More pages are on the way.
