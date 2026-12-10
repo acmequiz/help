@@ -46,6 +46,8 @@ The menu on the left groups the screens by what you work on. With an event open,
 
 With no event open, the menu has one group, **This computer**: **Events**, then the entries that work with no event open, **Take over as hub**, **Join as a helper** and **Restore from the cloud**. The groups above it show, but stay off until you open an event. Inside an event those three entries are not in the menu; press ++ctrl+k++ to find them, or go back to the Events screen.
 
+**Send feedback** sits at the foot of the menu, above **Settings**. On a helper's computer it sits at the foot, under **Leave the event**. It opens the same form as ++ctrl+k++.
+
 At the foot of the menu, **Settings** holds the language, the look of the app, and updates. See [Settings](settings.md).
 
 On a phone or a narrow window, the menu is not a column. The **Screens** button, under the status bar, shows the screen you are on and opens the menu as a sheet over it. Pick a screen, or press ++esc++, to close the sheet.
