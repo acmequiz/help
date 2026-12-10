@@ -292,7 +292,7 @@ class Faults(unittest.TestCase):
         pages = {k: dict(v) for k, v in GOOD.items()}
         pages["en"]["swordful/whats-new"] = article(h2("november", "November 2026"), "What's New")
         pages["es"]["swordful/whats-new"] = article(h2("november", "Noviembre de 2026"), "Novedades")
-        self.assertFails(self.problems_of(pages, mkdocs=mk), "month like 2026-11")
+        self.assertFails(self.problems_of(pages, mkdocs=mk), "month like m2026-11")
 
     def test_whats_new_newest_month_is_read(self):
         mk = MKDOCS + "    - swordful/whats-new.md\n"
