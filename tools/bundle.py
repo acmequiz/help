@@ -13,7 +13,7 @@ section 3). The editor and the later desktop apps read the same format; this is 
 
 The file, per language:
 
-  {"app", "lang", "help" (this repo's commit), "news" (the newest What's New month as "YYYY-MM", or null),
+  {"app", "lang", "help" (this repo's commit), "news" (the newest What's New month as "YYYY-MM", or null; a month heading's id is "mYYYY-MM", since an id starts with a letter),
    "pages": [{"slug", "title", "intro" (plain text before the first section), "html", "sections": [{"id", "title", "text"}]}]}
 
 A page is the `<article class="md-content__inner">` of its built page, in the section's nav order: slug is the path
@@ -424,7 +424,7 @@ def build_bundles(site: Path, app: str, src: Path = ROOT, head: str | None = Non
             if MONTH_ID.match(top):
                 news = top.lstrip("m")
             else:
-                problems.append(f"{lang.code}/{app}/whats-new: the first section's id must be a month like 2026-11 ({top!r}); name each month's heading `## November 2026 {{#2026-11}}`")
+                problems.append(f"{lang.code}/{app}/whats-new: the first section's id must be a month like m2026-11 ({top!r}); name each month's heading `## November 2026 {{#m2026-11}}`")
         bundles[lang.code] = {
             "app": app, "lang": lang.code, "help": head if head is not None else git_head(), "news": news,
             "pages": [
