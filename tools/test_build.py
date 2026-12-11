@@ -601,10 +601,13 @@ class ScreenshotSwitch(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory(prefix="help-test-shots-")
         self.src = copy_repo(Path(self.tmp.name) / "src")
         self.out = Path(self.tmp.name) / "site"
-        # Every English picture is placed now, so put one box on an English page of the copy.
+        # Every picture is placed now, so put one box on an English page and one on a Spanish page of the copy.
         page = self.src / "docs" / "en" / "question-editor" / "index.md"
         page.write_text(page.read_text(encoding="utf-8")
                         + '\n!!! screenshot "test-box"\n    The editor on a chapter.\n', encoding="utf-8")
+        page_es = self.src / "docs" / "es" / "question-editor" / "index.md"
+        page_es.write_text(page_es.read_text(encoding="utf-8")
+                           + '\n!!! screenshot "test-box"\n    El editor en un capitulo.\n', encoding="utf-8")
 
     def tearDown(self):
         self.tmp.cleanup()
