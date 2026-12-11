@@ -2,8 +2,7 @@
 
 Reading with repetition takes you through a chapter step by step, so the words stay with you. You read a verse, then the next, then both together; then the next paragraph the same way, then the paragraphs together, and at the end the whole chapter. The chapter is cut into 3 to 5 parts, so you can read it over a few days.
 
-!!! screenshot "swordful-repeat-line"
-    Read on John 1, with the line at the top of the chapter that opens reading with repetition.
+![Read on John 1, with the line at the top of the chapter that opens reading with repetition.](../assets/en/swordful-repeat-line.png)
 
 ## Start {#start}
 
@@ -14,8 +13,7 @@ On a computer you can also press ++ctrl+k++, type "repetition" and choose **Read
 
 ## Read the steps {#steps}
 
-!!! screenshot "swordful-repeat-step"
-    Reading with repetition on John 1 at step 4: the step's verses bright, the rest of the chapter dimmed, Next and Back at the bottom.
+![Reading with repetition on John 1 at step 4: the step's verses bright, the rest of the chapter dimmed, Next and Back at the bottom.](../assets/en/swordful-repeat-step.png)
 
 1. Read the verses at full strength. The rest of the chapter stays on the screen, dimmed, so you always see where you are.
 2. Press **Next** for the next step, or **Back** to go back one. On a computer, the right arrow or Enter is **Next** and the left arrow is **Back**.
