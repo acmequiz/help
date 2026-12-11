@@ -2,8 +2,7 @@
 
 Leer con repetición te lleva por un capítulo paso a paso, para que las palabras se te queden. Lees un versículo, luego el siguiente, luego los dos juntos; después el siguiente párrafo de la misma manera, luego los párrafos juntos, y al final el capítulo entero. El capítulo se divide en 3 a 5 partes, para que puedas leerlo en unos días.
 
-!!! screenshot "swordful-repeat-line"
-    Leer en Juan 1, con la línea arriba del capítulo que abre la lectura con repetición.
+![Leer en Juan 1, con la línea arriba del capítulo que abre la lectura con repetición.](../assets/es/swordful-repeat-line.png)
 
 ## Empezar {#start}
 
@@ -14,8 +13,7 @@ En una computadora también puedes pulsar ++ctrl+k++, escribir "repetición" y e
 
 ## Leer los pasos {#steps}
 
-!!! screenshot "swordful-repeat-step"
-    Leer con repetición en Juan 1, en el paso 4: los versículos del paso con toda su fuerza, el resto del capítulo atenuado, Siguiente y Atrás abajo.
+![Leer con repetición en Juan 1, en el paso 4: los versículos del paso con toda su fuerza, el resto del capítulo atenuado, Siguiente y Atrás abajo.](../assets/es/swordful-repeat-step.png)
 
 1. Lee los versículos que se ven con toda su fuerza. El resto del capítulo sigue en la pantalla, atenuado, para que siempre veas dónde estás.
 2. Pulsa **Siguiente** para el paso siguiente, o **Atrás** para volver uno. En una computadora, la flecha derecha o Enter es **Siguiente** y la flecha izquierda es **Atrás**.
