@@ -15,6 +15,7 @@ Swordful te ayuda a leer, memorizar y practicar las Escrituras, en tu teléfono 
 - [Roles e invitaciones](church-roles.md): invita a un maestro, un pastor o un administrador, y acepta una invitación.
 - [Solicitud de un niño para unirse a un grupo](church-requests.md): para padres, aprueba o rechaza una solicitud.
 - [Bancos de preguntas](coach/question-pools.md): para entrenadores, crea las preguntas que practica tu equipo.
+- [La página de tu hijo](parents/child-page.md): para padres, mira cómo le va a tu hijo y envíale una nota.
 
 Pronto habrá más páginas.
 

@@ -14,12 +14,11 @@ Los líderes deben tener 18 años o más. Un rol no usa un lugar hasta que la pe
 
 1. En la pantalla de la iglesia, busca **Administración de la iglesia**. En **Roles**, pulsa **Invitar a alguien**.
 2. Escribe la dirección de la persona en **Correo** y elige un **Rol**.
-3. Pulsa **Crear la invitación**.
-4. Pulsa **Copiar el enlace** y envía tú mismo el enlace a esa persona. Luego pulsa **Listo**.
+3. Pulsa **Enviar la invitación**. Swordful envía el enlace por correo a esa persona y dice que la invitación se envió. Luego pulsa **Listo**.
 
-Swordful no envía el correo por ti. El enlace sirve solo para esa dirección de correo, por 30 días, y esta es la única vez que se muestra, así que cópialo antes de pulsar **Listo**.
+El enlace sirve solo para esa dirección de correo, una vez, por 30 días. Puedes cancelarlo hasta que se use.
 
-**Invitaciones en espera** muestra las invitaciones que siguen abiertas, con el rol y el día en que termina cada una. Pulsa **Cancelar la invitación** para que un enlace deje de funcionar. Swordful te pide confirmar primero. Si se perdió un enlace, cancela la invitación y crea una nueva.
+**Invitaciones en espera** muestra las invitaciones que siguen abiertas, con el rol y el día en que termina cada una. Pulsa **Cancelar la invitación** para que un enlace deje de funcionar. Swordful te pide confirmar primero. Si la persona nunca recibió el correo, cancela la invitación y envía una nueva.
 
 ## Quita un rol {#remove}
 
