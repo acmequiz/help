@@ -16,6 +16,9 @@ Swordful helps you read, memorize and practice Scripture, on your phone and on a
 - [A child's request to join a group](church-requests.md): for parents, approve or decline a request.
 - [Question pools](coach/question-pools.md): for coaches, build the questions your team practices.
 - [Your child's page](parents/child-page.md): for parents, see how your child is doing and send a note.
+- [Your children](parents/your-children.md): for parents, the list of the children you follow.
+- [The Family view](parents/family-view.md): for parents, your family's week side by side.
+- [Add a child](parents/add-a-child.md): for parents, make a profile for a child under 13 and set up how they sign in.
 
 More pages are on the way.
 

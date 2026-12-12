@@ -16,6 +16,9 @@ Swordful te ayuda a leer, memorizar y practicar las Escrituras, en tu teléfono 
 - [Solicitud de un niño para unirse a un grupo](church-requests.md): para padres, aprueba o rechaza una solicitud.
 - [Bancos de preguntas](coach/question-pools.md): para entrenadores, crea las preguntas que practica tu equipo.
 - [La página de tu hijo](parents/child-page.md): para padres, mira cómo le va a tu hijo y envíale una nota.
+- [Sus hijos](parents/your-children.md): para padres, la lista de los hijos que sigues.
+- [La vista de Familia](parents/family-view.md): para padres, la semana de tu familia lado a lado.
+- [Agregar un hijo o hija](parents/add-a-child.md): para padres, crea un perfil para un niño menor de 13 años y configura cómo inicia sesión.
 
 Pronto habrá más páginas.
 
