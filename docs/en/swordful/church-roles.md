@@ -14,12 +14,11 @@ Leaders must be 18 or older. A role uses no seat until the person joins a group.
 
 1. On the church screen, find **Church admin**. Under **Roles**, press **Invite someone**.
 2. Type the person's address in **Email**, and choose a **Role**.
-3. Press **Make the invite**.
-4. Press **Copy the link**, and send the link to that person yourself. Then press **Done**.
+3. Press **Send the invite**. Swordful emails the link to that person and says the invite was sent. Then press **Done**.
 
-Swordful does not send the email for you. The link works only for that email address, for 30 days, and this is the only time it is shown, so copy it before you press **Done**.
+The link works only for that email address, once, for 30 days. You can cancel it until it is used.
 
-**Invites waiting** lists the invites that are still open, with the role and the day each one ends. Press **Cancel invite** to stop a link from working. Swordful asks you to confirm first. If a link was lost, cancel the invite and make a new one.
+**Invites waiting** lists the invites that are still open, with the role and the day each one ends. Press **Cancel invite** to stop a link from working. Swordful asks you to confirm first. If the person never got the email, cancel the invite and send a new one.
 
 ## Take a role away {#remove}
 
