@@ -6,6 +6,8 @@ Hoy es tu día de estudio en un solo lugar: qué hacer hoy, qué vence esta sema
 
 Tu lista puede incluir un repaso de memoria, lectura, lectura con repetición, práctica, actividades de repaso y lo que tu entrenador te asignó. Cada elemento tiene un botón para empezarlo, o para continuarlo si ya lo empezaste. En una computadora, Enter ejecuta el siguiente elemento.
 
+Cuando tu grupo sigue un plan de lectura, la lectura del día del plan también está en tu lista, con un botón **Lección de hoy** que abre la página de la lección, mira [Planes de lectura de un grupo](church-plans.md#lesson).
+
 Cada tipo de elemento tiene su propia ayuda: [repaso de memoria](memorize.md#review), [Leer](read.md) y [Leer con repetición](read-with-repetition.md).
 
 Un anillo muestra cuántos elementos terminaste. Cuando terminas todos, Hoy dice **Terminaste por hoy**. Cuando no hay nada pendiente, dice **Hoy no tienes nada pendiente** y ofrece **Practicar más** y **Actividades de repaso**.
