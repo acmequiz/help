@@ -18,8 +18,9 @@ Press **Settings** at the bottom of the board, then Displays in the list on the 
 
 ## Screens {#screens}
 
-Under **Screens** you see each screen attached to this laptop, with its size. This laptop's own screen is always the quizmaster's screen. For each other screen, pick what it shows: **Quizzer display**, **Audience display** or **Not used**. Press **Identify** to put the screen's number on it, so you know which is which.
+Under **Screens** you see each screen attached to this laptop, with its size. Each screen shows the number Windows uses in Settings > Display > Identify, with the monitor's name. The quizmaster's screen is whichever screen NextGEN is on, and it follows the window when you drag it. When the window is across two screens, the screen with part of the title bar and the larger share of the window counts. For each other screen, pick what it shows: **Quizzer display**, **Audience display** or **Not used**. Press **Identify** once to show every screen's number and name on that screen.
 
+- You can't put the quizzer or audience display on NextGEN's own screen. If you drag NextGEN onto a screen that shows one, that display closes until NextGEN moves away.
 - The quizzer and audience displays open full screen on their own screen. There is nothing to drag.
 - The quizzer display is mirrored by itself, so each team sees its seats in the order they sit.
 - If you unplug a display, it closes and the match carries on. Plug it back and it comes back.
@@ -52,4 +53,4 @@ The quizzer display shows the same match turned the other way, so each team sees
 
 - A screen is not in the list: plug it in and wait a moment. The list follows what is attached.
 - A screen shows nothing: the screen is set to **Not used**.
-- A display looks like the wrong one: press **Identify** and check its number.
+- A display looks like the wrong one: press **Identify** and check its number and name.
