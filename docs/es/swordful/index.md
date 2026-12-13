@@ -11,9 +11,12 @@ Swordful te ayuda a leer, memorizar y practicar las Escrituras, en tu teléfono 
 - [Resaltados y notas](notes.md): resalta un versículo y escribe una nota.
 - [Memorizar](memorize.md): aprende versículos de memoria y no los olvides.
 - [Tus lugares](seats.md): envía los lugares que compraste y mira quién los aceptó.
+- [Compartir Swordful](share-swordful.md): muéstrale a un amigo un código QR, o deja que tu clase comparta su código.
+- [Eventos](events.md): mira los resultados de los eventos en los que participaste.
 - [Grupos de la iglesia](church.md): únete a un grupo, crea uno y mira lo que ve un administrador de la iglesia.
 - [Roles e invitaciones](church-roles.md): invita a un maestro, un pastor o un administrador, y acepta una invitación.
 - [Solicitud de un niño para unirse a un grupo](church-requests.md): para padres, aprueba o rechaza una solicitud.
+- [Planes de lectura de un grupo](church-plans.md): agrega versículos de una lista por tema, escribe preguntas para un día y usa la Lección de hoy.
 - [Bancos de preguntas](coach/question-pools.md): para entrenadores, crea las preguntas que practica tu equipo.
 - [La página de tu hijo](parents/child-page.md): para padres, mira cómo le va a tu hijo y envíale una nota.
 - [Sus hijos](parents/your-children.md): para padres, la lista de los hijos que sigues.

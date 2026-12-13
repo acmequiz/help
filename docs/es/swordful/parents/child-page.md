@@ -31,6 +31,7 @@ El recuadro no aparece hasta que se abren los tableros de equipo.
 - Un aviso naranja, que empieza con "Atraso", dice en qué va atrasado tu hijo.
 - Una tarjeta por equipo muestra el hito y las **Tareas**, cada una marcada **Hecha**, **Sin hacer**, **Vencida** u **Opcional**. Las notas del entrenador aparecen como una insignia y un día, no con palabras, cuando se trata de un adolescente.
 - **Partidos de práctica** lista los últimos partidos de tu hijo, con puntos, aciertos y errores.
+- **Eventos** lista los resultados de los eventos en los que participó tu hijo, tal como cada evento los publicó, los cinco más nuevos primero. **Mostrar los 6**, con el número de eventos en lugar de 6, abre el resto, y **Mostrar menos** vuelve. Mira [Eventos](../events.md#parent).
 - **Familia** muestra el estudio de toda tu familia esta semana, lado a lado. No hay clasificación ni totales.
 
 ## Envía una nota {#note}

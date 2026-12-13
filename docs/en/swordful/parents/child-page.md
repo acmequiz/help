@@ -31,6 +31,7 @@ The tile does not show until team boards are open.
 - A **Behind** notice, in orange, says what your child is behind on.
 - A card for each team lists the milestone and the **Assignments**, each marked **Done**, **Not done**, **Past due** or **Optional**. Notes from the coach show as a badge and a day, not as words, for a teen.
 - **Practice matches** lists your child's recent matches, with points, right answers and errors.
+- **Events** lists the results of events your child quizzed in, as each event published them, the five newest first. **Show all 6**, with the number of events in place of 6, opens the rest, and **Show fewer** goes back. See [Events](../events.md#parent).
 - **Family** shows your whole family's study this week side by side. It has no ranking and no totals.
 
 ## Send a note {#note}

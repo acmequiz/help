@@ -10,7 +10,7 @@ Open **Church groups** from the menu. On a phone it is under **More**. The scree
 
 ## Join a group {#join}
 
-1. Get the group's code from your teacher or leader. A link can bring you to the join screen with the code already typed.
+1. Get the group's code from your teacher or leader. A link can bring you to the join screen with the code already typed. If you are new to Swordful, sign in or make your account first: the code stays typed in the box, and you press **Join**.
 2. Press **Join a group**.
 3. Type the code in **Group code**. Capitals, spaces and dashes do not matter.
 4. Press **Join**, then **Open the group**.
@@ -23,9 +23,18 @@ A child who types a code waits for a parent first, see [A child's request to joi
 
 ## Inside a group {#group}
 
-A group page shows who leads it and the week of its reading plan. A member can turn **Share my reading with the leaders** on or off. Adults start with sharing off. In a youth group, which has members under 18, it starts on. When sharing is off, the leaders see only the group's totals, never that person's days. **Leave this group** takes you out, and your reading stays yours.
+A group page shows who leads it and the week of its reading plan. When the group has a plan, a card opens today's lesson, see [Group reading plans](church-plans.md). A member can turn **Share my reading with the leaders** on or off. Adults start with sharing off. In a youth group, which has members under 18, it starts on. When sharing is off, the leaders see only the group's totals, never that person's days. **Leave this group** takes you out, and your reading stays yours.
 
 A leader also sees the roster, can remove a member with **Remove**, and can read the totals of the group. Totals show only when a group has 3 or more members, so a total never points at one person.
+
+## What a leader can turn on and off {#switches}
+
+On the group page a leader has switches. Each one shows a line that says what it does now.
+
+- **Members may share the group's code**: when it is on, members who are 13 or older can show the group's join link as a QR code, on [Share Swordful](share-swordful.md#class). When it is off, only leaders see the group's code. A new group starts with it off.
+- Under **What members can do here**, **Prayer requests** and **Comments**. When one is off, its part of the group page is gone and no one can add a prayer request or a comment. What was written is hidden, not deleted, and comes back when you turn the switch on again.
+
+If a change is refused, the switch goes back to where it was and the page says why. A church admin can use the switches too.
 
 ## Make a group {#make}
 

@@ -10,7 +10,7 @@ Abre **Grupos de la iglesia** desde el menú. En un teléfono está en **Más**.
 
 ## Únete a un grupo {#join}
 
-1. Pide el código del grupo a tu maestro o líder. Un enlace puede llevarte a la pantalla para unirte con el código ya escrito.
+1. Pide el código del grupo a tu maestro o líder. Un enlace puede llevarte a la pantalla para unirte con el código ya escrito. Si eres nuevo en Swordful, primero inicia sesión o crea tu cuenta: el código sigue escrito en el cuadro, y tú pulsas **Unirme**.
 2. Pulsa **Unirse a un grupo**.
 3. Escribe el código en **Código del grupo**. Las mayúsculas, los espacios y los guiones no importan.
 4. Pulsa **Unirme**, y luego **Abrir el grupo**.
@@ -23,9 +23,18 @@ Un niño que escribe un código espera primero a un padre o tutor, mira [Solicit
 
 ## Dentro de un grupo {#group}
 
-La página de un grupo muestra quién lo dirige y la semana de su plan de lectura. Un miembro puede activar o desactivar **Compartir mi lectura con los líderes**. Los adultos empiezan con compartir desactivado. En un grupo de jóvenes, que tiene miembros menores de 18 años, empieza activado. Cuando compartir está desactivado, los líderes ven solo los totales del grupo, nunca los días de esa persona. **Salir de este grupo** te saca, y tu lectura sigue siendo tuya.
+La página de un grupo muestra quién lo dirige y la semana de su plan de lectura. Cuando el grupo tiene un plan, una tarjeta abre la lección de hoy, mira [Planes de lectura de un grupo](church-plans.md). Un miembro puede activar o desactivar **Compartir mi lectura con los líderes**. Los adultos empiezan con compartir desactivado. En un grupo de jóvenes, que tiene miembros menores de 18 años, empieza activado. Cuando compartir está desactivado, los líderes ven solo los totales del grupo, nunca los días de esa persona. **Salir de este grupo** te saca, y tu lectura sigue siendo tuya.
 
 Un líder también ve la lista de miembros, puede sacar a un miembro con **Quitar** y puede leer los totales del grupo. Los totales aparecen solo cuando un grupo tiene 3 miembros o más, para que un total nunca señale a una persona.
+
+## Lo que un líder puede activar y desactivar {#switches}
+
+En la página del grupo, un líder tiene interruptores. Cada uno muestra una línea que dice qué hace ahora.
+
+- **Los miembros pueden compartir el código del grupo**: cuando está activado, los miembros de 13 años o más pueden mostrar el enlace del grupo como código QR, en [Compartir Swordful](share-swordful.md#class). Cuando está desactivado, solo los líderes ven el código del grupo. Un grupo nuevo empieza con esto desactivado.
+- Debajo de **Qué pueden hacer los miembros aquí**, **Peticiones de oración** y **Comentarios**. Cuando uno está desactivado, su parte de la página del grupo desaparece y nadie puede agregar una petición de oración ni un comentario. Lo escrito se oculta, no se borra, y vuelve cuando activas el interruptor otra vez.
+
+Si un cambio se rechaza, el interruptor vuelve a donde estaba y la página dice por qué. Un administrador de la iglesia también puede usar los interruptores.
 
 ## Crea un grupo {#make}
 
