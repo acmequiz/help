@@ -26,7 +26,7 @@ The tile **Event** holds the **Event name**, the **Venue**, the **Time zone** an
 !!! screenshot "director-setup-details"
     The Details tab with the Event tile, the Days tile and the Event folder tile.
 
-The tile **Event folder** shows the **Folder** the event was saved in when it was made. Director writes to it at once on every change. **Show in folder** is off for now, and the tile says it comes in a later part of this version; the path on the tile is the folder.
+The tile **Event folder** shows the **Folder** the event was saved in when it was made. Director writes to it at once on every change. **Show in folder** opens the folder in Windows Explorer with the event's file picked out. If the folder is not where it was, the tile says **Folder not found** instead; if Windows cannot open it, Director says it could not show the folder, and you can press the button again.
 
 ### Tournament defaults {#defaults}
 
