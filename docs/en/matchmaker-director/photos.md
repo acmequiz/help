@@ -14,7 +14,7 @@ Director keeps a copy of each photo without the camera details and without the p
 
 ## Add photos {#add}
 
-Press **Add photos** and pick JPEG files. Only JPEG photos are accepted. While the photos are read the button says “Adding photos...”. A line then says how many were added, how many were here already, and how many files could not be read. Until you add one, the screen shows the tile **No photos on this event yet**.
+Press **Add photos** and pick JPEG files. Only JPEG photos are accepted. While the photos are read the button says “Adding photos...”. A line then says how many were added, how many were here already, and how many files could not be read. Until you add one, the screen shows the tile **No photos yet**.
 
 !!! screenshot "director-photos-empty"
     The Photos screen before any photo is added, with the Add photos button and its hint.
