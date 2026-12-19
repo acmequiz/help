@@ -15,6 +15,19 @@ Ves **Todavía no hay hijos ni hijas aquí.** con el botón **Agregar un hijo o 
 
 Si tu hijo adolescente te invita, el enlace de ese correo te trae aquí. Un adolescente tiene 13 años o más, y crea su propia cuenta en Swordful.
 
+## Si tu hijo adolescente te invitó {#invite}
+
+1. Abre el enlace del correo de invitación. Inicia sesión con la dirección de correo a la que se envió la invitación, y escribe tu nombre si Swordful te lo pide.
+2. Escribe tu nombre, como lo verá el joven, de hasta 30 caracteres y sin enlaces. El joven ve este nombre y el correo electrónico con el que iniciaste sesión.
+3. Pulsa **Aceptar la invitación**. Tienes que tener 18 años o más.
+
+Lo que pasa después depende de la invitación:
+
+- **Ya estás conectado** significa que ya puedes seguir a tu hijo adolescente. Pulsa **Abrir el modo de padres**.
+- **Esperando que el joven diga que sí** significa que se le pidió al joven que te apruebe, algo que pasa cuando eres el segundo padre o madre. No se comparte nada hasta que diga que sí. Pulsa **Entendido**.
+
+Si el enlace quedó incompleto o venció, la página dice **Este enlace no sirve**. Pide una invitación nueva y abre el enlace nuevo desde tu correo. Una invitación funciona una sola vez. Si se envió a otra dirección, inicia sesión con la dirección a la que se envió. Si la página dice que no funcionó o que no tienes conexión, inténtalo de nuevo cuando tengas conexión.
+
 ## Debajo de la lista {#more}
 
 - Cuando un hijo ha pedido unirse a un grupo de una iglesia, la solicitud aparece aquí para que la apruebes o la rechaces. Mira [La solicitud de un hijo para unirse a un grupo](../church-requests.md).
