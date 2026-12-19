@@ -33,12 +33,12 @@ Above the list, a reminder says to approve a photo only when everyone in it has 
 !!! screenshot "director-photos-list"
     The list of photos with one waiting, one on Kiosk and one taken down.
 
-### Approve and take down {#approve}
+### Approve and remove {#approve}
 
 Each row has buttons for what you can do now:
 
 - **Approve** puts a photo on Kiosk. When the event has hidden quizzers, Director shows the warning above first; press **Approve anyway** only when you have checked the tags.
-- **Take down** takes the photo off Kiosk, which drops it at its next update from Director. A taken-down photo shows **Approve again** in place of Approve.
+- **Remove** takes the photo off Kiosk, which drops it at its next update from Director. A taken-down photo shows **Approve again** in place of Approve.
 - **Confirm tags** and **Clear tags** appear on a photo with tags a helper added that you have not settled. Confirming keeps them; clearing removes them, and Director asks first when that would put a hidden quizzer's photo on Kiosk, with **Clear tags anyway**.
 
 ### Tag quizzers {#tags}
