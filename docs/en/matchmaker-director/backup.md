@@ -1,6 +1,6 @@
 # Backup and takeover
 
-Backup and takeover is where you make sure the event survives if this computer fails. You pick a backup drive, Director copies the event to it a few seconds after every change, and another computer with Director can take over from that drive with the takeover code. It is in the **This event** group of the menu.
+Backup and takeover is where you make sure the event survives if this computer fails. You pick a backup drive, Director copies the event to it a few seconds after every change, and another computer with Director can take over from that drive with the takeover code. It is in the **Current event** group of the menu.
 
 Do this before the event starts, and keep the director's sheet at the head table.
 

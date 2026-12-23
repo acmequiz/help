@@ -44,7 +44,7 @@ Each photo in the article has a caption box, “Caption of photo” with its num
 
 ## Draft with AI {#ai}
 
-Beside the toolbar is a group for AI with four buttons: **Draft** writes a first article from the event, **Shorter** and **Longer** change the text, and **Rewrite this paragraph** rewrites the block the cursor is in. A button called **What the AI gets** shows the exact text the AI would be sent. It is the event's own words and nothing else: quizzers are numbers there, never names.
+Beside the toolbar is a group for AI with four buttons: **Write a first draft** writes a first article from the event, **Shorter** and **Longer** change the text, and **Rewrite this paragraph** rewrites the block the cursor is in. A button called **What the AI gets** shows the exact text the AI would be sent. It is the event's own words and nothing else: quizzers are numbers there, never names.
 
 The AI's text lands in the draft, marked as written by AI, and unsaved. Read it, change it, then save the draft. “Undo” gives back the text as it was before the AI changed it, and “Cancel” stops a request that is running. Drafting with AI may not be offered in your copy of Director yet; then the buttons say so.
 
@@ -69,7 +69,7 @@ Photos can be published only from the computer that holds them, and the screen s
 
 ## The context column {#context}
 
-The column at the right is named “About the event”. It has four tabs: **Summary**, **Standings**, **Schedule** and **My notes**. The first three show the event's own results, so you can write from them. **My notes** is a place for your own notes: only you see them, they are not part of the article, and they are never sent to the AI. They stay on this computer.
+The column at the right is named “About the event”. It has four tabs: **Summary**, **Standings**, **Schedule** and **Notes from the day**. The first three show the event's own results, so you can write from them. **Notes from the day** is a place for your own notes: only you see them, they are not part of the article, and they are never sent to the AI. They stay on this computer.
 
 ## See also {#see-also}
 

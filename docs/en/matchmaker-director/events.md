@@ -14,14 +14,14 @@ The Events screen lists the events on this computer. From here you make a new ev
 
 ## The events list {#events-list}
 
-The heading **Events on this computer** has a count under it, newest event first. Each row shows the event, its **Dates** and its **State**.
+The list is grouped by season, and events that belong to no season sit under **Events not in a season**. Each row shows the event, its **Date** and its **State**.
 
 !!! screenshot "director-events-list"
     The Events screen with two events in the list, and the New event and Remove events buttons at the top.
 
 Each row has these buttons:
 
-- **Open** opens the event on its Home screen. It is off when the event's folder cannot be found; the row then says “Folder not found”.
+- **Open** opens the event on its next step. It is off when the event's folder cannot be found; the row then says “Folder not found”.
 - **Export for support** saves the event as one file. See [Export for support](#export).
 - **Delete** deletes the event from this computer, and from the cloud copy when it has one. See [Delete an event](#delete-event).
 - **Save photos** saves the event's photos to a folder you choose.
@@ -60,7 +60,7 @@ Under **Details**, fill in:
 
 **Create event** stays off until the window has the event name, the first day and the venue. A line under the button says which of them is missing. Press **Cancel**, or ++esc++, to close the window and make nothing.
 
-The event is made on this computer, and opens on its Home screen. Rooms, days and teams can be changed later on the Event setup screen.
+The event is made on this computer, and opens on its next step. Rooms, days and teams can be changed later on the Event setup screen.
 
 ## Copy {#copy}
 
@@ -155,7 +155,7 @@ When it is done, the window says what to do next: print the new director's sheet
 
 ## Close the event {#close}
 
-Close the event when the last result is in. Open the Home screen, find the tile **Close of event**, and press **Close the event**. The tile shows only once the event is running on this computer.
+Close the event when the last result is in. Open **Wrap-up**, find the tile **Close of event**, and press **Close the event**. The tile shows only once the event is running on this computer.
 
 !!! screenshot "director-events-close"
     The Close the event window, with What closing does on the left and Before you close on the right.

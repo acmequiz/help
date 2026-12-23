@@ -11,22 +11,22 @@ Home is where an event starts and where its day is run. Before the event it list
 
 ## Getting ready {#getting-ready}
 
-The tile **Getting ready** counts the steps that are done, for example “3 of 7 done”, and shows the name of the open event. Each step has a mark, what it holds now, and a button to the screen that does it:
+The steps of getting ready are marks on the entries of the current event in the menu. Each step has a mark, what it holds now, and the entry that opens the screen that does it:
 
 - **Event setup** (the rooms and at least one division)
-- **Teams and quizzers** (each team in a division, with its quizzers)
+- **Teams** (each team in a division, with its quizzers)
 - **Stages** (each division's stages, such as a round robin)
-- **Days and rounds** (each day's first start, and the rounds the stages need)
+- Days and rounds (each day's first start, and the rounds the stages need)
 - **Check-in** (mark each team here)
 - **Schedule** (generate the matches, then print the room sheets)
 - **Standings** (read each result file a room saved; the standings update)
 
-The marks are **Done**, **Next** (the first step that is not done) and **To do**. A step marked “Runs over” shows in gold on Days and rounds when the plan ends past the day's end. It does not hold the next step; the line under the steps says which step is still next.
+The marks are “Done”, “Next” (the first step that is not done) and “Waits on” the step before it. A step marked “Runs over” shows in gold on Days and rounds when the plan ends past the day's end. It does not hold the next step; the line under the steps says which step is still next.
 
 !!! screenshot "director-home-getting-ready"
     The Home screen with the Getting ready tile: the seven steps, each with its mark, what it holds and its button.
 
-Press the button of a step to open its screen. A step with a missing part opens at the tab that needs it, for example Event setup at Rooms when there are no rooms yet.
+Press the entry of a step in the menu to open its screen. A step with a missing part opens at the tab that needs it, for example Event setup at Rooms when there are no rooms yet.
 
 ## The day {#day}
 
@@ -36,7 +36,7 @@ While the hub runs, Home also shows these tiles above Getting ready. They go awa
     The Home screen on event day, with the Today, Rooms, Needs you and Waiting for the rooms tiles.
 
 - **Today** shows the date and the day's rounds. Each round says its start and end and how many matches it holds, and is marked “Now”, “Next”, “Done” or “Later”. With no rounds set for the day, it says “No rounds”.
-- **Rooms** shows a card for each room with how it is connected, its match, and what package it holds. Press **Open Rooms** to go to the Rooms screen.
+- **Rooms** shows a card for each room with how it is connected, its match, and what package it holds. Press **Rooms** in the menu to go to the Rooms screen.
 - **Needs you** lists what only you can decide, and says “Nothing needs you” when the list is empty. It is explained below.
 - **Waiting for the rooms** says how many messages wait to go to the rooms.
 
@@ -63,7 +63,7 @@ The tile **Close of event** shows while the hub runs, and always once the event 
 
 ## Outbox {#outbox}
 
-The tile **Outbox** says whether this computer is online and how many items wait for internet, for example “Online · nothing waits”. Press **What waits for internet** to open the outbox.
+The **Outbox** count at the top of the window, and the entry of the same name in the menu, open the outbox. Its screen says whether this computer is online and how many items wait for internet, for example “Online · nothing waits”.
 
 !!! screenshot "director-home-outbox"
     The Outbox tile on Home, with its line and the What waits for internet button.
