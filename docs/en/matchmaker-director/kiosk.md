@@ -37,13 +37,15 @@ The tile named “What” and the screen’s name and “shows” has a checklis
 
 ## Kiosk look {#look}
 
-The tile **Kiosk look** sets what the lobby screens of this event show around every page. Your organization's logo and colors are set in [Settings](settings.md#kiosk-look); this tile adds the host's logo and the language.
+The tile **Kiosk look** sets what the lobby screens of this event show around every page. The event starts with the look in [Settings](settings.md#kiosk-look), copied once when the event was made; a change here is for this event only, and leaves Settings and your other events as they are.
 
-1. Press **Pick the host's logo** and choose a PNG or JPEG. A file over 500 KB is refused, and so is a picture more than 4,096 pixels on its long side. A picture over 1,024 pixels on its long side is made smaller to 1,024, and Director keeps its own copy of 500 KB or less, never the file itself. Press **Remove** to take it off. The host's logo is kept with this event.
-2. Under **Language**, Director says which language the screens show. It takes it from the season modules of the event's divisions. If none has been read yet, it says so and uses English.
-3. When the divisions' season modules differ, choose the language yourself: **First division's**, **English** or **Español**. Your pick stays until you choose **First division's** again.
+1. Press **Pick a logo** for your organization's logo, and choose a PNG or JPEG. A file over 500 KB is refused, and so is a picture more than 4,096 pixels on its long side. A picture over 1,024 pixels on its long side is made smaller to 1,024, and Director keeps its own copy of 500 KB or less, never the file itself. Press **Remove** to take it off.
+2. Under **First color** and **Second color**, pick the two colors, then press **Save colors**. Press **Remove colors** to go back to the lobby screens' own colors.
+3. Press **Pick the host's logo** and choose a picture the same way. Press **Remove** to take it off.
+4. Under **Language**, Director says which language the screens show. It takes it from the season modules of the event's divisions. If none has been read yet, it says so and uses English.
+5. When the divisions' season modules differ, choose the language yourself: **First division's**, **English** or **Español**. Your pick stays until you choose **First division's** again.
 
-A change reaches the screens within a few seconds. If the hub is not running, they show it when it starts.
+Everything on this tile is kept with this event. A change reaches the screens within a few seconds. If the hub is not running, they show it when it starts.
 
 ## Announcements {#announcements}
 
