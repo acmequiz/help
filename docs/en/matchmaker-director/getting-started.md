@@ -29,24 +29,22 @@ You sign in with your ACME account, the same one you use in the other ACME apps.
 
 ## Start an event {#start}
 
-Press **New event** on the Events screen and fill in the dialog. The event opens on its Home screen, and the menu on the left fills with the event's screens.
+Press **New event** on the Events screen and fill in the dialog. The event opens on its next step, and the menu on the left fills with the event's screens.
 
 Before an event is open, the menu shows one line: “Open or create an event first.” The entries that need an event stay off until you do.
 
 ## Find your way {#menu}
 
-The menu on the left groups the screens by what you work on. With an event open, **‹ All events** at the top takes you back to the Events screen, and the groups are:
+The menu on the left groups the screens by what you work on. With an event open, **Event Schedule** in the first group takes you back to the Events screen, and the groups are:
 
-- **Home**, on its own with no heading.
-- **Teams**: **Check-in** and **Teams and quizzers**.
-- **Matches**: **Schedule**, **Stages**, **Question sets** and **Rules**.
-- **Rooms and screens**: **Rooms**, **Messages and help**, **Kiosk** and **Helpers**.
-- **Results**: **Standings**, **Publish**, **Photos**, **Tournament summary** and **Event article**.
-- **This event**: **Event setup**, **Print and export**, **Backup and takeover** and **Outbox**.
+- **Season**: **Event Schedule**, **Churches**, **Quizzers**, **Officials**, **Contacts**, **Rules** and **Community Site**. The entries that are not built yet show grayed, with “Comes in a later step.”
+- **Current event**: **Teams**, **Stages**, **Question sets**, **Event setup**, **Schedule**, **Check-in**, **Photos**, **Kiosk**, **Results**, **Standings**, **Publish**, **Wrap-up**, **Event article**, **Print and export**, **Backup and takeover**, **Event Code**, **Messages and help** and **Outbox**.
 
-With no event open, the menu has one group, **This computer**: **Events**, then the entries that work with no event open, **Take over as hub**, **Join as a helper** and **Restore from the cloud**. The groups above it show, but stay off until you open an event. Inside an event those three entries are not in the menu; press ++ctrl+k++ to find them, or go back to the Events screen.
+Most entries of the current event carry a mark that says how the getting-ready steps stand: a check for done, a gold ring for the first step that is not done, and a lock for a step that waits on an earlier one.
 
-**Send feedback** sits at the foot of the menu, above **Settings**. On a helper's computer it sits at the foot, under **Leave the event**. It opens the same form as ++ctrl+k++.
+With no event open, the menu also has a group **This computer**: **Take over as hub**, **Join as a helper** and **Restore from the cloud**. The groups above it show, but the entries that need an event stay off until you open one. Inside an event those three entries are not in the menu; press ++ctrl+k++ to find them, or go back to the Events screen.
+
+**Feedback** sits below the current event's entries and above **Settings**. On a helper's computer **Send feedback** sits at the foot, under **Leave the event**. Both open the same form as ++ctrl+k++.
 
 At the foot of the menu, **Settings** holds the language, the look of the app, and updates. See [Settings](settings.md).
 
@@ -63,7 +61,7 @@ The status row at the top of every screen of an open event stays in view. After 
 On a narrow window the row takes a second line, with the code at the left.
 
 !!! screenshot "director-getting-started-menu"
-    An open event on its Home screen, with the menu on the left in its groups and Settings at the foot.
+    An open event on its next step, with the menu on the left in its groups and Settings at the foot.
 
 ## Help while you work {#help}
 

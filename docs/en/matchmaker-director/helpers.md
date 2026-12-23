@@ -1,6 +1,6 @@
 # Helpers
 
-Helpers is where you let other people mark check-in from their own computers. A helper types the hub's address, the Event Code and a helper code on a second computer with Director, and that computer then shows only Check-in and Photos. You see who joined, whether they are connected, and what they did, and you can remove a helper at any time. It is in the **Rooms and screens** group of the menu.
+Helpers is where you let other people mark check-in from their own computers. A helper types the hub's address, the Event Code and a helper code on a second computer with Director, and that computer then shows only Check-in and Photos. You see who joined, whether they are connected, and what they did, and you can remove a helper at any time. It is under **Event Code** in the **Current event** group of the menu.
 
 Helpers join the hub, so start the hub first; see [Rooms](rooms.md).
 

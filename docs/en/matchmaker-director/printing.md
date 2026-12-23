@@ -12,7 +12,7 @@ Print and export makes the documents Director prints for the paper: a sheet for 
 
 ## Open the window {#open}
 
-Choose **Print and export** in the **This event** group of the menu, or press the same button on the Schedule or on Standings, which opens the window with that screen's document ready. ++ctrl+k++ finds Print by name. The window is a window over your screen, so you can close it and go on where you were.
+Choose **Print and export** in the **Current event** group of the menu, or press the same button on the Schedule or on Standings, which opens the window with that screen's document ready. ++ctrl+k++ finds Print by name. The window is a window over your screen, so you can close it and go on where you were.
 
 !!! screenshot "director-printing-dialog"
     The Print and export window: the Document list at the left, the pickers under it, the Format choice, and the preview of the pages at the right.
