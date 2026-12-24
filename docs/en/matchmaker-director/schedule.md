@@ -1,6 +1,6 @@
 # Schedule
 
-Schedule shows every match of the event: which teams meet, in which room, in which round. Here you make the matches of a stage, look at them three ways, move a team or a match by hand, record a forfeit, and re-plan what has not been played when something changes. Every change to the plan makes a new revision, so you always know which plan the rooms are working from.
+Schedule shows every match of the event: which teams meet, in which room, in which round. Here you make the matches of a stage, look at them three ways, move a team or a match by hand, record a forfeit, re-plan what has not been played when something changes, and plan the rounds and breaks of each day. Every change to the plan makes a new revision, so you always know which plan the rooms are working from.
 
 ## What you can do here {#what}
 
@@ -10,16 +10,21 @@ Schedule shows every match of the event: which teams meet, in which room, in whi
 - Change the start time of a round or a break.
 - Record a forfeit, or clear one.
 - Re-plan the matches that have not started.
-- Print and export the schedule, and announce room changes on Kiosk.
+- Plan the days of the event: their rounds and breaks, by hand or by time.
+- Announce room changes on Kiosk.
 
-## The toolbar {#toolbar}
+## The tabs and the toolbar {#toolbar}
 
-The bar across the top has three view buttons, **By room**, **By team** and **By round**, and two filters: **Division**, to show one division or all, and **Room group**, to show one group of rooms or all. The filter for room groups shows only when the event has room groups. The bar says which revision of the plan you are looking at, such as “Revision 3”. On its right are four buttons: **Re-plan**, **Blank schedule**, **Print and export** and **Generate**.
+The screen has four tabs: **By room**, **By team** and **By round** show the matches three ways, and **Days and rounds** plans the days (see [Days and rounds](#days-rounds)). Use ++left++ and ++right++ to move between them. A warning mark on **Days and rounds** says a round runs into the next one.
+
+On the three tabs that show matches, a line at the top says when each day ends, with ▲ and the minutes over when a day runs past its finish-by time. Its button **Change day settings** opens Days and rounds. The bar under it has two filters: **Division**, to show one division or all, and **Room group**, to show one group of rooms or all. The filter for room groups shows only for an event that was set up with room groups. The bar says which revision of the plan you are looking at, such as “Revision 3”. On its right are three buttons: **Re-plan**, **Blank schedule** and **Generate**.
 
 !!! screenshot "director-schedule-toolbar"
-    The Schedule toolbar: the three views, the two filters, the revision, and the four buttons.
+    The Schedule screen's four tabs and its toolbar: the two filters, the revision, and the three buttons.
 
 With no matches yet, the screen says so, and points to Generate on a stage, or Blank schedule.
+
+When a stage was changed after its matches were made, a notice “Changed after Generate” sits above the tabs. It says what changed in each stage, with a button “Re-plan” and the stage's name that opens [Re-plan](#replan) for that stage.
 
 ## Generate the matches {#generate}
 
@@ -82,13 +87,50 @@ Each plan has counts of **Matches**, **Rooms** and **Rounds** it changes. Under 
 !!! screenshot "director-schedule-replan"
     The Re-plan window with the Fresh and Patch plans side by side and the matches that change.
 
-After a re-plan, the band “Waiting for a re-plan” says what is left to do: some matches may have no place yet. “Preview the re-plan” opens the window again, and “Print the changed sheets” prints the room and team sheets that changed. The tile “Needs you” lists the later stages that still need a fix, and says whether it stops the morning.
+After a re-plan, the band “Waiting for a re-plan” says what is left to do: some matches may have no place yet. “Preview the re-plan” opens the window again, and “Open Print and export” opens Print and export, to print the sheets that changed. The tile “Needs you” lists the later stages that still need a fix, and says whether it stops the morning.
 
-## Print and export, and Kiosk {#print}
+## Printing, and Kiosk {#print}
 
-**Print and export** opens the print window for the schedule, starting with the room sheets.
+To print the schedule, open Print and export from the menu: see [Printing](printing.md).
 
 When a re-plan moves a match to another room, “Announce the room changes on Kiosk” puts the changes on the Kiosk screens. The band says until when it is offered. Once it is on, the band says since when, and “Take it off Kiosk” removes it. It also comes off by itself at the time the band shows.
+
+## Days and rounds {#days-rounds}
+
+The tab **Days and rounds** plans each day of the event: when its rounds start and where its breaks fall. An event has at most a few days, each with its **Label** and date. Press **Add a day** to add one: choose its date on the calendar, then press “Add day”. “Delete” on a day removes it, and only when it holds no match. The days can also be added on [Event details](setup.md#details).
+
+A day can be planned two ways. The first is by hand: a table of rounds, each with a **Label**, a time it **Starts at**, a **Length** and a time it **Ends at**. Press **Add a round** to add a row and **Add a break** to add a row that holds no match. A round that runs into the next one shows a warning, and the schedule saves anyway.
+
+!!! screenshot "director-schedule-days"
+    The Days and rounds tab with a day planned by hand: its table of rounds and breaks.
+
+The second way is by time. Press **Plan this day by time** on a day, and Director lays the rounds itself. The settings are in a tile for the day:
+
+- **First round** is when the first round starts.
+- **Round length** is how long a round takes, in minutes.
+- **Finish by** is the time the day should end. A line says “Fits” or “Runs over”, and by how many minutes.
+- **Breaks** lists the breaks of the day, such as a devotional, lunch or dinner. Each break has a name, a time, a length and how far it can move to sit at a round break. “Add a break:” offers the usual ones.
+
+!!! screenshot "director-schedule-timed"
+    A day planned by time: the day settings, its breaks, and the rounds that follow from them.
+
+When a day runs over, Director lists the ways to finish it. One click puts a fix on the draft, fixes stack, and nothing is kept until you press **Save**. Press **Remove day** to take a timed day out of the event.
+
+Nothing you change on this tab is kept until you press **Save**. While there are changes, the bar at the foot says “Unsaved changes”; press **Discard changes** to put the tab back the way it was. When everything is kept, it says “All changes saved”. If you leave the tab with changes, Director asks “Leave with unsaved changes?”. Press “Keep editing” to stay, or “Discard and leave” to drop them.
+
+### Plan by day and division {#pins}
+
+When the event has more than one day and some stages, the tile **Plan by day and division** lists each stage with the day it **Starts on**, its **Rounds** and its **Times**. A stage starts on the day it is pinned to, or later. Choose “Any day” to let Director decide. Rounds fill each day up to its finish-by, then go on to the next day.
+
+!!! screenshot "director-schedule-pins"
+    The Plan by day and division tile, with a stage pinned to the second day.
+
+### Plan by division {#plan}
+
+With two or more divisions and a day planned by time, the tile **Plan by division** shows under that day and says how the rooms are shared. It lists each **Division** with its **Teams**, **Matches a team**, **Rooms**, **Rounds** and when it **Ends**. Choose “Split by division” to give each division its own rooms, or “Every division shares every room”. “Use the proposal” takes the split Director suggests. Saving makes one room group per division, marked “Made by Director”; room groups you made stay as they are.
+
+!!! screenshot "director-schedule-plan"
+    The Plan by division tile with the split proposed for two divisions.
 
 ## Keys {#keys}
 
@@ -101,6 +143,6 @@ When a re-plan moves a match to another room, “Announce the room changes on Ki
 ## See also {#see-also}
 
 - [Stages](stages.md)
-- [Event setup](setup.md)
+- [Event setup and Event details](setup.md)
 - [Teams and quizzers](teams.md)
 - [Check-in](checkin.md)

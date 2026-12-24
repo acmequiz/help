@@ -60,7 +60,7 @@ Under **Details**, fill in:
 
 **Create event** stays off until the window has the event name, the first day and the venue. A line under the button says which of them is missing. Press **Cancel**, or ++esc++, to close the window and make nothing.
 
-The event is made on this computer, and opens on its next step. Rooms, days and teams can be changed later on the Event setup screen.
+The event is made on this computer, and opens on its next step. Its name, days and rooms can be changed later on [Event details](setup.md#details), and its teams on [Teams and quizzers](teams.md).
 
 ## Copy {#copy}
 

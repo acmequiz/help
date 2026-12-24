@@ -4,12 +4,65 @@ Stages is where you say how each division plays its day. A division plays its st
 
 ## What you can do here {#what}
 
+- See every stage of the event in one table, and set the defaults a new stage starts from.
+- Add and rename divisions, pick the rooms each one plays in, and place the teams.
 - Make the stages of a division from a ready chain, or one at a time.
 - Choose where a stage's teams come from, how they are grouped and what kind of play it is.
 - Choose how a stage starts its scores, and whether it counts toward the event average.
 - Group teams by hand, set the afternoon tiers, and set a stage's ranking.
 - Scatter quizzers into new teams for one stage.
 - Re-plan the unplayed matches when the seeds change.
+
+## The stages of this event {#overview}
+
+The top of the screen lists every stage of the event in the table **Stages of this event**, one row per stage. Each stage has its own divisions: teams placed by hand, or flowing from an earlier stage's standings. The columns are **Stage**, **Type settings**, **Rules**, **Divisions and teams** and **State**. Press a row to pick its stage: its divisions show under the table, and the chain further down picks the same stage.
+
+!!! screenshot "director-stages-overview"
+    The top of the Stages screen: the Stage defaults bar, the table of stages, and the divisions of the picked stage.
+
+When a stage was changed after its matches were made, a band under the table says what changed since Generate, with a button to generate its matches again.
+
+## Stage defaults {#defaults}
+
+The bar **Stage defaults** says what a new stage starts with: its **Rules**, its **Questions** and its **Spares**. A stage you already made keeps its own until you change it. Press **Change** to open the window **Stage defaults**:
+
+- **Rules for a new stage** is either each division's rules, or one of the event's rules for every new stage.
+- **Questions for a new stage** is **Same set for each round** or **A different set for each match**.
+
+Under them, **Tournament defaults** holds the choices a new stage starts from. A stage can still change any of them for itself. Each row shows its value and where it comes from: the rules, or this event.
+
+- **Seed by** is what a stage's teams are ranked by when they come from an earlier stage: the win and loss record, the average, or the placement points.
+- **What a win is** says what counts as a win in a match of three or four teams: a first place only, or every team a team finishes ahead of.
+- **Out after** is how many losses put a team out of an elimination stage.
+- **Series to** is how many wins end a series.
+
+A row you change shows that it was changed for this event, with a button “Use the rules’ value” to bring it back. Press **Save** to keep your choices, or “Cancel” to change nothing. If some stages are not generated yet and hold the old value, Director lists them and asks whether to change them too: check “Also change these stages” to do so. A stage that has matches always keeps its own values, and a change here never reseeds it.
+
+!!! screenshot "director-stages-defaults"
+    The Stage defaults window, with the rules and questions for a new stage, the Tournament defaults rows, and the tile Where these go.
+
+The tile **Where these go** explains who is touched by a change: **New stages** start with the values, **Stages not generated yet** are asked first, **Generated stages** keep their own values, and **The rules** stay as they are.
+
+## Divisions {#divisions}
+
+A division is a set of teams that quiz against each other, such as Experienced and Novice. Under the table, a tile lists the divisions of the picked stage, such as “Divisions in Round robin”. Each row has the **Division**, its **Teams**, its **Question sets** and its **Rooms**.
+
+- Press **Add division** under the rows to add a division to the stage: type the name of the new division, then press “Add”.
+- Press **Rename** on a row to give the division a new name, then press **Save name**.
+- Press the division's **Rooms** to pick the rooms it plays in. A room can be shared with another division. Press **Save** to keep the rooms. A division with no room says “No rooms”. Add the rooms themselves on [Event details](setup.md#rooms).
+- Press **Place teams** to put each team of the stage in a division, or leave it out of the stage with “Left out”. “Same as an earlier event” places every team that played there the same way. Press **Save** to keep the places.
+- Once every team is placed, press **Generate matches** (or **Generate bracket** for an elimination) to make the stage's matches.
+
+!!! screenshot "director-stages-divisions"
+    The divisions of a stage, each with its teams, question sets and rooms, and the window that picks a division's rooms.
+
+A team belongs to one division of a stage. A stage that takes its teams from an earlier stage keeps each division flowing into its own division; pick placed by hand in the stage form to mix them or to add teams.
+
+When the event has no division yet, the screen says so and offers **Add division**. For a division with no stage, press **New division** beside the division buttons of the chain. A division that has no stage can be deleted from the chain; a division that still holds teams is kept, and Director says why.
+
+### Room groups from before {#old-groups}
+
+Room groups are no longer made: each division of a stage picks its own rooms. An event that was set up with room groups lists them under **Room groups from before**, each **Room group** with its **Rooms**. They are kept to read and cannot be changed.
 
 ## The chain of stages {#chain}
 
@@ -18,7 +71,7 @@ The tile **Stages** shows the chain of the division you picked. The buttons unde
 !!! screenshot "director-stages-chain"
     The Stages screen with the Stages tile: the division buttons and the chain of two stages.
 
-A division with no stages says so, and offers **Start from a Quickstart** and **Add a stage by hand**. A division can have no stage until its teams are known; if the event has no division yet, add one on [Event setup](setup.md#divisions) first.
+A division with no stages says so, and offers **Start from a Quickstart** and **Add a stage by hand**. A division can have no stage until its teams are known; if the event has no division yet, add one first: see [Divisions](#divisions).
 
 ## Quickstart {#quickstart}
 
@@ -57,7 +110,7 @@ The group **Scores** says how the stage starts. **Scores carried over** takes a 
 
 ### Rooms {#rooms}
 
-The group **Rooms** takes the **Room group** the stage plays in. The default is the division's own group. A new stage uses its division's rules, and a stage keeps its rules.
+The group **Rooms** no longer picks rooms: a division's rooms are picked in its row at the top of the screen (see [Divisions](#divisions)). A new stage uses its division's rules, and a stage keeps its rules.
 
 ### What saving does {#effect}
 
@@ -119,7 +172,7 @@ When an earlier stage's standings change after a later stage was seeded, a line 
 
 ## See also {#see-also}
 
-- [Event setup](setup.md)
+- [Event setup and Event details](setup.md)
 - [Schedule](schedule.md)
 - [Teams and quizzers](teams.md)
 - [Rules](rules.md)

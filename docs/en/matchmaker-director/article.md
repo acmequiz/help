@@ -13,7 +13,8 @@ One article belongs to each event. What you save is one draft, and Publish sends
 - Have AI draft, shorten or lengthen the text.
 - Save the article as a PDF or a web page.
 - Save the draft, then publish, republish or withdraw it.
-- Read the event's summary, standings and schedule beside the text, and keep your own notes.
+- Jot down notes from the day for the first draft by AI.
+- Read the event's summary, standings and schedule beside the text.
 
 ## Writing the article {#write}
 
@@ -44,9 +45,11 @@ Each photo in the article has a caption box, “Caption of photo” with its num
 
 ## Draft with AI {#ai}
 
-Beside the toolbar is a group for AI with four buttons: **Write a first draft** writes a first article from the event, **Shorter** and **Longer** change the text, and **Rewrite this paragraph** rewrites the block the cursor is in. A button called **What the AI gets** shows the exact text the AI would be sent. It is the event's own words and nothing else: quizzers are numbers there, never names.
+Beside the toolbar is a group for AI with four buttons: **Write a first draft** writes a first article from the event, **Shorter** and **Longer** change the text, and **Rewrite this paragraph** rewrites the block the cursor is in. A button called **What the AI gets** shows the exact text the AI would be sent. The AI gets this text and nothing else of the event: the event's quizzers and officials go as numbers, never names.
 
-The AI's text lands in the draft, marked as written by AI, and unsaved. Read it, change it, then save the draft. “Undo” gives back the text as it was before the AI changed it, and “Cancel” stops a request that is running. Drafting with AI may not be offered in your copy of Director yet; then the buttons say so.
+Only **Write a first draft** sends your notes from the day (see [Notes from the day](#notes)), with the results. **Shorter**, **Longer** and **Rewrite this paragraph** never send them. If the notes could not be saved, the AI is not asked, and Director says so.
+
+The AI's text lands in the draft, marked as written by AI, and unsaved. Read it, change it, then save the draft. “Undo” gives back the text as it was before the AI changed it, and “Cancel” stops a request that is running. Drafting with AI may not be offered in your copy of Director yet; then the buttons say so. When the AI cannot take a request now, Director says “AI is busy. Try again later.”
 
 ## Save as a file {#file}
 
@@ -69,7 +72,20 @@ Photos can be published only from the computer that holds them, and the screen s
 
 ## The context column {#context}
 
-The column at the right is named “About the event”. It has four tabs: **Summary**, **Standings**, **Schedule** and **Notes from the day**. The first three show the event's own results, so you can write from them. **Notes from the day** is a place for your own notes: only you see them, they are not part of the article, and they are never sent to the AI. They stay on this computer.
+The column at the right is named “About the event”. At its top is the box **Notes from the day**, and under it are three tabs: **Summary**, **Standings** and **Schedule**. The tabs show the event's own results, so you can write from them.
+
+!!! screenshot "director-article-notes"
+    The context column with notes typed in the Notes from the day box, and the Summary tab under it.
+
+### Notes from the day {#notes}
+
+Jot down what happened during the day in the box **Notes from the day**: a close match, a team's first win, who led the devotional. The first draft by AI uses them with the results.
+
+- The notes save by themselves as you type, a moment after you stop, and when you leave the box. There is no button to save them.
+- Typing works with no internet; only the AI button needs it.
+- The notes can be up to 2,000 characters long.
+- The notes are not part of the article: they never go to the community site, and a change to them does not call for a republish. They are kept with the event's article.
+- Only **Write a first draft** sends them to the AI. Before they go, names are hidden, and emails and phone numbers become [email] and [phone].
 
 ## See also {#see-also}
 
