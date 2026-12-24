@@ -49,7 +49,7 @@ A division is a set of teams that quiz against each other, such as Experienced a
 
 - Press **Add division** under the rows to add a division to the stage: type the name of the new division, then press “Add”.
 - Press **Rename** on a row to give the division a new name, then press **Save name**.
-- Press the division's **Rooms** to pick the rooms it plays in. A room can be shared with another division. Press **Save** to keep the rooms. A division with no room says “No rooms”. Add the rooms themselves on [Event details](setup.md#rooms).
+- Press the division's **Rooms** to pick the rooms it plays in. A room can be shared with another division. Press **Save** to keep the rooms. A division with no room says “No rooms”. Add the rooms themselves on [Event details](setup.md#details).
 - Press **Place teams** to put each team of the stage in a division, or leave it out of the stage with “Left out”. “Same as an earlier event” places every team that played there the same way. Press **Save** to keep the places.
 - Once every team is placed, press **Generate matches** (or **Generate bracket** for an elimination) to make the stage's matches.
 
