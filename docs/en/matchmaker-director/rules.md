@@ -43,7 +43,7 @@ Press **Import from a file** to add rules from a file on this computer. In the w
 
 ## Divisions {#divisions}
 
-The tile **Divisions** says **Which rules each division plays by**: each division with its rules. A division picks its rules on Event setup, on the Divisions tab. A new stage starts with its division's rules.
+The tile **Divisions** says **Which rules each division plays by**: each division with its rules. A new stage starts with its division's rules, unless the stage defaults on [Stages](stages.md#defaults) give every new stage the same rules.
 
 !!! screenshot "director-rules-divisions"
     The Divisions tile, with each division and the rules it plays by.

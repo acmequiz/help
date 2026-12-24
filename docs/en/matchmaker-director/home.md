@@ -13,10 +13,10 @@ Home is where an event starts and where its day is run. Before the event it list
 
 The steps of getting ready are marks on the entries of the current event in the menu. Each step has a mark, what it holds now, and the entry that opens the screen that does it:
 
-- **Event setup** (the rooms and at least one division)
+- **Event setup** (the rooms, on Event details, and at least one division, on Stages)
 - **Teams** (each team in a division, with its quizzers)
 - **Stages** (each division's stages, such as a round robin)
-- Days and rounds (each day's first start, and the rounds the stages need)
+- Days and rounds, on the entry **Schedule** (each day's first start, and the rounds the stages need)
 - **Check-in** (mark each team here)
 - **Schedule** (generate the matches, then print the room sheets)
 - **Standings** (read each result file a room saved; the standings update)
@@ -26,7 +26,7 @@ The marks are “Done”, “Next” (the first step that is not done) and “Wa
 !!! screenshot "director-home-getting-ready"
     The Home screen with the Getting ready tile: the seven steps, each with its mark, what it holds and its button.
 
-Press the entry of a step in the menu to open its screen. A step with a missing part opens at the tab that needs it, for example Event setup at Rooms when there are no rooms yet.
+Press the entry of a step in the menu to open its screen. A step with a missing part opens where it is done: for example Event details when there are no rooms yet, Stages when there is no division yet, and Schedule at Days and rounds when the rounds are missing.
 
 ## The day {#day}
 

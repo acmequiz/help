@@ -17,9 +17,9 @@ Every screen of Director has its page.
 - [Check-in](checkin.md): marking teams and quizzers here or absent, coming late, and adding a walk-in.
 - [Teams and quizzers](teams.md): the teams and their quizzers, pulling them from the site, adding by hand, moving, withdrawing and removing.
 - [Rules](rules.md): the rules each division plays by, downloading official rules, importing from a file, and reading them in plain words.
-- [Event setup](setup.md): the event's details, days and rounds, rooms, room groups and divisions.
-- [Stages](stages.md): the stages of each division, how teams are ranked into them, and scattering quizzers.
-- [Schedule](schedule.md): making matches, the three views, moving teams and matches, forfeits, and re-planning.
+- [Event setup](setup.md): Reporter pictures, and Event details: the event's name, days and rooms.
+- [Stages](stages.md): the stages of the event, their defaults and divisions, the rooms each division plays in, how teams are ranked into them, and scattering quizzers.
+- [Schedule](schedule.md): making matches, the three views, moving teams and matches, forfeits, re-planning, and the days and rounds.
 - [Standings](standings.md): the teams and quizzers by place, live points, ties, the ranking and the matches counted.
 - [Summary](summary.md): the Tournament summary, with the final placings, stage winners, top quizzers and marks.
 - [Match record](match-record.md): one match in full, with corrections, protests and the room's rulings.
