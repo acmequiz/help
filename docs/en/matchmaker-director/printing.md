@@ -30,6 +30,8 @@ The list **Document** has one choice for each paper:
 - “Bracket chart”: each elimination bracket on Letter landscape, with its matches by turn and the teams so far. It is for the wall, and shows in the list only when the event has an elimination stage.
 - **Director's sheet**: the codes for the head table; see [The Director's sheet](#sheet).
 
+An official under 18 prints as a first name and a last initial, such as “Leland P.”, on the room sheet, the whole day, the room groups sheet and the Director's sheet. An adult official prints in full.
+
 A line under the list says what the chosen document holds. Depending on the document, the window then asks which part of the event to print:
 
 - **Room** for a room sheet, with **All rooms** first.
