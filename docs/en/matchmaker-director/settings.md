@@ -26,13 +26,14 @@ Under **App look**, **Look** is **Dark** or **Light**. Dark is the default. Prin
 
 ## Kiosk look {#kiosk-look}
 
-The tile **Kiosk look** sets what the lobby screens show around every page for all your events: your organization's logo and two colors.
+The tile **Kiosk look** sets the look every new event starts with: your organization's logo and two colors, and a host's logo if the same host has most of your events. Nothing here reaches a lobby screen by itself; each event keeps its own copy.
 
 1. Press **Pick a logo** and choose a PNG or JPEG. A file over 500 KB is refused, and so is a picture more than 4,096 pixels on its long side. A picture over 1,024 pixels on its long side is made smaller to 1,024, and Director keeps its own copy of 500 KB or less, never the file itself. Press **Remove** to take the logo off.
-2. Under **First color** and **Second color**, pick the two colors, then press **Save colors**. Until you do, the lobby screens use their own colors. Press **Remove colors** to go back to them.
-3. A line under the tile says that the lobby screens show the change within a few seconds. If the hub is not running, they show it when it starts.
+2. Under **First color** and **Second color**, pick the two colors, then press **Save colors**. Without colors, the lobby screens use their own. Press **Remove colors** to go back to them.
+3. Press **Pick the host's logo** for a host's logo every new event starts with, or leave it empty. The same size rules apply.
+4. A line under the tile says the look is saved and that new events start with it.
 
-The logo and colors are kept on this computer, and copied into each event when its lobby screens are sent the look. Your other computers keep their own. The host's logo and the language are set on [Kiosk](kiosk.md#look).
+The look is kept on this computer. A new event copies it once, when you make it or copy it. Changing it later leaves the events you already have as they are, and changing an event's look on [Kiosk](kiosk.md#look) leaves this one as it is. An event made before this version keeps showing this look until its lobby screens are first sent the look, and from then on keeps its own copy. Your other computers keep their own.
 
 ## Updates {#updates}
 
