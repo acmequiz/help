@@ -47,7 +47,7 @@ Each photo in the article has a caption box, “Caption of photo” with its num
 
 Beside the toolbar is a group for AI with four buttons: **Write a first draft** writes a first article from the event, **Shorter** and **Longer** change the text, and **Rewrite this paragraph** rewrites the block the cursor is in. A button called **What the AI gets** shows the exact text the AI would be sent. The AI gets this text and nothing else of the event: the event's quizzers and officials go as numbers, never names.
 
-Only **Write a first draft** sends your notes from the day (see [Notes from the day](#notes)), with the results. **Shorter**, **Longer** and **Rewrite this paragraph** never send them. If the notes could not be saved, the AI is not asked, and Director says so.
+Only **Write a first draft** sends your notes from the day (see [The context column](#context)), with the results. **Shorter**, **Longer** and **Rewrite this paragraph** never send them. If the notes could not be saved, the AI is not asked, and Director says so.
 
 The AI's text lands in the draft, marked as written by AI, and unsaved. Read it, change it, then save the draft. “Undo” gives back the text as it was before the AI changed it, and “Cancel” stops a request that is running. Drafting with AI may not be offered in your copy of Director yet; then the buttons say so. When the AI cannot take a request now, Director says “AI is busy. Try again later.”
 
