@@ -190,6 +190,7 @@ nav:
     - matchmaker-director/match-record.md
     - matchmaker-director/printing.md
     - matchmaker-director/publish.md
+    - matchmaker-director/wrapup.md
     - matchmaker-director/outbox.md
     - matchmaker-director/rooms.md
     - matchmaker-director/helpers.md

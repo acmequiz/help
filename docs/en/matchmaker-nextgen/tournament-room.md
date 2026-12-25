@@ -50,7 +50,7 @@ A line under the join button says where the link stands:
 
 - **Not joined yet.** before you join.
 - **Connected to the head table**, with Wi-Fi or Ethernet in brackets, when the link works.
-- **Not connected. The room keeps going and tries again by itself.** when the link is down. Matches, unlock codes and results all keep working, and the results go to the head table when the link is back.
+- **Not connected. The room keeps going and tries again by itself.** when the link is down. Matches and results all keep working, and the results go to the head table when the link is back.
 
 Below it, the line that starts with Last reached the head table says how long ago the head table last answered, or **The head table has not answered yet.**
 
@@ -90,23 +90,23 @@ After the leave, the window says that the laptop cleared the damaged saved room,
 
 ## The Steps view {#steps}
 
-Once this laptop is in a room, the board's bottom bar shows the room's name and the word steps, for example Room 1 steps, in the place of New match. It opens the Steps view, which follows the room's matches through the day. It is also where an unlock code goes.
+Once this laptop is in a room, the board's bottom bar shows the room's name and the word steps, for example Room 1 steps, in the place of New match. It opens the Steps view, which follows the room's matches through the day. It is also where you ask the director to allow a match.
 
-![The Steps view for a match: its teams, the six steps, and the unlock code field.](../assets/en/room-steps.png)
+![The Steps view for a match: its teams and the six steps, with the button that asks the director to allow it.](../assets/en/room-steps.png)
 
 The view shows one match at a time, with its teams and its six steps, and a list of the room's matches. **Next** and the button that shows the next match, such as Show Match 4, move to another match. A match whose details changed shows a **Changed** tag, and **Got it** clears it.
 
 The six steps of a match are:
 
 1. **Package in** says the head table's package has arrived, and which revision, with every set held shut.
-2. One step that changes its title as the match gets closer. It reads Questions open at and the time while the match waits to open by itself; with nothing to type, no question can be seen until then. It reads **Needs an unlock code** when a code is needed first, and **Opened with the head table's code** once one was used. When it needs a code, this is where it goes.
+2. One step that changes its title as the match gets closer. It reads Questions open at and the time while the match waits to open by itself; with nothing to type, no question can be seen until then. To play the match sooner, ask the director here; see below. Once the director allowed it, the step reads “Opened by the director”.
 3. **Open the match** opens it on the quizmaster's screen, with every quizzer on the bench.
 4. **Seat quizzers and choose captains** is done on the quizmaster's screen.
 5. **Play the match**
 6. **Result to Director** says whether the head table has the result.
 
-To unlock a match, type the code from the head table into the field labeled Unlock code for Match and its number, and press **Unlock**. The code is 8 letters and digits, and it works with no link to the head table.
+To play a match out of order, or when this laptop's clock can't be trusted, press **Ask the director to allow this match**. Director shows the ask in Results, and the director presses Allow. The Allow goes by network, or on the next drive, and the match then opens here by itself. While you wait, the step reads “Waiting for the director to allow this match”. When the Allow comes too late, or this computer was restarted after you asked, ask again.
 
-The list of the room's matches shows the **Match**, **Time**, **Teams** and **Status** of each, and a **Round** column when the event has rounds. A match's status can be **Played**, **Result waiting**, **Result not sent yet**, **In play**, **Open now**, **Unlocked**, **Needs unlock code** or **Set not made yet**.
+The list of the room's matches shows the **Match**, **Time**, **Teams** and **Status** of each, and a **Round** column when the event has rounds. A match's status can be **Played**, **Result waiting**, **Result not sent yet**, **In play**, **Open now**, **Unlocked**, “Waiting for the director”, “Ask the director” or **Set not made yet**.
 
-Without a link, the room plays on: codes, matches and results all work, and results go when the link is back.
+Without a link, the room plays on: matches and results all work, and results go when the link is back.

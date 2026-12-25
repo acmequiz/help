@@ -2,7 +2,7 @@
 
 A helper's computer is a second computer with Director that has joined the event's hub as a helper. It shows one thing only: the event's check-in, and the event's photos. It keeps nothing of the event on the computer, and the hub refuses any other command from it. Use it to let someone mark teams in at the door while you work at the head table.
 
-To make a computer a helper, you give its owner the hub's address, the Event Code and the helper code from [Helpers](helpers.md) or the director's sheet. They choose **Join as a helper** on the Events screen; see [Events](events.md).
+To make a computer a helper, give its owner the hub's address and the Event Code from [Helpers](helpers.md) or the director's sheet. They choose **Join as a helper** on the Events screen, and you allow them on the [Event Code page](helpers.md#event-code). See [Events](events.md#join-as-helper).
 
 ## What you can do here {#what}
 
@@ -49,11 +49,11 @@ Each photo has a row with its number, a state, who loaded it, and who is tagged 
 
 ## If you were removed {#removed}
 
-If the director removes a computer, it shows “You were removed from the event”. Check-in is closed there, and anything it sends is refused. What it did stays in the event's log. To help again, ask the head table for the helper code and join again. If the hub is replaced by a newer one, the screen says “That computer is no longer the hub”; ask for its address, leave the event and join again.
+If the director removes a computer, it shows “You were removed from the event”. Check-in is closed there, and anything it sends is refused. What it did stays in the event's log. To help again, join again with the Event Code and wait for the director to allow you. If the hub is replaced by a newer one, the screen says “That computer is no longer the hub”; ask for its address, leave the event and join again.
 
 ## See also {#see-also}
 
-- [Helpers](helpers.md): the codes, the joined helpers and the log, on the director's computer.
+- [Helpers](helpers.md): how a helper joins, the joined helpers and the log, on the director's computer.
 - [Check-in](checkin.md): the director's check-in screen.
 - [Photos](photos.md): the director's Photos screen.
 - [Events](events.md): joining as a helper.

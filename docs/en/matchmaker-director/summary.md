@@ -1,6 +1,6 @@
 # Summary
 
-The Tournament summary is the event at a glance: how many teams, quizzers, churches and matches there were, where each team placed, who won each stage, the top quizzers, and a few marks the results show. It is worked out from the results with no AI, and a correction changes it at once. You can read it at any time during the event; it fills in as results arrive.
+The Tournament summary is the event at a glance: how many teams, quizzers, churches and matches there were, where each team placed, who won each stage, the top quizzers, and a few marks the results show. It is worked out from the results with no AI, and a correction changes it at once. You can read it at any time during the event, under the tiles of [Wrap-up](wrapup.md#summary); it fills in as results arrive.
 
 ## What you can do here {#what}
 

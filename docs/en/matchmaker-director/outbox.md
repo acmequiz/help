@@ -38,7 +38,7 @@ When the computer is offline, a band says “No internet here.” and that every
 
 The button **Sync now** sends what waits right away. It is off while the computer has no internet, and the screen says that everything goes on its own then. When it is on, the line beside it says what it does: it sends what waits right away, or, for the cloud copy, tries the copy now.
 
-Some things never go through the outbox: the helper code, the takeover code, the event key and the quizmaster names stay on this computer. A busy answer from the cloud is tried again quietly.
+Some things never go through the outbox: the Event Code, the event key and the quizmaster names are never sent. A busy answer from the cloud is tried again quietly.
 
 !!! screenshot "director-outbox-sync"
     The Sync now button and the note about what never goes.

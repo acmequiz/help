@@ -376,10 +376,10 @@ class TheDirectorSection(unittest.TestCase):
         self.assertEqual((app["repo"], app["ref"]), ("../MatchMaker", "origin/dev"))
         self.assertIn("matchmaker-director/index.md", siteshape.pending())
 
-    def test_the_plans_30_slugs_are_on_the_pending_list(self):
+    def test_the_plans_31_slugs_are_on_the_pending_list(self):
         text = (siteshape.ROOT / "tools" / "spanish-pending.txt").read_text(encoding="utf-8")
         slugs = {l.lstrip("# ").strip() for l in text.splitlines() if l.lstrip("# ").startswith("matchmaker-director/")}
-        self.assertEqual(len(slugs), 30)
+        self.assertEqual(len(slugs), 31)  # the Wrap-up page joined the plan
 
 
 if __name__ == "__main__":

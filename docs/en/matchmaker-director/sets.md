@@ -72,6 +72,10 @@ The tile “Spares settings” has “Allow repeats for spares”. It is off by 
 - ++esc++ closes a window and changes nothing.
 - ++ctrl+k++ finds any command by name.
 
+## After Close {#after-close}
+
+Closing the event removes the questions of every set, on this computer and in the rooms. If you reopen the event, a set reads “questions removed at Close”, and a band says “The questions of the sets were removed at Close.” The band has a button that remakes the sets no match has begun. Make them again before you send them: a package leaves such a set out and says so.
+
 ## See also {#see-also}
 
 - [Stages](stages.md)

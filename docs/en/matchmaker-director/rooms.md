@@ -1,6 +1,6 @@
 # Rooms
 
-Rooms is where you watch the rooms of the event while the day runs. It shows which rooms are connected, which match each one has open, whether it holds the latest schedule, and what has gone to it. You also send a room its package from here, give a room an unlock code, and decide whether a room works only by drive.
+Rooms is where you watch the rooms of the event while the day runs. It shows which rooms are connected, which match each one has open, whether it holds the latest schedule, and what has gone to it. You also send a room its package from here, and decide whether a room works only by drive.
 
 Director's hub is what the rooms talk to. Rooms on Wi-Fi or Ethernet join it with the Event Code on their room sheets. A room on Sneaker Net does not join; the courier carries its package and its results on a drive.
 
@@ -9,7 +9,7 @@ Director's hub is what the rooms talk to. Rooms on Wi-Fi or Ethernet join it wit
 - Start the hub on the morning of the event.
 - See every room in a row: how it is connected, its match, its schedule and its package.
 - Send the package to all connected rooms, or send it again to one room.
-- Give a room an unlock code for one match.
+- Allow a room to play a match it can't open yet.
 - Allow or refuse a room that asks to move to another computer.
 - Set a room to work only by drive, or turn Director's network off.
 - Read what the courier's drives carried.
@@ -66,9 +66,8 @@ When it is done, a line says “New Event Code made.” The new code shows in th
 
 The tile under the board is named for the room you picked. It repeats the room’s match, schedule, package, last message and last drive, and adds **Computer**, the computer that joined as this room and the key it uses.
 
-Three buttons are here:
+These buttons are here:
 
-- **Unlock code** opens the window of the same name; see below.
 - “Send the package again” sends the package to a room that is connected. Later changes go out as revisions, not a new package, so send it again only to a room whose computer was replaced. For a room that is not connected, the tile says that its package goes on the courier’s drive.
 - “Release the room” and “Forget this computer” appear when a computer has joined as this room. Release stops Director taking that computer’s messages and drive files for the room. Forget also clears what Director knows about the computer, and the room’s computer joins again as a new one. Each asks you to confirm first.
 
@@ -79,9 +78,9 @@ Three buttons are here:
 
 The tile **The package** says what a room gets: its **Schedule**, **Rosters**, **Rules** and **Director’s time**. Rooms run on Director’s time, so it is the clock to set right. If a room has no matches yet, the tile says there is nothing to send.
 
-## Unlock code {#unlock}
+## Allow a match {#allow}
 
-**Unlock code** opens one match in one room, for one day. Pick the **Room** and the **Match**, say **Who asked** and **Why**, and press **Show the code**. If the room is connected, pressing the button that begins “Push to” and the room name sends it and opens the match there; otherwise show it to read aloud or write on paper for a runner, or press **Put it on the next drive**. Every code is logged under **Unlock codes today**, with who asked, the match and the time. Press **Cancel** to change nothing, or **Done** when the code has gone.
+A room opens a match by itself when its time comes. To play one out of order, or when the room's clock can't be trusted, the room asks you. The ask shows on **Results**, under “Needs you”, as the room and the match number with the button “Allow”. Press it, and the room opens the match once. When the room has no network, your Allow goes on the next drive. The “Allow log” lists every Allow. See [Home](home.md#day).
 
 ## Rooms that ask to move {#moves}
 
@@ -103,6 +102,10 @@ The tile **Courier’s drives** lists the rooms on Sneaker Net. Put a drive in a
 ## After the event is closed {#closed}
 
 When the event is closed, the board stays, with the hub off. A column “Clear-out” says, for each room, whether it has cleared out what Director sent it. The buttons that change a room are gone.
+
+### Rooms that cleared their questions {#cleared}
+
+At Close each room deletes its questions and Bible text, and its row reads “Cleared its questions at Close”. It takes nothing more, also when you [reopen the event](wrapup.md#reopen). To play there again, press “Leave this room” on the room's computer, join the event again and choose the room, and allow the move if Director asks. Then make its question sets again and send the package.
 
 ## Keys {#keys}
 

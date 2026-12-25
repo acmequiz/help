@@ -8,7 +8,7 @@ Print and export makes the documents Director prints for the paper: a sheet for 
 - Narrow a document to one room, one team, one division or one stage.
 - Print the pages, or save them as a PDF.
 - Save the same information as CSV text for a spreadsheet.
-- Print the Director's sheet with the codes the head table needs.
+- Print the Director's sheet with the Event Code for the head table.
 
 ## Open the window {#open}
 
@@ -28,7 +28,7 @@ The list **Document** has one choice for each paper:
 - **Blank schedule**: every stage's rounds, rooms and start times before anyone is known, with placeholders.
 - **Standings**: one stage, with its teams by place, its quizzers, and the rules it was scored by.
 - “Bracket chart”: each elimination bracket on Letter landscape, with its matches by turn and the teams so far. It is for the wall, and shows in the list only when the event has an elimination stage.
-- **Director's sheet**: the codes for the head table; see [The Director's sheet](#sheet).
+- **Director's sheet**: the Event Code and the rooms for the head table; see [The Director's sheet](#sheet).
 
 An official under 18 prints as a first name and a last initial, such as “Leland P.”, on the room sheet, the whole day, the room groups sheet and the Director's sheet. An adult official prints in full.
 
@@ -62,14 +62,14 @@ When a build cannot save files, the line beside the buttons says so; print the p
 
 ## The Director's sheet {#sheet}
 
-The Director's sheet is one page for the head table. It holds the Event Code for rooms, the helper code and the takeover code, with the hub check, the rooms with their quizmasters and how each is connected, and the backup drive. It is for printing only: the codes stay out of files, so Save as PDF and Save as CSV are off, and the window says so.
+The Director's sheet is one page for the head table. It holds the **Event Code**, the hub check, the rooms with their quizmasters and how each is connected, and the backup drive. It is for printing only: the code stays out of files, so Save as PDF and Save as CSV are off, and the window says so. You can also print it from [Helpers](helpers.md) and [Backup and takeover](backup.md#sheet).
 
 !!! screenshot "director-printing-sheet"
-    The preview of the Director's sheet with its three codes and the line that says to keep it at the head table.
+    The preview of the Director's sheet with its Event Code.
 
-The sheet shows the **Event Code for rooms**, **Helper code** and **Takeover code**. A room computer enters the Event Code once to join the hub. You change the helper code on Helpers, and the takeover code is printed here only: it is shown as dots on the screen, and the page fills it in while it prints. The sheet needs the hub running, because the hub makes the codes. When the hub is not running, the preview says “Start the hub first: it makes the codes the sheet holds.” When the event has no takeover code yet, it says to make one on Backup and takeover.
+A room, a helper or a Kiosk screen enters the Event Code once to join the hub. The sheet needs the hub running, because the hub makes the code. When the hub is not running, the preview says “Start the hub first: it makes the Event Code the sheet holds.”
 
-Keep the printed sheet at the head table. Anyone with the takeover code and the backup drive can move the event. After you change the helper code or the takeover code, the preview warns that the printed sheet is out of date, and you print a new one.
+Keep the printed sheet at the head table. Anyone with the Event Code can ask to join the event, so it is not for posting. After you make a new Event Code, print the sheet again.
 
 ## Keys {#keys}
 
