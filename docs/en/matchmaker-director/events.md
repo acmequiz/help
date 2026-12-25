@@ -201,6 +201,8 @@ If the event's season is not on this computer, the window offers **Restore the s
 
 When it is done, the window says what to do next: print the new director's sheet, check the rooms, sync the question sets before the day, and so on. The new Event Code is on the new sheet: a room, a helper or a Kiosk that joins from now on enters it. Until this computer writes over the old backup drive, that drive can still be used for a takeover, full last names included, so keep it safe or wipe it. Press “Open the event”, or “Restore another event”. **Cancel** works on every step before the last.
 
+The window also names the matches the cloud copy has no result for, for example “No result here: matches 1 and 4.” The copy can't tell whether such a match was played. If one was, the first computer or its result file has the result: read a result file on [Standings](standings.md#read-file).
+
 ## Officials and contacts on another computer {#season-away}
 
 An event can be open on a computer that does not have its season, for example when you restored the event without the season. Then **Officials** and **Contacts** show the names but no emails. What you change reaches the season when this event next opens on the season's computer.

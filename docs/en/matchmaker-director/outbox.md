@@ -34,6 +34,12 @@ When the computer is offline, a band says “No internet here.” and that every
 !!! screenshot "director-outbox-list"
     The Outbox screen with the event's tile and the table of what waits.
 
+## Results only on this computer {#results-home}
+
+A room with a newer version of NextGEN can send a result that your version of Director can't put in the cloud copy. The result stays on this computer, and a line under the table names its match, for example: “Only on this computer, not in the cloud: the result of match 2. Update Director to send it up.”
+
+Update Director. The line then goes away, and the result goes up with the other cloud copy changes.
+
 ## Sync now {#sync}
 
 The button **Sync now** sends what waits right away. It is off while the computer has no internet, and the screen says that everything goes on its own then. When it is on, the line beside it says what it does: it sends what waits right away, or, for the cloud copy, tries the copy now.

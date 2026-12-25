@@ -35,6 +35,8 @@ Above the list, a reminder says to approve a photo only when everyone in it has 
 
 ### Approve and remove {#approve}
 
+Press a picture to see it large before you approve it.
+
 Each row has buttons for what you can do now:
 
 - **Approve** puts a photo on Kiosk. When the event has hidden quizzers, Director shows the warning above first; press **Approve anyway** only when you have checked the tags.
