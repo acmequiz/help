@@ -7,7 +7,8 @@ The Events screen lists the events on this computer. From here you make a new ev
 - Make a new event: blank, or copied from one on this computer.
 - Open an event you made before.
 - Save an event as one file for ACME support.
-- See and delete your events in the cloud copy.
+- See and delete your seasons and events in the cloud copy.
+- Restore a season, and then its events, on a new computer.
 - Take finished events off this computer, and bring one back.
 - Take over as the hub when the hub computer fails, or join an event as a helper.
 - Close an event when the last result is in.
@@ -94,7 +95,7 @@ A signed-in director's events are kept in a cloud copy as they change. To see th
 !!! screenshot "director-events-cloud"
     The Your events in the cloud window, with a table of events and a Delete button on each row.
 
-The table shows each event's **Event**, **Dates**, **State**, **Last synced**, **Size**, and whether it is **On this laptop**. Once a year, the window opens by itself with a line that asks you to delete what you no longer need. Press **Done** to put it away for a year.
+The table shows each event's **Event**, **Dates**, **State**, **Last synced**, **Size**, and whether it is **On this computer**. Above it, the table **Seasons** shows your seasons in the cloud copy, with how many events each one has there. Once a year, the window opens by itself with a line that asks you to delete what you no longer need. Press **Done** to put it away for a year.
 
 Press **Delete** on a row to delete the cloud copy of that event. The window asks first:
 
@@ -104,9 +105,23 @@ Press **Delete** on a row to delete the cloud copy of that event. The window ask
 
 Press **Delete from the cloud** to go ahead, or **Keep it** to change nothing. Press **Close** when you are done.
 
+**Delete** on a season's row deletes the cloud copy of the season and the copies of its events. It needs a sign-in from the last 10 minutes. If this computer has the season, it keeps the season and its events, and they stop syncing. If no computer has it, nothing can restore it after that.
+
 ## Delete an event {#delete-event}
 
 Press **Delete** on an event's row. The window **Delete an event** says what goes: the event and everything in it leave this computer, photos go for good except those in a published article, and the cloud copy is deleted too when there is one. With no internet Director cannot check for a cloud copy, and says so. An event that is open cannot be deleted; close it first. Press **Delete** to go ahead, or **Cancel** to keep it.
+
+## Delete a season {#delete-season}
+
+Delete a season when you no longer need anything in it. It cannot be undone. The window lists what goes before you press the button:
+
+- From this computer: the season with its churches, quizzers, officials, contacts and fee, and its events with their results and photos.
+- From the cloud: the season's cloud copy and those of its events. That goes first. If the cloud copy can't be deleted, nothing is deleted.
+- What the community site published stays there until you withdraw it.
+
+Deleting the cloud copy needs internet and a sign-in from the last 10 minutes. With no internet, a season that has a cloud copy can't be deleted; a season that never went up to the cloud can.
+
+If you restored the season on another computer, its cloud copy belongs to that computer. Then the season goes from this computer only, and the window says so.
 
 ## Remove events from this computer {#remove-events}
 
@@ -140,15 +155,32 @@ When it is done, the window says “You are the hub”, and the event is open on
 
 ## Restore from the cloud {#restore}
 
-Use this after a lost laptop. It brings an event back from the cloud copy. You must be the event's director, signed in, with internet. It works with an ended license. On the event day, the backup drive is faster: see [Take over as hub](#take-over).
+Use this after a lost computer, or on a new computer. It brings a season or an event back from the cloud copy. You must be the director, signed in, with internet. It works with an ended license. On the event day, the backup drive is faster: see [Take over as hub](#take-over).
 
 Choose **Restore from the cloud** in the menu of the Events screen, or find it with ++ctrl+k++. It works only with no event open on this computer. When you are signed out, the Sign in window comes first.
+
+When you sign in on a computer that has no season, and your cloud copy holds one, Event Schedule shows a line that offers to restore it. Press **Restore from the cloud…** to open the window, or **Not now** to put the line away until your next sign-in.
+
+### Restore a season {#restore-season}
+
+1. On the step **Pick a season or an event**, pick the season under **Seasons**, then press **Next: what comes back**.
+2. Read the three boxes.
+    - **Comes back**: the season's fee, event ladder and rules, its churches, its quizzers with a first name and last initial, and its officials and contacts with their phones and emails.
+    - **Doesn't come back**: its events (you restore each one after the season), quizzers' full last names, pairs you reviewed, the season's article and photos, hidden quizzers, churches you joined, the organization, and Payment required.
+    - **Changes**: the other computer is shut out. The season's lists no longer sync from it, and what it did not send before now stays there.
+3. Press the button that reads Restore with the season's name. Keep Director open until it finishes.
+
+When it is done, the window says how many of the season's events are in the cloud copy and not on this computer. Press **Pick an event to restore** to bring one back, or close the window and do it another day.
+
+### Restore an event {#restore-event}
+
+If the event's season is not on this computer, the window offers **Restore the season first**. The event then goes back into its season. If you restore the event alone, Director puts it in a season on this computer by its year, without the season's churches, quizzers and contacts.
 
 !!! screenshot "director-events-restore"
     The Restore from the cloud window on its first step, with the table of events in the cloud copy.
 
-1. **Pick the event**. The table lists your events in the cloud copy that are not on this computer. The next event that is still to come is picked first. Deleted events are not listed, and an event that was never uploaded can't be restored. Press **Next: what comes back**.
-2. **What comes back**. Three boxes. **Comes back** lists the setup, the teams and quizzers, the schedule and scores so far, the question sets as question ids, and the article draft. **Doesn't come back** lists photos, lobby screen picks, helpers and notes to rooms, and full last names and quizmasters' names. **Changes** says that there is a new takeover code (print the new sheet), a new package for the rooms, a new backup drive, and that the lost computer is shut out. Press the button that reads Restore with the event's name, or **Back** to change the pick.
+1. **Pick a season or an event**. The table **Events** lists your events in the cloud copy that are not on this computer. The next event that is still to come is picked first. Deleted events are not listed, and an event that was never uploaded can't be restored. Press **Next: what comes back**.
+2. **What comes back**. Three boxes. **Comes back** lists the setup, the teams and quizzers with each team's payment mark, the schedule and scores so far, the question sets as question ids, and the article draft. **Doesn't come back** lists photos, lobby screen picks, helpers and notes to rooms, and full last names, quizmasters' names, and which helper marked a payment. **Changes** says that there is a new takeover code (print the new sheet), a new package for the rooms, a new backup drive, and that the lost computer is shut out. Press the button that reads Restore with the event's name, or **Back** to change the pick.
 3. **Restore**. Keep Director open until it finishes. It lists each part as it is done.
 
 When it is done, the window says what to do next: print the new director's sheet, check the rooms, sync the question sets before the day, and so on. Press “Open the event”, or “Restore another event”. **Cancel** works on every step before the last.

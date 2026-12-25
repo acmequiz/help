@@ -57,8 +57,8 @@ Press **Delete my ACME account** in the Account menu. The window asks "Delete yo
 !!! screenshot "director-account-delete"
     The Delete my ACME account window, with the two boxes Goes now and Stays, the email box, and the buttons.
 
-- **Goes now**: the cloud copies of your events.
-- **Stays**: your events on this computer, which open as before and stop syncing; results and articles already on the community site; and your sign-in in another ACME app, until your ACME account itself is removed.
+- **Goes now**: the cloud copies of your seasons and events.
+- **Stays**: your seasons and events on this computer, which open as before and stop syncing; results and articles already on the community site; and your sign-in in another ACME app, until your ACME account itself is removed.
 
 To turn the button on, type your email address in the box. Deleting needs internet, because it changes the cloud copy. Then press **Delete my ACME account**, or **Cancel** to change nothing. Director signs you out when it is done.
 
