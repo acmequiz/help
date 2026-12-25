@@ -27,7 +27,7 @@ The tile **Kept on this computer** says whether granted questions are sealed her
 
 The tile “Grants” lists the grants you were given, from the Question Editor. Each row says whether it is “Active”, and gives its “Collections”, its “Questions” and its “Release”. A grant can say “Needs a sync”, or that it was updated since your last sync. When a grant is revoked, ends, has its project archived or has its organization’s exports turned off, it is removed at the next check or sync, and its questions are deleted from this computer. Sets already made from it play until the event is closed.
 
-The tile “Quiz formats” lists the formats your organization set in the editor. Make sets follows the format each division picks, and the organization’s default comes first. The tile “Checks and syncs” says when the grants were last checked (“Grants last checked”) and when you last synced (“Last sync”). A check runs when the event opens and every hour while online. Each sync counts one download for each grant on the organization’s Tournament access card; a check counts none.
+The tile “Quiz formats” lists the formats your organization set in the editor. Make sets follows the format each stage picks, or the organization’s default when a stage picks none. Pick it on [Stages](stages.md#quiz-format). The tile “Checks and syncs” says when the grants were last checked (“Grants last checked”) and when you last synced (“Last sync”). A check runs when the event opens and every hour while online. Each sync counts one download for each grant on the organization’s Tournament access card; a check counts none.
 
 !!! screenshot "director-sets-granted"
     The Granted tab with its grants, quiz formats and the checks and syncs.
@@ -36,7 +36,7 @@ If you have no grant, the tab says to ask your organization for a collection in 
 
 ## Sets {#sets}
 
-The tile “Sets for this event” counts the sets, and holds “Make sets”. Under it, the tile **Sets** lists each stage with its sets, in a table with “Set”, “Plays”, “Matches”, “Made” and “Status”. A stage has one set a round or one set a match, as its quiz format says. A stage with no matches placed yet makes no sets: it says so and points to the schedule. When there are no grants, the tab points you to “Go to Granted”.
+The tile “Sets for this event” counts the sets, and holds “Make sets”. Under it, the tile **Sets** lists each stage with its sets, in a table with “Set”, “Plays”, “Matches”, “Made” and “Status”. A stage has one set a round or one set a match, as **Question sets** says in [the stage’s form](stages.md#form). A stage with no matches placed yet makes no sets: it says so and points to the schedule. When there are no grants, the tab points you to “Go to Granted”.
 
 Press a set’s name to see its questions. The preview lists each question’s number, kind, section and points, and says what the set was made from. “Show the text” shows the words of the questions in this preview only, and they are hidden again when the set is reopened.
 
@@ -52,7 +52,7 @@ Press “Make sets” to make the sets of a stage. The window “Make sets” sa
 
 ### Remake a set {#remake}
 
-While no match has played from a set, you can make it again from its preview: the button that begins “Remake” and the set’s name puts its questions back in the pool and draws as many fresh, under the same format. Director asks you to confirm. If a new release changed or removed a question in a set that has not been played, a band says so, and offers to remake it. The set plays as made unless you do. Once a match has started from a set, it never changes.
+While no match has played from a set, you can make it again from its preview: the button that begins “Remake” and the set’s name puts its questions back in the pool and draws as many fresh, under the quiz format the stage has now. Director asks you to confirm. If a new release changed or removed a question in a set that has not been played, a band says so, and offers to remake it. The set plays as made unless you do. Once a match has started from a set, it never changes.
 
 ## Spares {#spares}
 
