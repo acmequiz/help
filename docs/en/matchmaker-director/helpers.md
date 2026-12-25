@@ -26,7 +26,7 @@ The button **Print the director's sheet** prints a page with the Event Code; see
 
 ## The Event Code page {#event-code}
 
-One code joins everything: NextGEN computers in the rooms, helpers, Kiosk screens and setup drives. Each new helper or Kiosk screen waits for you on the **Event Code** page, one at a time, under “Asking to join”. Tap the number that its screen shows. The other two numbers are wrong on purpose. “Turn away” refuses one, and “Turn away all waiting” refuses all of them. **Pause new joins** stops new devices from asking until you press “Let new joins ask again”.
+One code joins everything: NextGEN computers in the rooms, helpers, Kiosk screens and setup drives. Each new helper or Kiosk screen waits for you on the **Event Code** page, one at a time, under “Asking to join”. Tap the number that its screen shows. The other two numbers are wrong on purpose. “Turn away” refuses one, and “Turn away all waiting” refuses all of them. “Pause new joins” stops new devices from asking until you press “Let new joins ask again”.
 
 The devices that joined are listed with what each one is. You can remove one, and it has to ask again to come back.
 

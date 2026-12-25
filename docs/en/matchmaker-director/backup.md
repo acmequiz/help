@@ -47,7 +47,7 @@ After you remove a computer or reopen the event, a backup drive that was not plu
 
 ## The director's sheet {#sheet}
 
-The tile **Director's sheet** makes one page for the head table. It holds the Event Code, the hub check, the rooms and the backup drive. Press **Print the director's sheet**. It prints only and never saves a file. The hub's first start makes the Event Code; until then the tile says so and offers **Open Rooms**, where you start the hub. Read more in [Printing](printing.md#sheet).
+The tile **Director's sheet** makes one page for the head table. It holds the Event Code, the hub check, the rooms and the backup drive. Press **Print the director's sheet**. It prints only and never saves a file. The hub's first start makes the Event Code; until then the tile says so and offers “Open Rooms”, where you start the hub. Read more in [Printing](printing.md#sheet).
 
 !!! screenshot "director-backup-sheet"
     The Director's sheet tile with its Print the director's sheet button.

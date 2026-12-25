@@ -175,7 +175,7 @@ Use this after a lost computer, or on a new computer. It brings a season or an e
 
 Choose **Restore from the cloud** in the menu of the Events screen, or find it with ++ctrl+k++. It works only with no event open on this computer. When you are signed out, the Sign in window comes first.
 
-When you sign in on a computer that has no season, and your cloud copy holds one, Event Schedule shows a line that offers to restore it. Press **Restore from the cloud…** to open the window, or **Not now** to put the line away until your next sign-in.
+When you sign in on a computer that has no season, and your cloud copy holds one, Event Schedule shows a line that offers to restore it. Press **Restore from the cloud…** to open the window, or “Not now” to put the line away until your next sign-in.
 
 ### Restore a season {#restore-season}
 
@@ -186,7 +186,7 @@ When you sign in on a computer that has no season, and your cloud copy holds one
     - **Changes**: the other computer is shut out. The season's lists no longer sync from it, and what it did not send before now stays there.
 3. Press the button that reads Restore with the season's name. Keep Director open until it finishes.
 
-When it is done, the window says how many of the season's events are in the cloud copy and not on this computer. Press **Pick an event to restore** to bring one back, or close the window and do it another day.
+When it is done, the window says how many of the season's events are in the cloud copy and not on this computer. Press “Pick an event to restore” to bring one back, or close the window and do it another day.
 
 ### Restore an event {#restore-event}
 
