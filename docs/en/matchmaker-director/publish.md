@@ -20,6 +20,8 @@ The first tile has the setting **Live publishing of finished matches**, with the
 - **On**: each finished match publishes its stage again when the computer is online, and a correction publishes again without a click. Stages you held back stay off the site.
 - **Off**: nothing goes to the site until you press **Publish**. Turning it on also publishes the stages that changed.
 
+While live publishing is off, [Wrap-up](wrapup.md#publish-all) can publish all results at once.
+
 !!! screenshot "director-publish-live"
     The Publish screen with the Live publishing of finished matches setting and its Off and On buttons.
 
@@ -39,7 +41,7 @@ The mark on a row is one of “Published” with its time, “Changed since publ
 
 ### The tournament summary {#summary}
 
-The last row is **Tournament summary**. Its **Publish** button waits for you to close the event, and says “Waits for Close of event.” until then. When you close the event, the summary goes out with the Close, or on the next check. Read how the summary is made in [Summary](summary.md), and how to close the event in [Home](home.md).
+The last row is **Tournament summary**. Its **Publish** button waits for you to close the event, and says “Waits for Close of event.” until then. When you close the event, the summary goes out with the Close, or on the next check. Read how the summary is made in [Summary](summary.md), and how to close the event in [Wrap-up](wrapup.md#close).
 
 ## Preview {#preview}
 
@@ -52,11 +54,15 @@ Press **Preview** on a row and the tile **What the site will show** opens under 
 
 If the computer has no internet, a band at the top of the screen starts with “Offline.” and says that each publish waits in the outbox and goes when the computer finds internet. The button “Outbox” opens the [Outbox](outbox.md). Each row's mark says whether its copy has reached the site.
 
-After the event is closed, only corrections can change results. A correction marks its stage as changed, or publishes it again when live publishing is on.
+After the event is closed, only corrections can change results, unless you [reopen the event](wrapup.md#reopen). A correction marks its stage as changed, or publishes it again when live publishing is on.
+
+## While the event is reopened {#reopened}
+
+After you reopen an event, the screen says “Reopened.” The site keeps what is published now, and what you change goes out when you close the event again. A quizzer hidden by a coach is still taken off the site at once.
 
 ## See also {#see-also}
 
 - [Outbox](outbox.md): what waits to go out, and syncing now.
 - [Summary](summary.md): the tournament summary.
 - [Standings](standings.md): the places a stage publishes.
-- [Home](home.md): closing the event.
+- [Wrap-up](wrapup.md): publishing all results, closing and reopening the event.

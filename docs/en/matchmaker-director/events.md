@@ -10,7 +10,7 @@ The Events screen lists the events on this computer. From here you make a new ev
 - See and delete your seasons and events in the cloud copy.
 - Restore a season, and then its events, on a new computer.
 - Take finished events off this computer, and bring one back.
-- Take over as the hub when the hub computer fails, or join an event as a helper.
+- Take over as the hub when the hub computer fails, ready a second computer for that, or join an event as a helper.
 - Close an event when the last result is in.
 
 ## The events list {#events-list}
@@ -97,6 +97,8 @@ A signed-in director's events are kept in a cloud copy as they change. To see th
 
 The table shows each event's **Event**, **Dates**, **State**, **Last synced**, **Size**, and whether it is **On this computer**. Above it, the table **Seasons** shows your seasons in the cloud copy, with how many events each one has there. Once a year, the window opens by itself with a line that asks you to delete what you no longer need. Press **Done** to put it away for a year.
 
+A season's cloud copy has a size limit. When it is full, a change can take a person's phone, email or whole record off the copy until there is room. Nothing is lost on this computer.
+
 Press **Delete** on a row to delete the cloud copy of that event. The window asks first:
 
 - Only the cloud copy goes. A computer that holds the event keeps its own copy, which stops syncing and reads “Deleted from the cloud”.
@@ -140,7 +142,7 @@ Press the button at the bottom, which reads “Remove 2 events from this compute
 
 ## Take over as hub {#take-over}
 
-Use this when the hub computer fails during an event. This computer runs the event from the backup drive instead.
+Use this when the hub computer fails during an event. This computer runs the event from the backup drive instead. Only the event's director can take over, in one of two ways: by signing in, which needs internet (a phone's hotspot works), or on a computer that was readied for this event, which takes over with no internet.
 
 Choose **Take over as hub** in the menu of the Events screen, or find it with ++ctrl+k++. It works with no event open, and it is not in the menu once an event is open.
 
@@ -148,10 +150,24 @@ Choose **Take over as hub** in the menu of the Events screen, or find it with ++
     The Take over as hub window on its first step, with the list of backup drives and the Next button.
 
 1. **Backup drive**. Plug in the drive with the event's backup. Director looks for it every few seconds, and lists each event it finds. Pick the drive, then press **Next**.
-2. “Takeover code”. Type the 9-character code from the director's sheet, the third code on it. A wrong code opens nothing.
-3. “Take over”. The window says what taking over does: this computer becomes the hub from the copy on the drive, a new hub term starts, rooms and helpers reconnect by themselves, and Director's time becomes this computer's clock. If the old hub still answers on the network, the window warns you, because two hubs would both act. Close Director on the old computer first. Press “Become the hub” to go ahead.
+2. “Sign in”. Director checks your sign-in. When it asks, sign in again with your ACME account; Director emails you a code. With no internet, a readied computer goes on without signing in, and Director says so the next time it starts signed in. A backup made before the hub's takeover key changed opens nothing: use a drive the hub has written since.
+3. “Take over”. The window says what taking over does: this computer becomes the hub from the copy on the drive, a new hub term starts, rooms reconnect by themselves with the Event Code, helpers reconnect too, and Director's time becomes this computer's clock. If the old hub still answers on the network, the window says so: it may be working again, so you may not need to take over, and taking over cuts it off. When this computer can't check the old hub, the window asks you to close Director there first, or both would act as the hub. Press “Become the hub” to go ahead.
 
 When it is done, the window says “You are the hub”, and the event is open on this computer. Press “Back” to go to the step before, or **Cancel** to stop.
+
+### Ready a second computer {#ready}
+
+Do this before the event, on the second computer:
+
+1. Plug in this event's backup drive.
+2. Open **Take over as hub** and pick the drive.
+3. Press **Ready this computer** and sign in as the director.
+
+The window then says until when the computer is ready. A computer that has joined the event as a helper can't be readied, and the hub must have reached the cloud copy once. [Backup and takeover](backup.md#ready) lists the readied computers, and there you can remove one.
+
+### The email after a takeover with no internet {#takeover-mail}
+
+When a computer takes over your event with no internet, Director emails you, saying which computer it was and when. The email comes only once that computer goes online signed in as the director, so a computer that is kept offline sends no warning. If it was you or your team, there is nothing to do. If not, remove that computer on [Backup and takeover](backup.md#ready), answer “Yes” when Director asks if it was lost or stolen, restore the event, and change the password of the email or Google account you use for your ACME account.
 
 ## Restore from the cloud {#restore}
 
@@ -180,10 +196,20 @@ If the event's season is not on this computer, the window offers **Restore the s
     The Restore from the cloud window on its first step, with the table of events in the cloud copy.
 
 1. **Pick a season or an event**. The table **Events** lists your events in the cloud copy that are not on this computer. The next event that is still to come is picked first. Deleted events are not listed, and an event that was never uploaded can't be restored. Press **Next: what comes back**.
-2. **What comes back**. Three boxes. **Comes back** lists the setup, the teams and quizzers with each team's payment mark, the schedule and scores so far, the question sets as question ids, and the article draft. **Doesn't come back** lists photos, lobby screen picks, helpers and notes to rooms, and full last names, quizmasters' names, and which helper marked a payment. **Changes** says that there is a new takeover code (print the new sheet), a new package for the rooms, a new backup drive, and that the lost computer is shut out. Press the button that reads Restore with the event's name, or **Back** to change the pick.
+2. **What comes back**. Three boxes. **Comes back** lists the setup, the teams and quizzers with each team's payment mark, the schedule and scores so far, the question sets as question ids, and the article draft. **Doesn't come back** lists photos, lobby screen picks, helpers and notes to rooms, and full last names, quizmasters' names, and which helper marked a payment. **Changes** says that there is a new Event Code, a new package for the rooms and a new backup drive, and that the lost computer is shut out. Press the button that reads Restore with the event's name, or **Back** to change the pick.
 3. **Restore**. Keep Director open until it finishes. It lists each part as it is done.
 
-When it is done, the window says what to do next: print the new director's sheet, check the rooms, sync the question sets before the day, and so on. Press “Open the event”, or “Restore another event”. **Cancel** works on every step before the last.
+When it is done, the window says what to do next: print the new director's sheet, check the rooms, sync the question sets before the day, and so on. The new Event Code is on the new sheet: a room, a helper or a Kiosk that joins from now on enters it. Until this computer writes over the old backup drive, that drive can still be used for a takeover, full last names included, so keep it safe or wipe it. Press “Open the event”, or “Restore another event”. **Cancel** works on every step before the last.
+
+## Officials and contacts on another computer {#season-away}
+
+An event can be open on a computer that does not have its season, for example when you restored the event without the season. Then **Officials** and **Contacts** show the names but no emails. What you change reaches the season when this event next opens on the season's computer.
+
+- Leave an email blank to keep the one the season has.
+- Erasing a person erases them from this event now, and from the season when this event next opens on its computer.
+- Changes made in this event on another computer that could not be applied are listed under **Changes not applied**, with no phone or email. Press “Add” to add the person, and type the phone and email again, or press “Discard” to leave the season as it is.
+- Officials are put in rooms on the computer that has the season.
+- A contact can't be added when no team in the event names a church of the season.
 
 ## Close the event {#close}
 
@@ -196,23 +222,20 @@ Close the event when the last result is in. Open **Wrap-up**, find the tile **Cl
 
 **Before you close** lists each check: protests that wait for a ruling, matches not played, results that wait for your decision, stages held back, and anything waiting in the outbox or not yet on the backup drive. A check that fails is a warning, and you can still close. Read them first.
 
-A closed event can't reopen. Corrections stay possible from each match record. Press **Close the event** to close, or **Cancel** to change nothing.
+You can reopen a closed event from **Wrap-up**; see [Wrap-up](wrapup.md#reopen). Corrections stay possible from each match record. Press **Close the event** to close, or **Cancel** to change nothing.
 
 ## Join as a helper {#join-as-helper}
 
 Use this on a second computer at the event to help with check-in. No account is needed. Choose **Join as a helper** in the menu of the Events screen, or find it with ++ctrl+k++. It works only with no event open on that computer. This computer must be on the event's network, the one the rooms use.
 
 !!! screenshot "director-events-join"
-    The Join an event as a helper window, with the address, the two codes and the name box.
+    The Join an event as a helper window, with the hubs on this network, the Event Code and the name box.
 
-Fill in:
+1. Under **Hubs on this network**, tap the hub for your event. Each one shows its hub check, a number you can compare with the director's sheet. If no hub is listed, type **The hub's address** from the director's sheet or the hub's [Helpers](helpers.md) screen, like 192.168.1.20.
+2. Type the **Event Code**, the one the rooms use, and **Your name, for the log**: your first name and last initial.
+3. Press **Join**. The window then says “Waiting for the director” and shows a number. Show it to the director, who taps it on the hub's [Event Code page](helpers.md#event-code).
 
-- **The hub's address**, from the director's sheet and the hub's Helpers screen, like 192.168.1.20.
-- **Event Code**, the one the rooms use.
-- **Your name, for the log**: your first name and last initial.
-- **Helper code**, the 6-digit code from the director's sheet.
-
-Press **Join**. The window says what it is doing, and what is wrong if it cannot join. Press **Cancel** to stop.
+The window says what is wrong if it cannot join, for example when the director did not allow this computer or no one answered in time. Join again in that case. Press **Cancel** to stop.
 
 ## See also {#see-also}
 

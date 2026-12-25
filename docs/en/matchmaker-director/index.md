@@ -11,7 +11,7 @@ Every screen of Director has its page.
 - [Keys](keys.md): the keys that work on every screen.
 - [Your account](account.md): signing in, your license, and deleting your ACME account.
 - [Settings](settings.md): the language, the look of the app, and updates.
-- [Events](events.md): the events list, a new event, copies, export for support, your events in the cloud, removing events, taking over as hub, restoring, closing, and joining as a helper.
+- [Events](events.md): the events list, a new event, copies, export for support, your events in the cloud, removing events, taking over as hub, restoring, officials and contacts on another computer, closing, and joining as a helper.
 - [Org events](org-events.md): reading every event of your organization, for org admins.
 - [Home](home.md): getting ready, the day, what needs you, closing the event, the outbox and the update band.
 - [Check-in](checkin.md): marking teams and quizzers here or absent, coming late, and adding a walk-in.
@@ -25,11 +25,12 @@ Every screen of Director has its page.
 - [Match record](match-record.md): one match in full, with corrections, protests and the room's rulings.
 - [Printing](printing.md): every document Director prints, its preview, saving, and the Director's sheet.
 - [Publish](publish.md): sending stages and the summary to the website, live publishing, holding back, and previews.
+- [Wrap-up](wrapup.md): publishing all results, paid and waived teams, closing and reopening the event, and the Tournament summary.
 - [Outbox](outbox.md): what waits for internet, and Sync now.
-- [Rooms](rooms.md): starting the hub, the room board, packages, unlock codes, and working only by drive.
-- [Helpers](helpers.md): the codes a helper joins with, the helpers who joined, removing one, and the helper log.
+- [Rooms](rooms.md): starting the hub, the room board, packages, allowing a match, and working only by drive.
+- [Helpers](helpers.md): how a helper joins, the Event Code page, the helpers who joined, removing one, and the helper log.
 - [A helper's computer](helper.md): what a helper sees: check-in and photos.
-- [Backup and takeover](backup.md): the backup drive, the event folder, taking over if this computer fails, and the takeover code.
+- [Backup and takeover](backup.md): the backup drive, the event folder, readied computers, and taking over if this computer fails.
 - [Question sets](sets.md): syncing your grants, making and remaking sets, and each room's spares.
 - [Messages and help](messages.md): notes to the rooms, help calls, and question flags.
 - [Kiosk](kiosk.md): the lobby screens, the pages each one shows, and announcements.

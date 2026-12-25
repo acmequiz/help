@@ -6,7 +6,7 @@ Home is where an event starts and where its day is run. Before the event it list
 
 - See how far along the event is, and jump to the screen for the next step.
 - Watch the day: which round is on, how each room is doing, and what needs your decision.
-- Close the event when the last result is in.
+- Close the event when the last result is in, on [Wrap-up](wrapup.md).
 - See what waits for internet in the outbox.
 
 ## Getting ready {#getting-ready}
@@ -48,6 +48,7 @@ A row appears in **Needs you** when a room is behind, or when a result or a ruli
 - A result a room sent for a match that a re-plan moved is kept for you. Press “Count” to count it, “Set aside” to keep it out of the standings, or “Re-plan” to open the re-plan for that match.
 - A result that arrives after the event is closed waits whole. Press “Enter as correction” to enter it as a correction.
 - A result for a match a re-plan took out counts toward nothing. Press “Got it” to take it off the list. A result kept from another room offers “Count this one”, and one kept because its match was recorded as forfeited offers “Use the room's result”. Each asks first.
+- A room that asks to play a match out of order, or whose clock can't be trusted, shows with “Allow”. The room opens the match once. The “Allow log” lists every Allow. See [Rooms](rooms.md#allow).
 - When the head table entered a ruling by hand and the room's own ruling differs, “Open the match” opens the match record on its protests.
 - Two computers that joined one room from the courier's drive show their “Key check” numbers. Director took neither; read the numbers, and take the wrong computer's join file off the drive.
 - A room that kept results Director no longer takes says so, with “Got it”.
@@ -56,10 +57,7 @@ Each row goes by itself when the thing it names is settled.
 
 ## Close of event {#close}
 
-The tile **Close of event** shows while the hub runs, and always once the event is closed. It says **Not yet** with the button **Close the event**, or “Closed” with the time and how many rooms cleared their questions and text. While some rooms have not, “Tell rooms again” tells them once more. “Courier drives” lists the drives used this event, and “Forget this drive” takes one off the list. What closing does is in [Events](events.md#close).
-
-!!! screenshot "director-home-close"
-    The Close of event tile on Home, Not yet, with the Close the event button.
+You close the event on **Wrap-up**, in the tile **Close of event**. See [Wrap-up](wrapup.md#close). A closed event can be reopened there.
 
 ## Outbox {#outbox}
 
