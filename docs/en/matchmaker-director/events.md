@@ -207,7 +207,7 @@ An event can be open on a computer that does not have its season, for example wh
 
 - Leave an email blank to keep the one the season has.
 - Erasing a person erases them from this event now, and from the season when this event next opens on its computer.
-- Changes made in this event on another computer that could not be applied are listed under **Changes not applied**, with no phone or email. Press “Add” to add the person, and type the phone and email again, or press “Discard” to leave the season as it is.
+- Changes made in this event on another computer that could not be applied are listed under “Changes not applied”, with no phone or email. Press “Add” to add the person, and type the phone and email again, or press “Discard” to leave the season as it is.
 - Officials are put in rooms on the computer that has the season.
 - A contact can't be added when no team in the event names a church of the season.
 
