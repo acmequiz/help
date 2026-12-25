@@ -97,7 +97,15 @@ A room’s own switch, in the column **Works only by drive**, makes just that ro
 
 ## Courier’s drives {#drives}
 
-The tile **Courier’s drives** lists the rooms on Sneaker Net. Put a drive in at any time. Director reads it, writes what the rooms need, ejects it and says “Synchronization complete”. There is nothing to press. Press “Show” beside a drive to see what it carried: “Read from the drive”, “Written to the drive” and “Checks”. Reading the same drive again changes nothing, and an older result never replaces a newer one.
+The tile **Courier’s drives** lists the rooms on Sneaker Net. Put a drive in at any time. Director reads it, writes what the rooms need, ejects it and says “Synchronization complete”. There is nothing to press, unless a room on the drive asks to play a match. Press “Show” beside a drive to see what it carried: “Read from the drive”, “Written to the drive” and “Checks”. Reading the same drive again changes nothing, and an older result never replaces a newer one.
+
+### A room that asks by drive {#drive-ask}
+
+When a drive brings a room's request to play a match, Director does not eject it. The message says **Leave the drive in**, and a line in Results stays until you decide.
+
+- To allow it, press **Allow** beside the request in Results, under **Needs you**. Director writes your answer on the drive, and ejects it when no other request on it waits.
+- To take the drive out without an answer, press **Eject the drive**. The request stays in Results, and a later **Allow** goes on the room's next drive.
+- If Director can't write your answer on the drive, the drive stays in. Press **Try again**, or **Eject the drive**.
 
 ## After the event is closed {#closed}
 
