@@ -26,6 +26,10 @@ A screen whose Kiosk is an older version than Director shows **Needs an update**
 
 If another computer has taken over as hub for this event, no lobby screen is listed here. Look on that computer.
 
+## No network at the screen {#no-network}
+
+A Kiosk with no network joins by a USB drive that goes from the screen to the head table and back. Carry the drive to the head table yourself. Someone who handles the drive on the way could swap the request for their own, so the person who set up the screen carries it to the director, and the director checks that the request shows the name typed on that screen.
+
 ## What a screen shows {#pages}
 
 Press **Preview** on a screen to see it. The tile with the screen's name shows a page as the Kiosks are sent it, made from the same feed and standings, so it holds nothing a Kiosk is not given. Under **Preview a page**, press the name of a page to see it. Kiosk keeps its own look; the preview shows the words and the order.
