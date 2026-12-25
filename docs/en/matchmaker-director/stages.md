@@ -8,6 +8,7 @@ Stages is where you say how each division plays its day. A division plays its st
 - Add and rename divisions, pick the rooms each one plays in, and place the teams.
 - Make the stages of a division from a ready chain, or one at a time.
 - Choose where a stage's teams come from, how they are grouped and what kind of play it is.
+- Pick the quiz format a stage's question sets follow.
 - Choose how a stage starts its scores, and whether it counts toward the event average.
 - Group teams by hand, set the afternoon tiers, and set a stage's ranking.
 - Scatter quizzers into new teams for one stage.
@@ -102,7 +103,7 @@ The group **How they play** takes the **Grouping**: one pool, three groups by se
 - A series to a number of wins (**Wins needed**).
 - Matches made by hand.
 
-**Teams a match** says how many teams meet at once, and **Question sets** says whether a round or a match gets a set. A hint under a choice says whether it is the usual one for these rules or has been changed for this stage.
+**Teams a match** says how many teams meet at once, and **Question sets** says whether a round or a match gets a set. **Quiz format** says which of your organization's formats those sets follow: see [A stage's quiz format](#quiz-format). A hint under a choice says whether it is the usual one for these rules or has been changed for this stage.
 
 ### Scores {#scores}
 
@@ -114,11 +115,33 @@ The group **Rooms** no longer picks rooms: a division's rooms are picked in its 
 
 ### What saving does {#effect}
 
-The tile **What saving does** says what happens when you press Save: a new stage is added after the last one; a change that touches matches says how many are cleared and that the schedule's revision goes up by one. **In plain words** gives the stage's rules in short sentences while you edit.
+The tile **What saving does** says what happens when you press Save: a new stage is added after the last one; a change that touches matches says how many are cleared and that the schedule's revision goes up by one. A new quiz format for a stage that has question sets says that those sets stay as they were made. **In plain words** gives the stage's rules in short sentences while you edit.
+
+## A stage's quiz format {#quiz-format}
+
+A quiz format says what a question set is made of: its sections, and how many questions of each type go in them. Your organization sets its formats in the Question Editor, and they come to the event with the questions granted to it. The format belongs to the stage, and all of the stage's divisions share it.
+
+To change it:
+
+1. Pick the stage and press **Change this stage**.
+2. In the group **How they play**, pick the format under **Quiz format**. If the event has no formats yet, the list is not there: press **Sync** on [Question sets](sets.md#tabs) first.
+3. Read **What saving does**, then press **Save**.
+
+The command **Pick a stage's quiz format** on ++ctrl+k++ does the same without opening the form.
+
+### The default format {#format-default}
+
+Your organization's default format comes first in the list, with “(default)” after its name. A stage follows it until you pick another. If your organization makes another format its default, the stages on the default follow the new one after the next sync. If no format is the default, the list starts at “No format picked yet”: pick one before you make the stage's sets.
+
+### Sets made and matches played {#format-sets}
+
+You can change the format until the event is closed, even after matches have been played. The sets the stage has stay as they were made, so played matches and their scores do not change. Sets you make from then on follow the new format. To move a set that no match has started from to the new format, [remake it](sets.md#sets).
+
+If the list shows the stage's pick as “A format no longer synced”, this event no longer holds that format. Pick another one before you make more sets.
 
 ## One stage {#stage}
 
-Pick a stage to see it. Its tile has the buttons **Scatter quizzers** (for a round robin, a part round robin or a top-N), **Read in plain words**, **Change this stage** and **Remove stage**, and a list of its parts: **Who plays**, **Grouping**, **Kind**, **Teams a match**, **Question sets**, **Rules**, **Rooms**, **Ranking**, and **When it's made**.
+Pick a stage to see it. Its tile has the buttons **Scatter quizzers** (for a round robin, a part round robin or a top-N), **Read in plain words**, **Change this stage** and **Remove stage**, and a list of its parts: **Who plays**, **Grouping**, **Kind**, **Teams a match**, **Question sets**, **Quiz format**, **Rules**, **Rooms**, **Ranking**, and **When it's made**.
 
 !!! screenshot "director-stages-stage"
     The tile of one stage with its buttons and the list of its parts, and the Matches tile beside it.
