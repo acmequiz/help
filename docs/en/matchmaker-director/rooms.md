@@ -80,7 +80,7 @@ The tile **The package** says what a room gets: its **Schedule**, **Rosters**, *
 
 ## Allow a match {#allow}
 
-A room opens a match by itself when its time comes. To play one out of order, or when the room's clock can't be trusted, the room asks you. The ask shows on **Results**, under “Needs you”, as the room and the match number with the button “Allow”. Press it, and the room opens the match once. When the room has no network, your Allow goes on the next drive. The “Allow log” lists every Allow. See [Home](home.md#needs-you).
+A room opens a match by itself when its time comes. To play one out of order, or when the room's clock can't be trusted, the room asks you. The ask shows on **Results**, under “Needs you”, as the room and the match number with the button “Allow”. Press it, and the room opens the match once. When the room has no network, your Allow goes on the next drive. The “Allow log” lists every Allow. See [Home](home.md#day).
 
 ## Rooms that ask to move {#moves}
 

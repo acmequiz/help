@@ -36,7 +36,7 @@ The tile **Event folder** shows where everything about the event lives. The fold
 
 The tile **Takeover ready** says whether another computer can take over: by sign-in or with a readied computer. It shows **Takeover ready** or “Takeover not ready”, with when Director last checked. Director checks again at each sync. When it is not ready, the tile says why.
 
-Ready a second computer before the event. On that computer, sign in as the director, plug in this event's backup drive, open **Take over as hub** and press **Ready this computer**. It can then take over even with no internet. See [Events](events.md#ready).
+Ready a second computer before the event. On that computer, sign in as the director, plug in this event's backup drive, open **Take over as hub** and press **Ready this computer**. It can then take over even with no internet. See [Events](events.md#take-over).
 
 The tile lists the readied computers, each with when it was readied and a button to remove it. When you remove one, it can no longer take over this event, and Director makes a new takeover key for the backup drives and the cloud copy. Director then asks “Was this computer lost or stolen?” If it was, answer “Yes” and restore the event, so that old backup drives and that computer no longer open it.
 

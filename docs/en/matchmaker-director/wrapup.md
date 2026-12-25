@@ -53,7 +53,7 @@ Correct the results, for example in the [Match record](match-record.md#correct),
 Things to know before you reopen:
 
 - Reopening works without internet on this computer. The cloud copy catches up when the connection is back.
-- A room that cleared its questions takes nothing more. To play there again, see [Rooms](rooms.md#cleared).
+- A room that cleared its questions takes nothing more. To play there again, see [Rooms](rooms.md#closed).
 - Question sets lost their questions at Close. Make them again before you send them; see [Question sets](sets.md#after-close).
 - Director makes a new takeover key. A backup drive that is not plugged in keeps the old one until Director copies to it again; see [Backup and takeover](backup.md#ready).
 - An event of an archived season can't be reopened.
