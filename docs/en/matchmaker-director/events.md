@@ -95,7 +95,7 @@ A signed-in director's events are kept in a cloud copy as they change. To see th
 !!! screenshot "director-events-cloud"
     The Your events in the cloud window, with a table of events and a Delete button on each row.
 
-The table shows each event's **Event**, **Dates**, **State**, **Last synced**, **Size**, and whether it is **On this laptop**. Above it, the table **Seasons** shows your seasons in the cloud copy, with how many events each one has there. Once a year, the window opens by itself with a line that asks you to delete what you no longer need. Press **Done** to put it away for a year.
+The table shows each event's **Event**, **Dates**, **State**, **Last synced**, **Size**, and whether it is **On this computer**. Above it, the table **Seasons** shows your seasons in the cloud copy, with how many events each one has there. Once a year, the window opens by itself with a line that asks you to delete what you no longer need. Press **Done** to put it away for a year.
 
 Press **Delete** on a row to delete the cloud copy of that event. The window asks first:
 
@@ -155,7 +155,7 @@ When it is done, the window says “You are the hub”, and the event is open on
 
 ## Restore from the cloud {#restore}
 
-Use this after a lost laptop, or on a new computer. It brings a season or an event back from the cloud copy. You must be the director, signed in, with internet. It works with an ended license. On the event day, the backup drive is faster: see [Take over as hub](#take-over).
+Use this after a lost computer, or on a new computer. It brings a season or an event back from the cloud copy. You must be the director, signed in, with internet. It works with an ended license. On the event day, the backup drive is faster: see [Take over as hub](#take-over).
 
 Choose **Restore from the cloud** in the menu of the Events screen, or find it with ++ctrl+k++. It works only with no event open on this computer. When you are signed out, the Sign in window comes first.
 
