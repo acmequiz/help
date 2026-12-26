@@ -40,7 +40,7 @@ The tile “Paid and Waived teams” shows when the event takes payment, or when
 
 ## Close the event {#close}
 
-The tile **Close of event** shows while the hub runs, and always once the event is closed. It says **Not yet** with the button **Close the event**, or “Closed” with the time and how many rooms cleared their questions and text. While some rooms have not, “Tell rooms again” tells them once more. “Courier drives” lists the drives used this event, and “Forget this drive” takes one off the list. What closing does is in [Events](events.md#close).
+The tile **Close of event** shows while the hub runs, and always once the event is closed. It says **Not yet** with the button **Close the event**, or “Closed” with the time and how many rooms cleared their questions and text. While some rooms have not, “Tell rooms again” tells them once more. “Courier drives” lists the drives used this event. For a drive that is lost, press “Forget this drive”; the list keeps it, marked “Forgotten, not cleaned”. What closing does is in [Events](events.md#close).
 
 You will also see the tile without the hub running when the event was reopened, or when Director cleared its questions because nobody closed it.
 
@@ -64,17 +64,18 @@ Everything else in the list is a warning, and you can close anyway. Read these f
 
 ## If nobody closes the event {#seven-days}
 
-Close the event yourself when it is done. If nobody does, Director clears it in two steps:
+Close the event yourself when it is done. If nobody does, Director clears it in two steps. The event ends with its last day, or with its last match if that ends later.
 
-1. Seven days after the event ends, Director clears its questions, on this computer and in the rooms. The event ends with its last day, or with its last match if that ends later.
-2. From a later day on, once a day passes with no change in the event, Director also deletes the phone numbers and emails of officials and contacts, and the photos nobody approved.
+1. Seven days after the event ends, Director clears its questions, on this computer and in the rooms. This happens with or without internet.
+2. About seven days after the event ends, once an ACME server confirms the date, Director also deletes the phone numbers and emails of officials and contacts, and the photos nobody approved. This comes a day or more after the questions.
 
 Results, names and approved photos stay. You can still correct results, publish, and close the event.
 
 After the last match, the top of this screen says on which days this happens. Afterward it says what went, and when. Good to know:
 
-- Director checks the date online before it deletes the phone numbers, emails and photos. Without internet, it waits longer first.
-- An event you reopened gets seven days from the day you reopened it, or its own seven days if those end later.
+- A computer that cannot reach a server waits 30 days before it deletes the phone numbers, emails and photos, counted from the first time Director finds the event due.
+- If somebody is still changing the event, Director waits for a day with no change before it deletes them, but no more than seven days.
+- An event you reopened gets seven days from the day you reopened it, or its own seven days if those end later. So an event you reopen long after it ended is cleared seven days after you reopen it.
 - An event with no days is never cleared by itself. Set its days on [Event details](setup.md#details), or close it.
 - If the last day is far ahead by mistake, nothing is cleared until a week after that day. Director says so when the day looks wrong. Correct it on [Event details](setup.md#details).
 - If you changed an official's or contact's details on a computer without the season, those details stay until you open the event on the computer that has its season.
