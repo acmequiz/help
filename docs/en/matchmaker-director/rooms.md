@@ -9,6 +9,7 @@ Director's hub is what the rooms talk to. Rooms on Wi-Fi or Ethernet join it wit
 - Start the hub on the morning of the event.
 - See every room in a row: how it is connected, its match, its schedule and its package.
 - Send the package to all connected rooms, or send it again to one room.
+- See which rooms still hold old questions, and send them the new ones.
 - Allow a room to play a match it can't open yet.
 - Allow or refuse a room that asks to move to another computer.
 - Set a room to work only by drive, or turn Director's network off.
@@ -45,6 +46,7 @@ Each row is one room, with these columns: **Room**, **Works only by drive**, **T
 - **Transport** says how the room is connected: Wi-Fi, Ethernet, QuizNet, Sneaker Net, or “Not connected”.
 - **Match** says whether a match is open in the room, or in progress.
 - **Schedule** says whether the room has the latest schedule, an older one, or none yet.
+- **Package** says which package the room holds, and whether you need to send it again. See [Rooms with old questions](#old-questions).
 - **Last message** and **Last drive** say how long ago the room was heard, and when the courier’s drive last carried something for it.
 
 A room that has not sent a message for a minute is shown as not connected. A room on Sneaker Net is read from the courier’s drive. Press a room’s name to pick it. If the event has no rooms yet, the screen says so, and points to Setup.
@@ -68,11 +70,21 @@ The tile under the board is named for the room you picked. It repeats the room�
 
 These buttons are here:
 
-- “Send the package again” sends the package to a room that is connected. Later changes go out as revisions, not a new package, so send it again only to a room whose computer was replaced. For a room that is not connected, the tile says that its package goes on the courier’s drive.
+- “Send the package again” sends the room its package. Later changes go out as revisions, not a new package, so send it again only to a room whose computer was replaced or whose question sets changed. The button shows for a connected room. For a room that is not connected, it shows only when the room has [old questions](#old-questions); otherwise the tile says that its package goes on the courier’s drive.
 - “Release the room” and “Forget this computer” appear when a computer has joined as this room. Release stops Director taking that computer’s messages and drive files for the room. Forget also clears what Director knows about the computer, and the room’s computer joins again as a new one. Each asks you to confirm first.
 
 !!! screenshot "director-rooms-room"
     The tile of a picked room with its details and its buttons.
+
+### Rooms with old questions {#old-questions}
+
+When you make a question set again, the rooms that already have their package still hold the old questions. Director does not send the new ones by itself. The room’s line under **Package** and in its tile then ends with “the question sets changed since its last package; send the package again” (or “send the package and the spares again”). While the hub runs, **Results** says it too, under “Needs you”; see [Home](home.md#needs-you). You see this only for a room that still has a match to play with one of those sets, and also when such a set was never sent to the room.
+
+1. Send the package before the room’s next match. Pick the room and press “Send the package again”, or press “Send the package to” the room’s name under “Needs you”.
+2. A room that is not connected has the button too. Its package goes when the room connects, or on the courier’s next drive.
+3. The line then says that, until the new package gets there, the room plays the old questions. It also takes no new schedule until then.
+
+The note goes away when Director hears that the room has the whole new package. For a room on Sneaker Net, that is when the courier’s drive comes back from the room.
 
 ### The package {#package}
 

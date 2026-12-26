@@ -45,6 +45,7 @@ While the hub runs, Home also shows these tiles above Getting ready. They go awa
 A row appears in **Needs you** when a room is behind, or when a result or a ruling needs your decision:
 
 - A room that is online but behind the schedule has the button “Send the package to” the room's name. A room that works only by drive says it gets the package on the courier's drive.
+- A room that holds a package from before its question sets changed plays the old questions until it gets the new one. Press “Send the package to” the room's name, also when the room is not connected. The row then says that the new package is waiting to go. See [Rooms](rooms.md#old-questions).
 - A result a room sent for a match that a re-plan moved is kept for you. Press “Count” to count it, “Set aside” to keep it out of the standings, or “Re-plan” to open the re-plan for that match.
 - A result that arrives after the event is closed waits whole. Press “Enter as correction” to enter it as a correction.
 - A result for a match a re-plan took out counts toward nothing. Press “Got it” to take it off the list. A result kept from another room offers “Count this one”, and one kept because its match was recorded as forfeited offers “Use the room's result”. Each asks first.
