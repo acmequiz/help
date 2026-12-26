@@ -2,7 +2,7 @@
 
 A helper's computer is a second computer with Director that has joined the event's hub as a helper. It shows one thing only: the event's check-in, and the event's photos. It keeps nothing of the event on the computer, and the hub refuses any other command from it. Use it to let someone mark teams in at the door while you work at the head table.
 
-To make a computer a helper, give its owner the hub's address and the Event Code from [Helpers](helpers.md) or the director's sheet. They choose **Join as a helper** on the Events screen, and you allow them on the [Event Code page](helpers.md#event-code). See [Events](events.md#join-as-helper).
+To make a computer a helper, give its owner the hub's address and the Event Code from [Helpers](helpers.md) or the director's sheet. They choose **Join as a helper** in the menu, and you allow them on the [Event Code page](helpers.md#event-code). See [Events](events.md#join-as-helper).
 
 ## What you can do here {#what}
 
@@ -13,10 +13,10 @@ To make a computer a helper, give its owner the hub's address and the Event Code
 
 ## The frame {#frame}
 
-The left of the screen is a small menu with the group **Helper** and two screens, **Check-in** and **Photos**. The status bar says “Helper” and the helper's name, and whether the hub is reached: “Connected to the hub”, or “Reconnecting to the hub…”. A note under the menu says that a helper has Check-in and Photos only. At the bottom is **Leave the event**. It asks first, “Leave the event?”, and tells you how many check-ins have not reached the hub yet, because they are lost if you leave. Press **Stay** to go back, or **Leave**.
+The left of the screen is a small menu with the group **Helper** and two screens, **Check-in** and **Photos**. The top bar says “Helper” and the helper's name, and whether the hub is reached: “Connected to the hub”, or “Reconnecting to the hub…”. A note under the menu says that a helper has Check-in and Photos only. At the bottom is **Leave the event**. It asks first, “Leave the event?”, and tells you how many check-ins have not reached the hub yet, because they are lost if you leave. Press **Stay** to go back, or **Leave**.
 
 !!! screenshot "director-helper-frame"
-    A helper's computer with the Check-in screen, the Helper menu and the status bar.
+    A helper's computer with the Check-in screen, the Helper menu and the top bar.
 
 ## Check-in {#check-in}
 

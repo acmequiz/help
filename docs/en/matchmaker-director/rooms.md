@@ -1,6 +1,6 @@
 # Rooms
 
-Rooms is where you watch the rooms of the event while the day runs. It shows which rooms are connected, which match each one has open, whether it holds the latest schedule, and what has gone to it. You also send a room its package from here, and decide whether a room works only by drive.
+Rooms is the lower part of **Results**, in the **Current event** group of the menu. It is where you watch the rooms of the event while the day runs. It shows which rooms are connected, which match each one has open, whether it holds the latest schedule, and what has gone to it. You also send a room its package from here, and decide whether a room works only by drive.
 
 Director's hub is what the rooms talk to. Rooms on Wi-Fi or Ethernet join it with the Event Code on their room sheets. A room on Sneaker Net does not join; the courier carries its package and its results on a drive.
 
@@ -17,12 +17,12 @@ Director's hub is what the rooms talk to. Rooms on Wi-Fi or Ethernet join it wit
 
 ## Start the hub {#hub}
 
-Until the hub runs, the screen says “The hub isn’t running”. Press “Start the hub” on the head-table computer on the morning of the event. Rooms on Wi-Fi or Ethernet need this computer on the same network. Each room gets the day’s package as it joins. A room on Sneaker Net gets its package on the courier’s first drive.
+Until the hub runs, this part of Results says “The hub isn’t running”. Press “Start the hub” on the head-table computer on the morning of the event. Rooms on Wi-Fi or Ethernet need this computer on the same network. Each room gets the day’s package as it joins. A room on Sneaker Net gets its package on the courier’s first drive.
 
 !!! screenshot "director-rooms-hub-off"
-    The Rooms screen before the hub starts, with the Start the hub button.
+    The Rooms part of Results before the hub starts, with the Start the hub button.
 
-If Director cannot start the hub, it says why under the button, and the same reason shows in the status bar.
+If Director cannot start the hub, it says why under the button, and the same reason shows in a band at the top of the window.
 
 ### Kiosks and rooms find the hub {#find}
 
@@ -39,7 +39,7 @@ The hub's address is on the director's sheet and on the [Helpers](helpers.md) sc
 
 ## The room board {#board}
 
-Once the hub runs, the tile **Room board** lists the rooms of the event. Its heading line says whether the hub is on, and gives the hub check. The Event Code is in the status row at the top of the window; read it to a room that is joining. The hub check is a short number each room can compare with its own screen to be sure it has found this hub and not another.
+Once the hub runs, the tile **Room board** lists the rooms of the event. Its heading line says whether the hub is on, and gives the hub check. The Event Code is in the top bar; read it to a room that is joining. The hub check is a short number each room can compare with its own screen to be sure it has found this hub and not another.
 
 Each row is one room, with these columns: **Room**, **Works only by drive**, **Transport**, **Match**, **Schedule**, **Package**, **Last message** and **Last drive**.
 
@@ -49,20 +49,20 @@ Each row is one room, with these columns: **Room**, **Works only by drive**, **T
 - **Package** says which package the room holds, and whether you need to send it again. See [Rooms with old questions](#old-questions).
 - **Last message** and **Last drive** say how long ago the room was heard, and when the courier’s drive last carried something for it.
 
-A room that has not sent a message for a minute is shown as not connected. A room on Sneaker Net is read from the courier’s drive. Press a room’s name to pick it. If the event has no rooms yet, the screen says so, and points to Setup.
+A room that has not sent a message for a minute is shown as not connected. A room on Sneaker Net is read from the courier’s drive. Press a room’s name to pick it. If the event has no rooms yet, it says “This event has no rooms yet. Add them on Event details.” See [Event details](setup.md#details).
 
 !!! screenshot "director-rooms-board"
-    The Room board with its rooms and the hub check, and the Event Code in the status row above.
+    The Room board with its rooms and the hub check, and the Event Code in the top bar above.
 
 Press **Send the package to all connected rooms** to send every connected room what it should have now.
 
 ## A new Event Code {#new-code}
 
-Make a new Event Code when someone is trying codes: the boxes in the status row turn gold, and a band says that someone is trying Event Codes. While the hub runs and the event is not closed, the button **New Event Code** is next to the Rooms heading.
+Make a new Event Code when someone is trying codes: the Event Code boxes in the top bar turn gold, and a band says that someone is trying Event Codes. While the hub runs and the event is not closed, the button **New Event Code** is next to the Rooms heading.
 
 Press it. Director asks “Make a new Event Code?” and says that the old code stops working at once. Rooms, Kiosk screens, NextGEN computers and helpers that are connected now stay connected. One that connects again later, after a restart or a dropped network, needs the new code typed in. Press **Make a new Event Code** to go ahead, or **Cancel** to change nothing.
 
-When it is done, a line says “New Event Code made.” The new code shows in the status row at the top of the window. Give it to each room that connects from now on, and print the director's sheet again; see [Printing](printing.md#sheet).
+When it is done, a line says “New Event Code made.” The new code shows in the top bar. Give it to each room that connects from now on, and print the director's sheet again; see [Printing](printing.md#sheet).
 
 ## The picked room {#room}
 
@@ -78,7 +78,7 @@ These buttons are here:
 
 ### Rooms with old questions {#old-questions}
 
-When you make a question set again, the rooms that already have their package still hold the old questions. Director does not send the new ones by itself. The room’s line under **Package** and in its tile then ends with “the question sets changed since its last package; send the package again” (or “send the package and the spares again”). While the hub runs, **Results** says it too, under “Needs you”; see [Home](home.md#needs-you). You see this only for a room that still has a match to play with one of those sets, and also when such a set was never sent to the room.
+When you make a question set again, the rooms that already have their package still hold the old questions. Director does not send the new ones by itself. The room’s line under **Package** and in its tile then ends with “the question sets changed since its last package; send the package again” (or “send the package and the spares again”). While the hub runs, **Results** says it too, under “Needs you”; see [Needs you](home.md#needs-you). You see this only for a room that still has a match to play with one of those sets, and also when such a set was never sent to the room.
 
 1. Send the package before the room’s next match. Pick the room and press “Send the package again”, or press “Send the package to” the room’s name under “Needs you”.
 2. A room that is not connected has the button too. Its package goes when the room connects, or on the courier’s next drive.
@@ -92,11 +92,11 @@ The tile **The package** says what a room gets: its **Schedule**, **Rosters**, *
 
 ## Allow a match {#allow}
 
-A room opens a match by itself when its time comes. To play one out of order, or when the room's clock can't be trusted, the room asks you. The ask shows on **Results**, under “Needs you”, as the room and the match number with the button “Allow”. Press it, and the room opens the match once. When the room has no network, your Allow goes on the next drive. The “Allow log” lists every Allow. See [Home](home.md#day).
+A room opens a match by itself when its time comes. To play one out of order, or when the room's clock can't be trusted, the room asks you. The ask shows on **Results**, under “Needs you”, as the room and the match number with the button “Allow”. Press it, and the room opens the match once. When the room has no network, your Allow goes on the next drive. The “Allow log” lists every Allow. See [Results](home.md#day).
 
 ## Rooms that ask to move {#moves}
 
-When a room is started on a different computer, it asks to move. The tile “Rooms asking to move to another computer” shows the request with a number to compare. Read the number on the new computer’s screen; if the two match, press “Allow”, and if you do not know the computer, press “Refuse”. The old computer then stops being the room.
+When a room is started on a different computer, it asks to move. While the hub runs, the request shows in **Needs you** on Results, with a number to compare. Read the number on the new computer’s screen; if the two match, press “Allow”, and if you do not know the computer, press “Refuse”. The old computer then stops being the room.
 
 ## Works only by drive, and Director’s network {#drive}
 
@@ -135,7 +135,8 @@ At Close each room deletes its questions and Bible text, and its row reads “Cl
 
 ## See also {#see-also}
 
+- [Results](home.md)
 - [Schedule](schedule.md)
-- [Event setup](setup.md)
+- [Event setup and Event details](setup.md)
 - [Messages and help](messages.md)
 - [Kiosk](kiosk.md)

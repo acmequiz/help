@@ -52,5 +52,5 @@ Some things never go through the outbox: the Event Code, the event key and the q
 ## See also {#see-also}
 
 - [Publish](publish.md): what goes to the website.
-- [Home](home.md): the outbox on the day's screen.
+- [Results](home.md): the day, and what waits to go to the rooms.
 - [Events](events.md): your events in the cloud.

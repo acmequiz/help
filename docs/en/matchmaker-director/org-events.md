@@ -10,10 +10,10 @@ Org events shows every event of your organization, read from the cloud copies: s
 
 ## Open Org events {#open}
 
-On the Events screen, the tile **Org events** (marked Read-only) has the button **Open Org events**. The tile shows only to an org admin. It needs internet, because Org events reads the cloud copies; a phone's hotspot works. With an event open, go to Events first. If your account is not an admin of an org, the screen says so, and when you are signed out it asks you to sign in.
+On **Event Schedule**, the tile **Org events** (marked Read-only) has the button **Open Org events**. The tile shows only to an org admin. It needs internet, because Org events reads the cloud copies; a phone's hotspot works. With an event open, go to **Event Schedule** first. If your account is not an admin of an org, the screen says so, and when you are signed out it asks you to sign in.
 
 !!! screenshot "director-org-events-tile"
-    The Events screen with the Org events tile and its Open Org events button.
+    Event Schedule with the Org events tile and its Open Org events button.
 
 ## All org events {#all}
 

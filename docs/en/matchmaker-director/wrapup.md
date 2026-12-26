@@ -12,7 +12,7 @@ Wrap-up is where you finish the event. You check that the results are on the sit
 
 ## Finish the event, step by step {#steps}
 
-1. See that every match has its result, and that each protest has its ruling. On Results, “Needs you” lists what waits for you; see [Home](home.md#day).
+1. See that every match has its result, and that each protest has its ruling. On Results, “Needs you” lists what waits for you; see [Results](home.md#day).
 2. If live publishing is off, press “Publish all results”.
 3. Look over the paid and waived teams, if your event takes payment.
 4. Plug in the backup drive, so that it is up to date.

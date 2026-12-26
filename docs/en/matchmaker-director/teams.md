@@ -17,7 +17,7 @@ The tile **Teams** lists the teams, with a count such as “8 teams · 32 quizze
 !!! screenshot "director-teams-list"
     The Teams screen with the Teams tile: the division buttons, and the table of teams with their church, quizzers and status.
 
-If the event has no division yet, **Add a team by hand** is off, and a line says to add a division in Event setup first. With no teams yet, the list says so.
+If the event has no division yet, **Add a team by hand** is off, and a line says “Add a division on Stages first.” With no teams yet, the list says so.
 
 ## Get teams from the site {#site}
 
@@ -72,6 +72,6 @@ With no team picked, the tile **What Director keeps** takes the place of the tea
 ## See also {#see-also}
 
 - [Check-in](checkin.md)
-- [Home](home.md)
+- [Results](home.md)
 - [Getting started](getting-started.md)
 - [Keys](keys.md)

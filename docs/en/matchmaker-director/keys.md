@@ -14,14 +14,14 @@ These keys work on every screen of MatchMaker Director. A screen with keys of it
 - ++question++ opens the help when you are not typing in a field. In a field, the key types the character.
 - ++esc++ closes the help, when the help has the focus.
 
-The **? Help** button in the status bar does the same as ++f1++. The help opens at the right of the window, and what you were doing stays as it was.
+The “?” button at the top right of the window does the same as ++f1++. The help opens at the right of the window, and what you were doing stays as it was.
 
 ## Search commands {#search}
 
-Press ++ctrl+k++ (++cmd+k++ on a Mac), or choose **Search commands** in the status bar, to open a list of every command you may run. Press ++ctrl+k++ again to close it.
+Press ++ctrl+k++ (++cmd+k++ on a Mac), or choose **Search commands** in the top bar, to open a list of every command you may run. Press ++ctrl+k++ again to close it.
 
 !!! screenshot "director-keys-search"
-    The Search commands window over the Home screen, with the box What do you want to do? and the list of commands in groups.
+    The Search commands window over the Results screen, with the box What do you want to do? and the list of commands in groups.
 
 1. Type what you want to do, in the box **What do you want to do?** The list keeps the commands that match.
 2. Press ++up++ and ++down++ to choose one.
