@@ -222,7 +222,7 @@ Close the event when the last result is in. Open **Wrap-up**, find the tile **Cl
 
 **What closing does** says: rooms clear their questions and Bible text now, and the schedule, check-in, results and notes lock. Only corrections, each with a reason, and protest rulings can change the event after that. A result a room sends later waits in Needs you, and you can enter it as a correction. The event stays on this computer until you delete it.
 
-**Before you close** lists each check: protests that wait for a ruling, matches not played, results that wait for your decision, stages held back, and anything waiting in the outbox or not yet on the backup drive. A check that fails is a warning, and you can still close. Read them first.
+**Before you close** lists each check: protests that wait for a ruling, matches not played, results that wait for your decision, stages held back, and anything waiting in the outbox or not yet on the backup drive. A protest that waits for a ruling turns the button off until it is ruled. Every other check that fails is a warning, and you can still close. Read them first; see [Wrap-up](wrapup.md#before-close).
 
 You can reopen a closed event from **Wrap-up**; see [Wrap-up](wrapup.md#reopen). Corrections stay possible from each match record. Press **Close the event** to close, or **Cancel** to change nothing.
 
