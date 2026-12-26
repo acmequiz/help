@@ -15,12 +15,12 @@ Schedule shows every match of the event: which teams meet, in which room, in whi
 
 ## The tabs and the toolbar {#toolbar}
 
-The screen has four tabs: **By room**, **By team** and **By round** show the matches three ways, and **Days and rounds** plans the days (see [Days and rounds](#days-rounds)). Use ++left++ and ++right++ to move between them. A warning mark on **Days and rounds** says a round runs into the next one.
+The screen has five tabs: **By room**, **By team** and **By round** show the matches three ways, **Days and rounds** plans the days (see [Days and rounds](#days-rounds)), and **Officials & Helpers** puts officials in rooms (see [Officials and helpers](#officials)). Use ++left++ and ++right++ to move between them. A warning mark on **Days and rounds** says a round runs into the next one.
 
 On the three tabs that show matches, a line at the top says when each day ends, with ▲ and the minutes over when a day runs past its finish-by time. Its button **Change day settings** opens Days and rounds. The bar under it has two filters: **Division**, to show one division or all, and **Room group**, to show one group of rooms or all. The filter for room groups shows only for an event that was set up with room groups. The bar says which revision of the plan you are looking at, such as “Revision 3”. On its right are three buttons: **Re-plan**, **Blank schedule** and **Generate**.
 
 !!! screenshot "director-schedule-toolbar"
-    The Schedule screen's four tabs and its toolbar: the two filters, the revision, and the three buttons.
+    The Schedule screen's five tabs and its toolbar: the two filters, the revision, and the three buttons.
 
 With no matches yet, the screen says so, and points to Generate on a stage, or Blank schedule.
 
@@ -131,6 +131,17 @@ With two or more divisions and a day planned by time, the tile **Plan by divisio
 
 !!! screenshot "director-schedule-plan"
     The Plan by division tile with the split proposed for two divisions.
+
+## Officials and helpers {#officials}
+
+The tab **Officials & Helpers** says who does which job in each room and round. The grid **Officials by room and round** has a place for the **Quizmaster**, the **Scorekeeper**, the **Content judge** and the **Room runner**. The rooms come from [Event details](setup.md#details), and the officials from the season's list.
+
+1. Under **Put an official in a room**, pick the **Job**, the **Official**, the **Room** and the **Round**, then press **Put in room**. A content judge or a room runner can take all rooms, and every job can take all rounds. A round of its own replaces the all-rounds official for that round only.
+2. **Who is put where** lists what you have done. Press **Delete** on a line to take it away.
+
+A warning mark on the tab says that one person is put in two rooms in the same round.
+
+The officials marked as helpers are listed under **Helpers**. They join with the Event Code, and you allow each one; see [Helpers](helpers.md). **Phones for the day** shows the phones of the officials in rooms and of the helpers. A phone is never kept for an official under 18.
 
 ## Keys {#keys}
 

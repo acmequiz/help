@@ -15,7 +15,7 @@ A second start happens when you open Director, for example by double-clicking it
 **Director was already open.** This is the window you had. Only one copy runs at a time, so the second start closed itself and nothing changed.
 
 !!! screenshot "director-came-to-front-band"
-    The Home screen with the gold band at the top saying Director was already open, and its Dismiss button.
+    The Results screen with the gold band at the top saying Director was already open, and its Dismiss button.
 
 Press **Dismiss** to put the band away. You have nothing else to do: your event, and everything on it, is as you left it.
 
@@ -32,7 +32,7 @@ If Director closed unexpectedly, the next time you open it a **Crash report** ba
 - **Send report** sends it. The band then says “Crash report sent”, with a Dismiss button. When the computer is offline, the band says “Crash report saved” instead, and the report goes by itself when the computer is online again.
 - **Don't send** puts the band away without sending anything.
 
-Open your event from the Events screen as usual.
+Open your event from **Event Schedule** as usual.
 
 ## Keys {#keys}
 

@@ -11,7 +11,7 @@ Standings shows how the teams and the quizzers rank on one stage. It counts a ma
 - Preview a different ranking, and keep it only if you like it.
 - Read a room's result file that did not come over the network.
 - Open the record of any match that counted, and the protests.
-- Print the standings of the stage.
+- Print the standings of a stage, on [Print and export](printing.md).
 
 ## The table {#table}
 
@@ -72,7 +72,7 @@ The button **Read a result file** is for a room that is off the network. Its com
 
 ## Protests and printing {#protests}
 
-The button **Protests** opens the list of protests recorded at the head table; the count of those still waiting for a ruling shows on the button. See [Match record](match-record.md#protests) for how to record and settle a protest. The button **Print and export** opens the print window with this stage's standings ready; see [Printing](printing.md).
+The button **Protests** opens the list of protests recorded at the head table; the count of those still waiting for a ruling shows on the button. See [Match record](match-record.md#protests) for how to record and settle a protest. To print a stage's standings, choose **Print and export** in the menu and pick the stage; see [Printing](printing.md).
 
 ## Keys {#keys}
 

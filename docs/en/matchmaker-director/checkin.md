@@ -31,7 +31,7 @@ The buttons under **Show** narrow the list by mark: All, Not here, Absent or Her
 !!! screenshot "director-checkin-teams"
     The Teams tile with the search box, the Show buttons and the table of teams.
 
-With no teams yet, the list says so and points to the Teams screen. If there is no division yet, **Add a walk-in or late team** is off, and a line says to add a division in Event setup first.
+With no teams yet, the list says so and points to the Teams screen. If there is no division yet, **Add a walk-in or late team** is off, and a line says “Add a division on Stages first.”
 
 ## Mark a team {#mark}
 
@@ -81,6 +81,6 @@ Under **Quizzers**, give each quizzer a **First name**, a **Last name or initial
 
 ## See also {#see-also}
 
-- [Home](home.md)
+- [Results](home.md)
 - [Getting started](getting-started.md)
 - [Keys](keys.md)

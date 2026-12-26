@@ -26,7 +26,7 @@ With Google, press **Sign in with Google**. Your own web browser opens; finish s
 
 Signing in needs internet; a phone's hotspot works. With no internet, your events still open and run.
 
-When you are signed in, the window says **Signed in** and shows your account: your **Email**, how you signed in (**Signed in with**), your **Director's license**, and **Org admin of**. Press **Done**. The account button at the top right now shows your name.
+When you are signed in, the window says **Signed in** and shows your account: your **Email**, how you signed in (**Signed in with**), your **Director's license**, and **Org admin of**. Press **Done**. The account button at the top right now shows your initials.
 
 ## Your license {#license}
 
@@ -36,7 +36,7 @@ Press **Check the license now** to ask again. Director keeps the last answer on 
 
 ## The account menu {#account-menu}
 
-Press your name at the top right of the window to open the **Account** menu.
+Press your initials at the top right of the window to open the **Account** menu.
 
 !!! screenshot "director-account-menu"
     The Account menu open under the account button, with the license, Org admin of, and the buttons.

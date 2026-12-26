@@ -1,6 +1,6 @@
 # Events
 
-The Events screen lists the events on this computer. From here you make a new event, open one, copy one, save one for support, and take events off this computer. The cloud copy of your events, taking over from a failed hub, restoring after a lost computer, joining as a helper and closing an event start from here or from the menu.
+**Event Schedule**, in the **Season** group of the menu, lists the events on this computer. From here you make a new event, open one, copy one, save one for support, and take events off this computer. The cloud copy of your events, taking over from a failed hub, restoring after a lost computer, joining as a helper and closing an event start from here or from the menu.
 
 ## What you can do here {#what}
 
@@ -15,14 +15,15 @@ The Events screen lists the events on this computer. From here you make a new ev
 
 ## The events list {#events-list}
 
-The list is grouped by season, and events that belong to no season sit under **Events not in a season**. Each row shows the event, its **Date** and its **State**.
+The **Season** box above the list picks whose events show: an open season, one under **Past seasons**, or **Events not in a season**. Each row shows the event, its **Date**, its **Place**, its **State** and whether it is **On the site**.
 
 !!! screenshot "director-events-list"
-    The Events screen with two events in the list, and the New event and Remove events buttons at the top.
+    Event Schedule with the Season box, two events in the list, and the New event and Remove events buttons at the top.
 
 Each row has these buttons:
 
 - **Open** opens the event on its next step. It is off when the event's folder cannot be found; the row then says “Folder not found”.
+- **Details** opens the event's details: its name, days and rooms. See [Event details](setup.md#details).
 - **Export for support** saves the event as one file. See [Export for support](#export).
 - **Delete** deletes the event from this computer, and from the cloud copy when it has one. See [Delete an event](#delete-event).
 - **Save photos** saves the event's photos to a folder you choose.
@@ -129,7 +130,7 @@ If you restored the season on another computer, its cloud copy belongs to that c
 
 When an event is finished and complete in the cloud copy, you can take it off this computer to free space. The cloud copy stays, and Restore brings the event back.
 
-Press **Remove events…** at the top of the Events screen. When the season's last event is over, a band on the screen offers the same window.
+Press **Remove events…** at the top of **Event Schedule**. When the season's last event is over, a band on the screen offers the same window.
 
 !!! screenshot "director-events-remove"
     The Remove events from this computer window, with a row for each event and the What happens box.
@@ -144,7 +145,7 @@ Press the button at the bottom, which reads “Remove 2 events from this compute
 
 Use this when the hub computer fails during an event. This computer runs the event from the backup drive instead. Only the event's director can take over, in one of two ways: by signing in, which needs internet (a phone's hotspot works), or on a computer that was readied for this event, which takes over with no internet.
 
-Choose **Take over as hub** in the menu of the Events screen, or find it with ++ctrl+k++. It works with no event open, and it is not in the menu once an event is open.
+Choose **Take over as hub** in the menu, under **This computer**, or find it with ++ctrl+k++. It works with no event open, and it is not in the menu once an event is open.
 
 !!! screenshot "director-events-take-over"
     The Take over as hub window on its first step, with the list of backup drives and the Next button.
@@ -173,7 +174,7 @@ When a computer takes over your event with no internet, Director emails you, say
 
 Use this after a lost computer, or on a new computer. It brings a season or an event back from the cloud copy. You must be the director, signed in, with internet. It works with an ended license. On the event day, the backup drive is faster: see [Take over as hub](#take-over).
 
-Choose **Restore from the cloud** in the menu of the Events screen, or find it with ++ctrl+k++. It works only with no event open on this computer. When you are signed out, the Sign in window comes first.
+Choose **Restore from the cloud** in the menu, under **This computer**, or find it with ++ctrl+k++. It works only with no event open on this computer. When you are signed out, the Sign in window comes first.
 
 When you sign in on a computer that has no season, and your cloud copy holds one, Event Schedule shows a line that offers to restore it. Press **Restore from the cloud…** to open the window, or “Not now” to put the line away until your next sign-in.
 
@@ -228,7 +229,7 @@ You can reopen a closed event from **Wrap-up**; see [Wrap-up](wrapup.md#reopen).
 
 ## Join as a helper {#join-as-helper}
 
-Use this on a second computer at the event to help with check-in. No account is needed. Choose **Join as a helper** in the menu of the Events screen, or find it with ++ctrl+k++. It works only with no event open on that computer. This computer must be on the event's network, the one the rooms use.
+Use this on a second computer at the event to help with check-in. No account is needed. Choose **Join as a helper** in the menu, under **This computer**, or find it with ++ctrl+k++. It works only with no event open on that computer. This computer must be on the event's network, the one the rooms use.
 
 !!! screenshot "director-events-join"
     The Join an event as a helper window, with the hubs on this network, the Event Code and the name box.

@@ -10,9 +10,11 @@ Print and export makes the documents Director prints for the paper: a sheet for 
 - Save the same information as CSV text for a spreadsheet.
 - Print the Director's sheet with the Event Code for the head table.
 
-## Open the window {#open}
+## Open Print and export {#open}
 
-Choose **Print and export** in the **Current event** group of the menu, or press the same button on the Schedule or on Standings, which opens the window with that screen's document ready. ++ctrl+k++ finds Print by name. The window is a window over your screen, so you can close it and go on where you were.
+Choose **Print and export** in the **Current event** group of the menu; ++ctrl+k++ finds Print by name. The screen lists what the event can print, under **Before play**, **During play** and **After play**. An item that is “Not ready” says what it waits on, with a button such as “Open Stages”. An item that is not built yet says so.
+
+Each ready item has **Preview**, **PDF** and **Print**, and **CSV** where it is a list. Preview opens a window over the screen with the pages. The other buttons open the same window and do their work once the pages are made. Where an item asks for a stage, pick it first.
 
 !!! screenshot "director-printing-dialog"
     The Print and export window: the Document list at the left, the pickers under it, the Format choice, and the preview of the pages at the right.
