@@ -26,6 +26,16 @@ The tab **Reporter** lets people at the event send pictures from their phones. A
 - A picture or name that is deleted in the cloud stays in the hosting's own backups for up to 7 days, then it is gone.
 - If Director says the Reporter record on this computer is damaged, turn Reporter on again. It starts with a new code, and the old code ends on the event's last day.
 
+Turning Reporter off, in any way, deletes the pictures that Director has not picked up from phones yet.
+
+### When another computer runs the event {#reporter-moved}
+
+On a computer that no longer runs the event, for example after another computer took over, the tab only says to use Reporter on the computer that runs it now. If Reporter may still be on for phones from this computer, the button **Turn Reporter off for phones** shows. It asks first, because it also turns Reporter off for the computer that runs the event: phones can send no more pictures until Reporter is turned on there, and pictures that Director has not picked up yet are deleted.
+
+On the computer that runs the event, the tab says when Reporter was turned off for it. Turn Reporter on there to open it again. If the tab says that the page for this event has ended, first change the event's last day to today or later, then turn Reporter on.
+
+If Reporter is still on for phones and it can't be turned off now, the tab says why, for example that there is no internet or that the person who turned it on has to sign in.
+
 ## Event details {#details}
 
 Event details is not in the menu. To open it, go to Event Schedule and press **Details** on the event's row. **Back to Events** takes you back to the list.
