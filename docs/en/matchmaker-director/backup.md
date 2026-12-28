@@ -99,7 +99,7 @@ If Director's notes about the backup drives are damaged, the tile says so. Plug 
 
 ## The director's sheet {#sheet}
 
-The tile **Director’s sheet** makes one page for the head table. It holds the Event Code, the hub check, the rooms and the backup drive. Press **Print the director’s sheet**. It prints only and never saves a file. The hub's first start makes the Event Code; until then the tile says so and offers **Open Rooms**, which opens [Results](rooms.md#hub), where you start the hub. Read more in [Printing](printing.md#sheet).
+The tile **Director’s sheet** makes one page for the head table. It holds the Event Code, the hub check, the rooms and the backup drive. Press **Print the director’s sheet**. It prints only and saves no file. The hub's first start makes the Event Code; until then the tile says so and offers **Open Rooms**, which opens [Results](rooms.md#hub), where you start the hub. Read more in [Printing](printing.md#sheet).
 
 !!! screenshot "director-backup-sheet"
     The Director's sheet tile with its Print the director's sheet button.

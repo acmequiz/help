@@ -15,7 +15,7 @@ A tournament room is this laptop's place in a tournament run from the head table
 
 Press **Settings** at the bottom of the board, then **Tournament room** in the list on the left, under Matches. Ctrl+K also finds it. The panel is called **Join the event**.
 
-![The Join the event panel with the head table address filled in and the Join code field empty, before joining.](../assets/en/room-join.png)
+![The Join the event panel with the head table address filled in and the Event Code field empty, before joining.](../assets/en/room-join.png)
 
 ## Join the event {#join}
 

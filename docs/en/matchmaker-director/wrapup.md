@@ -40,7 +40,7 @@ The tile “Paid and Waived teams” shows when the event takes payment, or when
 
 ## Close the event {#close}
 
-The tile **Close of event** shows while the hub runs, and always once the event is closed. Close also turns [Reporter](setup.md#reporter) off; if that can't be done now, Director says why. It says **Not yet** with the button **Close the event**, or “Closed” with the time and how many rooms cleared their questions and text. While some rooms have not, “Tell rooms again” tells them once more. “Courier drives” lists the drives used this event. For a drive that is lost, press “Forget this drive”; the list keeps it, marked “Forgotten, not cleaned”. What closing does is in [Events](events.md#close).
+The tile **Close of event** shows while the hub runs, and always once the event is closed. It says **Not yet** with the button **Close the event**, or “Closed” with the time and how many rooms cleared their questions and text. While some rooms have not, “Tell rooms again” tells them once more. “Courier drives” lists the drives used this event. For a drive that is lost, press “Forget this drive”; the list keeps it, marked “Forgotten, not cleaned”. What closing does is in [Events](events.md#close). Close also turns [Reporter](setup.md#reporter) off; if that can't be done now, Director says why.
 
 You will also see the tile without the hub running when the event was reopened, or when Director cleared its questions because nobody closed it.
 
