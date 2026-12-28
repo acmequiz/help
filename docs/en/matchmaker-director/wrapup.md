@@ -40,7 +40,7 @@ The tile “Paid and Waived teams” shows when the event takes payment, or when
 
 ## Close the event {#close}
 
-The tile **Close of event** shows while the hub runs, and always once the event is closed. It says **Not yet** with the button **Close the event**, or “Closed” with the time and how many rooms cleared their questions and text. While some rooms have not, “Tell rooms again” tells them once more. “Courier drives” lists the drives used this event. For a drive that is lost, press “Forget this drive”; the list keeps it, marked “Forgotten, not cleaned”. What closing does is in [Events](events.md#close).
+The tile **Close of event** shows while the hub runs, and always once the event is closed. Close also turns [Reporter](setup.md#reporter) off; if that can't be done now, Director says why. It says **Not yet** with the button **Close the event**, or “Closed” with the time and how many rooms cleared their questions and text. While some rooms have not, “Tell rooms again” tells them once more. “Courier drives” lists the drives used this event. For a drive that is lost, press “Forget this drive”; the list keeps it, marked “Forgotten, not cleaned”. What closing does is in [Events](events.md#close).
 
 You will also see the tile without the hub running when the event was reopened, or when Director cleared its questions because nobody closed it.
 
@@ -74,6 +74,8 @@ Results, names and approved photos stay. You can still correct results, publish,
 After the last match, the top of this screen says on which days this happens. Afterward it says what went, and when. Good to know:
 
 - A computer that cannot reach a server waits 30 days before it deletes the phone numbers, emails and photos, counted from the first time Director finds the event due.
+- If a file can't be rewritten, Director tries again the next time it looks.
+- A backup drive that holds a newer copy of the event than this computer keeps its phone numbers and emails. [Backup and takeover](backup.md#drive-problem) names each such drive.
 - If somebody is still changing the event, Director waits for a day with no change before it deletes them, but no more than seven days.
 - An event you reopened gets seven days from the day you reopened it, or its own seven days if those end later. So an event you reopen long after it ended is cleared seven days after you reopen it.
 - An event with no days is never cleared by itself. Set its days on [Event details](setup.md#details), or close it.

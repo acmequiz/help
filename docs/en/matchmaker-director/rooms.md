@@ -73,6 +73,8 @@ These buttons are here:
 - “Send the package again” sends the room its package. Later changes go out as revisions, not a new package, so send it again only to a room whose computer was replaced or whose question sets changed. The button shows for a connected room. For a room that is not connected, it shows only when the room has [old questions](#old-questions); otherwise the tile says that its package goes on the courier’s drive.
 - “Release the room” and “Forget this computer” appear when a computer has joined as this room. Release stops Director taking that computer’s messages and drive files for the room. Forget also clears what Director knows about the computer, and the room’s computer joins again as a new one. Each asks you to confirm first.
 
+When a room moves to another computer, by an Allow, a release or a first claim, what waits for it stays only if the computer that joins next can open it. Otherwise Director drops it, and the room’s line under **Package** says to send the package again.
+
 !!! screenshot "director-rooms-room"
     The tile of a picked room with its details and its buttons.
 
@@ -126,6 +128,8 @@ When the event is closed, the board stays, with the hub off. A column “Clear-o
 ### Rooms that cleared their questions {#cleared}
 
 At Close each room deletes its questions and Bible text, and its row reads “Cleared its questions at Close”. It takes nothing more, also when you [reopen the event](wrapup.md#reopen). To play there again, press “Leave this room” on the room's computer, join the event again and choose the room, and allow the move if Director asks. Then make its question sets again and send the package.
+
+A room that was not closed also clears its questions by itself, seven days after its last match. Its line then says so first, and how many messages wait after that. To play there again, press “Leave this room” on the room's computer, join the event again and choose the room, and allow the move if Director asks. Then give its match a new time, make its question sets again and send the package.
 
 ## Keys {#keys}
 
