@@ -112,11 +112,11 @@ Press **Delete from the cloud** to go ahead, or **Keep it** to change nothing. P
 
 ## Delete an event {#delete-event}
 
-Press **Delete** on an event's row. The window **Delete an event** says what goes: the event and everything in it leave this computer, photos go for good except those in a published article, and the cloud copy is deleted too when there is one. With no internet Director cannot check for a cloud copy, and says so. An event that is open cannot be deleted; close it first. Press **Delete** to go ahead, or **Cancel** to keep it.
+Press **Delete** on an event's row. The window **Delete an event** says what goes: the event and everything in it leave this computer, photos go for good except those in a published article, and the cloud copy is deleted too when there is one. With no internet Director cannot check for a cloud copy, and says so. An event that is open cannot be deleted; close it first. Press **Delete** to go ahead, or **Cancel** to keep it. Director checks some things before it removes anything; see [What Director checks first](#before-removing).
 
 ## Delete a season {#delete-season}
 
-Delete a season when you no longer need anything in it. It cannot be undone. The window lists what goes before you press the button:
+Delete a season when you no longer need anything in it. It cannot be undone. The window lists what goes before you press the button. Director also [checks some things first](#before-removing).
 
 - From this computer: the season with its churches, quizzers, officials, contacts and fee, and its events with their results and photos.
 - From the cloud: the season's cloud copy and those of its events. That goes first. If the cloud copy can't be deleted, nothing is deleted.
@@ -139,7 +139,18 @@ Check the events to take off. An event that is not complete in the cloud copy ye
 
 Under **Photos**, choose a folder to save the photos in first, or choose to delete them without saving. Deleted photos can't be brought back. Photos in a published article stay with the article.
 
-Press the button at the bottom, which reads “Remove 2 events from this computer” with the number you checked. **Cancel** closes the window and removes nothing. The Account menu also has **Sign out and remove my events from this computer**, which removes every event and your question pools.
+Press the button at the bottom, which reads “Remove 2 events from this computer” with the number you checked. **Cancel** closes the window and removes nothing. Director [checks some things first](#before-removing). The Account menu also has **Sign out and remove my events from this computer**, which removes every event and your question pools; see [Your account](account.md).
+
+## What Director checks first {#before-removing}
+
+Delete an event, Delete a season, Remove events and Sign out and remove check the events before they take anything away. When one can't go ahead, nothing is removed and Director says why.
+
+- A match is being played in the event. End the match first.
+- A hidden quizzer may still be on the community site. Open the event once so that the change can go, then try again. If Director can't make sure that the name is off the site, pressing the button again goes ahead anyway, and a hidden name may then stay on the site.
+- Reporter is still on for phones. Director turns it off as the last step. If it can't, it says what to do: sign in, sign in as the person who turned it on, check the internet connection, open the event once, or close anything that has the event's files open. If Director can't make sure, for example because another computer took over the event, pressing the button again goes ahead, and phones may then still send pictures until the event is over. An event that is over needs nothing.
+- Some of the event's files can't be removed. Close anything that has them open and try again. The event stays on the list under its name, and trying again finishes the job.
+- In Remove events, an event whose photos can't be read says so on its row and can't be checked. When none can be removed, the window says so and each row says why. If photos were saved before a refusal, Director says how many and where.
+- You moved an event's files to another folder. Its row says they are not where they were. Removing it only takes it off the list, and your files stay where you put them.
 
 ## Take over as hub {#take-over}
 
@@ -235,7 +246,7 @@ Use this on a second computer at the event to help with check-in. No account is 
     The Join an event as a helper window, with the hubs on this network, the Event Code and the name box.
 
 1. Under **Hubs on this network**, tap the hub for your event. Each one shows its hub check, a number you can compare with the director's sheet. If no hub is listed, type **The hub's address** from the director's sheet or the hub's [Helpers](helpers.md) screen, like 192.168.1.20.
-2. Type the **Event Code**, the one the rooms use, and **Your name, for the log**: your first name and last initial.
+2. Type the **Event Code**, the one the rooms use, in its six boxes (you can paste it, with or without the space), and **Your name, for the log**: your first name and last initial.
 3. Press **Join**. The window then says “Waiting for the director” and shows a number. Show it to the director, who taps it on the hub's [Event Code page](helpers.md#event-code).
 
 The window says what is wrong if it cannot join, for example when the director did not allow this computer or no one answered in time. Join again in that case. Press **Cancel** to stop.

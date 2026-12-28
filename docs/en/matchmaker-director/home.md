@@ -59,7 +59,7 @@ A row appears in **Needs you** when a room is behind or asks for something, or w
 - When the head table entered a ruling by hand and the room's own ruling differs, “Open the match” opens the match record on its protests.
 - Two computers that joined one room from the courier's drive show their “Key check” numbers. Director took neither; read the numbers, and take the wrong computer's join file off the drive.
 - A room that kept results Director no longer takes says so, with “Got it”.
-- After a restore, results can wait before they go to the community site. The row then has “Open Publish”.
+- After a restore, results can wait before they go to the community site. The row then has “Open Publish”; see [After a restore](publish.md#after-restore).
 
 Each row goes by itself when the thing it names is settled.
 

@@ -45,10 +45,26 @@ Press your initials at the top right of the window to open the **Account** menu.
 - **Check the license now** checks the license.
 - **Your events in the cloud** opens the list of your events that are kept in the cloud. It needs internet.
 - **Sign out** signs you out of Director on this computer.
-- **Sign out and remove my events from this computer** signs you out and takes the events off this computer. It is off while an event is open or is not complete in the cloud copy, and the menu says which one.
+- **Sign out and remove my events from this computer** signs you out and takes the events off this computer. It is off while an event is open, a match is being played, or an event is not complete in the cloud copy, and the menu says which. See [Sign out and remove](#sign-out-remove).
 - **Delete my ACME account** opens the window below.
 
 Press ++esc++ to close the menu.
+
+When another person signs in on this computer, Director's windows and screens stop showing what the person before had opened.
+
+## Sign out and remove {#sign-out-remove}
+
+Use this to leave a computer without your events on it. It removes every event and your question pools, and signs you out.
+
+1. Open the Account menu and press **Sign out and remove my events from this computer**.
+2. Choose what happens to photos, as in [Remove events](events.md#remove-events), and press **Sign out and remove my events**.
+
+Director first [checks the events](events.md#before-removing). It can ask you to press the button a second time, also in these cases:
+
+- The computer's settings were damaged, so events that Director no longer lists may still be here. The window says where to look. Look there and in any other folder you kept events in. To sign out and leave them there, press the button again. The names of those events and their keys stay on this computer too.
+- The files of an event are not where they were, for example because you moved them. To sign out and leave them there, press the button again. The event comes off the list, and your files stay where you put them.
+
+If a match begins or an event is opened before the work is finished, you stay signed in. End the match or close the event, then press the button again.
 
 ## Delete your ACME account {#delete-account}
 

@@ -50,6 +50,10 @@ Press **Preview** on a row and the tile **What the site will show** opens under 
 !!! screenshot "director-publish-preview"
     The preview of a stage, with its team standings and match scores.
 
+## After a restore {#after-restore}
+
+After an event is restored from the cloud copy, results can wait before they go to the community site. This happens when some records did not come back, or when results may have come in that were not published or did not reach the cloud before the restore. It also happens when a first publish would go out by itself, such as the summary of a closed event, or a played stage while live publishing is on. The screen says which it is. Read the list, or check the scores on [Standings](standings.md), and then press **Allow publishing**. While results wait, the article can't be published, but you can still withdraw it.
+
 ## When the computer is offline {#offline}
 
 If the computer has no internet, a band at the top of the screen starts with “Offline.” and says that each publish waits in the outbox and goes when the computer finds internet. The button “Outbox” opens the [Outbox](outbox.md). Each row's mark says whether its copy has reached the site.
