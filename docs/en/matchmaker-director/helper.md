@@ -47,9 +47,15 @@ Each photo has a row with its number, a state, who loaded it, and who is tagged 
 !!! screenshot "director-helper-photos"
     The helper's Photos screen with a photo, its buttons and the tag list open.
 
+## When the head table's event is not there {#waiting}
+
+If the director opens another event, or another computer answers at the hub's address, this computer keeps the helper screen, sends nothing to the other one and keeps trying. It joins again by itself when Director opens your event again, however long that takes. Check-ins wait here until then, but closing Director on this computer loses the ones not sent yet.
+
+If the director made a new Event Code while you waited, a tile says **The Event Code changed**. Check-in is closed here until this computer joins again. Ask the head table for the new Event Code, then join again. If check-ins had not reached the hub, the tile says how many, so check those teams in again after you join. The same tile tells you when you were not allowed, when no one approved you, or when the computer is blocked or another hub answers.
+
 ## If you were removed {#removed}
 
-If the director removes a computer, it shows “You were removed from the event”. Check-in is closed there, and anything it sends is refused. What it did stays in the event's log. To help again, join again with the Event Code and wait for the director to allow you. If the hub is replaced by a newer one, the screen says “That computer is no longer the hub”; ask for its address, leave the event and join again.
+If the director removes a computer, it shows “You were removed from the event”. Check-in is closed there, and anything it sends is refused. What it did stays in the event's log. To help again, ask the head table for the Event Code, join again as a helper and wait for the director to allow you. If the hub is replaced by a newer one, the screen says “That computer is no longer the hub”; ask for its address, leave the event and join again.
 
 ## See also {#see-also}
 
