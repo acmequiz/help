@@ -19,20 +19,24 @@ Press **Settings** at the bottom of the board, then **Tournament room** in the l
 
 ## Join the event {#join}
 
-The head table shows an address and a join code. The laptop does not look around the network for it: you type both.
+The head table shows an address and an Event Code. The laptop does not look around the network for it: you type both.
 
 1. Type the **Head table address**, for example 192.168.1.20.
-2. Type the **Join code**.
+2. Type the **Event Code**.
 3. Press **Join**. The button says **Joining...** while it works.
 
-The join code is not shown again after you join. The field says **Saved for this run**; to join a second time, type the code again.
+The Event Code is not shown again after you join. The field says **Saved for this run**; to join a second time, type the code again.
 
 If the join does not work, a line under the button says why:
 
 - **Enter the address as four numbers, such as 192.168.1.20.** Fix the address.
 - **Nothing answered at that address. Check the address and that this laptop is on the head table’s network.** Check the address, and that the laptop is on the same network as the head table.
 - **The hub did not accept the join.** Check the code and try again.
-- **Another computer is answering as the hub for this event. Tell the director.** Nothing was taken from that computer. If the director says that computer is the hub now, press **Join this hub**. The laptop asks first, and says that the join code goes to that computer. Press **Send the code and show the check**, then **The check matches, join this hub** only when the check shown is the same as the one on the director's screen. **Cancel** stops at either step.
+- **Another computer is answering as the hub for this event. Tell the director.** Nothing was taken from that computer. If the director says that computer is the hub now, press **Join this hub**. The laptop asks first, and says that the Event Code goes to that computer. Press **Send the code and show the check**, then **The check matches, join this hub** only when the check shown is the same as the one on the director's screen. **Cancel** stops at either step.
+
+## When the head table is busy with another event {#other-event}
+
+If the director leaves your event, for example to open another one, or another computer answers at the head table's address, the room says so, for example “The director left this event.”, and sends nothing to that computer. It keeps trying and joins again by itself when your event is open again, as long as the app stays open. If the Event Code was changed, join again with the new code. Join the computer that answers now only if the director tells you to.
 
 ## Pick this laptop's room {#pick}
 
@@ -57,6 +61,16 @@ Below it, the line that starts with Last reached the head table says how long ag
 ![The panel in a room, connected to the head table, with the ways to reach the head table and the Leave this room button.](../assets/en/room-linked.png)
 
 **Ways to reach the head table** lists what this laptop can use: **Wi-Fi**, **Ethernet**, **Flash drive**, and **QuizNet**, which comes in a later update.
+
+## Join again after the questions were removed {#join-again}
+
+A room removes its questions when the event is closed, or seven days after its last match. When it hears that the event is open again, the **Steps** view shows **Join again**. Press it, and the laptop leaves the room, joins the same head table with the same address and code, and asks for the same room. You type nothing. The director must press Allow, and then the questions come by themselves; after a close, the director makes the question sets again and sends them.
+
+Ctrl+K has it too, as “Join again after the questions were removed”. The button is off, and says why, while a match is open, while something waits to send, when the head table is not connected, or when this laptop holds no room.
+
+When the questions were removed on a drive, open **Settings › Tournament room**, press **Leave this room** and join the event again.
+
+If the laptop left the room but could not join again, the address is filled in. Type the Event Code and press **Join**. If it says that another computer answers at the address, ask the head table first.
 
 ## Leave this room {#leave}
 

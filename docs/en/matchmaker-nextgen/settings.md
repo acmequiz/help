@@ -138,6 +138,8 @@ The **Displays** tab is for which screen shows what, each display's look, and th
 
 The **Practice team** tab is for the quizzers who practice on this laptop.
 
+The list is saved on this computer. If the saved list is damaged, NextGEN keeps a copy of it when it saves a new one. A kept copy may hold quizzers' names. NextGEN deletes it after about 30 days when you use NextGEN every day, and after a few openings when you use it seldom. Removing any quizzer deletes it at once. If a copy that may hold the removed name is still on this computer, NextGEN says so, and the tab shows a line until it can delete the copy.
+
 ## Equipment {#equipment}
 
 The **Equipment** tab is for the Interface or Console that is plugged in, the pads, how each team is wired, and updates.
