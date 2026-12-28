@@ -73,7 +73,7 @@ These buttons are here:
 - “Send the package again” sends the room its package. Later changes go out as revisions, not a new package, so send it again only to a room whose computer was replaced or whose question sets changed. The button shows for a connected room. For a room that is not connected, it shows only when the room has [old questions](#old-questions); otherwise the tile says that its package goes on the courier’s drive.
 - “Release the room” and “Forget this computer” appear when a computer has joined as this room. Release stops Director taking that computer’s messages and drive files for the room. Forget also clears what Director knows about the computer, and the room’s computer joins again as a new one. Each asks you to confirm first.
 
-When a room moves to another computer, by an Allow, a release or a first claim, what waits for it stays only if the computer that joins next can open it. Otherwise Director drops it, and the room’s line under **Package** says to send the package again.
+When another computer joins as a room, for example after you allow a move or release the room, what waits for the room stays only if that computer can open it. Otherwise Director drops it, and the room’s line under **Package** says to send the package again.
 
 !!! screenshot "director-rooms-room"
     The tile of a picked room with its details and its buttons.

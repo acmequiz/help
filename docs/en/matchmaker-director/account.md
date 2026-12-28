@@ -59,7 +59,7 @@ Use this to leave a computer without your events on it. It removes every event a
 1. Open the Account menu and press **Sign out and remove my events from this computer**.
 2. Choose what happens to photos, as in [Remove events](events.md#remove-events), and press **Sign out and remove my events**.
 
-Director first [checks the events](events.md#before-removing). Two things make it ask you to press the button a second time:
+Director first [checks the events](events.md#before-removing). It can ask you to press the button a second time, also in these cases:
 
 - The computer's settings were damaged, so events that Director no longer lists may still be here. The window says where to look. Look there and in any other folder you kept events in. To sign out and leave them there, press the button again. The names of those events and their keys stay on this computer too.
 - The files of an event are not where they were, for example because you moved them. To sign out and leave them there, press the button again. The event comes off the list, and your files stay where you put them.
