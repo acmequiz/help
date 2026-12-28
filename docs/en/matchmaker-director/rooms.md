@@ -129,7 +129,7 @@ When the event is closed, the board stays, with the hub off. A column “Clear-o
 
 At Close each room deletes its questions and Bible text, and its row reads “Cleared its questions at Close”. It takes nothing more, also when you [reopen the event](wrapup.md#reopen). To play there again, press “Leave this room” on the room's computer, join the event again and choose the room, and allow the move if Director asks. Then make its question sets again and send the package.
 
-A room that was not closed also clears its questions by itself, seven days after its last match. Its line then says so first, and how many messages wait after that. To play there again, press “Leave this room” on the room's computer, join the event again and choose the room, and allow the move if Director asks. Then give its match a new time, make its question sets again and send the package.
+A room that was not closed also clears its questions by itself, seven days after its last match. Its line under **Package** reads “Cleared its questions seven days after its last match” first, and how many messages wait after that. To play there again, press “Leave this room” on the room's computer, join the event again and choose the room, and allow the move if Director asks. Then give its match a new time, make its question sets again and send the package.
 
 ## Keys {#keys}
 

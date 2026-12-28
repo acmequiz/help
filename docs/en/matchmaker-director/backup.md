@@ -55,7 +55,7 @@ Takeover is ready only when Director knows that the backup drive has this event'
 
 Ready a second computer before the event. On that computer, sign in as the director, plug in this event's backup drive, open **Take over as hub** and press **Ready this computer**. It can then take over even with no internet. See [Events](events.md#take-over).
 
-The tile lists the readied computers, each with when it was readied and a button to remove it. When Director can't ask the cloud copy, it says that the list needs internet and the ACME account of the event's director.
+The tile lists the readied computers, each with when it was readied and a button to remove it. When Director can't ask the cloud copy, it says that the list needs internet and the ACME account of the event's director. When you sign out, the list and **Takeover ready** go until you sign in again.
 
 !!! screenshot "director-backup-ready"
     The Takeover tile with one readied computer.
